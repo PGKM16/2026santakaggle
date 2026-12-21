@@ -152,6 +152,35 @@ static Plan complete(const State& S, u64 t, int maxDepth, mt19937_64& rng) {
     return best;
 }
 
+
+// deep completion by near-factorisation (recursive Horner / mixed radix):
+//   t = x·q + r  or  t = x·q - r   with x in R, q = floor/ceil(t/x), remainder r in R ∪ D1 ∪ {0} ("residue hit"),
+//   q completed with depth <= 3 or recursively. Cost = cost(q) + cost(r) + 1 (product) + [r > 0] (adjust).
+static Plan completeDeep(const State& S, u64 t, int K, int levels, mt19937_64& rng, bool top = true) {
+    Plan best = complete(S, t, top ? 3 : 2, rng); if (best.cost <= 2 || levels <= 0 || K <= 0) return best;
+    struct C { u64 x, q, r; bool plus; int c0; };
+    vector<C> cand;
+    for (u64 x : S.vals) { if (x < 2 || x > t / 2) continue; u64 q0 = t / x;
+        for (int s = 0; s < 2; s++) { u64 q = q0 + s; if (q < 2) continue; u128 pr = (u128)x * q; if (pr > S.lim) continue;
+            u64 P = (u64)pr; bool plus = P <= t; u64 r = plus ? t - P : P - t;
+            int rc; if (r == 0) rc = 0; else if (S.has(r)) rc = 0; else if (S.inD1(r)) rc = 1; else continue;
+            if (S.banned(q) || S.banned(P) || q == t || P == t) continue;
+            cand.push_back({x, q, r, plus, rc + 1 + (r > 0)}); } }
+    // cheaper adjust first, then smaller q (fewer bits left to build)
+    sort(cand.begin(), cand.end(), [](const C& a, const C& b) { return a.c0 != b.c0 ? a.c0 < b.c0 : a.q < b.q; });
+    for (int i = 0; i < (int)cand.size() && i < K; i++) { auto& c = cand[i];
+        if (c.c0 + 1 >= best.cost) continue;
+        Plan sub; if (S.has(c.q)) sub.cost = 0; else sub = levels > 1 ? completeDeep(S, c.q, max(4, K / 3), levels - 1, rng, false) : complete(S, c.q, 2, rng);
+        if (sub.cost >= 99 || sub.cost + c.c0 >= best.cost) continue;
+        u64 P = (u64)((u128)c.x * c.q);
+        if (c.r > 0 && !S.has(c.r)) { const Rec* rr = S.inD1(c.r); sub.steps.push_back({c.r, *rr}); }
+        if (c.r == 0) sub.steps.push_back({t, {'*', c.x, c.q}});
+        else { sub.steps.push_back({P, {'*', c.x, c.q}}); sub.steps.push_back({t, c.plus ? Rec{'+', P, c.r} : Rec{'-', P, c.r}}); }
+        sub.cost += c.c0; best = sub;
+    }
+    return best;
+}
+
 // ── scheduler: value DAG -> program in <= regs registers ────────────────────────────────────────
 // 1) greedy topological order (fewest net registers, randomised), 2) anneal the order on register overflow,
 // 3) assign registers along a feasible order (dying operand's register first, else a free one).
@@ -450,24 +479,124 @@ static bool runACO(const Puzzle& p, const vector<pair<u64, Rec>>& ref, double se
     return !bestProg.empty();
 }
 
+
+// ── GROW: cut & regrow with a sharing-aware constructor, steered by pheromone ─────────────────────
+// Tour: keep a random prefix of the reference program (early scaffold), then regrow:
+//   1. any target one step away -> add it
+//   2. a value w one step away that puts >= 2 remaining targets one step away (bitmask of targets per w) -> add w
+//   3. a value w (popcount >= 3) reachable in 2 steps -> add its plan
+//   4. depth-2 completion of one target (choose w by pheromone)   5. depth-3 completion   6. reference chain fallback
+// mask[w] = targets t with w in inverses(t, x) for some x in R  (maintained incrementally as R grows)
+struct Grow {
+    const Puzzle& p; mt19937_64& rng; vector<pair<u64, Rec>> ref; unordered_map<u64, Rec> refRec; unordered_map<u64, vector<u64>> refCone;
+    unordered_map<u64, double> hint, tau; double tau0 = 0.1, rho_ = 0.1, pmin = 0.1, pmax = 0.5, alpha = 1.0;
+    vector<u64> T; unordered_set<u64> starts; long tours = 0, fbs = 0, deeps = 0; int deepK = 24, deepLevels = 2, deepTargets = 3;
+    Grow(const Puzzle& P, const vector<pair<u64, Rec>>& R, mt19937_64& g) : p(P), rng(g), ref(R) {
+        starts.insert(p.starts.begin(), p.starts.end());
+        for (u64 t : p.targets) if (!starts.count(t) && find(T.begin(), T.end(), t) == T.end()) T.push_back(t);
+        for (size_t i = 0; i < ref.size(); i++) { refRec[ref[i].first] = ref[i].second; hint[ref[i].first] = i; }
+        for (u64 t : T) { unordered_set<u64> seen; vector<u64> st{t};
+            while (!st.empty()) { u64 v = st.back(); st.pop_back(); if (starts.count(v) || seen.count(v)) continue; seen.insert(v); st.push_back(refRec[v].a); st.push_back(refRec[v].b); }
+            for (auto& [v, r] : ref) if (seen.count(v)) refCone[t].push_back(v); }
+    }
+    double tw(u64 v) const { auto it = tau.find(v); return it == tau.end() ? tau0 : it->second; }
+    vector<pair<u64, Rec>> tour() {
+        State st(p.lim); for (u64 s : p.starts) st.add(s, {0, 0, 0});
+        vector<pair<u64, Rec>> out; uniform_real_distribution<double> U(0, 1);
+        int m = (int)(ref.size() * (pmin + (pmax - pmin) * U(rng)));
+        unordered_map<u64, uint32_t> mask; uint32_t rem = 0; int nT = T.size();
+        unordered_map<u64, int> tid; for (int i = 0; i < nT; i++) tid[T[i]] = i;
+        auto addMask = [&](u64 x) { Inv iv[6]; for (int i = 0; i < nT; i++) if (rem >> i & 1) { int n = inverses(T[i], x, p.lim, iv);
+            for (int j = 0; j < n; j++) if (!st.has(iv[j].w) && iv[j].w != T[i]) mask[iv[j].w] |= 1u << i; } };
+        auto addV = [&](u64 v, Rec r) { if (st.has(v)) return; st.add(v, r); out.push_back({v, r}); auto it = tid.find(v); if (it != tid.end()) rem &= ~(1u << it->second); addMask(v); };
+        for (int i = 0; i < nT; i++) rem |= 1u << i;
+        for (u64 s : p.starts) addMask(s);
+        for (int i = 0; i < m; i++) addV(ref[i].first, ref[i].second);
+        unordered_map<u64, int> failAt;
+        while (rem) {
+            // 1. a target one step away
+            bool done = false;
+            { vector<int> ord; for (int i = 0; i < nT; i++) if (rem >> i & 1) ord.push_back(i); shuffle(ord.begin(), ord.end(), rng);
+              for (int i : ord) if (const Rec* r = st.inD1(T[i])) { addV(T[i], *r); done = true; break; } }
+            if (done) continue;
+            // 2./4. scan helper candidates
+            vector<pair<double, u64>> shared1, single1, shared2;
+            for (auto& [w, mk] : mask) { uint32_t live = mk & rem; if (!live || st.has(w)) continue; int pc = __builtin_popcount(live);
+                bool d1 = st.inD1(w) != nullptr;
+                double wt = pow(tw(w), alpha) * pc;
+                if (d1 && pc >= 2) shared1.push_back({wt, w}); else if (d1) single1.push_back({wt, w}); else if (pc >= 3) shared2.push_back({wt, w}); }
+            auto pick = [&](vector<pair<double, u64>>& c) { double s = 0; for (auto& x : c) s += x.first; double r = U(rng) * s;
+                for (auto& x : c) { r -= x.first; if (r <= 0) return x.second; } return c.back().second; };
+            if (!shared1.empty()) { u64 w = pick(shared1); addV(w, *st.inD1(w)); continue; }
+            if (!shared2.empty()) { u64 w = pick(shared2); Plan pl = complete(st, w, 2, rng); if (pl.cost <= 2) { for (auto& [v, r] : pl.steps) addV(v, r); continue; } mask.erase(w); continue; }
+            if (!single1.empty()) { u64 w = pick(single1); addV(w, *st.inD1(w)); continue; }
+            // 5. depth-3 completion of some target
+            { vector<int> ord; for (int i = 0; i < nT; i++) if (rem >> i & 1) ord.push_back(i); shuffle(ord.begin(), ord.end(), rng);
+              for (int i : ord) { auto f = failAt.find(T[i]); if (f != failAt.end() && (int)st.vals.size() < f->second + 3) continue;
+                  Plan pl = complete(st, T[i], 3, rng); if (pl.cost <= 3) { for (auto& [v, r] : pl.steps) addV(v, r); done = true; break; } failAt[T[i]] = st.vals.size(); } }
+            if (done) continue;
+            // 6. deep completion of the target with the cheapest deep plan; 7. reference chain as last resort
+            { vector<int> ord; for (int i = 0; i < nT; i++) if (rem >> i & 1) ord.push_back(i); shuffle(ord.begin(), ord.end(), rng);
+              Plan bp; int bi = -1;
+              if (deepK > 0) for (int q = 0; q < (int)ord.size() && q < deepTargets; q++) { Plan pl = completeDeep(st, T[ord[q]], deepK, deepLevels, rng);
+                  if (pl.cost < bp.cost) { bp = pl; bi = ord[q]; } if (bp.cost <= 4) break; }
+              if (bi >= 0) { deeps++; for (auto& [v, r] : bp.steps) addV(v, r); continue; }
+              int i = ord[0]; fbs++; for (u64 v : refCone[T[i]]) if (!st.has(v)) addV(v, refRec[v]); }
+        }
+        tours++;
+        return prune(p, out);
+    }
+    void reinforce(const vector<pair<u64, Rec>>& sol) {
+        unordered_set<u64> in; for (auto& [v, r] : sol) in.insert(v);
+        for (auto& [v, t] : tau) t = (1 - rho_) * t + (in.count(v) ? rho_ : 0.0);
+        for (u64 v : in) if (!tau.count(v)) tau[v] = (1 - rho_) * tau0 + rho_;
+        for (auto it = tau.begin(); it != tau.end();) { if (it->second < 0.01) it = tau.erase(it); else { it->second = min(it->second, 5.0); ++it; } }
+    }
+};
+
+static int deepK = 24;
+static bool runGrow(const Puzzle& p, const vector<pair<u64, Rec>>& ref, double secs, int ants, double rho_, double pmin, double pmax, double alpha,
+                    int tries, mt19937_64& rng, vector<array<int, 4>>& bestProg, int verbose) {
+    Grow G(p, ref, rng); G.rho_ = rho_; G.pmin = pmin; G.pmax = pmax; G.alpha = alpha; G.deepK = deepK;
+    int L0 = p.prog.size(), best = L0; vector<pair<u64, Rec>> gb = ref; bool improved = false; long scheds = 0, feas = 0;
+    auto t0 = chrono::steady_clock::now(); auto el = [&] { return chrono::duration<double>(chrono::steady_clock::now() - t0).count(); };
+    map<int, long> hist; int iter = 0;
+    while (el() < secs) {
+        vector<pair<u64, Rec>> ib; int ibL = INT_MAX;
+        for (int a = 0; a < ants && el() < secs; a++) { auto sol = G.tour(); hist[(int)sol.size() - L0]++;
+            if ((int)sol.size() < ibL || ((int)sol.size() == ibL && rng() % 2)) { ibL = sol.size(); ib = sol; } }
+        if (ibL <= best) { vector<array<int, 4>> o; scheds++;
+            if (schedule(p, ib, o, tries, rng, &G.hint)) { feas++;
+                if (ibL < best && verbose) cerr << "  " << p.id << " " << best << " -> " << ibL << " at " << fixed << setprecision(1) << el() << "s\n";
+                if (ibL < best || !improved) { improved |= ibL < best; best = ibL; bestProg = o; gb = ib; } } }
+        G.reinforce(iter++ % 3 == 2 ? ib : gb);
+    }
+    if (verbose) { cerr << p.id << " " << L0 << " -> " << best << "  tours " << G.tours << " fb/tour " << fixed << setprecision(1) << (double)G.fbs / max(1L, G.tours) << " deep/tour " << (double)G.deeps / max(1L, G.tours)
+                        << " sched " << feas << "/" << scheds << "  tour-len - ref:"; int shown = 0; for (auto& [d, c] : hist) if (shown++ < 10) cerr << " " << d << ":" << c; cerr << "\n"; }
+    return !bestProg.empty();
+}
+
 int main(int argc, char** argv) {
     string mode = "recomplete"; int depth = 3, iters = 20, tries = 64; u64 seed = 1; int verbose = 0;
-    double secs = 30, rho_ = 0.1, tauRef = 0.95, banMin = 0.0; int ants = 8, cdepth = 2, banMode = 1;
+    double secs = 30, rho_ = 0.1, tauRef = 0.95, banMin = 0.0, pmin = 0.1, pmax = 0.5, alpha = 1.0; int ants = 8, cdepth = 2, banMode = 1;
     for (int i = 1; i < argc; i++) { string a = argv[i];
         if (a == "--mode") mode = argv[++i]; else if (a == "--depth") depth = atoi(argv[++i]); else if (a == "--iters") iters = atoi(argv[++i]);
         else if (a == "--seed") seed = atoll(argv[++i]); else if (a == "--tries") tries = atoi(argv[++i]); else if (a == "--verbose") verbose = 1;
         else if (a == "--time") secs = atof(argv[++i]); else if (a == "--ants") ants = atoi(argv[++i]); else if (a == "--rho") rho_ = atof(argv[++i]);
         else if (a == "--tauref") tauRef = atof(argv[++i]); else if (a == "--cdepth") cdepth = atoi(argv[++i]);
-        else if (a == "--ban") banMode = atoi(argv[++i]); else if (a == "--banmin") banMin = atof(argv[++i]); }
+        else if (a == "--pmin") pmin = atof(argv[++i]); else if (a == "--pmax") pmax = atof(argv[++i]); else if (a == "--alpha") alpha = atof(argv[++i]);
+        else if (a == "--ban") banMode = atoi(argv[++i]); else if (a == "--deepk") deepK = atoi(argv[++i]); else if (a == "--banmin") banMin = atof(argv[++i]); }
     ios::sync_with_stdio(false);
     Puzzle p;
     while (readPuzzle(cin, p)) {
         mt19937_64 rng(seed * 0x9E3779B97F4A7C15ULL ^ hash<string>{}(p.id));
         auto prog = prune(p, recipesOf(p)); int L0 = p.prog.size();
         unordered_map<u64, double> hint; { auto all = recipesOf(p); for (size_t i = 0; i < all.size(); i++) hint[all[i].first] = i; }
-        if (mode == "aco") {
+        if (mode == "aco" || mode == "grow") {
             vector<array<int, 4>> bp;
-            if (runACO(p, prog, secs, ants, depth, cdepth, rho_, tauRef, tries, rng, bp, verbose, banMode, banMin) && (int)bp.size() <= L0) {
+            bool ok = mode == "aco" ? runACO(p, prog, secs, ants, depth, cdepth, rho_, tauRef, tries, rng, bp, verbose, banMode, banMin)
+                                    : runGrow(p, prog, secs, ants, rho_, pmin, pmax, alpha, tries, rng, bp, verbose);
+            if (ok && (int)bp.size() <= L0) {
                 cout << ((int)bp.size() < L0 ? "R " : "V ") << p.id << " " << L0 << " " << bp.size() << "\n";
                 for (auto& x : bp) cout << (char)x[0] << " " << x[1] << " " << x[2] << " " << x[3] << "\n";
                 cout.flush(); }

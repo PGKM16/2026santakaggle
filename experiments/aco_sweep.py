@@ -10,7 +10,7 @@ P = load_puzzles('data/puzzles.csv'); B = read_submission('data/best.csv')
 secs, ids, cfgs = sys.argv[1], sys.argv[2].split(','), sys.argv[3:]
 def run(job):
     cfg, k = job
-    r = subprocess.run(['bin/elf', '--mode', 'aco', '--time', secs, '--verbose', *cfg.split()], input=encode(P[k], B[k]), capture_output=True, text=True)
+    r = subprocess.run(['bin/elf', '--time', secs, '--verbose', *cfg.split()], input=encode(P[k], B[k]), capture_output=True, text=True)
     best = min([replay(P[k], prog) for _, _, prog in parse(r.stdout)] or [len(B[k])])
     hist = re.search(r"tour-len - ref:(.*)", r.stderr); tours = re.search(r"tours (\d+)", r.stderr)
     return cfg, k, best, (hist.group(1).split()[0] if hist else "?"), tours.group(1) if tours else "?"

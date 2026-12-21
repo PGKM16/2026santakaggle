@@ -31,6 +31,8 @@ that cannot close the gap. We need a **different basin**, not more polishing.
 | 3 | 21 Dec | `experiments/recomplete_check.py`: keep scaffold, drop private chains, re-complete with C++ MITM depth ≤3, hinted schedule | 40/40 feasible and referee-valid, all equal length (confirms exp. 1 at depth 3, in C++). Core works end to end. |
 | 4 | 21 Dec | `experiments/aco_sweep.py`: ACO (binary MAX–MIN, pool = program values + Pollard–rho divisors + target gcds/differences + discovered values; tour = cheapest-first completion depth ≤3; taboo on unpicked values) anchored on the current program | ~600–900 tours/s, all outputs valid, but a **hard floor at the reference length** (thousands of tours at exactly ref, none below) for every setting tried (τ_ref 0.5–0.95, ρ 0.01–0.1, taboo on/off, candidate depth 2–3). |
 | 5 | 21 Dec | `experiments/improvement_anatomy.py`: what did the 7,967 instructions saved on big puzzles since 22 Nov look like? | **New lineages, not edits**: median 72% of values replaced (p10 34%), no improvement removed ≤ 6 values. Anchored search cannot find them → we need a **from-scratch generator**; ACO must steer construction, not perturb a reference. |
+| 6 | 21 Dec | `experiments/target_grammar.py`: how do best programs build targets? | No single formula: most common is target = (product) ± (shared value), operand sizes spread over 10⁰–10¹⁷; products feeding targets range (10⁵×10⁵) … (10¹¹×10¹). The frontier is a search result, not a recipe. |
+| 7 | 21 Dec | `--mode grow`: keep a random prefix of the reference, regrow with a sharing-aware constructor (bitmask of targets per one-step value), depth-3 completion, recursive near-factorisation `t = x·q ± r` (residue hits), pheromone on values | 2–20 tours/s. Prefix 0–20 %: tours +3…+18 longer than reference, ~9 of 30 targets still need the reference chain (deep completion rescues only 2–5/tour). Prefix 20–50 %: ties the reference, never beats it. **Generator is far from competitive at depth ≤ 3+NF on CPU.** |
 
 ## Strategy
 
@@ -58,7 +60,7 @@ the decomposition choices (which `y`, which shared `q`) — then polish the best
 
 Value set + incremental pair table, bidirectional completion (≤3 new values per target), greedy completion with
 randomised tie-breaks, scheduler (greedy / lazy sink-order anneal / hint-seeded order + anneal), same I/O as triwalk.
-Modes: `resched`, `recomplete`, `aco` (anchored; see exp. 4). Driver: `tools/run_engine.py`.
+Modes: `resched`, `recomplete`, `aco` (anchored; exp. 4), `grow` (cut & regrow; exp. 7). Driver: `tools/run_engine.py`.
 
 ## Repo as collection hub
 
