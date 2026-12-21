@@ -5,3 +5,5 @@ __pycache__/
 /runs/
 *.o
 /bin/
+!/data/best.csv
+!/data/gaps.csv

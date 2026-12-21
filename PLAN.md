@@ -1,36 +1,60 @@
-# Santa 2026 — plan
+# Santa 2026 — plan (deadline 28 Jan 2027)
 
 ## Where the competition stands (21 Dec)
 
-* Public frontier: **124,157** (all top public notebooks merge each other; zero dead ops, zero recomputation).
-* Published *lengths only* (no programs): liuzewen123 **124,053**, pawekonrad 124,305, yashashmathur01 124,319.
-  Wherever such a length is below ours, a shorter program **provably exists** → ~100 instructions of known headroom.
-* Strongest public team (goodpjw2008) saves ~1 instruction / hour on 20 cores + own GPU. Gains are single instructions.
-* Large programs (200+) are register-bound: 88% need all 48 registers at some step.
+| | total |
+|---|---:|
+| LB #1 (wata) | **119,366** |
+| LB #2 / #3 / #4 | 119,482 / 120,300 / 120,498 |
+| best published lengths (liuzewen123, no programs) | 124,053 |
+| **our bank** = merge of all public programs (`data/best.csv`) | **124,156** |
 
-## Model
+The public frontier is a local optimum ~4,800 instructions (3.9%) above #1. Public teams polish it at ~1 instr/hour;
+that cannot close the gap. We need a **different basin**, not more polishing.
 
-A program of n instructions = a set of n values. Inside the set every `a+b=c` / `a*b=c` is a *triple*;
-a set is a valid program iff the starts generate it through its triples **and** some order fits in 48 registers.
-Search operates on value sets; `santa/schedule.py` turns a set back into a program.
+## What the puzzles look like (`data/puzzles.csv`)
 
-## Phases
+* 1,000 puzzles, all 48 registers. **850 "big" puzzles** (28–32 targets of ~1e14–1e17, 1–6 small starts ~1e2) hold
+  **119,612 of 124,156** instructions. The gap to #1 ≈ 5.6 instructions per big puzzle.
+* In big puzzles: **61% of instructions are shared scaffold** (feed ≥ 2 targets), 39% private chains (1–7 per target,
+  mostly 1–3). Targets are made by + (43%), − (39%), × (18%). Packing: 8.3 target-bits / instruction; a counting bound
+  (≈ log2(4·48²) per instruction) is ≈ 13, so there is room in principle.
 
-0. **Baseline** — get `puzzles.csv`, the 124,157 programs and the length datasets; `tools/frontier.py merge` + `gaps`.
-1. **Reuse the public engine** — compile `triwalk.cpp` (goodpjw2008, 25 Nov build: swap / rebuild / anneal on value sets),
-   run it on the gap puzzles first. Kaggle CPU sessions (4 cores, no quota) for this; GPU hours are reserved for phase 2.
-2. **Our moves**, plugged into the value-set walk:
-   * **Bidirectional rebuild (MITM)** — remove value X and its private cone; forward layer F = pair results of the remaining
-     set (depth 1–2), backward layer = `X ∘⁻¹ u` for u in the set; intersect via hash. Exhaustive over pairs → T4 GPU.
-   * **Number theory** — divisors of X, near-miss factorizations `X = A·B ± r`, gcd structure across targets (one multiplier
-     serving several targets), Horner chains `X = ((s∘c)∘b)∘a`. These generate the candidate helper values for the MITM.
-   * **ACO as the move selector** — a whole-program ACO constructor will not beat converged programs, so ants choose
-     *which* value to destroy and *which* helper values to try, with pheromone on helpers that took part in improving or
-     equal-length moves across restarts on the same puzzle. Kept only if it beats uniform selection at equal budget.
-3. **Register-aware search** for 200+ programs — score candidate sets by schedulability, not just size.
+## Experiments log
 
-## Compute budget
+| # | date | question | result |
+|---|---|---|---|
+| 1 | 21 Dec | `experiments/private_mitm.py`: can a target's private chain be rebuilt with ≤2 new values from the rest of the program (bidirectional MITM)? | **No, never** (20 puzzles, 309 chains). Locally optimal per target → the gain is in the scaffold. |
 
-* 25 h T4: the GPU MITM / deep-rebuild move, targeted at gap puzzles (proven headroom) first.
-* Kaggle CPU sessions: triwalk-style annealing, continuously.
-* Every result is replayed by `santa/core.py:replay` and merged with `tools/frontier.py merge` before it counts.
+## Strategy
+
+The user's ingredients, each placed where it can move a converged frontier:
+
+1. **Bidirectional MITM = the completion oracle.** Given a scaffold (shared value set), the cost of each target is the
+   fewest new values linking it to the scaffold: forward pair results of the scaffold meet backward inverses of the target in
+   a hash set. Depth ≤ 2 is milliseconds in Python (exp. 1); depth 3–4 in C++, exhaustive depth 4 on the T4.
+2. **Number theory = the candidate generator for scaffold values.** Divisors / near-divisors of targets, gcds of target
+   differences, `T = A·B ± r` with small r, shared multipliers that put many targets within one step of a product,
+   powers / ladders of the starts. Plus every value of every public lineage of that puzzle.
+3. **ACO = global scaffold search.** Ants build a scaffold from the candidate pool (pheromone on candidate values,
+   heuristic = how many targets it brings within depth 1–2), the MITM oracle completes all targets, the 48-register
+   scheduler validates, length = tour cost. Pheromone learns which scaffold values pay across many tours of the same
+   puzzle. This is a population search over basins — exactly what polishing engines lack.
+4. **Polish** the ACO winners with local moves (our engine; public `triwalk` as reference) and merge.
+
+## Timeline
+
+| when | milestone |
+|---|---|
+| → 24 Dec | C++ core: value set, pair table, MITM completion depth ≤ 3, scheduler; reproduce public lengths on a few puzzles from their own scaffolds |
+| → 31 Dec | candidate generator + ACO scaffold search; first A/B on 20 big puzzles vs public lengths |
+| → 7 Jan | T4 kernel for depth-4 MITM; Kaggle CPU/GPU run harness writing into this repo |
+| → 25 Jan | full runs on the 850 big puzzles (Kaggle CPU sessions continuous, GPU hours on the hardest) |
+| 26–28 Jan | final merge, replay, submit (two final submissions) |
+
+## Repo as collection hub
+
+* `data/best.csv` — our best bank (always referee-valid, written only by `write_submission`).
+* `data/gaps.csv` — puzzles with a published shorter length (proven headroom; 171 puzzles / 276 instr. on 21 Dec).
+* `experiments/` — one script per question, result recorded in the log above.
+* Not committed: competition data and third-party downloads under `data/raw/` (re-download via the Kaggle API).
