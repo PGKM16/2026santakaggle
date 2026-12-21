@@ -29,6 +29,8 @@ that cannot close the gap. We need a **different basin**, not more polishing.
 | 1 | 21 Dec | `experiments/private_mitm.py`: can a target's private chain be rebuilt with ≤2 new values from the rest of the program (bidirectional MITM)? | **No, never** (20 puzzles, 309 chains). Locally optimal per target → the gain is in the scaffold. |
 | 2 | 21 Dec | `experiments/sched_check.py`: can our scheduler re-fit public value DAGs into 48 registers from scratch? | greedy + order annealing 890→921/1000; lazy DFS orders peak at 54–59 regs (originals build scaffold *early*). With the original order as hint: 1000/1000. **Open:** a from-scratch scheduler for ACO tours. |
 | 3 | 21 Dec | `experiments/recomplete_check.py`: keep scaffold, drop private chains, re-complete with C++ MITM depth ≤3, hinted schedule | 40/40 feasible and referee-valid, all equal length (confirms exp. 1 at depth 3, in C++). Core works end to end. |
+| 4 | 21 Dec | `experiments/aco_sweep.py`: ACO (binary MAX–MIN, pool = program values + Pollard–rho divisors + target gcds/differences + discovered values; tour = cheapest-first completion depth ≤3; taboo on unpicked values) anchored on the current program | ~600–900 tours/s, all outputs valid, but a **hard floor at the reference length** (thousands of tours at exactly ref, none below) for every setting tried (τ_ref 0.5–0.95, ρ 0.01–0.1, taboo on/off, candidate depth 2–3). |
+| 5 | 21 Dec | `experiments/improvement_anatomy.py`: what did the 7,967 instructions saved on big puzzles since 22 Nov look like? | **New lineages, not edits**: median 72% of values replaced (p10 34%), no improvement removed ≤ 6 values. Anchored search cannot find them → we need a **from-scratch generator**; ACO must steer construction, not perturb a reference. |
 
 ## Strategy
 
@@ -46,11 +48,17 @@ The user's ingredients, each placed where it can move a converged frontier:
    puzzle. This is a population search over basins — exactly what polishing engines lack.
 4. **Polish** the ACO winners with local moves (our engine; public `triwalk` as reference) and merge.
 
+**Revised after exp. 4–5:** improvements come from new lineages, so the ACO's tours must build programs **from the
+starts**, not from a reference. Best programs follow a near-factorisation pattern: build mid-size multipliers (1e3–1e9),
+then each target as `A·B ± c` with `A` or `B` private. Next: a backward-decomposition constructor
+(`T = q·y ± r` with `y, r` in the set and `q` built recursively / shared between targets), randomised, with pheromone on
+the decomposition choices (which `y`, which shared `q`) — then polish the best tours with the existing core.
+
 ## C++ core (`src/elf.cpp`, `make`)
 
 Value set + incremental pair table, bidirectional completion (≤3 new values per target), greedy completion with
 randomised tie-breaks, scheduler (greedy / lazy sink-order anneal / hint-seeded order + anneal), same I/O as triwalk.
-Modes: `resched`, `recomplete`. Driver: `tools/run_engine.py`.
+Modes: `resched`, `recomplete`, `aco` (anchored; see exp. 4). Driver: `tools/run_engine.py`.
 
 ## Repo as collection hub
 

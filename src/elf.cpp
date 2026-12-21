@@ -67,7 +67,7 @@ static inline int inverses(u64 t, u64 x, u64 lim, Inv* out) {
 }
 
 // ── puzzle / IO ─────────────────────────────────────────────────────────────────────────────────
-struct Puzzle { string id; vector<u64> starts, targets; u64 lim; int regs; vector<array<int, 4>> prog; };
+struct Puzzle { string id; vector<u64> starts, targets; u64 lim; int regs; vector<array<int, 4>> prog; vector<u64> extra; };
 
 static bool readPuzzle(istream& in, Puzzle& p) {
     string tag; if (!(in >> tag)) return false;
@@ -76,6 +76,8 @@ static bool readPuzzle(istream& in, Puzzle& p) {
     in >> nt; p.targets.assign(nt, 0); for (auto& x : p.targets) in >> x;
     in >> p.lim >> p.regs >> n; p.prog.assign(n, {0, 0, 0, 0});
     for (auto& x : p.prog) { string op; in >> op >> x[1] >> x[2] >> x[3]; x[0] = op[0]; }
+    p.extra.clear(); in >> ws;
+    if (in.peek() == 'C') { string c; int m; in >> c >> m; p.extra.assign(m, 0); for (auto& x : p.extra) in >> x; }   // optional "C m v1..vm"
     return true;
 }
 
@@ -104,7 +106,9 @@ struct State {
         }
     }
     void add(u64 v, Rec r) { if (rec.has(v)) return; rec.insert(v, r); vals.push_back(v); addPairs(v); }
-    const Rec* inD1(u64 w) const { if (rec.has(w)) return nullptr; return d1.find(w); }   // stale entries (now in R) ignored
+    const unordered_set<u64>* ban = nullptr;   // values this tour may not create (ACO taboo)
+    bool banned(u64 w) const { return ban && ban->count(w); }
+    const Rec* inD1(u64 w) const { if (rec.has(w) || banned(w)) return nullptr; return d1.find(w); }   // stale entries (now in R) ignored
 };
 
 // ── completion search ──────────────────────────────────────────────────────────────────────────
@@ -138,7 +142,7 @@ static Plan complete(const State& S, u64 t, int maxDepth, mt19937_64& rng) {
     // depth 3b: t = x ∘ w, w = y ∘ u, u in D1
     if (cands.size() < 64) for (u64 x : S.vals) {
         int n = inverses(t, x, S.lim, iv);
-        for (int i = 0; i < n; i++) { u64 w = iv[i].w; if (S.has(w) || w == t) continue;
+        for (int i = 0; i < n; i++) { u64 w = iv[i].w; if (S.has(w) || w == t || S.banned(w)) continue;
             for (u64 y : S.vals) { int m = inverses(w, y, S.lim, iv2);
                 for (int j = 0; j < m; j++) { u64 u = iv2[j].w; if (u == t || u == w) continue;
                     if (const Rec* ru = S.inD1(u)) { Plan p; p.cost = 3; p.steps = {{u, *ru}, {w, iv2[j].r}, {t, iv[i].r}}; cands.push_back(p); } } } }
@@ -317,17 +321,158 @@ static vector<pair<u64, Rec>> recomplete(const Puzzle& p, const vector<pair<u64,
     return prune(p, out);
 }
 
+
+// ── number theory: Pollard–rho factorisation for candidate generation ───────────────────────────
+static u64 mulmod(u64 a, u64 b, u64 m) { return (u128)a * b % m; }
+static u64 powmod(u64 a, u64 e, u64 m) { u64 r = 1; a %= m; while (e) { if (e & 1) r = mulmod(r, a, m); a = mulmod(a, a, m); e >>= 1; } return r; }
+static bool isPrime(u64 n) {
+    if (n < 2) return false; for (u64 q : {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37}) { if (n % q == 0) return n == q; }
+    u64 d = n - 1; int s = 0; while (!(d & 1)) { d >>= 1; s++; }
+    for (u64 a : {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37}) { u64 x = powmod(a, d, n); if (x == 1 || x == n - 1) continue; bool ok = false;
+        for (int r = 1; r < s; r++) { x = mulmod(x, x, n); if (x == n - 1) { ok = true; break; } } if (!ok) return false; }
+    return true;
+}
+static u64 rho(u64 n, mt19937_64& rng) {
+    if (n % 2 == 0) return 2;
+    while (true) { u64 x = rng() % n, c = rng() % (n - 1) + 1, y = x, g = 1, q = 1, ys = 0; int m = 128, r = 1;
+        auto f = [&](u64 v) { return (mulmod(v, v, n) + c) % n; };
+        do { x = y; for (int i = 0; i < r; i++) y = f(y); int k = 0;
+            do { ys = y; for (int i = 0; i < min(m, r - k); i++) { y = f(y); q = mulmod(q, x > y ? x - y : y - x, n); } g = __gcd(q, n); k += m; } while (k < r && g == 1);
+            r <<= 1; } while (g == 1);
+        if (g == n) { do { ys = f(ys); g = __gcd(x > ys ? x - ys : ys - x, n); } while (g == 1); }
+        if (g != n) return g; }
+}
+static void factor(u64 n, vector<u64>& f, mt19937_64& rng) {
+    if (n == 1) return; if (isPrime(n)) { f.push_back(n); return; }
+    for (u64 q : {2, 3, 5, 7, 11, 13}) if (n % q == 0) { f.push_back(q); factor(n / q, f, rng); return; }
+    u64 d = rho(n, rng); factor(d, f, rng); factor(n / d, f, rng);
+}
+static vector<u64> divisors(u64 n, mt19937_64& rng, size_t cap) {
+    vector<u64> f; factor(n, f, rng); sort(f.begin(), f.end()); vector<u64> d{1};
+    for (size_t i = 0; i < f.size();) { size_t j = i; while (j < f.size() && f[j] == f[i]) j++; size_t m = d.size(); u64 pw = 1;
+        for (size_t e = i; e < j; e++) { pw *= f[i]; for (size_t k = 0; k < m; k++) d.push_back(d[k] * pw); } i = j; if (d.size() > 4 * cap) break; }
+    sort(d.begin(), d.end()); d.erase(unique(d.begin(), d.end()), d.end());
+    vector<u64> out; for (u64 x : d) if (x > 1 && x < n) out.push_back(x);
+    if (out.size() > cap) { shuffle(out.begin(), out.end(), rng); out.resize(cap); }
+    return out;
+}
+
+// ── ACO over scaffold values (binary MAX–MIN ant system) ───────────────────────────────────────
+// pheromone tau[c] = probability that an ant requests candidate value c. A tour completes every target and every
+// requested candidate, cheapest first (bidirectional completion, depth <= 3); targets beyond depth fall back to the
+// reference chain. Unused values are pruned; tour cost = number of values. Pheromone follows the best tours.
+struct ACO {
+    const Puzzle& p; mt19937_64& rng; int depthT, depthC; double rho_, tmin, tmax;
+    vector<u64> pool; unordered_map<u64, int> idx; vector<double> tau;
+    unordered_map<u64, Rec> refRec; unordered_map<u64, vector<u64>> refCone; unordered_map<u64, double> hint;
+    unordered_set<u64> starts, targets;
+    long tours = 0, scheds = 0, feas = 0; bool banMode = true; double banMin = 0.0;
+
+    ACO(const Puzzle& P, const vector<pair<u64, Rec>>& ref, mt19937_64& R, int dT, int dC, double rh) : p(P), rng(R), depthT(dT), depthC(dC), rho_(rh) {
+        starts.insert(p.starts.begin(), p.starts.end());
+        for (u64 t : p.targets) if (!starts.count(t)) targets.insert(t);
+        for (size_t i = 0; i < ref.size(); i++) { refRec[ref[i].first] = ref[i].second; hint[ref[i].first] = i; }
+        for (u64 t : targets) { unordered_set<u64> seen; vector<u64> st{t};
+            while (!st.empty()) { u64 v = st.back(); st.pop_back(); if (starts.count(v) || seen.count(v)) continue; seen.insert(v); st.push_back(refRec[v].a); st.push_back(refRec[v].b); }
+            for (auto& [v, r] : ref) if (seen.count(v)) refCone[t].push_back(v); }
+    }
+    int addCand(u64 v, double t0) {
+        if (v < 1 || v > p.lim || starts.count(v) || targets.count(v)) return -1;
+        auto it = idx.find(v); if (it != idx.end()) return it->second;
+        idx[v] = pool.size(); pool.push_back(v); tau.push_back(t0); return pool.size() - 1;
+    }
+    void buildPool(const vector<pair<u64, Rec>>& ref, double tauRef) {
+        for (auto& [v, r] : ref) addCand(v, tauRef);
+        vector<u64> nt; for (u64 v : p.extra) nt.push_back(v);
+        vector<u64> T(targets.begin(), targets.end());
+        for (u64 t : T) for (u64 d : divisors(t, rng, 24)) nt.push_back(d);
+        for (size_t i = 0; i < T.size(); i++) for (size_t j = i + 1; j < T.size(); j++) {
+            u64 g = __gcd(T[i], T[j]); if (g > 1) nt.push_back(g);
+            nt.push_back(T[i] > T[j] ? T[i] - T[j] : T[j] - T[i]); }
+        size_t n0 = pool.size(); for (u64 v : nt) addCand(v, -1);
+        size_t nn = pool.size() - n0; tmin = 1.0 / max<size_t>(pool.size(), 1); tmax = 0.98;
+        double tNew = min(0.05, 4.0 / max<size_t>(nn, 1));
+        for (size_t i = n0; i < pool.size(); i++) tau[i] = tNew;
+    }
+    // one ant
+    vector<pair<u64, Rec>> tour(int& fallbacks) {
+        State st(p.lim); for (u64 s : p.starts) st.add(s, {0, 0, 0});
+        vector<pair<u64, Rec>> out; uniform_real_distribution<double> U(0, 1);
+        vector<u64> left(targets.begin(), targets.end()), want; unordered_set<u64> ban;
+        for (size_t i = 0; i < pool.size(); i++) { if (U(rng) < tau[i]) want.push_back(pool[i]); else if (banMode && tau[i] > banMin) ban.insert(pool[i]); }
+        st.ban = &ban;
+        unordered_map<u64, int> failAt;      // item -> |R| when depth search last failed
+        fallbacks = 0;
+        auto addPlan = [&](const Plan& pl) { for (auto& [v, r] : pl.steps) if (!st.has(v)) { st.add(v, r); out.push_back({v, r}); } };
+        while (!left.empty()) {
+            bool done = false;
+            // depth 1 for everything (cheap hash lookups): targets first, then requested scaffold
+            for (int pass = 0; pass < 2 && !done; pass++) { auto& L = pass ? want : left; shuffle(L.begin(), L.end(), rng);
+                for (u64 v : L) if (const Rec* r = st.inD1(v)) { st.add(v, *r); out.push_back({v, *r}); done = true; break; } }
+            for (int d = 2; d <= max(depthT, depthC) && !done; d++)
+                for (int pass = 0; pass < 2 && !done; pass++) { if (d > (pass ? depthC : depthT)) continue; auto& L = pass ? want : left;
+                    for (u64 v : L) { auto f = failAt.find(v); if (f != failAt.end() && (int)st.vals.size() < f->second + (d == 2 ? 1 : 3)) continue;
+                        Plan pl = complete(st, v, d, rng); if (pl.cost <= d) { addPlan(pl); done = true; break; } failAt[v] = st.vals.size(); } }
+            if (!done) {   // fallback: reference chain of one remaining target (taboo lifted for it)
+                u64 t = left[rng() % left.size()]; fallbacks++; for (u64 v : refCone[t]) ban.erase(v);
+                for (u64 v : refCone[t]) if (!st.has(v)) { st.add(v, refRec[v]); out.push_back({v, refRec[v]}); }
+            }
+            left.erase(remove_if(left.begin(), left.end(), [&](u64 v) { return st.has(v); }), left.end());
+            want.erase(remove_if(want.begin(), want.end(), [&](u64 v) { return st.has(v); }), want.end());
+        }
+        return prune(p, out);
+    }
+    void reinforce(const vector<pair<u64, Rec>>& sol) {
+        unordered_set<u64> in; for (auto& [v, r] : sol) { in.insert(v); addCand(v, tmin); }
+        for (size_t i = 0; i < pool.size(); i++) tau[i] = clamp((1 - rho_) * tau[i] + rho_ * (in.count(pool[i]) ? 1.0 : 0.0), tmin, tmax);
+    }
+};
+
+static bool runACO(const Puzzle& p, const vector<pair<u64, Rec>>& ref, double secs, int ants, int depthT, int depthC, double rho_, double tauRef,
+                   int tries, mt19937_64& rng, vector<array<int, 4>>& bestProg, int verbose, int banMode, double banMin) {
+    ACO A(p, ref, rng, depthT, depthC, rho_); A.banMode = banMode; A.banMin = banMin; A.buildPool(ref, tauRef);
+    int L0 = p.prog.size(), best = L0; vector<pair<u64, Rec>> gb = ref; bool improved = false;
+    auto t0 = chrono::steady_clock::now(); auto el = [&] { return chrono::duration<double>(chrono::steady_clock::now() - t0).count(); };
+    long fbs = 0; int iter = 0; map<int, int> hist;
+    while (el() < secs) {
+        vector<pair<u64, Rec>> ib; int ibL = INT_MAX;
+        for (int a = 0; a < ants; a++) { int fb; auto sol = A.tour(fb); fbs += fb; A.tours++; hist[(int)sol.size() - L0]++;
+            if ((int)sol.size() < ibL || ((int)sol.size() == ibL && rng() % 2)) { ibL = sol.size(); ib = sol; } }
+        if (ibL <= best) { vector<array<int, 4>> o; A.scheds++;
+            if (schedule(p, ib, o, tries, rng, &A.hint)) { A.feas++;
+                if (ibL < best) { improved = true; if (verbose) cerr << "  " << p.id << " " << best << " -> " << ibL << " at " << fixed << setprecision(1) << el() << "s\n"; }
+                if (ibL < best || !improved) { best = ibL; bestProg = o; gb = ib; }
+                if (ibL == best) gb = ib; } }
+        A.reinforce(iter++ % 3 == 2 ? ib : gb);
+    }
+    if (verbose) { cerr << p.id << " " << L0 << " -> " << best << "  tours " << A.tours << " pool " << A.pool.size() << " fb/tour " << fixed << setprecision(1) << (double)fbs / max(1L, A.tours)
+                        << " sched " << A.feas << "/" << A.scheds << "  tour-len - ref:"; int shown = 0; for (auto& [d, c] : hist) if (shown++ < 8) cerr << " " << d << ":" << c; cerr << "\n"; }
+    return !bestProg.empty();
+}
+
 int main(int argc, char** argv) {
     string mode = "recomplete"; int depth = 3, iters = 20, tries = 64; u64 seed = 1; int verbose = 0;
+    double secs = 30, rho_ = 0.1, tauRef = 0.95, banMin = 0.0; int ants = 8, cdepth = 2, banMode = 1;
     for (int i = 1; i < argc; i++) { string a = argv[i];
         if (a == "--mode") mode = argv[++i]; else if (a == "--depth") depth = atoi(argv[++i]); else if (a == "--iters") iters = atoi(argv[++i]);
-        else if (a == "--seed") seed = atoll(argv[++i]); else if (a == "--tries") tries = atoi(argv[++i]); else if (a == "--verbose") verbose = 1; }
+        else if (a == "--seed") seed = atoll(argv[++i]); else if (a == "--tries") tries = atoi(argv[++i]); else if (a == "--verbose") verbose = 1;
+        else if (a == "--time") secs = atof(argv[++i]); else if (a == "--ants") ants = atoi(argv[++i]); else if (a == "--rho") rho_ = atof(argv[++i]);
+        else if (a == "--tauref") tauRef = atof(argv[++i]); else if (a == "--cdepth") cdepth = atoi(argv[++i]);
+        else if (a == "--ban") banMode = atoi(argv[++i]); else if (a == "--banmin") banMin = atof(argv[++i]); }
     ios::sync_with_stdio(false);
     Puzzle p;
     while (readPuzzle(cin, p)) {
         mt19937_64 rng(seed * 0x9E3779B97F4A7C15ULL ^ hash<string>{}(p.id));
         auto prog = prune(p, recipesOf(p)); int L0 = p.prog.size();
         unordered_map<u64, double> hint; { auto all = recipesOf(p); for (size_t i = 0; i < all.size(); i++) hint[all[i].first] = i; }
+        if (mode == "aco") {
+            vector<array<int, 4>> bp;
+            if (runACO(p, prog, secs, ants, depth, cdepth, rho_, tauRef, tries, rng, bp, verbose, banMode, banMin) && (int)bp.size() <= L0) {
+                cout << ((int)bp.size() < L0 ? "R " : "V ") << p.id << " " << L0 << " " << bp.size() << "\n";
+                for (auto& x : bp) cout << (char)x[0] << " " << x[1] << " " << x[2] << " " << x[3] << "\n";
+                cout.flush(); }
+            continue;
+        }
         vector<array<int, 4>> best; int bestLen = L0, nfb = 0, nsched = 0, nfeas = 0;
         auto t0 = chrono::steady_clock::now();
         for (int it = 0; it < iters; it++) {
