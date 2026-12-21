@@ -1,4 +1,6 @@
-# Santa 2026 — plan (deadline 28 Jan 2027)
+# Santa 2026 — plan
+
+Deadline 28 Jan 2027. No fixed milestones: build, measure, keep what wins.
 
 ## Where the competition stands (21 Dec)
 
@@ -25,6 +27,8 @@ that cannot close the gap. We need a **different basin**, not more polishing.
 | # | date | question | result |
 |---|---|---|---|
 | 1 | 21 Dec | `experiments/private_mitm.py`: can a target's private chain be rebuilt with ≤2 new values from the rest of the program (bidirectional MITM)? | **No, never** (20 puzzles, 309 chains). Locally optimal per target → the gain is in the scaffold. |
+| 2 | 21 Dec | `experiments/sched_check.py`: can our scheduler re-fit public value DAGs into 48 registers from scratch? | greedy + order annealing 890→921/1000; lazy DFS orders peak at 54–59 regs (originals build scaffold *early*). With the original order as hint: 1000/1000. **Open:** a from-scratch scheduler for ACO tours. |
+| 3 | 21 Dec | `experiments/recomplete_check.py`: keep scaffold, drop private chains, re-complete with C++ MITM depth ≤3, hinted schedule | 40/40 feasible and referee-valid, all equal length (confirms exp. 1 at depth 3, in C++). Core works end to end. |
 
 ## Strategy
 
@@ -42,15 +46,11 @@ The user's ingredients, each placed where it can move a converged frontier:
    puzzle. This is a population search over basins — exactly what polishing engines lack.
 4. **Polish** the ACO winners with local moves (our engine; public `triwalk` as reference) and merge.
 
-## Timeline
+## C++ core (`src/elf.cpp`, `make`)
 
-| when | milestone |
-|---|---|
-| → 24 Dec | C++ core: value set, pair table, MITM completion depth ≤ 3, scheduler; reproduce public lengths on a few puzzles from their own scaffolds |
-| → 31 Dec | candidate generator + ACO scaffold search; first A/B on 20 big puzzles vs public lengths |
-| → 7 Jan | T4 kernel for depth-4 MITM; Kaggle CPU/GPU run harness writing into this repo |
-| → 25 Jan | full runs on the 850 big puzzles (Kaggle CPU sessions continuous, GPU hours on the hardest) |
-| 26–28 Jan | final merge, replay, submit (two final submissions) |
+Value set + incremental pair table, bidirectional completion (≤3 new values per target), greedy completion with
+randomised tie-breaks, scheduler (greedy / lazy sink-order anneal / hint-seeded order + anneal), same I/O as triwalk.
+Modes: `resched`, `recomplete`. Driver: `tools/run_engine.py`.
 
 ## Repo as collection hub
 

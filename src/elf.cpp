@@ -1,0 +1,347 @@
+// elf.cpp — C++ core for Santa 2026 (The Elf Calculator).
+//
+// Model: a program is a set of values, each derived once by a recipe (op, a, b) from values that exist before it.
+// Pieces:
+//   HMap         open-addressing u64 -> Rec table (values are >= 1, so key 0 = empty)
+//   State        current value set R with recipes + incremental pair table D1 (every a∘b not yet in R)
+//   complete()   bidirectional search: fewest new values (<= 3) that derive target t from R.
+//                forward side = D1 (one step from R); backward side = inverses of t w.r.t. members of R / D1.
+//   greedy()     complete all remaining targets, cheapest first, randomised tie-breaks.
+//   schedule()   list scheduler: value DAG -> program in <= 48 registers (randomised restarts).
+//
+// I/O (same format as the public triwalk engine, so drivers are interchangeable):
+//   in : "P id ns s.. nt t.. limit regs n" followed by n lines "op i j d"
+//   out: "R id old new" + program lines when shorter; "V id old new" + lines when equal (variant)
+//
+// Modes:
+//   --mode recomplete : keep the shared scaffold of the input program, drop every target's private chain,
+//                       re-complete all targets greedily with depth <= --depth; repeat --iters times, keep best.
+#include <bits/stdc++.h>
+using namespace std;
+typedef unsigned long long u64;
+typedef __uint128_t u128;
+
+struct Rec { char op; u64 a, b; };
+
+// ── hash table ──────────────────────────────────────────────────────────────────────────────────
+static inline u64 mix(u64 x) { x ^= x >> 33; x *= 0xff51afd7ed558ccdULL; x ^= x >> 33; x *= 0xc4ceb9fe1a85ec53ULL; x ^= x >> 33; return x; }
+
+struct HMap {
+    vector<u64> K; vector<Rec> V; size_t mask = 0, n = 0;
+    HMap(size_t cap = 1024) { init(cap); }
+    void init(size_t cap) { size_t c = 16; while (c < cap * 2) c <<= 1; K.assign(c, 0); V.assign(c, Rec{0, 0, 0}); mask = c - 1; n = 0; }
+    void clear() { fill(K.begin(), K.end(), 0); n = 0; }
+    const Rec* find(u64 k) const { size_t i = mix(k) & mask; while (K[i]) { if (K[i] == k) return &V[i]; i = (i + 1) & mask; } return nullptr; }
+    bool has(u64 k) const { return find(k) != nullptr; }
+    bool insert(u64 k, const Rec& r) {            // false if present
+        if ((n + 1) * 2 > K.size()) grow();
+        size_t i = mix(k) & mask; while (K[i]) { if (K[i] == k) return false; i = (i + 1) & mask; }
+        K[i] = k; V[i] = r; n++; return true;
+    }
+    void grow() { vector<u64> k2 = K; vector<Rec> v2 = V; init(K.size()); for (size_t i = 0; i < k2.size(); i++) if (k2[i]) insert(k2[i], v2[i]); }
+    template <class F> void each(F f) const { for (size_t i = 0; i < K.size(); i++) if (K[i]) f(K[i], V[i]); }
+};
+
+// ── arithmetic ──────────────────────────────────────────────────────────────────────────────────
+static inline bool apply(char op, u64 a, u64 b, u64 lim, u64& v) {
+    switch (op) {
+        case '+': v = a + b; return v <= lim;
+        case '-': if (a <= b) return false; v = a - b; return true;
+        case '*': { u128 p = (u128)a * b; if (p > lim) return false; v = (u64)p; return true; }
+        case '/': if (b == 0 || a % b) return false; v = a / b; return v >= 1;
+    }
+    return false;
+}
+
+// all (w, recipe-of-t) such that t = x ∘ w or t = w ∘ x
+struct Inv { u64 w; Rec r; };
+static inline int inverses(u64 t, u64 x, u64 lim, Inv* out) {
+    int n = 0;
+    if (t > x) out[n++] = {t - x, {'+', x, t - x}};                     // t = x + w
+    if (x > t) out[n++] = {x - t, {'-', x, x - t}};                     // t = x - w
+    if (t + x <= lim && t + x > t) out[n++] = {t + x, {'-', t + x, x}}; // t = w - x
+    if (t % x == 0) out[n++] = {t / x, {'*', x, t / x}};                // t = x * w
+    if (x % t == 0) out[n++] = {x / t, {'/', x, x / t}};                // t = x / w
+    { u128 p = (u128)t * x; if (p <= lim) out[n++] = {(u64)p, {'/', (u64)p, x}}; }  // t = w / x
+    return n;
+}
+
+// ── puzzle / IO ─────────────────────────────────────────────────────────────────────────────────
+struct Puzzle { string id; vector<u64> starts, targets; u64 lim; int regs; vector<array<int, 4>> prog; };
+
+static bool readPuzzle(istream& in, Puzzle& p) {
+    string tag; if (!(in >> tag)) return false;
+    if (tag != "P") return false;
+    int ns, nt, n; in >> p.id >> ns; p.starts.assign(ns, 0); for (auto& x : p.starts) in >> x;
+    in >> nt; p.targets.assign(nt, 0); for (auto& x : p.targets) in >> x;
+    in >> p.lim >> p.regs >> n; p.prog.assign(n, {0, 0, 0, 0});
+    for (auto& x : p.prog) { string op; in >> op >> x[1] >> x[2] >> x[3]; x[0] = op[0]; }
+    return true;
+}
+
+static vector<pair<u64, Rec>> recipesOf(const Puzzle& p) {   // first producer of each non-start value, in program order
+    vector<u64> R(p.regs, 0); for (size_t i = 0; i < p.starts.size(); i++) R[i] = p.starts[i];
+    unordered_set<u64> seen(p.starts.begin(), p.starts.end()); vector<pair<u64, Rec>> out;
+    for (auto& x : p.prog) { u64 a = R[x[1]], b = R[x[2]], v = 0; apply((char)x[0], a, b, p.lim, v); R[x[3]] = v; if (seen.insert(v).second) out.push_back({v, {(char)x[0], a, b}}); }
+    return out;
+}
+
+// ── state: value set + pair table ───────────────────────────────────────────────────────────────
+struct State {
+    u64 lim; HMap rec{512};       // value -> recipe (starts: op 0)
+    vector<u64> vals;             // insertion order = a valid topological order
+    HMap d1{1 << 16};             // pair results not in R -> recipe
+    explicit State(u64 L) : lim(L) {}
+    bool has(u64 v) const { return rec.has(v); }
+    void addPairs(u64 v) {        // pair results of v with every member (incl. itself)
+        for (u64 x : vals) {
+            u64 r;
+            const char ops[4] = {'+', '-', '*', '/'};
+            for (char op : ops) {
+                if (apply(op, v, x, lim, r) && !rec.has(r)) d1.insert(r, {op, v, x});
+                if (x != v && op != '+' && op != '*' && apply(op, x, v, lim, r) && !rec.has(r)) d1.insert(r, {op, x, v});
+            }
+        }
+    }
+    void add(u64 v, Rec r) { if (rec.has(v)) return; rec.insert(v, r); vals.push_back(v); addPairs(v); }
+    const Rec* inD1(u64 w) const { if (rec.has(w)) return nullptr; return d1.find(w); }   // stale entries (now in R) ignored
+};
+
+// ── completion search ──────────────────────────────────────────────────────────────────────────
+// returns the new values (in derivation order) needed for t; empty + ok=false if none within maxDepth
+struct Plan { int cost = 99; vector<pair<u64, Rec>> steps; };
+
+static Plan complete(const State& S, u64 t, int maxDepth, mt19937_64& rng) {
+    Plan best;
+    if (S.has(t)) { best.cost = 0; return best; }
+    if (const Rec* r = S.inD1(t)) { best.cost = 1; best.steps = {{t, *r}}; return best; }
+    if (maxDepth < 2) return best;
+    Inv iv[6], iv2[6];
+    // depth 2: t = x ∘ w, w in D1
+    vector<Plan> cands;
+    for (u64 x : S.vals) {
+        int n = inverses(t, x, S.lim, iv);
+        for (int i = 0; i < n; i++) if (const Rec* rw = S.inD1(iv[i].w)) { Plan p; p.cost = 2; p.steps = {{iv[i].w, *rw}, {t, iv[i].r}}; cands.push_back(p); }
+    }
+    if (t % 2 == 0) if (const Rec* rw = S.inD1(t / 2)) { Plan p; p.cost = 2; p.steps = {{t / 2, *rw}, {t, {'+', t / 2, t / 2}}}; cands.push_back(p); }
+    { u64 s = (u64)sqrtl((long double)t); while (s * s > t) s--; while ((s + 1) * (s + 1) <= t) s++;
+      if (s * s == t) if (const Rec* rw = S.inD1(s)) { Plan p; p.cost = 2; p.steps = {{s, *rw}, {t, {'*', s, s}}}; cands.push_back(p); } }
+    if (!cands.empty()) return cands[rng() % cands.size()];
+    if (maxDepth < 3) return best;
+    // depth 3a: t = w1 ∘ w2, both in D1
+    S.d1.each([&](u64 w1, const Rec& r1) {
+        if (S.rec.has(w1) || cands.size() > 64) return;
+        int n = inverses(t, w1, S.lim, iv);
+        for (int i = 0; i < n; i++) { u64 w2 = iv[i].w; if (w2 == w1) continue;
+            if (const Rec* r2 = S.inD1(w2)) { Plan p; p.cost = 3; p.steps = {{w1, r1}, {w2, *r2}, {t, iv[i].r}}; cands.push_back(p); } }
+    });
+    // depth 3b: t = x ∘ w, w = y ∘ u, u in D1
+    if (cands.size() < 64) for (u64 x : S.vals) {
+        int n = inverses(t, x, S.lim, iv);
+        for (int i = 0; i < n; i++) { u64 w = iv[i].w; if (S.has(w) || w == t) continue;
+            for (u64 y : S.vals) { int m = inverses(w, y, S.lim, iv2);
+                for (int j = 0; j < m; j++) { u64 u = iv2[j].w; if (u == t || u == w) continue;
+                    if (const Rec* ru = S.inD1(u)) { Plan p; p.cost = 3; p.steps = {{u, *ru}, {w, iv2[j].r}, {t, iv[i].r}}; cands.push_back(p); } } } }
+        if (cands.size() > 64) break;
+    }
+    if (!cands.empty()) return cands[rng() % cands.size()];
+    return best;
+}
+
+// ── scheduler: value DAG -> program in <= regs registers ────────────────────────────────────────
+// 1) greedy topological order (fewest net registers, randomised), 2) anneal the order on register overflow,
+// 3) assign registers along a feasible order (dying operand's register first, else a free one).
+struct Sched {
+    int R, base, N, M; vector<array<int, 2>> opd; vector<int> nusers; vector<vector<int>> users; vector<int> startUsed;
+    vector<u64> val; vector<char> opc; vector<int> startReg;   // startReg[i] for i < base
+    Sched(const Puzzle& p, const vector<pair<u64, Rec>>& nodes) {
+        R = p.regs; N = nodes.size(); unordered_map<u64, int> id;
+        for (size_t r = 0; r < p.starts.size(); r++) if (!id.count(p.starts[r])) { id[p.starts[r]] = val.size(); val.push_back(p.starts[r]); startReg.push_back(r); }
+        base = val.size(); for (auto& [v, r] : nodes) { id[v] = val.size(); val.push_back(v); opc.push_back(r.op); }
+        M = val.size(); opd.resize(N); nusers.assign(M, 0); users.assign(M, {});
+        for (int k = 0; k < N; k++) { int a = id.at(nodes[k].second.a), b = id.at(nodes[k].second.b); opd[k] = {a, b};
+            users[a].push_back(k); nusers[a]++; if (b != a) { users[b].push_back(k); nusers[b]++; } }
+    }
+    vector<int> greedy(double noise, mt19937_64& rng) {
+        uniform_real_distribution<double> U(0, 1); vector<int> rem = nusers, pend(N), ready, order; int live = 0;
+        for (int i = 0; i < base; i++) live += rem[i] > 0;
+        for (int k = 0; k < N; k++) { pend[k] = (opd[k][0] >= base) + (opd[k][1] != opd[k][0] && opd[k][1] >= base); if (!pend[k]) ready.push_back(k); }
+        while (!ready.empty()) {
+            int bi = 0; double bk = 1e18;
+            for (int q = 0; q < (int)ready.size(); q++) { int k = ready[q], a = opd[k][0], b = opd[k][1];
+                int dying = (rem[a] == 1) + (b != a && rem[b] == 1);
+                double key = ((rem[base + k] > 0) - dying) * 4.0 + (live - dying >= R ? 100 : 0)
+                             - (1.0 / max(rem[a], 1)) - (b != a ? 1.0 / max(rem[b], 1) : 0) + noise * 4 * U(rng);
+                if (key < bk) { bk = key; bi = q; } }
+            int k = ready[bi]; ready[bi] = ready.back(); ready.pop_back(); order.push_back(k);
+            int a = opd[k][0], b = opd[k][1]; if (--rem[a] == 0) live--; if (b != a && --rem[b] == 0) live--; if (rem[base + k] > 0) live++;
+            for (int w : users[base + k]) if (--pend[w] == 0) ready.push_back(w);
+        }
+        return order;
+    }
+    int cost(const vector<int>& order) const {     // total register overflow (0 = feasible)
+        static thread_local vector<int> rem; rem = nusers; int live = 0, over = 0;
+        for (int i = 0; i < base; i++) live += rem[i] > 0;
+        for (int k : order) { int a = opd[k][0], b = opd[k][1]; int dying = 0;
+            if (--rem[a] == 0) dying++; if (b != a && --rem[b] == 0) dying++;
+            live -= dying; if (live >= R) over += live - R + 1; if (rem[base + k] > 0) live++; }
+        return over;
+    }
+    bool anneal(vector<int>& order, int iters, mt19937_64& rng) {
+        vector<int> pos(N); auto setpos = [&] { for (int i = 0; i < N; i++) pos[order[i]] = i; }; setpos();
+        int c = cost(order); if (!c) return true; uniform_real_distribution<double> U(0, 1);
+        for (int it = 0; it < iters && c; it++) {
+            int i = rng() % N, k = order[i], lo = 0, hi = N - 1;
+            for (int o : {opd[k][0], opd[k][1]}) if (o >= base) lo = max(lo, pos[o - base] + 1);
+            for (int w : users[base + k]) hi = min(hi, pos[w] - 1);
+            if (hi <= lo) continue; int j = lo + rng() % (hi - lo + 1); if (j == i) continue;
+            vector<int> o2 = order; o2.erase(o2.begin() + i); o2.insert(o2.begin() + j, k);
+            int c2 = cost(o2); double T = 0.6 * (1.0 - (double)it / iters) + 0.05;
+            if (c2 <= c || U(rng) < exp((c - c2) / T)) { order.swap(o2); c = c2; setpos(); }
+        }
+        return c == 0;
+    }
+    // lazy order: finish sinks in the given sequence, each by a depth-first post-order of its missing cone
+    vector<int> lazy(const vector<int>& sinks, mt19937_64& rng, bool flip) const {
+        vector<char> done(N, 0); vector<int> order; order.reserve(N);
+        vector<pair<int, int>> st;                         // (node, state)
+        for (int s : sinks) { st.push_back({s, 0});
+            while (!st.empty()) { auto [k, stt] = st.back(); st.pop_back(); if (done[k]) continue;
+                if (stt == 0) { st.push_back({k, 1}); int a = opd[k][0] - base, b = opd[k][1] - base;
+                    bool sw = flip ? (rng() & 1) : (depthOf[a < 0 ? 0 : a] < depthOf[b < 0 ? 0 : b]);
+                    if (sw) swap(a, b);
+                    if (b >= 0 && !done[b]) st.push_back({b, 0}); if (a >= 0 && !done[a]) st.push_back({a, 0}); }
+                else { done[k] = 1; order.push_back(k); } } }
+        return order;
+    }
+    vector<int> depthOf;   // cone size proxy, for Sethi–Ullman-style operand order
+    vector<int> sinkList() { vector<int> s; for (int k = 0; k < N; k++) if (users[base + k].empty()) s.push_back(k);
+        depthOf.assign(N, 1); for (int k = 0; k < N; k++) for (int o : {opd[k][0], opd[k][1]}) if (o >= base) depthOf[k] = max(depthOf[k], depthOf[o - base] + 1);
+        return s; }
+    bool annealSinks(vector<int>& order, int iters, mt19937_64& rng) {
+        vector<int> sinks = sinkList(); shuffle(sinks.begin(), sinks.end(), rng);
+        vector<int> cur = lazy(sinks, rng, false); int c = cost(cur); order = cur; int bc = c;
+        uniform_real_distribution<double> U(0, 1);
+        for (int it = 0; it < iters && bc; it++) {
+            vector<int> s2 = sinks; int i = rng() % s2.size(), j = rng() % s2.size();
+            if (rng() & 1) swap(s2[i], s2[j]); else { int x = s2[i]; s2.erase(s2.begin() + i); s2.insert(s2.begin() + j, x); }
+            auto o2 = lazy(s2, rng, (rng() % 4) == 0); int c2 = cost(o2); double T = 1.0 * (1.0 - (double)it / iters) + 0.05;
+            if (c2 <= c || U(rng) < exp((c - c2) / T)) { sinks = s2; c = c2; if (c < bc) { bc = c; order = o2; } }
+        }
+        return bc == 0;
+    }
+    // topological order that follows per-node hints (Kahn with a priority queue)
+    vector<int> hinted(const vector<double>& h) const {
+        vector<int> pend(N), order; priority_queue<pair<double, int>, vector<pair<double, int>>, greater<>> pq;
+        for (int k = 0; k < N; k++) { pend[k] = (opd[k][0] >= base) + (opd[k][1] != opd[k][0] && opd[k][1] >= base); if (!pend[k]) pq.push({h[k], k}); }
+        while (!pq.empty()) { int k = pq.top().second; pq.pop(); order.push_back(k); for (int w : users[base + k]) if (--pend[w] == 0) pq.push({h[w], w}); }
+        return order;
+    }
+    vector<array<int, 4>> assign(const vector<int>& order) const {
+        vector<int> rem = nusers, regOf(M, -1), freeR; vector<char> used(R, 0); vector<array<int, 4>> prog;
+        for (int i = 0; i < base; i++) { regOf[i] = startReg[i]; used[startReg[i]] = 1; if (rem[i] == 0) freeR.push_back(startReg[i]); }
+        for (int r = R - 1; r >= 0; r--) if (!used[r]) freeR.push_back(r);
+        for (int k : order) { int a = opd[k][0], b = opd[k][1], ra = regOf[a], rb = regOf[b]; vector<int> dy;
+            if (--rem[a] == 0) dy.push_back(ra); if (b != a && --rem[b] == 0) dy.push_back(rb);
+            int d; if (!dy.empty()) { d = dy[0]; for (size_t z = 1; z < dy.size(); z++) freeR.push_back(dy[z]); } else { d = freeR.back(); freeR.pop_back(); }
+            prog.push_back({opc[k], ra, rb, d}); regOf[base + k] = d; if (rem[base + k] == 0) freeR.push_back(d); }
+        return prog;
+    }
+};
+
+// hint: value -> position in a reference program (values without a hint go right after their latest operand)
+static bool schedule(const Puzzle& p, const vector<pair<u64, Rec>>& nodes, vector<array<int, 4>>& out, int tries, mt19937_64& rng,
+                     const unordered_map<u64, double>* hint = nullptr) {
+    Sched S(p, nodes); vector<int> best; int bc = INT_MAX;
+    if (hint) {
+        unordered_map<u64, double> h; vector<double> hv(S.N);
+        for (int k = 0; k < S.N; k++) { u64 v = nodes[k].first; auto it = hint->find(v);
+            if (it != hint->end()) hv[k] = it->second;
+            else { double m = -1; for (u64 o : {nodes[k].second.a, nodes[k].second.b}) { auto j = h.find(o); if (j != h.end()) m = max(m, j->second); else { auto q = hint->find(o); if (q != hint->end()) m = max(m, q->second); } }
+                hv[k] = m + 0.001; }
+            h[v] = hv[k]; }
+        best = S.hinted(hv); bc = S.cost(best);
+        if (bc && S.anneal(best, 100 * tries, rng)) bc = 0;
+        if (!bc) { out = S.assign(best); return true; }
+        bc = INT_MAX; best.clear();
+    }
+    for (int t = 0; t < max(1, tries / 8); t++) { auto o = S.greedy(t == 0 ? 0.0 : 0.3 + 0.7 * t * 8.0 / tries, rng); int c = S.cost(o);
+        if (c < bc) { bc = c; best = o; } if (!c) break; }
+    if (bc) { vector<int> o2; if (S.annealSinks(o2, 60 * tries, rng)) best = o2; else { if (S.cost(o2) < bc) best = o2; if (!S.anneal(best, 200 * tries, rng)) return false; } }
+    out = S.assign(best); return true;
+}
+
+// keep only values in the cone of the targets
+static vector<pair<u64, Rec>> prune(const Puzzle& p, const vector<pair<u64, Rec>>& nodes) {
+    unordered_map<u64, Rec> m; for (auto& [v, r] : nodes) m[v] = r;
+    unordered_set<u64> S(p.starts.begin(), p.starts.end()), need; vector<u64> st;
+    for (u64 t : p.targets) if (!S.count(t)) st.push_back(t);
+    while (!st.empty()) { u64 v = st.back(); st.pop_back(); if (S.count(v) || need.count(v)) continue; need.insert(v); auto& r = m.at(v); st.push_back(r.a); st.push_back(r.b); }
+    vector<pair<u64, Rec>> out; for (auto& n : nodes) if (need.count(n.first)) out.push_back(n);
+    return out;
+}
+
+// ── mode: recomplete ────────────────────────────────────────────────────────────────────────────
+// scaffold = values of the input program that serve >= 2 targets; private chains are re-searched.
+static vector<pair<u64, Rec>> recomplete(const Puzzle& p, const vector<pair<u64, Rec>>& prog, int depth, mt19937_64& rng, int& fallbacks) {
+    unordered_map<u64, Rec> m; for (auto& [v, r] : prog) m[v] = r;
+    unordered_set<u64> S(p.starts.begin(), p.starts.end()), T;
+    for (u64 t : p.targets) if (!S.count(t)) T.insert(t);
+    unordered_map<u64, int> serves;   // number of targets whose cone contains v
+    unordered_map<u64, vector<u64>> cone;
+    for (u64 t : T) { unordered_set<u64> seen; vector<u64> st{t};
+        while (!st.empty()) { u64 v = st.back(); st.pop_back(); if (S.count(v) || seen.count(v)) continue; seen.insert(v); st.push_back(m[v].a); st.push_back(m[v].b); }
+        for (u64 v : seen) { serves[v]++; }
+        cone[t] = vector<u64>(seen.begin(), seen.end()); }
+    State st(p.lim); for (u64 s : p.starts) st.add(s, {0, 0, 0});
+    vector<pair<u64, Rec>> out;
+    for (auto& [v, r] : prog) if (serves[v] >= 2) { st.add(v, r); out.push_back({v, r}); }
+    vector<u64> left; for (u64 t : T) if (!st.has(t)) left.push_back(t);
+    fallbacks = 0;
+    while (!left.empty()) {
+        // cheapest target first: probe depth 1, then 2, then 3
+        int bi = -1; Plan bp;
+        for (int d = 1; d <= depth && bi < 0; d++) {
+            vector<int> order(left.size()); iota(order.begin(), order.end(), 0); shuffle(order.begin(), order.end(), rng);
+            for (int i : order) { Plan pl = complete(st, left[i], d, rng); if (pl.cost <= d) { bi = i; bp = pl; break; } }
+        }
+        if (bi < 0) {   // fallback: original private chain of some target, in program order
+            bi = 0; fallbacks++; u64 t = left[0];
+            unordered_set<u64> c(cone[t].begin(), cone[t].end());
+            for (auto& [v, r] : prog) if (c.count(v) && !st.has(v)) bp.steps.push_back({v, r});
+        }
+        for (auto& [v, r] : bp.steps) if (!st.has(v)) { st.add(v, r); out.push_back({v, r}); }
+        left.erase(left.begin() + bi);
+        left.erase(remove_if(left.begin(), left.end(), [&](u64 t) { return st.has(t); }), left.end());
+    }
+    return prune(p, out);
+}
+
+int main(int argc, char** argv) {
+    string mode = "recomplete"; int depth = 3, iters = 20, tries = 64; u64 seed = 1; int verbose = 0;
+    for (int i = 1; i < argc; i++) { string a = argv[i];
+        if (a == "--mode") mode = argv[++i]; else if (a == "--depth") depth = atoi(argv[++i]); else if (a == "--iters") iters = atoi(argv[++i]);
+        else if (a == "--seed") seed = atoll(argv[++i]); else if (a == "--tries") tries = atoi(argv[++i]); else if (a == "--verbose") verbose = 1; }
+    ios::sync_with_stdio(false);
+    Puzzle p;
+    while (readPuzzle(cin, p)) {
+        mt19937_64 rng(seed * 0x9E3779B97F4A7C15ULL ^ hash<string>{}(p.id));
+        auto prog = prune(p, recipesOf(p)); int L0 = p.prog.size();
+        unordered_map<u64, double> hint; { auto all = recipesOf(p); for (size_t i = 0; i < all.size(); i++) hint[all[i].first] = i; }
+        vector<array<int, 4>> best; int bestLen = L0, nfb = 0, nsched = 0, nfeas = 0;
+        auto t0 = chrono::steady_clock::now();
+        for (int it = 0; it < iters; it++) {
+            int fb = 0; auto nodes = mode == "resched" ? prog : recomplete(p, prog, depth, rng, fb); nfb += fb;
+            if ((int)nodes.size() > bestLen) continue;
+            vector<array<int, 4>> o; nsched++;
+            if (schedule(p, nodes, o, tries, rng, &hint)) { nfeas++; if ((int)o.size() < bestLen || best.empty()) { bestLen = o.size(); best = o; } }
+        }
+        double dt = chrono::duration<double>(chrono::steady_clock::now() - t0).count();
+        if (verbose) cerr << p.id << " " << L0 << " -> " << (best.empty() ? L0 : bestLen) << "  fallbacks/iter " << (double)nfb / iters << " sched " << nfeas << "/" << nsched << " " << fixed << setprecision(2) << dt << "s\n";
+        if (!best.empty() && bestLen <= L0) {
+            cout << (bestLen < L0 ? "R " : "V ") << p.id << " " << L0 << " " << bestLen << "\n";
+            for (auto& x : best) cout << (char)x[0] << " " << x[1] << " " << x[2] << " " << x[3] << "\n";
+            cout.flush();
+        }
+    }
+}

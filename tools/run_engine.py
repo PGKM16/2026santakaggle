@@ -1,6 +1,8 @@
-"""Run the public triwalk engine (goodpjw2008, 25 Nov build) over a puzzle queue and merge results.
+"""Run a search engine (our bin/elf, or the public triwalk) over a puzzle queue and merge results.
 
-  python -m tools.run_triwalk --best data/best.csv --gaps data/gaps.csv --secs 60 --jobs 4 --budget 3600
+Both engines share one I/O format. --configs takes engine flag sets separated by ";".
+
+  python -m tools.run_engine --exe bin/elf --configs "--mode recomplete --iters 20" --best data/best.csv --gaps data/gaps.csv --secs 60 --jobs 4 --budget 3600
 
 * Queue: gap puzzles (a shorter program provably exists) weighted by gap, then everything else if --all.
 * Every returned program is replayed by our referee; strictly shorter ones are written into --best at once.
@@ -46,7 +48,7 @@ def parse(out: str):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--puzzles", default="data/puzzles.csv"); ap.add_argument("--best", default="data/best.csv")
-    ap.add_argument("--gaps", default="data/gaps.csv"); ap.add_argument("--exe", default="bin/triwalk")
+    ap.add_argument("--gaps", default="data/gaps.csv"); ap.add_argument("--exe", default="bin/elf"); ap.add_argument("--configs", default="")
     ap.add_argument("--secs", type=float, default=60); ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--budget", type=float, default=3600); ap.add_argument("--all", action="store_true")
     ap.add_argument("--only", default=""); ap.add_argument("--seed", type=int, default=0)
@@ -75,8 +77,8 @@ def main():
         k = rng.choices(ids, weights=[weights[i] for i in ids])[0]
         with lock:
             prog = best[k]
-        cfg = rng.choice(CONFIGS)
-        cmd = [a.exe, "--time", str(a.secs), "--seed", str(rng.randrange(1 << 30)), *cfg.split()]
+        cfg = rng.choice(a.configs.split(";") if a.configs else (CONFIGS if "triwalk" in a.exe else ["--mode recomplete --iters 20"]))
+        cmd = [a.exe, "--seed", str(rng.randrange(1 << 30)), *cfg.split()] + (["--time", str(a.secs)] if "triwalk" in a.exe else [])
         r = subprocess.run(cmd, input=encode(P[k], prog), capture_output=True, text=True, timeout=a.secs * 4 + 120)
         for kind, pid, cand in parse(r.stdout):
             try:
