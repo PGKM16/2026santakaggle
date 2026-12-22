@@ -1,0 +1,271 @@
+id,steps,prog_sha16,stamped_owner,standing_on_shoulder,hillside_steps_saved,solver_tag,provenance
+scored_0003,182,03b8cac9896bd871,@hillsidecollective,@goodpjw2008/santa-2026-dag-lns-programs,0,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@goodpjw2008/santa-2026-dag-lns-programs)
+scored_0004,199,4305bdf5914dfe97,@jinusun,@jinusun/santa-2026-lb-124-546-register-wall-atlas,1,community_frontier_harvest,co_frontier:@jinusun/santa-2026-lb-124-546-register-wall-atlas (built_on=@hillsidecollective -1st)
+scored_0013,162,1496c595364b4a49,@open_sleigh_baseline,@leoprovorov/a-song-of-ice-and-fire,1,live_range_register_compaction,open_frontier_merge
+scored_0018,108,f2b35ea56d9abc2d,@hillsidecollective,,0,live_range_register_compaction,hillside:@hillsidecollective [live_range_register_compaction]
+scored_0026,164,e74e35d25c0011fc,@ozertuu,@ozertuu/santa-2026-sota-portfolio-lb-125-039,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-sota-portfolio-lb-125-039 (built_on=@hillsidecollective -1st)
+scored_0031,233,1f9103a27888ae46,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-125-303,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-125-303 (built_on=@hillsidecollective -1st)
+scored_0038,136,92968cd874a0bf3a,@hillsidecollective,,0,live_range_register_compaction,hillside:@hillsidecollective [live_range_register_compaction]
+scored_0039,102,1b77e5d9443361ce,@hillsidecollective,@goodpjw2008/santa-2026-dag-lns-programs,1,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@goodpjw2008/santa-2026-dag-lns-programs)
+scored_0049,144,e080835e0aa87680,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-125-303,4,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-125-303 (built_on=@hillsidecollective -4st)
+scored_0052,97,ac43d1113998f5a9,@open_sleigh_baseline,,1,live_range_register_compaction,open_frontier_merge
+scored_0054,170,d990c59a525159e0,@jinusun,@jinusun/santa-2026-lb-124-546-register-wall-atlas,1,community_frontier_harvest,co_frontier:@jinusun/santa-2026-lb-124-546-register-wall-atlas (built_on=@hillsidecollective -1st)
+scored_0055,73,546ec237ea0d9323,@hillsidecollective,@ozertuu/santa-2026-verified-frontier-lb-125-303,0,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@ozertuu/santa-2026-verified-frontier-lb-125-303)
+scored_0057,200,7877e7586e9fd17e,@jinusun,@jinusun/santa-2026-lb-124-546-register-wall-atlas,2,community_frontier_harvest,co_frontier:@jinusun/santa-2026-lb-124-546-register-wall-atlas (built_on=@hillsidecollective -2st)
+scored_0061,4,5058005e4ad866d0,@hillsidecollective,,0,bidirectional_mitm_hub_search,hillside:@hillsidecollective [bidirectional_mitm_hub_search]
+scored_0071,101,d17813a1e9b04fa8,@hillsidecollective,@jeminm/santa-2026-elf-calculator-toolkit-lb-126-638,1,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@jeminm/santa-2026-elf-calculator-toolkit-lb-126-638)
+scored_0073,108,aa14256269ab9f15,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-126-838,1,live_range_register_compaction,kaggle:@ozertuu/santa-2026-verified-frontier-lb-126-838
+scored_0076,134,3669782a0f0bf394,@ozertuu,@ozertuu/santa-2026-sota-portfolio-lb-124-774,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-sota-portfolio-lb-124-774 (built_on=@hillsidecollective -1st)
+scored_0083,163,e6402477a5ac5f73,@hillsidecollective,@ozertuu/santa-2026-sota-portfolio-lb-124-796,1,multi_donor_moat_kinematics,co_improved(by=@hillsidecollective [multi_donor_moat_kinematics] | standing_on=@ozertuu/santa-2026-sota-portfolio-lb-124-796)
+scored_0084,37,34fad0f0ae81ad52,@hillsidecollective,,1,exact_subcone_cpsat_polish,hillside:@hillsidecollective [exact_subcone_cpsat_polish]
+scored_0087,230,2fc75a861e972320,@ozertuu,@ozertuu/santa-2026-sota-portfolio-lb-124-840,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-sota-portfolio-lb-124-840 (built_on=@hillsidecollective -1st)
+scored_0089,104,0b57af5a516e6e11,@alexchilton,@alexchilton/rudolph-the-red-nosed-register-allocator,2,community_frontier_harvest,co_frontier:@alexchilton/rudolph-the-red-nosed-register-allocator (built_on=@hillsidecollective -2st)
+scored_0098,175,76a2ff3918403ffd,@hillsidecollective,@ozertuu/santa-2026-verified-frontier-lb-125-303,0,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@ozertuu/santa-2026-verified-frontier-lb-125-303)
+scored_0105,141,637d96629d785c50,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-125-303,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-125-303 (built_on=@hillsidecollective -1st)
+scored_0114,158,af9f94be20bf6db3,@hillsidecollective,@ozertuu/santa-2026-verified-frontier-lb-126-816,0,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@ozertuu/santa-2026-verified-frontier-lb-126-816)
+scored_0126,4,dc01b49338626ff1,@hillsidecollective,,0,gpu_pinball_quotient_synthesis,hillside:@hillsidecollective [gpu_pinball_quotient_synthesis]
+scored_0135,84,6538b56357c19851,@hillsidecollective,,1,hybrid_dag_window_annealing,hillside:@hillsidecollective [hybrid_dag_window_annealing]
+scored_0138,86,f3930fbb3f694169,@goodpjw2008,@goodpjw2008/santa-2026-dag-lns-programs,1,community_frontier_harvest,co_frontier:@goodpjw2008/santa-2026-dag-lns-programs (built_on=@hillsidecollective -1st)
+scored_0139,166,04642434b0e60bb3,@romanrozen,@romanrozen/santa-2026-polaris-frontier-merge,1,community_frontier_harvest,co_frontier:@romanrozen/santa-2026-polaris-frontier-merge (built_on=@hillsidecollective -1st)
+scored_0141,113,1ec41add0c551997,@hillsidecollective,@ozertuu/santa-2026-verified-frontier-lb-125-303,3,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@ozertuu/santa-2026-verified-frontier-lb-125-303)
+scored_0142,105,108529181ad215e9,@ishankarnick,@ishankarnick/santa-2026-frontier-programs,2,community_frontier_harvest,co_frontier:@ishankarnick/santa-2026-frontier-programs (built_on=@hillsidecollective -2st)
+scored_0144,104,25f469486826c5ae,@open_sleigh_baseline,,1,hybrid_dag_window_annealing,open_frontier_merge
+scored_0146,246,67491a33614f920c,@lightningv08,@lightningv08/124-530-santa-2026-cuda-meet-in-the-middle,1,community_frontier_harvest,co_frontier:@lightningv08/124-530-santa-2026-cuda-meet-in-the-middle (built_on=@hillsidecollective -1st)
+scored_0154,145,fe948832f728720b,@ozertuu,@ozertuu/santa-2026-sota-portfolio-lb-125-034,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-sota-portfolio-lb-125-034 (built_on=@hillsidecollective -1st)
+scored_0162,131,698900639766172e,@hillsidecollective,,1,multi_donor_moat_kinematics,hillside:@hillsidecollective [multi_donor_moat_kinematics]
+scored_0165,227,4ce787247505e4b1,@lightningv08,@lightningv08/124-530-santa-2026-cuda-meet-in-the-middle,1,community_frontier_harvest,co_frontier:@lightningv08/124-530-santa-2026-cuda-meet-in-the-middle (built_on=@hillsidecollective -1st)
+scored_0172,146,0a66e237fafa370f,@hillsidecollective,@dennis6886/santa-2026-132391-step-public-baseline,1,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@dennis6886/santa-2026-132391-step-public-baseline)
+scored_0178,97,5076d4396ba293b4,@hillsidecollective,@goodpjw2008/santa-2026-dag-lns-programs,0,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@goodpjw2008/santa-2026-dag-lns-programs)
+scored_0188,87,46704e5f3d183f6a,@open_sleigh_baseline,,2,hybrid_dag_window_annealing,open_frontier_merge
+scored_0193,113,5b599d37faa2f6d4,@goodpjw2008,@goodpjw2008/santa-2026-dag-lns-programs,1,live_range_register_compaction,kaggle:@goodpjw2008/santa-2026-dag-lns-programs
+scored_0195,105,abaa8d98936532a7,@hillsidecollective,,0,live_range_register_compaction,hillside:@hillsidecollective [live_range_register_compaction]
+scored_0197,104,d647275889f52f0f,@hillsidecollective,@ozertuu/santa-2026-verified-frontier-lb-126-687,0,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@ozertuu/santa-2026-verified-frontier-lb-126-687)
+scored_0198,190,d7695d14fabc2aa6,@hillsidecollective,@ozertuu/santa-2026-verified-frontier-lb-125-303,8,multi_donor_moat_kinematics,co_improved(by=@hillsidecollective [multi_donor_moat_kinematics] | standing_on=@ozertuu/santa-2026-verified-frontier-lb-125-303)
+scored_0203,188,9c12e31277be2e47,@hillsidecollective,@goodpjw2008/santa-2026-dag-lns-programs,0,multi_donor_moat_kinematics,co_improved(by=@hillsidecollective [multi_donor_moat_kinematics] | standing_on=@goodpjw2008/santa-2026-dag-lns-programs)
+scored_0205,117,cd18a70983940f78,@hillsidecollective,@goodpjw2008/santa-2026-triwalk-live-annealing-lb-125-260,3,orthogonal_skeleton_annealing,co_improved(by=@hillsidecollective [orthogonal_skeleton_annealing] | standing_on=@goodpjw2008/santa-2026-triwalk-live-annealing-lb-125-260)
+scored_0208,201,db8c9075d214b6bb,@ozertuu,@goodpjw2008/santa-2026-dag-lns-programs,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-126-725 (built_on=@hillsidecollective -1st)
+scored_0213,94,84632935a85318aa,@hillsidecollective,,0,live_range_register_compaction,hillside:@hillsidecollective [live_range_register_compaction]
+scored_0220,99,98a105090fd95ddb,@hillsidecollective,@ozertuu/santa-2026-verified-frontier-lb-125-303,3,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@ozertuu/santa-2026-verified-frontier-lb-125-303)
+scored_0226,107,b6bbdebeaeaaa04d,@alexchilton,@alexchilton/santa-2026-rudolph-programs,2,community_frontier_harvest,co_frontier:@alexchilton/santa-2026-rudolph-programs (built_on=@hillsidecollective -2st)
+scored_0227,109,8462dd883d83e7b0,@hillsidecollective,@ozertuu/santa-2026-verified-frontier-lb-125-303,0,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@ozertuu/santa-2026-verified-frontier-lb-125-303)
+scored_0229,136,e3ddda8dec868b40,@hillsidecollective,@ozertuu/santa-2026-verified-frontier-lb-125-303,1,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@ozertuu/santa-2026-verified-frontier-lb-125-303)
+scored_0230,198,d8861479acff8ee4,@ozertuu,@goodpjw2008/santa-2026-dag-lns-programs,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-126-725 (built_on=@hillsidecollective -1st)
+scored_0236,100,5410340e2c129397,@hillsidecollective,@ozertuu/santa-2026-verified-frontier-lb-125-303,0,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@ozertuu/santa-2026-verified-frontier-lb-125-303)
+scored_0238,130,a05791c4d7e194a6,@ozertuu,@ozertuu/santa-2026-sota-portfolio-lb-125-080,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-sota-portfolio-lb-125-080 (built_on=@hillsidecollective -1st)
+scored_0244,168,8aa546bc2efc48f4,@sefacicek46,@sefacicek46/santa-2026-beam-dict-open-,1,community_frontier_harvest,co_frontier:@sefacicek46/santa-2026-beam-dict-open- (built_on=@hillsidecollective -1st)
+scored_0245,101,f9c6defd6adce77d,@hillsidecollective,@ozertuu/santa-2026-verified-frontier-lb-125-303,2,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@ozertuu/santa-2026-verified-frontier-lb-125-303)
+scored_0247,104,4d496a29ec13a4b8,@hillsidecollective,@goodpjw2008/santa-2026-dag-lns-programs,0,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@goodpjw2008/santa-2026-dag-lns-programs)
+scored_0251,191,489d27377cbef6b1,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-125-303,4,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-125-303 (built_on=@hillsidecollective -4st)
+scored_0259,98,7911495a3f60ca05,@open_sleigh_baseline,@datasets/rudolph_programs,1,live_range_register_compaction,open_frontier_merge
+scored_0266,99,9797a8ea10ee189b,@hillsidecollective,,0,live_range_register_compaction,hillside:@hillsidecollective [live_range_register_compaction]
+scored_0268,182,0a8b527337565e67,@jinusun,@jinusun/santa-2026-lb-124-546-register-wall-atlas,1,community_frontier_harvest,co_frontier:@jinusun/santa-2026-lb-124-546-register-wall-atlas (built_on=@hillsidecollective -1st)
+scored_0270,105,e244c7a5f2e21fb4,@open_sleigh_baseline,,7,live_range_register_compaction,open_frontier_merge
+scored_0273,166,4790b9c442bab626,@open_sleigh_baseline,@ozertuu/santa-2026-verified-frontier-lb-125-303,2,live_range_register_compaction,open_frontier_merge
+scored_0275,135,228ce64db59a9fa4,@open_sleigh_baseline,@ozertuu/santa-2026-verified-frontier-lb-126-630,2,live_range_register_compaction,open_frontier_merge
+scored_0281,164,44488bd29b6aca5e,@ozertuu,@ozertuu/santa-2026-sota-portfolio-lb-124-961,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-sota-portfolio-lb-124-961 (built_on=@hillsidecollective -1st)
+scored_0285,197,de74d0f9bb60fc69,@jinusun,@jinusun/santa-2026-lb-124-546-register-wall-atlas,1,community_frontier_harvest,co_frontier:@jinusun/santa-2026-lb-124-546-register-wall-atlas (built_on=@hillsidecollective -1st)
+scored_0286,108,b8f79e3bf68ccd42,@hillsidecollective,,0,live_range_register_compaction,hillside:@hillsidecollective [live_range_register_compaction]
+scored_0290,131,7a0c299e2a7dace6,@ozertuu,@ozertuu/santa-2026-sota-portfolio-lb-124-961,2,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-sota-portfolio-lb-124-961 (built_on=@hillsidecollective -2st)
+scored_0291,153,a264edd85b4066f7,@jinusun,@jinusun/santa-2026-lb-124-546-register-wall-atlas,1,community_frontier_harvest,co_frontier:@jinusun/santa-2026-lb-124-546-register-wall-atlas (built_on=@hillsidecollective -1st)
+scored_0292,46,ae2a68de5b5f8997,@hillsidecollective,@ozertuu/santa-2026-verified-frontier-lb-125-303,0,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@ozertuu/santa-2026-verified-frontier-lb-125-303)
+scored_0296,37,040b3b786bf5bb2e,@hillsidecollective,,1,exact_64b_neighborhood_annealing,hillside:@hillsidecollective [exact_64b_neighborhood_annealing]
+scored_0297,109,e1d741cab5bdab1d,@leoprovorov,@leoprovorov/a-song-of-ice-and-fire,3,community_frontier_harvest,co_frontier:@leoprovorov/a-song-of-ice-and-fire (built_on=@hillsidecollective -3st)
+scored_0298,88,b6f60de1d4284de2,@open_sleigh_baseline,,1,verified_dag_superoptimization,open_frontier_merge
+scored_0301,4,ee9a25a348a8f787,@hillsidecollective,,0,verified_dag_superoptimization,hillside:@hillsidecollective [verified_dag_superoptimization]
+scored_0313,159,b2760e04e8662fa1,@romanrozen,@romanrozen/santa-2026-polaris-frontier-merge,1,community_frontier_harvest,co_frontier:@romanrozen/santa-2026-polaris-frontier-merge (built_on=@hillsidecollective -1st)
+scored_0314,166,847a4cc2fdad7e64,@hillsidecollective,@ozertuu/santa-2026-verified-frontier-lb-125-303,0,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@ozertuu/santa-2026-verified-frontier-lb-125-303)
+scored_0316,99,b653a21239ff8417,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-125-228,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-125-228 (built_on=@hillsidecollective -1st)
+scored_0319,199,18d87a49ba27e6b7,@jinusun,@jinusun/santa-2026-lb-124-546-register-wall-atlas,1,community_frontier_harvest,co_frontier:@jinusun/santa-2026-lb-124-546-register-wall-atlas (built_on=@hillsidecollective -1st)
+scored_0324,157,4e466519decfca7a,@hillsidecollective,@goodpjw2008/santa-2026-dag-lns-programs,0,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@goodpjw2008/santa-2026-dag-lns-programs)
+scored_0329,109,c01ad180ae146db1,@ozertuu,@ozertuu/santa-2026-sota-portfolio-lb-124-840,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-sota-portfolio-lb-124-840 (built_on=@hillsidecollective -1st)
+scored_0330,117,43085d6832ce02cb,@hillsidecollective,,1,hybrid_dag_window_annealing,hillside:@hillsidecollective [hybrid_dag_window_annealing]
+scored_0335,173,fbc917274abc4c89,@hillsidecollective,,0,multi_donor_moat_kinematics,hillside:@hillsidecollective [multi_donor_moat_kinematics]
+scored_0337,107,fe4cd24a99f919ff,@goodpjw2008,@goodpjw2008/santa-2026-dag-lns-programs,1,community_frontier_harvest,co_frontier:@goodpjw2008/santa-2026-dag-lns-programs (built_on=@hillsidecollective -1st)
+scored_0341,112,4f928413c90735d3,@goodpjw2008,@goodpjw2008/santa-2026-dag-lns-programs,1,live_range_register_compaction,kaggle:@goodpjw2008/santa-2026-dag-lns-programs
+scored_0343,99,3e3d688841bd9e7b,@open_sleigh_baseline,,1,live_range_register_compaction,open_frontier_merge
+scored_0348,3,cf78c44ffbb32ed2,@hillsidecollective,,0,bidirectional_mitm_hub_search,hillside:@hillsidecollective [bidirectional_mitm_hub_search]
+scored_0351,140,b8b5d5c87929788b,@ozertuu,@ozertuu/santa-2026-sota-portfolio-lb-124-789,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-sota-portfolio-lb-124-789 (built_on=@hillsidecollective -1st)
+scored_0353,135,b620d0a2f0c36fed,@open_sleigh_baseline,@alexchilton/rudolph-the-red-nosed-register-allocator,1,quartet_hub_dag_crossover,open_frontier_merge
+scored_0360,114,853fc3ecc00bc2b1,@hillsidecollective,@goodpjw2008/santa-2026-dag-lns-programs,1,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@goodpjw2008/santa-2026-dag-lns-programs)
+scored_0364,115,47f96173052b3d13,@hillsidecollective,,0,live_range_register_compaction,hillside:@hillsidecollective [live_range_register_compaction]
+scored_0365,4,63d00c32083e75c4,@hillsidecollective,,0,verified_dag_superoptimization,hillside:@hillsidecollective [verified_dag_superoptimization]
+scored_0366,104,2fbfba37c152e84a,@hillsidecollective,@ozertuu/santa-2026-verified-frontier-lb-125-303,0,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@ozertuu/santa-2026-verified-frontier-lb-125-303)
+scored_0369,196,fafaaae8a9d259ef,@ozertuu,@ozertuu/santa-2026-open-frontier-lb-124-518,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-open-frontier-lb-124-518 (built_on=@hillsidecollective -1st)
+scored_0373,193,034c5dbd2d2243a1,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-125-303,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-125-303 (built_on=@hillsidecollective -1st)
+scored_0375,189,08831f916346531e,@jinusun,@jinusun/santa-2026-lb-124-546-register-wall-atlas,3,community_frontier_harvest,co_frontier:@jinusun/santa-2026-lb-124-546-register-wall-atlas (built_on=@hillsidecollective -3st)
+scored_0378,78,9c02310c31b24d66,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-125-303,2,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-125-303 (built_on=@hillsidecollective -2st)
+scored_0379,103,023f47bedef024c4,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-126-570,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-126-570 (built_on=@hillsidecollective -1st)
+scored_0382,130,03391a329b7be658,@hillsidecollective,@ozertuu/santa-2026-verified-frontier-lb-125-303,0,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@ozertuu/santa-2026-verified-frontier-lb-125-303)
+scored_0386,169,a91a1de4953f9332,@jinusun,@jinusun/santa-2026-lb-124-546-register-wall-atlas,1,community_frontier_harvest,co_frontier:@jinusun/santa-2026-lb-124-546-register-wall-atlas (built_on=@hillsidecollective -1st)
+scored_0391,180,52226add71496024,@jinusun,@jinusun/santa-2026-lb-124-546-register-wall-atlas,1,community_frontier_harvest,co_frontier:@jinusun/santa-2026-lb-124-546-register-wall-atlas (built_on=@hillsidecollective -1st)
+scored_0392,93,91ce812d2e5e39cd,@hillsidecollective,,0,live_range_register_compaction,hillside:@hillsidecollective [live_range_register_compaction]
+scored_0402,82,3d3cb7a2e2b5b0be,@open_sleigh_baseline,,1,live_range_register_compaction,open_frontier_merge
+scored_0404,94,137748d46f5dd523,@open_sleigh_baseline,,1,hybrid_dag_window_annealing,open_frontier_merge
+scored_0410,168,81b6f95cdacd382c,@hillsidecollective,@sefacicek46/santa-2026-beam-dict-open-,1,coupled_multi_sink_surgery,co_improved(by=@hillsidecollective [coupled_multi_sink_surgery] | standing_on=@sefacicek46/santa-2026-beam-dict-open-)
+scored_0412,162,590f2bc8689b490c,@ozertuu,@ozertuu/santa-2026-sota-portfolio-lb-124-947,2,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-sota-portfolio-lb-124-947 (built_on=@hillsidecollective -2st)
+scored_0424,193,ee61e1330108e417,@hillsidecollective,@ozertuu/santa-2026-sota-portfolio-lb-125-099,3,hybrid_dag_window_annealing,co_improved(by=@hillsidecollective [hybrid_dag_window_annealing] | standing_on=@ozertuu/santa-2026-sota-portfolio-lb-125-099)
+scored_0427,113,25711b5878f781db,@hillsidecollective,,1,live_range_register_compaction,hillside:@hillsidecollective [live_range_register_compaction]
+scored_0429,101,0c3615096e4942e5,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-125-303,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-125-303 (built_on=@hillsidecollective -1st)
+scored_0433,117,e4b125a3c23c82fd,@open_sleigh_baseline,,2,hybrid_dag_window_annealing,open_frontier_merge
+scored_0438,173,b425360a1ec68328,@jinusun,@jinusun/santa-2026-lb-124-546-register-wall-atlas,1,community_frontier_harvest,co_frontier:@jinusun/santa-2026-lb-124-546-register-wall-atlas (built_on=@hillsidecollective -1st)
+scored_0449,84,5dec1cbeb15b6369,@ozertuu,@ozertuu/santa-2026-verified-programs,1,live_range_register_compaction,kaggle:@ozertuu/santa-2026-verified-programs
+scored_0450,257,7de7567f9ab59c29,@jinusun,@jinusun/santa-2026-lb-124-546-register-wall-atlas,2,community_frontier_harvest,co_frontier:@jinusun/santa-2026-lb-124-546-register-wall-atlas (built_on=@hillsidecollective -2st)
+scored_0451,104,d8ce834bae00a8c6,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-125-222,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-125-222 (built_on=@hillsidecollective -1st)
+scored_0456,102,665808d65e523089,@goodpjw2008,@goodpjw2008/santa-2026-dag-lns-programs,2,community_frontier_harvest,co_frontier:@goodpjw2008/santa-2026-dag-lns-programs (built_on=@hillsidecollective -2st)
+scored_0457,109,c9067b9c27fbf502,@open_sleigh_baseline,,1,live_range_register_compaction,open_frontier_merge
+scored_0458,136,50d401bddc91a149,@ozertuu,@ozertuu/santa-2026-sota-portfolio-lb-124-799,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-sota-portfolio-lb-124-799 (built_on=@hillsidecollective -1st)
+scored_0462,104,a47022b22f25f081,@hillsidecollective,@ozertuu/santa-2026-verified-frontier-lb-125-303,1,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@ozertuu/santa-2026-verified-frontier-lb-125-303)
+scored_0463,95,bf27b887c3a15ac7,@hillsidecollective,,1,live_range_register_compaction,hillside:@hillsidecollective [live_range_register_compaction]
+scored_0466,168,3ce2182fdd525b0b,@jinusun,@jinusun/santa-2026-lb-124-546-register-wall-atlas,2,community_frontier_harvest,co_frontier:@jinusun/santa-2026-lb-124-546-register-wall-atlas (built_on=@hillsidecollective -2st)
+scored_0468,143,28fcbf3f612933b3,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-125-303,3,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-125-303 (built_on=@hillsidecollective -3st)
+scored_0470,239,007e7ac5316b3eaa,@ozertuu,@ozertuu/santa-2026-sota-portfolio-lb-124-840,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-sota-portfolio-lb-124-840 (built_on=@hillsidecollective -1st)
+scored_0471,89,a442f62fb6ec2b5e,@open_sleigh_baseline,,1,live_range_register_compaction,open_frontier_merge
+scored_0474,79,ca83bd9a134a1013,@open_sleigh_baseline,,1,hybrid_dag_window_annealing,open_frontier_merge
+scored_0475,174,9f4fc8d6327fc5c7,@ozertuu,@ozertuu/santa-2026-sota-portfolio-lb-124-784,3,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-sota-portfolio-lb-124-784 (built_on=@hillsidecollective -3st)
+scored_0476,188,593f432d847eb68b,@lightningv08,@lightningv08/124-530-santa-2026-cuda-meet-in-the-middle,2,community_frontier_harvest,co_frontier:@lightningv08/124-530-santa-2026-cuda-meet-in-the-middle (built_on=@hillsidecollective -2st)
+scored_0477,125,d89fd05ba3b6efa4,@hillsidecollective,@ozertuu/santa-2026-verified-frontier-lb-125-303,0,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@ozertuu/santa-2026-verified-frontier-lb-125-303)
+scored_0478,74,90b90b5741c08c76,@jinusun,@jinusun/santa-2026-lb-124-546-register-wall-atlas,3,community_frontier_harvest,co_frontier:@jinusun/santa-2026-lb-124-546-register-wall-atlas (built_on=@hillsidecollective -3st)
+scored_0480,129,040b5538e54efc4c,@goodpjw2008,@goodpjw2008/santa-2026-deep-rebuild-annealing-lb-124-527,1,community_frontier_harvest,co_frontier:@goodpjw2008/santa-2026-deep-rebuild-annealing-lb-124-527 (built_on=@hillsidecollective -1st)
+scored_0484,114,c8ef08812ca3111a,@open_sleigh_baseline,,1,hybrid_dag_window_annealing,open_frontier_merge
+scored_0485,2,2d287ec58a47ac62,@hillsidecollective,,0,bidirectional_mitm_hub_search,hillside:@hillsidecollective [bidirectional_mitm_hub_search]
+scored_0486,95,34aecb793b257300,@open_sleigh_baseline,,1,hybrid_dag_window_annealing,open_frontier_merge
+scored_0488,121,7f7c990952b6969b,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-125-269,3,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-125-269 (built_on=@hillsidecollective -3st)
+scored_0489,130,406f621bf6a3c752,@ozertuu,@ozertuu/santa-2026-sota-portfolio-lb-124-809,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-sota-portfolio-lb-124-809 (built_on=@hillsidecollective -1st)
+scored_0490,4,50920e14fdb5b863,@hillsidecollective,,0,verified_dag_superoptimization,hillside:@hillsidecollective [verified_dag_superoptimization]
+scored_0503,76,3dbfced57e675993,@open_sleigh_baseline,,1,hybrid_dag_window_annealing,open_frontier_merge
+scored_0506,103,f42000f355868ce9,@hillsidecollective,,3,live_range_register_compaction,hillside:@hillsidecollective [live_range_register_compaction]
+scored_0509,114,d94a2fd497816644,@open_sleigh_baseline,,1,hybrid_dag_window_annealing,open_frontier_merge
+scored_0510,81,58fde23c16a17822,@open_sleigh_baseline,,2,hybrid_dag_window_annealing,open_frontier_merge
+scored_0516,138,b51622646360abaf,@ozertuu,@ozertuu/santa-2026-sota-portfolio-lb-125-045,2,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-sota-portfolio-lb-125-045 (built_on=@hillsidecollective -2st)
+scored_0517,128,76ae7eb3a24bc29f,@hillsidecollective,,0,live_range_register_compaction,hillside:@hillsidecollective [live_range_register_compaction]
+scored_0520,162,ed4a39f46d29bbe7,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-125-303,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-125-303 (built_on=@hillsidecollective -1st)
+scored_0525,98,28dafe430358912b,@open_sleigh_baseline,@ozertuu/santa-2026-verified-frontier-lb-126-699,1,live_range_register_compaction,open_frontier_merge
+scored_0528,122,32d5e64da1b21713,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-125-252,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-125-252 (built_on=@hillsidecollective -1st)
+scored_0533,102,752003c1e5c67019,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-125-303,2,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-125-303 (built_on=@hillsidecollective -2st)
+scored_0537,2,3c875cca48312bb5,@hillsidecollective,,0,bidirectional_mitm_hub_search,hillside:@hillsidecollective [bidirectional_mitm_hub_search]
+scored_0539,83,f86616ce5279eb74,@open_sleigh_baseline,,1,verified_dag_superoptimization,open_frontier_merge
+scored_0541,49,ba81bb349cf5acb2,@open_sleigh_baseline,,1,live_range_register_compaction,open_frontier_merge
+scored_0545,99,c0e7b99f42fe2e17,@hillsidecollective,@b05204047elias/santa-2026-division-overflow-lab-126-831,0,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@b05204047elias/santa-2026-division-overflow-lab-126-831)
+scored_0547,98,8d0e430826564d4d,@ozertuu,@datasets/rudolph_programs,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-126-803 (built_on=@hillsidecollective -1st)
+scored_0549,101,735f8eddb94ff0ac,@hillsidecollective,@alexchilton/santa-2026-rudolph-programs,0,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@alexchilton/santa-2026-rudolph-programs)
+scored_0553,123,d2be8e496ec32719,@hillsidecollective,,0,live_range_register_compaction,hillside:@hillsidecollective [live_range_register_compaction]
+scored_0562,82,16c23b628a02d645,@open_sleigh_baseline,,1,live_range_register_compaction,open_frontier_merge
+scored_0563,95,df249ec3241e83a8,@goodpjw2008,@goodpjw2008/santa-2026-triwalk-live-annealing-lb-126-686,1,community_frontier_harvest,co_frontier:@goodpjw2008/santa-2026-triwalk-live-annealing-lb-126-686 (built_on=@hillsidecollective -1st)
+scored_0568,101,bf00969ad9064770,@open_sleigh_baseline,,1,hybrid_dag_window_annealing,open_frontier_merge
+scored_0571,170,2c9a5106c3664c8a,@hillsidecollective,@lightningv08/124-530-santa-2026-cuda-meet-in-the-middle,1,multi_slice_scout_dag_synthesis,co_improved(by=@hillsidecollective [multi_slice_scout_dag_synthesis] | standing_on=@lightningv08/124-530-santa-2026-cuda-meet-in-the-middle)
+scored_0572,209,33434a79087c0290,@sefacicek46,@sefacicek46/santa-2026-beam-dict-open-,1,community_frontier_harvest,co_frontier:@sefacicek46/santa-2026-beam-dict-open- (built_on=@hillsidecollective -1st)
+scored_0576,153,99ac9d9727264a05,@hillsidecollective,@ozertuu/santa-2026-verified-frontier-lb-125-303,0,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@ozertuu/santa-2026-verified-frontier-lb-125-303)
+scored_0577,115,d34c27b33161ab76,@hillsidecollective,,0,live_range_register_compaction,hillside:@hillsidecollective [live_range_register_compaction]
+scored_0587,137,9bb7355f8f2facd1,@ozertuu,@ozertuu/santa-2026-sota-portfolio-lb-124-840,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-sota-portfolio-lb-124-840 (built_on=@hillsidecollective -1st)
+scored_0588,125,21c3aaea6fabfe8c,@ozertuu,@ozertuu/santa-2026-sota-portfolio-lb-124-767,2,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-sota-portfolio-lb-124-767 (built_on=@hillsidecollective -2st)
+scored_0591,111,c984bd549142315f,@ozertuu,@goodpjw2008/santa-2026-dag-lns-programs,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-126-805 (built_on=@hillsidecollective -1st)
+scored_0592,183,4932b27f3a071127,@jinusun,@jinusun/santa-2026-lb-124-546-register-wall-atlas,2,community_frontier_harvest,co_frontier:@jinusun/santa-2026-lb-124-546-register-wall-atlas (built_on=@hillsidecollective -2st)
+scored_0597,3,adbaa34612cb51db,@hillsidecollective,,0,verified_dag_superoptimization,hillside:@hillsidecollective [verified_dag_superoptimization]
+scored_0600,3,8464fbdfb166c684,@hillsidecollective,,0,bidirectional_mitm_hub_search,hillside:@hillsidecollective [bidirectional_mitm_hub_search]
+scored_0601,106,04e32b9fd168d6b8,@hillsidecollective,@ozertuu/santa-2026-verified-frontier-lb-126-805,5,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@ozertuu/santa-2026-verified-frontier-lb-126-805)
+scored_0609,137,4d1d0892c52e5349,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-125-303,2,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-125-303 (built_on=@hillsidecollective -2st)
+scored_0615,100,7bd0686898b1f3a9,@hillsidecollective,@ozertuu/santa-2026-verified-frontier-lb-125-303,0,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@ozertuu/santa-2026-verified-frontier-lb-125-303)
+scored_0621,158,db3150ad1711e518,@ozertuu,@ozertuu/santa-2026-sota-portfolio-lb-125-039,1,bidirectional_mitm_hub_search,kaggle:@ozertuu/santa-2026-verified-frontier-lb-126-838
+scored_0624,99,5fe6956524a12b16,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-126-674,2,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-126-674 (built_on=@hillsidecollective -2st)
+scored_0626,147,03dc47bdcc734536,@kmmmvs,@kmmmvs/analysis-santa-2026,2,community_frontier_harvest,co_frontier:@kmmmvs/analysis-santa-2026 (built_on=@hillsidecollective -2st)
+scored_0629,141,40a1ff6db3a85100,@ozertuu,@goodpjw2008/santa-2026-dag-lns-programs,3,community_frontier_harvest,kaggle:@ozertuu/santa-2026-verified-frontier-lb-126-867
+scored_0632,169,158191efc65bb58d,@ozertuu,@ozertuu/santa-2026-sota-portfolio-lb-125-075,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-sota-portfolio-lb-125-075 (built_on=@hillsidecollective -1st)
+scored_0634,155,1fd999888d8b6635,@hillsidecollective,@romanrozen/santa-2026-polaris-frontier-merge,1,global_shared_trunk_synthesis,co_improved(by=@hillsidecollective [global_shared_trunk_synthesis] | standing_on=@romanrozen/santa-2026-polaris-frontier-merge)
+scored_0642,108,fe4e39a300d93066,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-125-298,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-125-298 (built_on=@hillsidecollective -1st)
+scored_0644,131,7fa3febac140b6fa,@hillsidecollective,@goodpjw2008/santa-2026-dag-lns-programs,0,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@goodpjw2008/santa-2026-dag-lns-programs)
+scored_0645,165,83ded47487e94382,@ozertuu,@ozertuu/santa-2026-sota-portfolio-lb-125-123,2,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-sota-portfolio-lb-125-123 (built_on=@hillsidecollective -2st)
+scored_0647,195,5390e45d1427b89a,@hillsidecollective,@ozertuu/santa-2026-verified-frontier-lb-125-303,0,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@ozertuu/santa-2026-verified-frontier-lb-125-303)
+scored_0663,162,2a1f2a45718a06fb,@ozertuu,@ozertuu/santa-2026-sota-portfolio-lb-124-768,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-sota-portfolio-lb-124-768 (built_on=@hillsidecollective -1st)
+scored_0666,136,64ae5da9f2eab371,@ozertuu,@ozertuu/santa-2026-sota-portfolio-lb-124-809,3,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-sota-portfolio-lb-124-809 (built_on=@hillsidecollective -3st)
+scored_0667,116,9287c55fb2eec71a,@open_sleigh_baseline,,1,live_range_register_compaction,open_frontier_merge
+scored_0675,112,30ce2404b916a70a,@hillsidecollective,,1,hybrid_dag_window_annealing,hillside:@hillsidecollective [hybrid_dag_window_annealing]
+scored_0676,6,97bfaaae03751d25,@hillsidecollective,,0,verified_dag_superoptimization,hillside:@hillsidecollective [verified_dag_superoptimization]
+scored_0678,150,7fcfc52198b4a1b6,@romanrozen,@romanrozen/santa-2026-polaris-frontier-merge,2,community_frontier_harvest,co_frontier:@romanrozen/santa-2026-polaris-frontier-merge (built_on=@hillsidecollective -2st)
+scored_0679,102,e6cc012488bfe772,@hillsidecollective,@goodpjw2008/santa-2026-dag-lns-programs,2,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@goodpjw2008/santa-2026-dag-lns-programs)
+scored_0691,119,543cf9ce2ee3ab76,@hillsidecollective,@ozertuu/santa-2026-verified-frontier-lb-125-303,3,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@ozertuu/santa-2026-verified-frontier-lb-125-303)
+scored_0695,100,c59a073dffd48294,@open_sleigh_baseline,,1,live_range_register_compaction,open_frontier_merge
+scored_0704,107,e2dcf3988697f459,@goodpjw2008,@goodpjw2008/santa-2026-dag-lns-programs,1,community_frontier_harvest,co_frontier:@goodpjw2008/santa-2026-dag-lns-programs (built_on=@hillsidecollective -1st)
+scored_0706,163,0e0cd7dc0eb83c86,@jinusun,@jinusun/santa-2026-lb-124-546-register-wall-atlas,1,community_frontier_harvest,co_frontier:@jinusun/santa-2026-lb-124-546-register-wall-atlas (built_on=@hillsidecollective -1st)
+scored_0707,79,c4445fa6b809dcba,@hillsidecollective,,1,hybrid_dag_window_annealing,hillside:@hillsidecollective [hybrid_dag_window_annealing]
+scored_0709,99,a6ec06b098440971,@hillsidecollective,,2,live_range_register_compaction,hillside:@hillsidecollective [live_range_register_compaction]
+scored_0710,100,f287db33e700b319,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-125-303,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-125-303 (built_on=@hillsidecollective -1st)
+scored_0711,20,9339457e9ee58377,@hillsidecollective,,1,exact_64b_neighborhood_annealing,hillside:@hillsidecollective [exact_64b_neighborhood_annealing]
+scored_0712,165,0a5f0b2dbb5cafd7,@jinusun,@jinusun/santa-2026-lb-124-546-register-wall-atlas,1,community_frontier_harvest,co_frontier:@jinusun/santa-2026-lb-124-546-register-wall-atlas (built_on=@hillsidecollective -1st)
+scored_0717,105,8899adcc62b0cffc,@hillsidecollective,@ozertuu/santa-2026-verified-programs,2,leaf_relocation_window_compaction,co_improved(by=@hillsidecollective [leaf_relocation_window_compaction] | standing_on=@ozertuu/santa-2026-verified-programs)
+scored_0721,4,44044466f70056cd,@hillsidecollective,,0,gpu_pinball_quotient_synthesis,hillside:@hillsidecollective [gpu_pinball_quotient_synthesis]
+scored_0723,86,6432bb10be53895f,@hillsidecollective,@ozertuu/santa-2026-verified-programs,1,exact_64b_neighborhood_annealing,co_improved(by=@hillsidecollective [exact_64b_neighborhood_annealing] | standing_on=@ozertuu/santa-2026-verified-programs)
+scored_0726,137,9a2ece5517dcc345,@leoprovorov,@leoprovorov/a-song-of-ice-and-fire,1,community_frontier_harvest,co_frontier:@leoprovorov/a-song-of-ice-and-fire (built_on=@hillsidecollective -1st)
+scored_0732,106,22cd73560fc88af1,@ozertuu,@ozertuu/santa-2026-sota-portfolio-lb-125-114,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-sota-portfolio-lb-125-114 (built_on=@hillsidecollective -1st)
+scored_0736,108,5e12816edd268d69,@hillsidecollective,,0,live_range_register_compaction,hillside:@hillsidecollective [live_range_register_compaction]
+scored_0737,99,384ec0047816977e,@ozertuu,@ozertuu/santa-2026-sota-portfolio-lb-124-796,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-sota-portfolio-lb-124-796 (built_on=@hillsidecollective -1st)
+scored_0739,136,32df3bb3d95f2c3f,@sefacicek46,@sefacicek46/santa-2026-beam-dict-open-,2,community_frontier_harvest,co_frontier:@sefacicek46/santa-2026-beam-dict-open- (built_on=@hillsidecollective -2st)
+scored_0740,117,7857174ac31b794c,@hillsidecollective,@jeminm/santa-2026-elf-calculator-toolkit-lb-126-638,0,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@jeminm/santa-2026-elf-calculator-toolkit-lb-126-638)
+scored_0743,93,47387a98c2872925,@goodpjw2008,@goodpjw2008/santa-2026-dag-lns-programs,1,live_range_register_compaction,kaggle:@goodpjw2008/santa-2026-dag-lns-programs
+scored_0747,137,a091253e065607af,@sefacicek46,@sefacicek46/santa-2026-beam-dict-open-,1,community_frontier_harvest,co_frontier:@sefacicek46/santa-2026-beam-dict-open- (built_on=@hillsidecollective -1st)
+scored_0749,81,113ee0abe6bc970f,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-125-303,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-125-303 (built_on=@hillsidecollective -1st)
+scored_0759,166,f6d7223730b942c1,@zhurunda,@zhurunda/santa-2026-verified-frontier-cf-audit,1,community_frontier_harvest,co_frontier:@zhurunda/santa-2026-verified-frontier-cf-audit (built_on=@hillsidecollective -1st)
+scored_0771,241,a963f9c873c94fff,@jinusun,@jinusun/santa-2026-lb-124-546-register-wall-atlas,1,community_frontier_harvest,co_frontier:@jinusun/santa-2026-lb-124-546-register-wall-atlas (built_on=@hillsidecollective -1st)
+scored_0775,111,9d5bb9404c8bda3d,@hillsidecollective,,1,live_range_register_compaction,hillside:@hillsidecollective [live_range_register_compaction]
+scored_0776,205,2cb90defd6773ae7,@jinusun,@jinusun/santa-2026-lb-124-546-register-wall-atlas,1,community_frontier_harvest,co_frontier:@jinusun/santa-2026-lb-124-546-register-wall-atlas (built_on=@hillsidecollective -1st)
+scored_0778,109,750ae0d71d04221a,@open_sleigh_baseline,@ozertuu/santa-2026-verified-frontier-lb-126-637,1,live_range_register_compaction,open_frontier_merge
+scored_0783,100,79643a49d21dea32,@hillsidecollective,@ozertuu/santa-2026-verified-frontier-lb-126-595,0,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@ozertuu/santa-2026-verified-frontier-lb-126-595)
+scored_0785,94,edf2cfcbccc16509,@goodpjw2008,@goodpjw2008/santa-2026-dag-lns-programs,2,community_frontier_harvest,co_frontier:@goodpjw2008/santa-2026-dag-lns-programs (built_on=@hillsidecollective -2st)
+scored_0789,117,94b603c34f84c63d,@hillsidecollective,,0,live_range_register_compaction,hillside:@hillsidecollective [live_range_register_compaction]
+scored_0798,2,c8b6f882fa983ff3,@hillsidecollective,,0,verified_dag_superoptimization,hillside:@hillsidecollective [verified_dag_superoptimization]
+scored_0801,90,a15d85cae75e974a,@goodpjw2008,@goodpjw2008/santa-2026-dag-lns-programs,1,community_frontier_harvest,co_frontier:@goodpjw2008/santa-2026-dag-lns-programs (built_on=@hillsidecollective -1st)
+scored_0804,100,51f7517bc863cf17,@open_sleigh_baseline,@ozertuu/santa-2026-verified-frontier-lb-126-600,2,live_range_register_compaction,open_frontier_merge
+scored_0806,81,2c557bb946e5b0bc,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-125-303,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-125-303 (built_on=@hillsidecollective -1st)
+scored_0811,78,0107b4d457dc5071,@open_sleigh_baseline,,3,hybrid_dag_window_annealing,open_frontier_merge
+scored_0815,185,1c714ecf20b36ba4,@jinusun,@jinusun/santa-2026-lb-124-546-register-wall-atlas,8,community_frontier_harvest,co_frontier:@jinusun/santa-2026-lb-124-546-register-wall-atlas (built_on=@hillsidecollective -8st)
+scored_0824,114,a9d7e508cef0e71a,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-126-621,2,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-126-621 (built_on=@hillsidecollective -2st)
+scored_0825,108,66ff10bb0a6d9e9b,@ozertuu,@ozertuu/santa-2026-verified-programs,2,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-programs (built_on=@hillsidecollective -2st)
+scored_0826,187,7d3f6cd5d560f441,@hillsidecollective,,0,live_range_register_compaction,hillside:@hillsidecollective [live_range_register_compaction]
+scored_0827,166,14468e52aac03ea1,@jinusun,@jinusun/santa-2026-lb-124-546-register-wall-atlas,1,community_frontier_harvest,co_frontier:@jinusun/santa-2026-lb-124-546-register-wall-atlas (built_on=@hillsidecollective -1st)
+scored_0829,159,7ec40d3feaff5a5c,@leoprovorov,@leoprovorov/a-song-of-ice-and-fire,1,community_frontier_harvest,co_frontier:@leoprovorov/a-song-of-ice-and-fire (built_on=@hillsidecollective -1st)
+scored_0834,201,7755aaf21ff0be8c,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-125-303,2,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-125-303 (built_on=@hillsidecollective -2st)
+scored_0835,98,f77b7f11a60a863f,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-126-586,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-126-586 (built_on=@hillsidecollective -1st)
+scored_0846,87,8c600734830ffc92,@ozertuu,@ozertuu/santa-2026-verified-programs,1,live_range_register_compaction,kaggle:@ozertuu/santa-2026-verified-programs
+scored_0852,115,c18570c027f2a33d,@hillsidecollective,@ozertuu/santa-2026-verified-frontier-lb-126-879,1,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@ozertuu/santa-2026-verified-frontier-lb-126-879)
+scored_0853,163,82cad587b07f21a8,@goodpjw2008,@goodpjw2008/santa-2026-triwalk-live-annealing-lb-125-183,1,community_frontier_harvest,co_frontier:@goodpjw2008/santa-2026-triwalk-live-annealing-lb-125-183 (built_on=@hillsidecollective -1st)
+scored_0855,61,63759015b0cee11c,@hillsidecollective,,1,hybrid_dag_window_annealing,hillside:@hillsidecollective [hybrid_dag_window_annealing]
+scored_0864,167,2b63ca8a756a801e,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-125-303,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-125-303 (built_on=@hillsidecollective -1st)
+scored_0869,100,c31a25e6232cab09,@hillsidecollective,,1,mffc_cone_cpsat_resynthesis,hillside:@hillsidecollective [mffc_cone_cpsat_resynthesis]
+scored_0871,99,7ee43a148bf17bfe,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-126-667,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-126-667 (built_on=@hillsidecollective -1st)
+scored_0878,139,8760c0de98e65b6a,@hillsidecollective,@goodpjw2008/santa-2026-triwalk-live-annealing-lb-125-081,3,two_parent_lineage_crossover,co_improved(by=@hillsidecollective [two_parent_lineage_crossover] | standing_on=@goodpjw2008/santa-2026-triwalk-live-annealing-lb-125-081)
+scored_0883,7,4ca4a93b3b6aece4,@hillsidecollective,,0,verified_dag_superoptimization,hillside:@hillsidecollective [verified_dag_superoptimization]
+scored_0884,96,6a4bdc4a55557b63,@open_sleigh_baseline,,1,verified_dag_superoptimization,open_frontier_merge
+scored_0885,144,d77264a4f337a094,@alexchilton,@alexchilton/rudolph-the-red-nosed-register-allocator,2,community_frontier_harvest,co_frontier:@alexchilton/rudolph-the-red-nosed-register-allocator (built_on=@hillsidecollective -2st)
+scored_0887,3,ea34a8fd94ee0bcd,@hillsidecollective,,0,hybrid_dag_window_annealing,hillside:@hillsidecollective [hybrid_dag_window_annealing]
+scored_0889,97,e0d2fa955588899c,@hillsidecollective,@goodpjw2008/santa-2026-dag-lns-programs,2,two_parent_lineage_crossover,co_improved(by=@hillsidecollective [two_parent_lineage_crossover] | standing_on=@goodpjw2008/santa-2026-dag-lns-programs)
+scored_0890,80,c2c7624778ef865b,@datasets,@datasets/rudolph_programs,1,hybrid_dag_window_annealing,co_frontier:@datasets/rudolph_programs (built_on=@hillsidecollective -1st)
+scored_0891,101,90311a5c0761eb5e,@ozertuu,@datasets/rudolph_programs,1,live_range_register_compaction,kaggle:@ozertuu/santa-2026-verified-programs
+scored_0895,106,ebd003da43275c34,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-125-258,2,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-125-258 (built_on=@hillsidecollective -2st)
+scored_0898,74,8d7f595c916a278b,@leoprovorov,@leoprovorov/a-song-of-ice-and-fire,1,community_frontier_harvest,co_frontier:@leoprovorov/a-song-of-ice-and-fire (built_on=@hillsidecollective -1st)
+scored_0900,147,7a801cf232614086,@leoprovorov,@leoprovorov/a-song-of-ice-and-fire,1,community_frontier_harvest,co_frontier:@leoprovorov/a-song-of-ice-and-fire (built_on=@hillsidecollective -1st)
+scored_0907,103,0d5c73ddf1e7340d,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-125-303,3,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-125-303 (built_on=@hillsidecollective -3st)
+scored_0915,169,a992baacca337fa8,@goodpjw2008,@goodpjw2008/santa-2026-deep-rebuild-annealing-lb-124-496,1,community_frontier_harvest,co_frontier:@goodpjw2008/santa-2026-deep-rebuild-annealing-lb-124-496 (built_on=@hillsidecollective -1st)
+scored_0918,198,8a5983a4862ffbb5,@jinusun,@jinusun/santa-2026-lb-124-546-register-wall-atlas,1,community_frontier_harvest,co_frontier:@jinusun/santa-2026-lb-124-546-register-wall-atlas (built_on=@hillsidecollective -1st)
+scored_0924,101,7d224456967cd321,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-125-254,2,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-125-254 (built_on=@hillsidecollective -2st)
+scored_0925,113,ce9e1d07cd5c3719,@hillsidecollective,@goodpjw2008/santa-2026-dag-lns-programs,0,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@goodpjw2008/santa-2026-dag-lns-programs)
+scored_0927,115,f331d91286239cb8,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-126-874,1,live_range_register_compaction,kaggle:@ozertuu/santa-2026-verified-frontier-lb-126-874
+scored_0929,107,8f9a1cc6ae4fc696,@open_sleigh_baseline,,1,live_range_register_compaction,open_frontier_merge
+scored_0931,2,a79ed105a03701d8,@hillsidecollective,,0,verified_dag_superoptimization,hillside:@hillsidecollective [verified_dag_superoptimization]
+scored_0934,134,8a951441b4b1aba2,@jinusun,@jinusun/santa-2026-lb-124-546-register-wall-atlas,1,community_frontier_harvest,co_frontier:@jinusun/santa-2026-lb-124-546-register-wall-atlas (built_on=@hillsidecollective -1st)
+scored_0936,136,4ec9eb401e242103,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-125-303,3,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-125-303 (built_on=@hillsidecollective -3st)
+scored_0947,83,ce1b3caa5a348e31,@open_sleigh_baseline,,1,verified_dag_superoptimization,open_frontier_merge
+scored_0948,113,6d85f9382545ce07,@ozertuu,@ozertuu/santa-2026-sota-portfolio-lb-125-090,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-sota-portfolio-lb-125-090 (built_on=@hillsidecollective -1st)
+scored_0953,165,a5f05d06a7a103c6,@ozertuu,@ozertuu/santa-2026-sota-portfolio-lb-124-760,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-sota-portfolio-lb-124-760 (built_on=@hillsidecollective -1st)
+scored_0960,107,b7985c62a49f859d,@alexchilton,@alexchilton/rudolph-the-red-nosed-register-allocator,4,community_frontier_harvest,co_frontier:@alexchilton/rudolph-the-red-nosed-register-allocator (built_on=@hillsidecollective -4st)
+scored_0961,101,e773f4804be6417c,@hillsidecollective,@ozertuu/santa-2026-verified-frontier-lb-126-870,0,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@ozertuu/santa-2026-verified-frontier-lb-126-870)
+scored_0963,108,b794d5a4fb11aac9,@hillsidecollective,@ozertuu/santa-2026-verified-frontier-lb-125-303,0,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@ozertuu/santa-2026-verified-frontier-lb-125-303)
+scored_0964,184,aa943ae954c34770,@hillsidecollective,@ozertuu/santa-2026-verified-frontier-lb-125-303,0,live_range_register_compaction,co_improved(by=@hillsidecollective [live_range_register_compaction] | standing_on=@ozertuu/santa-2026-verified-frontier-lb-125-303)
+scored_0965,178,1e1fb03a2dc0d0d4,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-125-303,2,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-125-303 (built_on=@hillsidecollective -2st)
+scored_0967,95,e180195cdcb41ba2,@ozertuu,@ozertuu/santa-2026-verified-frontier-lb-125-303,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-verified-frontier-lb-125-303 (built_on=@hillsidecollective -1st)
+scored_0968,148,1ebc039f116ec144,@ozertuu,@ozertuu/santa-2026-sota-portfolio-lb-124-777,2,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-sota-portfolio-lb-124-777 (built_on=@hillsidecollective -2st)
+scored_0969,136,e1e4943ed4329022,@jinusun,@jinusun/santa-2026-lb-124-546-register-wall-atlas,2,community_frontier_harvest,co_frontier:@jinusun/santa-2026-lb-124-546-register-wall-atlas (built_on=@hillsidecollective -2st)
+scored_0973,96,da4200b3e541a526,@open_sleigh_baseline,,4,hybrid_dag_window_annealing,open_frontier_merge
+scored_0985,106,9feace3f41513fc8,@hillsidecollective,,0,live_range_register_compaction,hillside:@hillsidecollective [live_range_register_compaction]
+scored_0986,159,c9de1781d2dd7d41,@ozertuu,@ozertuu/santa-2026-sota-portfolio-lb-125-099,2,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-sota-portfolio-lb-125-099 (built_on=@hillsidecollective -2st)
+scored_0988,110,52b25b7dc5c4159d,@hillsidecollective,,1,hybrid_dag_window_annealing,hillside:@hillsidecollective [hybrid_dag_window_annealing]
+scored_0990,161,9cd6e28a786ab1c1,@ozertuu,@ozertuu/santa-2026-sota-portfolio-lb-125-065,1,community_frontier_harvest,co_frontier:@ozertuu/santa-2026-sota-portfolio-lb-125-065 (built_on=@hillsidecollective -1st)
+scored_0991,156,6ea09a44c001b0ee,@goodpjw2008,@goodpjw2008/santa-2026-deep-rebuild-annealing-lb-124-833,1,community_frontier_harvest,co_frontier:@goodpjw2008/santa-2026-deep-rebuild-annealing-lb-124-833 (built_on=@hillsidecollective -1st)

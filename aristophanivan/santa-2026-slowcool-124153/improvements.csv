@@ -1,0 +1,8 @@
+id,old_len,new_len,delta,source,notes
+scored_0257,171,170,-1,original_cpu_slowcool,"fleongg/gcg.cpp derived-start nm cooling (Kaggle CPU, 0 GPU)"
+scored_0875,152,151,-1,original_cpu_slowcool,"fleongg/gcg.cpp hot nm cooling from best (Kaggle CPU, 0 GPU)"
+scored_0040,159,158,-1,public_124155_merge,"Verified merge from Dec 21 124,155 public frontier"
+scored_0468,143,142,-1,public_124155_merge,"Verified merge from Dec 21 124,155 public frontier"
+scored_0608,136,135,-1,public_124155_merge,"Verified merge from Dec 21 124,155 public frontier"
+scored_0708,136,134,-2,public_124155_merge,"Verified merge from Dec 21 124,155 public frontier"
+scored_0839,159,158,-1,public_124155_merge,"Verified merge from Dec 21 124,155 public frontier"

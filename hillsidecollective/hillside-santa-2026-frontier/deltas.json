@@ -1,0 +1,216 @@
+{
+  "updated_utc": "2026-12-13T15:34:00Z",
+  "total_steps": 124492,
+  "previous_export_steps": 124517,
+  "changed_puzzles_count": 20,
+  "net_step_delta": -25,
+  "family_summary": {
+    "independent": {
+      "count": 243,
+      "steps": 44268,
+      "gap": 37453
+    },
+    "mixed": {
+      "count": 228,
+      "steps": 33949,
+      "gap": 27674
+    },
+    "multiplicative": {
+      "count": 228,
+      "steps": 19174,
+      "gap": 12944
+    },
+    "shared": {
+      "count": 285,
+      "steps": 27044,
+      "gap": 19507
+    },
+    "tiny": {
+      "count": 16,
+      "steps": 57,
+      "gap": 16
+    }
+  },
+  "changed_puzzles": [
+    {
+      "id": "scored_0410",
+      "family": "independent",
+      "old_steps": 170,
+      "new_steps": 168,
+      "delta": -2,
+      "solver": "coupled_multi_sink_surgery",
+      "provenance": "co_improved(by=@hillsidecollective [coupled_multi_sink_surgery] | standing_on=@sefacicek46/santa-2026-beam-dict-open-)"
+    },
+    {
+      "id": "scored_0633",
+      "family": "independent",
+      "old_steps": 155,
+      "new_steps": 153,
+      "delta": -2,
+      "solver": "community_frontier_harvest",
+      "provenance": "kaggle:@sefacicek46/santa-2026-beam-dict-open-"
+    },
+    {
+      "id": "scored_0739",
+      "family": "mixed",
+      "old_steps": 138,
+      "new_steps": 136,
+      "delta": -2,
+      "solver": "community_frontier_harvest",
+      "provenance": "co_frontier:@sefacicek46/santa-2026-beam-dict-open- (built_on=@hillsidecollective -2st)"
+    },
+    {
+      "id": "scored_0899",
+      "family": "mixed",
+      "old_steps": 195,
+      "new_steps": 193,
+      "delta": -2,
+      "solver": "community_frontier_harvest",
+      "provenance": "kaggle:@sefacicek46/santa-2026-beam-dict-open-"
+    },
+    {
+      "id": "scored_0932",
+      "family": "mixed",
+      "old_steps": 201,
+      "new_steps": 199,
+      "delta": -2,
+      "solver": "community_frontier_harvest",
+      "provenance": "kaggle:@sefacicek46/santa-2026-beam-dict-open-"
+    },
+    {
+      "id": "scored_0129",
+      "family": "independent",
+      "old_steps": 255,
+      "new_steps": 254,
+      "delta": -1,
+      "solver": "community_frontier_harvest",
+      "provenance": "kaggle:@sefacicek46/santa-2026-beam-dict-open-"
+    },
+    {
+      "id": "scored_0223",
+      "family": "mixed",
+      "old_steps": 184,
+      "new_steps": 183,
+      "delta": -1,
+      "solver": "community_frontier_harvest",
+      "provenance": "kaggle:@sefacicek46/santa-2026-beam-dict-open-"
+    },
+    {
+      "id": "scored_0244",
+      "family": "mixed",
+      "old_steps": 169,
+      "new_steps": 168,
+      "delta": -1,
+      "solver": "community_frontier_harvest",
+      "provenance": "co_frontier:@sefacicek46/santa-2026-beam-dict-open- (built_on=@hillsidecollective -1st)"
+    },
+    {
+      "id": "scored_0295",
+      "family": "shared",
+      "old_steps": 106,
+      "new_steps": 105,
+      "delta": -1,
+      "solver": "community_frontier_harvest",
+      "provenance": "kaggle:@sefacicek46/santa-2026-beam-dict-open-"
+    },
+    {
+      "id": "scored_0367",
+      "family": "multiplicative",
+      "old_steps": 106,
+      "new_steps": 105,
+      "delta": -1,
+      "solver": "community_frontier_harvest",
+      "provenance": "kaggle:@sefacicek46/santa-2026-beam-dict-open-"
+    },
+    {
+      "id": "scored_0403",
+      "family": "mixed",
+      "old_steps": 206,
+      "new_steps": 205,
+      "delta": -1,
+      "solver": "community_frontier_harvest",
+      "provenance": "kaggle:@sefacicek46/santa-2026-beam-dict-open-"
+    },
+    {
+      "id": "scored_0454",
+      "family": "independent",
+      "old_steps": 195,
+      "new_steps": 194,
+      "delta": -1,
+      "solver": "community_frontier_harvest",
+      "provenance": "kaggle:@sefacicek46/santa-2026-beam-dict-open-"
+    },
+    {
+      "id": "scored_0572",
+      "family": "independent",
+      "old_steps": 210,
+      "new_steps": 209,
+      "delta": -1,
+      "solver": "community_frontier_harvest",
+      "provenance": "co_frontier:@sefacicek46/santa-2026-beam-dict-open- (built_on=@hillsidecollective -1st)"
+    },
+    {
+      "id": "scored_0747",
+      "family": "mixed",
+      "old_steps": 138,
+      "new_steps": 137,
+      "delta": -1,
+      "solver": "community_frontier_harvest",
+      "provenance": "co_frontier:@sefacicek46/santa-2026-beam-dict-open- (built_on=@hillsidecollective -1st)"
+    },
+    {
+      "id": "scored_0781",
+      "family": "independent",
+      "old_steps": 228,
+      "new_steps": 227,
+      "delta": -1,
+      "solver": "community_frontier_harvest",
+      "provenance": "kaggle:@sefacicek46/santa-2026-beam-dict-open-"
+    },
+    {
+      "id": "scored_0788",
+      "family": "mixed",
+      "old_steps": 203,
+      "new_steps": 202,
+      "delta": -1,
+      "solver": "community_frontier_harvest",
+      "provenance": "kaggle:@sefacicek46/santa-2026-beam-dict-open-"
+    },
+    {
+      "id": "scored_0848",
+      "family": "independent",
+      "old_steps": 235,
+      "new_steps": 234,
+      "delta": -1,
+      "solver": "community_frontier_harvest",
+      "provenance": "kaggle:@sefacicek46/santa-2026-beam-dict-open-"
+    },
+    {
+      "id": "scored_0902",
+      "family": "independent",
+      "old_steps": 200,
+      "new_steps": 199,
+      "delta": -1,
+      "solver": "community_frontier_harvest",
+      "provenance": "kaggle:@sefacicek46/santa-2026-beam-dict-open-"
+    },
+    {
+      "id": "scored_0915",
+      "family": "mixed",
+      "old_steps": 170,
+      "new_steps": 169,
+      "delta": -1,
+      "solver": "community_frontier_harvest",
+      "provenance": "co_frontier:@goodpjw2008/santa-2026-deep-rebuild-annealing-lb-124-496 (built_on=@hillsidecollective -1st)"
+    },
+    {
+      "id": "scored_0992",
+      "family": "independent",
+      "old_steps": 243,
+      "new_steps": 242,
+      "delta": -1,
+      "solver": "community_frontier_harvest",
+      "provenance": "kaggle:@sefacicek46/santa-2026-beam-dict-open-"
+    }
+  ]
+}
