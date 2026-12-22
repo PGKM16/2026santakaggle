@@ -9,7 +9,7 @@ storage and with 48 registers, and which puzzles are far from it? Per-puzzle num
 | level | total | status |
 |---|---:|---|
 | trivial (one instruction per target) | 26,898 | proven |
-| **counting theorem + exhaustive search** | **65,356** | **proven**, under the uniform-target law (verified, section 1) |
+| **counting theorem + exhaustive search** | **65,692** | **proven**, under the uniform-target law (verified, section 1) |
 | estimated true optimum | **~118,000** (range 115,000 - 119,400) | estimate, section 4 |
 | leader | 119,366 | achieved |
 | bank | 124,129 | achieved |
@@ -19,7 +19,7 @@ storage and with 48 registers, and which puzzles are far from it? Per-puzzle num
    only bites on the 10^17 puzzles, where it should cost about 2 instructions each (rough).
 2. **The headroom is in 424 of the 1,000 puzzles**: 215 independent and 209 mixed hold ~90 % of it.
 3. **Structured puzzles (473: shared, multiplicative) look nearly finished**, tiny ones are finished: all 16 are proven optimal.
-4. **The public family labels are wrong for 1 in 4 puzzles outside independent/multiplicative.** 62 "shared" or
+4. **The public family labels are partly wrong.** 62 "shared" or
    "multiplicative" big puzzles are really mixed, 54 "mixed" ones are structured. Use the `family` column of `data/bounds.csv`.
 5. The leader is close to our central estimate. So 119k is about what a very good search gives; 115k is not excluded
    by any bound but sits at the optimistic end of the estimate.
@@ -59,7 +59,7 @@ We report the L that fails with probability < 2^-20 per puzzle (< 1 in 2,000 for
 |---|---:|---:|---:|
 | independent (215) | 42,549 | 30,355 | 71 % |
 | mixed (209) | 33,870 | 18,290 | 54 % |
-| structured (426) | 43,169 | 13,925 | 32 % |
+| structured (426) | 43,169 | 14,261 | 33 % |
 | all smaller puzzles (150) | 4,541 | 2,786 | 61 % |
 
 The bound for one particular structured puzzle stays weak: excluding all programs of length 100 by search is hopeless,
@@ -103,13 +103,13 @@ optima at length 35+. Two independent checks support it:
 
 Estimated headroom in the central scenario (instructions saved against the bank):
 
-| family | 10^11 / under 45 bits | 10^14 / 45-55 bits | 10^17 / over 55 bits |
+| family | under 45 bits per target | 45-55 bits | over 55 bits |
 |---|---:|---:|---:|
-| independent | 621 (7.7 per puzzle, 81) | 1,074 (14.5, 74) | 1,132 (18.9, 60) |
-| mixed | 1,357 (10.6, 128) | 1,696 (21.2, 80) | 31 (1 puzzle) |
-| structured | 579 (1.5, 386) | 68 (1.7, 40) | - |
+| independent | 527 (6.5 each, 81 puzzles) | 995 (13.4 each, 74 puzzles) | 1,074 (17.9 each, 60 puzzles) |
+| mixed | 1,280 (10.0 each, 128 puzzles) | 1,654 (20.7 each, 80 puzzles) | 30 (30.2 each, 1 puzzles) |
+| structured | 580 (1.5 each, 386 puzzles) | 68 (1.7 each, 40 puzzles) | - |
 
-(Table uses the first central fit, ratio 1.11; the final fit moves the totals by about 6 %.) For mixed puzzles bits are averaged over
+For independent puzzles the columns are exactly 10^11, 10^14 and 10^17. For mixed puzzles bits are averaged over
 both halves. The mixed figures are the least certain: they assume a structured target carries about 28 bits, which is what the bank
 implies for structured puzzles of 40-50 bits, and on small mixed puzzles the same model comes out about 10 % too long.
 
@@ -128,7 +128,7 @@ against 5 % on mixed and 8 % on independent puzzles; and almost nobody has publi
 
 ## 6. What this suggests
 
-1. **Spend compute on the 424 independent and mixed puzzles, large targets first.** The top 200 by `headroom` hold ~60 % of it.
+1. **Spend compute on the 424 independent and mixed puzzles, large targets first.** The top 200 by `headroom` hold 61 % of it.
 2. **Stop broad work on structured puzzles.** Exceptions worth a look, far above their peers: 0714, 0162, 0923, 0477, 0528, 0896
    (14-19 instructions above a size-matched fit; they may simply be harder).
 3. **Independent puzzles have no hidden trick.** Their targets are random, and all 215 sit at the same distance from the
