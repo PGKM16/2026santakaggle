@@ -64,12 +64,12 @@ triangle engine (`src/tri.cpp`; its commits say "Exp 26").
   from scratch (E3, one puzzle), and as a move inside the best public engine (26a: −0.07 / +0.31 pp at equal time; gains 2x as often, costs 10x).
   The idea is not wrong per attempt; it is too expensive per attempt. Only a much cheaper version is worth another try.
 * *A cheap two-value move does pay on small puzzles* (E2: −4.6 pp, worth 4x time) but not visibly on big ones, where the score is.
-* *Time does not close the gap:* 60x time moved 0576 from 163–167 to 160–164 (25).
+* *Time alone does not close the gap at the shipped start temperature:* 60x time moved 0576 from 163–167 to 160–164 (25, shi=1). **Superseded by 27b/c:**
+  with a hot start (shi 12–40) time does pay: 8.8 → 5.0 % at 600 s on hard puzzles. Exp 23–26 were all run at shi=1, i.e. still held by the start.
 * *No cheap state feature predicts improvability* (E5), so there is no obvious guide for a plateau walk.
 
 **Recommended next steps**
 0. Tried 22 Dec (exp 26): a fast C++ joint move for 2–3 values does **not** help, even when its time is free.
-1. **Joint repair inside slow cooling:** use `bin/mitm enum` + the CP-SAT minimum-union selection
 1. ~~Joint repair inside slow cooling~~ done as exp 26a: no gain at equal time. Original wording: use `bin/mitm enum` + the CP-SAT minimum-union selection
    (`experiments/joint_decode.py`: `enum`, `select`) as a near-miss move in the slow-cooling annealer: rip out the
    cones of k targets, re-solve them jointly, accept by temperature. Not tried yet by anyone we know of.
@@ -111,6 +111,25 @@ Not found in what we read: (1) near-miss moves that repair several targets joint
 Exp 23's melt is a crude version of slow cooling without near-miss moves.
 **115k** is 7.4 % below our bank and 3.7 % below #1: no evidence for or against it yet.
 
+## What the leaderboard history says (22 Dec)
+
+From `top100_by_snapshot.csv` (branch `claude/kaggle-downloads`; public history by mahdiseddigh, 24 Nov – 19 Dec, nothing between 10 and 19 Dec).
+
+| team | 28 Nov | 8 Dec | 10 Dec | 19 Dec | per day, 10–19 Dec | submissions in those 9 days |
+|---|---:|---:|---:|---:|---:|---:|
+| wata | 123,937 | 122,442 | 122,358 | 119,490 | 319 | 27 |
+| 67 | – | 124,214 | 124,214 | 119,500 | 524 | 38 |
+| KaizaburoChubachi | 125,074 | 123,143 | 122,978 | 120,300 | 298 | 2 |
+| Rauru | – | 123,702 | 123,533 | 121,170 | 263 | 123 |
+| Egor Trushin | 126,182 | 124,030 | 123,958 | 121,421 | 282 | 114 |
+
+On 19 Dec: 2 teams below 120k, 4 at or below 121k, 16 at or below 122k, 53 at or below 123k.
+* Many teams fell by 150–350 a day at the same time, some with only 2 submissions: an offline solver at work, not merging. Our public pool is not what they use.
+* wata fell ~150 a day from 28 Nov to 8 Dec and ~319 a day after 10 Dec: more machines or a better solver; the data cannot tell which.
+* fleongg's own long runs (up to 5,760 s) used shi=1 and beat the record in 6 of 47 runs: the public engine was run in the held-by-the-start regime.
+* Per-puzzle lengths of private teams are not public, so *which* puzzles they improved is unknown.
+* Working hypothesis (untested): leaders = hot start + long cooling + a lot of CPU. Test: how does the excess of hot runs fall with run time?
+
 ## Remix ledger (22 Dec) — which small gains are left to combine?
 
 Targets: #1 is 3.8 % below our bank (21 Dec); 115k is 7.4 % below our bank and 3.7 % below #1. So copying the leaders is worth ~119k at most;
@@ -124,11 +143,12 @@ Targets: #1 is 3.8 % below our bank (21 Dec); 115k is 7.4 % below our bank and 3
 | GPU deep search instead of near-miss | no better | – | none seen |
 | joint repair of 2–3 values | −0.07 / +0.31 pp at equal time (26a) | our patch | only if ~10x cheaper; cost-compensated test open |
 | coupled pair move, exact all-target test | −4.6 pp (se 1.2) small puzzles, none visible on big (E2) | not checked | test in gcg |
-| more time | 4x = ~1.3 pp; 60x moved 0576 by ~3 instr (25) | – | poor |
+| hot start (shi 12–40 instead of 1) with long cooling | −2.9 / −3.8 pp at 600 s on hard puzzles, first new best (27b/c); nothing at 90 s | option exists, not the default | **main lead** |
+| more time at shi=1 | 4x = ~1.3 pp; 60x moved 0576 by ~3 instr (25) | – | poor |
 | merging public programs / lineages | adds 0 now (24a), recombination 0 (15) | – | none now |
 
 Reading: the ingredients we can name are mostly in the best public engine already, and that engine still sits ~8–10 % above the bank per run.
-The leaders' edge is therefore probably not in this list.
+The leaders' edge is therefore probably not in the small tricks; the hot start is the one setting that changed the regime.
 
 ## Experiments log
 
