@@ -4,7 +4,7 @@ usage: python3 -m bounds.pt_testbed SECS NPUZ "arm=bin:cfg;..."   e.g. "cold=gcg
 import sys,json,re,subprocess,os,statistics as st
 from concurrent.futures import ThreadPoolExecutor as X
 from santa.core import *
-P=load_puzzles('data/puzzles.csv');OLD=read_submission('data/best.csv');NEW=read_submission('runs/tb/new_bank.csv')
+P=load_puzzles('data/puzzles.csv');OLD=read_submission('runs/tb/old_bank.csv');NEW=read_submission('runs/tb/new_bank.csv')
 secs=int(sys.argv[1]);ids=json.load(open('runs/tb/ids.json'))[:int(sys.argv[2])]
 ARM={a.split('=',1)[0]:a.split('=',1)[1].split(':',1) for a in sys.argv[3].split(';')}
 BASE='deep=1 h=1 M=200 shi=1 slo=0.01 shr=0.03'
