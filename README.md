@@ -7,3 +7,4 @@
 * `PLAN.md` — strategy
 
 Inputs go in `data/` (see `data/README.md`; not committed).
+* `docs/BOUNDS.md` — lower bounds and headroom per puzzle (`bounds/`, table in `data/bounds.csv`)
