@@ -111,6 +111,12 @@ Not found in what we read: (1) near-miss moves that repair several targets joint
 Exp 23's melt is a crude version of slow cooling without near-miss moves.
 **115k** is 7.4 % below our bank and 3.7 % below #1: no evidence for or against it yet.
 
+## Below 115k? (22 Dec evening): see `docs/BEYOND_115K.md`
+
+* Structured puzzles are converged: the engine from scratch reaches bank + 1 in 150 s (4 of 4), and finds every planted structured-like program.
+* For independent and mixed puzzles the first-moment threshold is optimistic: most short programs make clustered / lattice-like target sets, unlike real ones.
+* Realistic target ~118-119k. Untested method from other fields: parallel tempering / population annealing (gcg `plan=3` / `plan=1`).
+
 ## Lower bounds and headroom (22 Dec): see `docs/BOUNDS.md`, per puzzle `data/bounds.csv`
 
 * About 90 % of the estimated headroom is in the 424 independent and mixed puzzles, most per puzzle at large targets. Structured puzzles look nearly finished.
