@@ -1,7 +1,7 @@
 CXX ?= g++
 CXXFLAGS ?= -O2 -march=native -std=c++20 -Wall -Wno-sign-compare -Wno-misleading-indentation
 
-all: bin/elf bin/mitm bin/hidden bin/rank
+all: bin/elf bin/mitm bin/hidden bin/rank bin/swap
 
 bin/elf: src/elf.cpp
 	mkdir -p bin && $(CXX) $(CXXFLAGS) -o $@ $<
@@ -19,3 +19,6 @@ bin/hidden: src/hidden.cpp
 
 bin/rank: src/rank.cpp src/mitm.cpp
 	mkdir -p bin && $(CXX) $(CXXFLAGS) -o $@ src/rank.cpp
+
+bin/swap: src/swap.cpp src/elf.cpp
+	mkdir -p bin && $(CXX) $(CXXFLAGS) -o $@ src/swap.cpp
