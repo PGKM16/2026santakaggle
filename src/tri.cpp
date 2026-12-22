@@ -1,4 +1,4 @@
-// tri.cpp — triangle engine with exact multi-target removal test (exp 27).
+// tri.cpp — triangle engine with exact multi-target removal test (exp E1-E8).
 //
 // a+b=c and a*b=c are undirected triangles: any two members give the third. A program is a value set K that contains
 // starts and targets and percolates from the starts through triangles; its length is |K| - #starts.

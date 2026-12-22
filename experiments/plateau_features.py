@@ -1,4 +1,4 @@
-"""Exp 27: which features of an equal-length state predict that a shortening insertion exists? Input: bin/tri --probe output files.
+"""Exp E5: which features of an equal-length state predict that a shortening insertion exists? Input: bin/tri --probe output files.
 Within-run comparison: per run, top vs bottom third of each feature, mean number of improving insertions (ratio pooled over runs)."""
 import sys, numpy as np
 F = ['swapnb', 'tri', 'cand', 'sumD', 'sumdep2', 'dep1', 'pairs', 'bits']
