@@ -16,7 +16,7 @@ def sample(a):
     D=[]
     for l in out[1:]:
         par={};tg={}
-        for t,z in enumerate(l.split()[1:],1): x,y,c=map(int,z.split(','));par[t]=(x,y);tg[t]=c
+        for t,z in enumerate(l.split()[1:],1): x,y,c=map(int,z.split(',')[:3]);par[t]=(x,y);tg[t]=c
         D.append((par,len(p.starts),tg))
     return out[0] if out else 'fail',D[::14]
 def mp(z): return minpeak(z[0],z[1],10,12000,0,sorted(z[0]))

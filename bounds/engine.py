@@ -41,5 +41,5 @@ def run(ps,secs,seeds=(1,),shi=12,jobs=4,starts=None):
             L=open(t+'.out').read().split('\n')
             if L[0].startswith('R '): prog=[[x[0],*map(int,x[1:])] for x in map(str.split,L[1:1+int(L[0].split()[3])])]
             if prog and not is_valid(p,prog): prog=None
-        return dict(id=p.id,seed=s,set=int(m[3]) if m else None,len=len(prog) if prog else None,out=o.stdout[-300:] if not m else '')
+        return dict(id=p.id,seed=s,set=int(m[3]) if m else None,len=len(prog) if prog else None,prog=prog,out=o.stdout[-300:] if not m else '')
     with X(jobs) as ex: return list(ex.map(one,[(p,s) for s in seeds for p in ps]))

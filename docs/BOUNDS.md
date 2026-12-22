@@ -146,6 +146,13 @@ against 5 % on mixed and 8 % on independent puzzles; and almost nobody has publi
 * Dropped along the way: "typical optimal programs reuse targets as operands twice as often as ours". True only without the register
   limit; with 48 registers it is 18-19 % against 16-18 % for 10^14 and 10^17.
 
+* **Added 22 Dec (evening): the threshold is optimistic for spread-out targets.** Programs sampled at threshold length have
+  11-40 pairs of nearly equal targets (gap < D/n^2); real puzzles have about 1, as uniform targets do. So the expected count
+  is driven by clustered target sets. Counting only programs whose targets are spread out (`bounds/strat.py`, `bounds/spread_gap.py`)
+  moves the threshold up by 2.5-5 instructions on 3 big puzzles (the fourth did not converge). This number is rough; the sampler
+  undercounts under the harder condition. The small-instance calibration includes part of this effect, so the central estimate
+  moves up by somewhere around 0-1,000 instructions, not more.
+
 ## Reproduce
 
     make bounds                                   # builds the C++ tools into bin/

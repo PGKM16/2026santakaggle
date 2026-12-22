@@ -17,6 +17,7 @@ bounds: src/firstmoment.cpp src/exactmin.cpp
 	$(FM) -o bin/firstmoment src/firstmoment.cpp
 	$(FM) -DML=52 -o bin/firstmoment48 src/firstmoment.cpp
 	$(FM) -DDUMPDAG -o bin/firstmoment_dump src/firstmoment.cpp
+	$(FM) -DML=52 -DDUMPDAG -o bin/firstmoment48_dump src/firstmoment.cpp
 	$(CXX) -O3 -march=native -w -o bin/exactmin src/exactmin.cpp
 
 test: bin/elf
