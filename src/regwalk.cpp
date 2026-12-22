@@ -1,0 +1,114 @@
+// regwalk: slow cooling over PROGRAMS that always fit the register file.
+// State = ordered list of values, each with a chosen derivation from earlier values. Every accepted move keeps the number of live
+// registers <= R at every step, so every state is a valid program and nothing has to be placed afterwards.
+// Moves: add a spare value (rate s), remove a value whose users can switch to other operands (rate 1 each), relocate a value in the
+// order, switch a derivation. s is cooled geometrically hi -> lo in blocks; each block continues from the last accepted program.
+// Value tables, triples and the candidate table come from fleongg's slow-cooling engine (engine.h, Apache 2.0), not redistributed here.
+// build: g++ -O3 -march=native -std=c++20 -pthread -w -I data/raw/slow-cooling/engine src/regwalk.cpp -o bin/rw
+#include "engine.h"
+struct Cfg { map<string, double> kv; double get(const string& k, double d) const { auto it = kv.find(k); return it == kv.end() ? d : it->second; } };
+struct Job { string id; double secs; u64 seed; vector<Ins> prog; };
+struct RW : Engine {
+    int seq[MV], n = 0, pos[MV], dA[MV], dB[MV], last[MV], die_[MV + 1]; int REG = 48, soft = 3; double beta = 0.2; int kOrd = 6, kDer = 2;
+    ll nAdd = 0, nAddRej = 0, nUseless = 0, nRem = 0, nRemRej = 0, nMove = 0, nMoveAcc = 0, nDer = 0, nDerAcc = 0, nBlk = 0, nAcc = 0, nTie = 0; int best = 0, start = 0; vector<Ins> bestProg; double tBest = 0, t0 = 0; vector<int> ends;
+    struct Snap { vector<array<u64, 3>> v; };   // value, operand values
+    RW(const Puzzle& p, u64 seed) : Engine(p, seed) {}
+    int press = 0;      // soft pressure of the last liveness call
+    // max registers over R (0 = fits); press = sum of max(0, need - (REG - soft))
+    int over() {
+        for (int s : seeds) last[s] = -1; for (int i = 0; i < n; i++) last[seq[i]] = -1;
+        for (int i = 0; i < n; i++) { int x = seq[i]; last[dA[x]] = i; last[dB[x]] = i; }
+        memset(die_, 0, sizeof(int) * (n + 1)); int cur = 0, ov = 0, pr = 0, th = REG - soft;
+        for (int s : seeds) if (last[s] >= 0) { cur++; die_[last[s]]++; }
+        for (int i = 0; i < n; i++) { int need = cur - die_[i] + 1; ov += max(0, need - REG); pr += max(0, need - th); cur -= die_[i]; int l = last[seq[i]]; if (l >= 0) { cur++; die_[l]++; } }
+        press = pr; return ov;
+    }
+    void ins(int s, int at) { memmove(seq + at + 1, seq + at, sizeof(int) * (n - at)); seq[at] = s; n++; for (int i = at; i < n; i++) pos[seq[i]] = i; }
+    void del(int at) { memmove(seq + at, seq + at + 1, sizeof(int) * (n - at - 1)); n--; for (int i = at; i < n; i++) pos[seq[i]] = i; }
+    void shift(int f, int t) { int x = seq[f]; if (f < t) memmove(seq + f, seq + f + 1, sizeof(int) * (t - f)); else memmove(seq + t + 1, seq + t, sizeof(int) * (f - t)); seq[t] = x; for (int i = min(f, t); i <= max(f, t); i++) pos[seq[i]] = i; }
+    // random derivation of y from values before y, not using u; false if none
+    template <class F> void eachDer(int y, int u, F f) { int py = pos[y];
+        for (const IE& e : inc[y]) { if (e.fl & 2) continue; if (e.p == u || e.q == u || pos[e.p] >= py || pos[e.q] >= py) continue; f(e.p, e.q); } }
+    bool pickDer(int y, int u, int& a, int& b) { int c = 0; eachDer(y, u, [&](int p, int q) { if (rng(++c) == 0) { a = p; b = q; } });
+        if (y == one) { int m = seeds.size() + pos[y]; for (int k = 0; k < 4; k++) { int j = rng(m), x = j < (int)seeds.size() ? seeds[j] : seq[j - seeds.size()]; if (x != u && rng(++c) == 0) a = b = x; } }
+        return c > 0; }
+    bool hasDer(int y, int u) { if (y == one) return true; int py = pos[y]; for (const IE& e : inc[y]) if (!(e.fl & 2) && e.p != u && e.q != u && pos[e.p] < py && pos[e.q] < py) return true; return false; }
+    int Ml[MV], nMl = 0; bool Mok = false;
+    void calcRem() {   // values whose users all have another derivation in the present order
+        bool bad[MV]; for (int i = 0; i < n; i++) bad[seq[i]] = isT[seq[i]]; for (int s : seeds) bad[s] = true;
+        for (int i = 0; i < n; i++) { int y = seq[i], a = dA[y], b = dB[y]; if (!bad[a] && !hasDer(y, a)) bad[a] = true; if (b != a && !bad[b] && !hasDer(y, b)) bad[b] = true; }
+        nMl = 0; for (int i = 0; i < n; i++) if (!bad[seq[i]]) Ml[nMl++] = seq[i]; Mok = true;
+    }
+    bool addOne() {
+        syncPairs(); if (pt.cand.empty() || !canAdd()) return false; u64 w = pt.cand[rng(pt.cand.size())]; if (w > L || look(w) >= 0) return false; enumerate(w);
+        int a = -1, b = -1, c = 0, y = -1, cy = 0;
+        for (auto& r : rel) { if (!relDerives(r)) continue; int m[2], k = 0; for (int z : {r.a, r.b, r.c}) if (z >= 0 && k < 2) m[k++] = z; if (k < 2) m[1] = m[0]; if (rng(++c) == 0) { a = m[0]; b = m[1]; } }
+        if (!c) return false; int lo = max(pos[a], pos[b]) + 1;
+        for (auto& r : rel) { int m[2], k = 0; for (int z : {r.a, r.b, r.c}) if (z >= 0 && k < 2) m[k++] = z;      // third member y made from w and an earlier partner
+            int hi = -1, z = -1; if (k == 1) { if (relDerives(r)) continue; z = m[0]; hi = pos[z]; } else if (m[0] == m[1]) continue; else { z = pos[m[0]] > pos[m[1]] ? m[0] : m[1]; hi = pos[z]; }
+            if (hi >= lo && rng(++cy) == 0) y = z; }
+        if (y < 0) { nUseless++; return false; }
+        int at = lo + rng(pos[y] - lo + 1); int s = addFull(w); dA[s] = a; dB[s] = b; ins(s, at);
+        if (over()) { del(at); delFull(s); nAddRej++; return false; }
+        nAdd++; Mok = false; return true;
+    }
+    bool remOne() {
+        int u = Ml[rng(nMl)]; int us[MV], oa[MV], ob[MV], k = 0; for (int i = pos[u] + 1; i < n; i++) { int y = seq[i]; if (dA[y] == u || dB[y] == u) { us[k] = y; oa[k] = dA[y]; ob[k++] = dB[y]; } }
+        int at = pos[u]; bool ok = false;
+        for (int t = 0; t < (k ? 3 : 1) && !ok; t++) { bool g = true; for (int i = 0; i < k && g; i++) g = pickDer(us[i], u, dA[us[i]], dB[us[i]]); if (!g) break;
+            int sa = dA[u], sb = dB[u]; del(at); if (over() == 0) { ok = true; break; } ins(u, at); }
+        if (!ok) { for (int i = 0; i < k; i++) { dA[us[i]] = oa[i]; dB[us[i]] = ob[i]; } nRemRej++; return false; }
+        delFull(u); nRem++; Mok = false; if (n < best) note(); return true;
+    }
+    int curPress = 0;
+    bool metro(int np) { return np <= curPress || rng.u() < exp((curPress - np) * beta); }
+    void ordMove() { if (n < 2) return; int i = rng(n), x = seq[i]; int lo = max(pos[dA[x]], pos[dB[x]]) + 1, hi = i; while (hi + 1 < n && dA[seq[hi + 1]] != x && dB[seq[hi + 1]] != x) hi++;
+        if (hi <= lo) return; int j = lo + rng(hi - lo + 1); if (j == i) return; nMove++; shift(i, j); if (over() == 0 && metro(press)) { curPress = press; nMoveAcc++; Mok = false; } else shift(j, i); }
+    void derMove() { int y = seq[rng(n)]; int a, b, oa = dA[y], ob = dB[y]; if (nd[y] < 2 && y != one || !pickDer(y, -1, a, b) || a == oa && b == ob || a == ob && b == oa) return; nDer++; dA[y] = a; dB[y] = b; if (over() == 0 && metro(press)) { curPress = press; nDerAcc++; Mok = false; } else { dA[y] = oa; dB[y] = ob; } }
+    bool emit(vector<Ins>& out) {
+        over(); int reg[MV], occ[48]; memset(occ, 255, sizeof occ); memset(reg, 255, sizeof reg); out.clear();
+        for (size_t r = 0; r < P.start.size(); r++) { int s = look(P.start[r]); if (reg[s] < 0 && last[s] >= 0) { reg[s] = r; occ[r] = s; } }
+        for (int i = 0; i < n; i++) { int x = seq[i], a = dA[x], b = dB[x]; char op = opFor(val[a], val[b], val[x], L); if (!op) { swap(a, b); op = opFor(val[a], val[b], val[x], L); } if (!op) return false;
+            int r1 = reg[a], r2 = reg[b]; if (last[a] == i) occ[r1] = -1; if (last[b] == i) occ[r2] = -1; int d = 0; while (d < REG && occ[d] >= 0) d++; if (d == REG) return false; out.push_back({op, r1, r2, d}); reg[x] = d; if (last[x] > i) occ[d] = x; }
+        return validateProg(P, out) == (int)out.size();
+    }
+    void note() { vector<Ins> o; if (!emit(o) || (int)o.size() != n) { fprintf(stderr, "%s INVALID STATE\n", P.id.c_str()); exit(3); } best = n; bestProg = o; tBest = clk() - t0; }
+    Snap snap() { Snap s; for (int i = 0; i < n; i++) s.v.push_back({val[seq[i]], val[dA[seq[i]]], val[dB[seq[i]]]}); return s; }
+    bool load(const Snap& s) { vector<u64> S; for (auto& x : s.v) S.push_back(x[0]); if (!loadSet(S)) return false; for (int q : seeds) pos[q] = -1; n = 0;
+        for (auto& x : s.v) { int q = look(x[0]); if (isS[q]) continue; seq[n] = q; pos[q] = n++; dA[q] = look(x[1]); dB[q] = look(x[2]); } Mok = false; int o = over(); curPress = press; return o == 0; }
+    void prune() { for (int k = 0; k < 400; k++) { if (!Mok) calcRem(); if (nMl) remOne(); ordMove(); derMove(); } }
+    void block(double T, double hi, double lo) {
+        double c0 = clk(), s = hi;
+        for (ll it = 0;; it++) {
+            if ((it & 63) == 0) { double f = (clk() - c0) / T; if (f >= 1) break; s = hi * pow(lo / hi, f); }
+            if (!Mok) calcRem(); double tot = s + nMl; if (!nMl || rng.u() * tot < s) addOne(); else remOne();
+            if (kOrd | kDer) { over(); curPress = press; for (int k = 0; k < kOrd; k++) ordMove(); for (int k = 0; k < kDer; k++) derMove(); }
+            if (chk && it % 997 == 0) check();
+        }
+    }
+    bool chk = getenv("RW_CHECK") != nullptr; ll nChk = 0;
+    void check() { nChk++; vector<Ins> o; bool ok = emit(o) && (int)o.size() == n && n == nal - nStart; for (int i = 0; i < n; i++) ok &= pos[seq[i]] == i && alive[seq[i]]; if (!ok) { fprintf(stderr, "%s CHECK FAILED\n", P.id.c_str()); exit(4); } }
+    void run(double secs, const Cfg& c, const Snap& s0) {
+        double hi = c.get("hi", 1), lo = c.get("lo", 0.02), T = c.get("bt", 10); int up = c.get("up", 0); beta = c.get("beta", 0.2); soft = c.get("soft", 3); kOrd = c.get("ord", 6); kDer = c.get("der", 2);
+        load(s0); best = start = n; t0 = clk(); note(); Snap cur = s0; int cc = n; set<u64> S0; for (auto& x : s0.v) S0.insert(x[0]);
+        while (clk() - t0 < secs - 0.5) { block(min(T, secs - (clk() - t0)), hi, lo); prune(); nBlk++; ends.push_back(n);
+            if (n <= cc || n <= best + up) { nAcc++; nTie += n == cc; cc = n; cur = snap(); } else load(cur); }
+        kept = 0; for (auto& x : cur.v) kept += S0.count(x[0]);
+        kept = kept / cur.v.size();
+    }
+    double kept = 0;
+};
+int main(int argc, char** argv) {
+    string puz = "data/puzzles.csv", jf, of; int th = 1; Cfg C;
+    for (int i = 1; i < argc; i++) { string a = argv[i]; auto nx = [&]() { return string(argv[++i]); }; if (a == "--puzzles") puz = nx(); else if (a == "--jobs") jf = nx(); else if (a == "--threads") th = stoi(nx()); else if (a == "--out") of = nx(); else if (a == "--cpu") gCpuClk = stoi(nx()); else if (a == "--cfg") { stringstream ss(nx()); string t; while (ss >> t) { size_t e = t.find('='); C.kv[t.substr(0, e)] = stod(t.substr(e + 1)); } } }
+    map<string, Puzzle> P; { ifstream f(puz); string l; getline(f, l); while (getline(f, l)) { Puzzle p; p.id = l.substr(0, l.find(',')); size_t a = l.find('['), b = l.find(']'), c = l.find('[', b), d = l.find(']', c); p.start = parseList(l.substr(a, b - a)); p.targets = parseList(l.substr(c, d - c)); p.L = parseList(l.substr(d + 1))[0]; P[p.id] = p; } }
+    vector<Job> J; { ifstream f(jf); string t; while (f >> t) { Job j; int m; f >> j.id >> j.secs >> j.seed >> m; j.prog.resize(m); for (auto& x : j.prog) { string o; f >> o >> x.a >> x.b >> x.d; x.op = o[0]; } J.push_back(j); } }
+    atomic<int> nx(0); mutex m; FILE* fo = of.empty() ? nullptr : fopen(of.c_str(), "w");
+    auto work = [&]() { for (int k; (k = nx++) < (int)J.size();) { Job& j = J[k]; const Puzzle& p = P[j.id]; RW* w = new RW(p, j.seed * 7919 + 13); vector<u64> R(48, 0); RW::Snap s; set<u64> seen(p.start.begin(), p.start.end());
+        for (size_t i = 0; i < p.start.size(); i++) R[i] = p.start[i]; for (auto& I : j.prog) { u64 x = R[I.a], y = R[I.b], v = I.op == '+' ? x + y : I.op == '-' ? x - y : I.op == '*' ? x * y : x / y; R[I.d] = v; if (seen.insert(v).second) s.v.push_back({v, x, y}); }
+        if (!w->load(s)) { printf("bad %s\n", j.id.c_str()); fflush(stdout); delete w; continue; } w->run(j.secs, C, s);
+        lock_guard<mutex> g(m); printf("RW %s seed %llu start %d best %d tbest %.0f kept %.2f | blocks %lld acc %lld tie %lld | add %lld rej %lld useless %lld rem %lld rej %lld mv %lld/%lld der %lld/%lld chk %lld | ends", j.id.c_str(), j.seed, w->start, w->best, w->tBest, w->kept, w->nBlk, w->nAcc, w->nTie, w->nAdd, w->nAddRej, w->nUseless, w->nRem, w->nRemRej, w->nMoveAcc, w->nMove, w->nDerAcc, w->nDer, w->nChk);
+        for (size_t i = 0; i < w->ends.size() && i < 40; i++) printf(" %d", w->ends[i]); printf("\n"); fflush(stdout);
+        if (fo) { fprintf(fo, "R %s %zu %zu\n", j.id.c_str(), j.prog.size(), w->bestProg.size()); for (auto& I : w->bestProg) fprintf(fo, "%c %d %d %d\n", I.op, I.a, I.b, I.d); fflush(fo); } delete w; } };
+    vector<thread> T; for (int i = 0; i < th; i++) T.emplace_back(work); for (auto& t : T) t.join();
+}
