@@ -21,7 +21,8 @@ def job(k):
     Path(f'{t}.jobs').write_text(f'J {k} {a.secs} {a.seed} {len(g)}\n' + ''.join('%s %d %d %d\n' % tuple(x) for x in g)); Path(f'{t}.out').unlink(missing_ok=True)
     o = subprocess.run(['bin/gcg', '--puzzles', 'data/puzzles.csv', '--best', 'data/best.csv', '--jobs', f'{t}.jobs', '--threads', '1', '--secs', str(a.secs), '--cyc', str(a.secs),
                         '--repair', str(max(3, a.secs // 20)), '--rb', '0.5', '--cfg', f'{t}.cfg', '--out', f'{t}.out'], capture_output=True, text=True).stdout
-    m = re.search(r'start (\d+) end (\d+) .*?ends (\d+)', o); s = re.search(r'SHR n \d+ end (\d+) shrink (\d+)', o); prog = None
+    m = re.search(r'start (\d+) end (\d+) .*?ends (\d+)', o); u = re.search(r'REP unfit (\d+) min (\d+) tried (\d+) -> (\d+)', o)   # value sets without a 48-register program, their smallest size, repairs tried, repaired length
+    s = re.search(r'SHR n \d+ end (\d+) shrink (\d+)', o); prog = None
     L = Path(f'{t}.out').read_text().split('\n') if Path(f'{t}.out').exists() else []
     if L and L[0].startswith('R '): prog = [[x[0], *map(int, x[1:])] for x in map(str.split, L[1:1 + int(L[0].split()[3])])]
     if prog is not None and not is_valid(P[k], prog): prog = None
@@ -29,9 +30,9 @@ def job(k):
     n = len(prog) if prog else len(g); sh = int(s[2]) if s else None; fresh = min(x for x in (int(m[3]) if m else 9999, sh or 9999))
     with lock:
         w = n < len(B[k]); res.append((len(g), min(n, len(g)), fresh))
-        with LOG.open('a') as f: f.write(json.dumps(dict(k=k, secs=a.secs, shi=a.shi, seed=a.seed, old=len(g), new=n, fresh=fresh, ok=m is not None, kept=kept, p=prog if w else None), separators=(',', ':')) + '\n')
+        with LOG.open('a') as f: f.write(json.dumps(dict(k=k, secs=a.secs, shi=a.shi, seed=a.seed, old=len(g), new=n, fresh=fresh, ok=m is not None, kept=kept, unfit=[int(x) for x in u.groups()] if u else None, ends=int(m[3]) if m else None, shr=sh, p=prog if w else None), separators=(',', ':')) + '\n')
         if w: B[k] = prog; write_submission('data/best.csv', P, B)
-        print(k, len(g), '->', n, 'fresh result', fresh, 'kept', kept, '** NEW BEST' if w else '', '' if m else 'NO OUTPUT', flush=True)
+        print(k, len(g), '->', n, 'fresh result', fresh, 'kept', kept, 'unfit/min/tried/repaired', u.groups() if u else None, '** NEW BEST' if w else '', '' if m else 'NO OUTPUT', flush=True)
     for x in ('cfg', 'jobs', 'out'): Path(f'{t}.{x}').unlink(missing_ok=True)
 with ThreadPoolExecutor(a.jobs) as ex: list(ex.map(job, ids))
 print(f'{len(res)} puzzles, {sum(x[0] > x[1] for x in res)} improved, {sum(x[0] - x[1] for x in res)} instructions saved, bank {sum(map(len, B.values()))}')
