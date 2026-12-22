@@ -1,6 +1,6 @@
 # Santa 2026 — plan
 
-Deadline 28 Jan 2027. No fixed milestones: build, measure, keep what wins.
+Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No fixed milestones: build, measure, keep what wins.
 
 ## Where the competition stands (21 Dec)
 
