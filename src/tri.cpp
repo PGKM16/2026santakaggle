@@ -136,7 +136,7 @@ struct Engine {
         return s;
     }
     void erase(int s) {
-        u64 v = val[s]; delTri(s); val[s] = 0; dval[s] = 0; act.clr(s); n--; while (hi && !val[hi - 1]) hi--; rebuildMember();
+        u64 v = val[s]; lastErased = v; delTri(s); val[s] = 0; dval[s] = 0; act.clr(s); n--; while (hi && !val[hi - 1]) hi--; rebuildMember();
         results(v); for (int i = 0; i < nres; i++) __builtin_prefetch(&C[(resb[i] * HM) >> 40 & cm], 1);
         for (int i = 0; i < nres; i++) dec(resb[i]);
         size_t i = cfind(v); if (C[i].k && C[i].cnt >= 2) candAdd(C[i]);
@@ -258,6 +258,28 @@ struct Engine {
             for (int i = out.size(); i > 1; i--) swap(out[i - 1], out[rng(i)]); bool ok = true; for (u64 t : out) if (!attach(t)) { ok = false; break; }
             if (ok && tau > 0) annealFor(tau, za, 0.2); if (ok) clean(); lnsN++; int c = ok ? cost() : 1 << 20;
             if (c <= cc || rng.u() < exp((cc - c) / Te)) { lnsAcc++; if (c < cc) lnsImp++; cc = c; cur = snap(); note(); } else restore(cur, tset); } }
+    // plateau probe: constant-length walk; every `every` accepted swaps count the insertions that would shorten the program, with state features
+    void probe(const string& id, double secs, int every) {
+        clean(); double t0 = nowS(); int c0 = cost(); long long sw = 0, lastS = -1;
+        while (nowS() - t0 < secs) {
+            if (sw % every == 0 && sw != lastS) { lastS = sw; int imp = 0, nb = 0; vector<u64> cs = cand; for (u64 w : cs) { triangles(w); if (wt.empty()) continue; Bits F; St(F, evalInsert(w)); int k = F.count(); bool im = false; if (k) { nb++; int o[MX]; for (int i = 0; i < k && !im; i++) { int u = F.nth(i); if (!D[MX].get(u) && dependents(u, o) >= 2) im = true; } }
+                    undoEval(); if (k >= 2 && !im) { int s = insert(w); fullD(); Bits G = freeB; G.clr(s); int g = G.count(); for (int i = 0; i < g && !im; i++) { int u = G.nth(i); u64 uv = val[u]; vector<u64> gv; int o[MX]; int m = dependents(u, o); bool bad = false; for (int j = 0; j < m; j++) { bad |= o[j] == s; gv.push_back(val[o[j]]); } if (bad) continue; for (u64 v : gv) erase(look(v)); fullD(); Bits H = freeB; H.clr(s); if (H.count()) im = true; for (int j = m - 1; j >= 0; j--) insert(gv[j]); s = look(w); fullD(); if (i + 1 < g) { G = freeB; G.clr(s); g = G.count(); } } erase(look(w)); fullD(); }
+                    imp += im; }
+                long sd = 0, s2 = 0; vector<int> dep(MX); for (int t : tslots) { sd += D[t].count(); for (int i = 0; i < hi; i++) if (D[t].get(i)) dep[i]++; } int d1 = 0; for (int i = 0; i < hi; i++) if (val[i] && !isS.get(i) && !isT.get(i)) { s2 += (long)dep[i] * dep[i]; d1 += dep[i] == 1; }
+                double lg = 0; for (int i = 0; i < hi; i++) if (val[i]) lg += log2(dval[i]); cout << "Q " << id << " " << c0 << " " << imp << " " << nb << " " << nTri << " " << cand.size() << " " << sd << " " << s2 << " " << d1 << " " << cn << " " << (int)lg << "\n"; }
+            u64 w = cand[rng(cand.size())]; triangles(w); if (wt.empty()) continue; Bits F; St(F, evalInsert(w)); int k = F.count(); if (!k) { undoEval(); continue; } int u = F.nth(rng(k)), o[MX]; int m = dependents(u, o); if (m != 1 || D[MX].get(u)) { undoEval(); continue; } keepEval(); insert(w, true); erase(u); fullD(); if (freeB.count()) { insert(cand[0] == 0 ? 1 : lastErased); fullD(); erase(look(w)); fullD(); continue; } sw++; } }
+    u64 lastErased = 0;
+    // population search: a child starts from the union of two parents (all their values, cross triangles included) and is cooled
+    long long gaN = 0, gaImp = 0; int gaPop = 8; double gaFrac = 1;
+    void ga(const Puzzle& p, double secs, double tau, double gsecs, double za, double zb, int dict, int order, int trace) {
+        double t0 = nowS(); vector<pair<int, vector<u64>>> pop; int B = 1 << 30; vector<u64> bs; int lt = -1; int init0 = 0;
+        auto finish = [&](vector<u64> set, double a) { best = 1 << 30; init(p, set); note(); annealFor(tau, a, zb); clean(); note(); if (best < B) { B = best; bs = bestSet; } return make_pair(best, bestSet); };
+        for (int i = 0; i < gaPop && nowS() - t0 < secs * 0.6; i++) { pop.push_back(finish(grow(p, gsecs, 1.5, 0.2, dict, order, 0), za)); init0 = B; }
+        while (nowS() - t0 < secs) { double f = (nowS() - t0) / secs; if (trace && (int)(f * trace) != lt) { lt = f * trace; double m = 0; for (auto& x : pop) m += x.first; cerr << "  ga " << f << " init " << init0 << " best " << B << " mean " << m / pop.size() << " n " << gaN << " imp " << gaImp << "\n"; }
+            int a = rng(pop.size()), b = rng(pop.size() - 1); if (b >= a) b++; vector<u64> u = pop[a].second; unordered_set<u64> S(u.begin(), u.end()); vector<u64> tb = pop[b].second; for (u64 v : tb) if (S.insert(v).second) u.push_back(v); if ((int)u.size() > MX - 40) break;
+            auto c = finish(u, za); gaN++; unordered_set<u64> cs(c.second.begin(), c.second.end()); auto ov = [&](int i) { int k = 0; for (u64 v : pop[i].second) k += cs.count(v); return k; };
+            int w = ov(a) >= ov(b) ? a : b; if (c.first < pop[w].first) gaImp++; if (c.first <= pop[w].first) pop[w] = c; }
+        best = B; bestSet = bs; }
     // growth: targets enter one by one, the partial program is annealed in between
     vector<u64> grow(const Puzzle& p, double secs, double za, double zb, int dict, int order, int verbose) {
         Puzzle q = p; q.targets.clear(); init(q, {}); for (int i = 0; i < dict; i++) for (int k = 0; k < 3000; k++) { auto& e = C[rng() & cm]; if (e.k > 1 && look(e.k) < 0 && e.k < 1000000) { insert(e.k); break; } } fullD();
@@ -325,13 +347,13 @@ struct Engine {
 
 long long Engine::tierCnt[8];
 int main(int argc, char** argv) {
-    static Engine E; double secs = 10, T0 = 0.3, T1 = 0.3, lam = 0, z0 = 20, z1 = 0.05, p1 = 0; u64 seed = 1; int trace = 0, chk = 0, tries = 64; bool cold = false; double gs = 0, gz = 2, gz1 = 0.2; int dict = 12, order = 0; double ls = 0, ltau = 0.02, lz = 1, lT0 = 0.5, lT1 = 0.15; int lk = 3;
+    static Engine E; double secs = 10, T0 = 0.3, T1 = 0.3, lam = 0, z0 = 20, z1 = 0.05, p1 = 0; u64 seed = 1; int trace = 0, chk = 0, tries = 64; bool cold = false; double gs = 0, gz = 2, gz1 = 0.2; int dict = 12, order = 0; double prb = 0; int pev = 100; double gas = 0, gtau = 0.2; double ls = 0, ltau = 0.02, lz = 1, lT0 = 0.5, lT1 = 0.15; int lk = 3;
     for (int i = 1; i < argc; i++) { string a = argv[i]; auto f = [&] { return atof(argv[++i]); };
-        if (a == "--time") secs = f(); else if (a == "--T0") T0 = f(); else if (a == "--T1") T1 = f(); else if (a == "--z0") z0 = f(); else if (a == "--z1") z1 = f(); else if (a == "--grow") gs = f(); else if (a == "--gz") gz = f(); else if (a == "--gz1") gz1 = f(); else if (a == "--dict") dict = f(); else if (a == "--order") order = f(); else if (a == "--mbud") E.mbud = f(); else if (a == "--lns") ls = f(); else if (a == "--ltau") ltau = f(); else if (a == "--lz") lz = f(); else if (a == "--lT0") lT0 = f(); else if (a == "--lT1") lT1 = f(); else if (a == "--lk") lk = f(); else if (a == "--pp") E.pp = f(); else if (a == "--pk") E.pk = f(); else if (a == "--p1") p1 = f(); else if (a == "--lam") lam = f(); else if (a == "--seed") seed = f(); else if (a == "--trace") trace = f(); else if (a == "--check") chk = f(); else if (a == "--tries") tries = f(); else if (a == "--cold") cold = true; }
+        if (a == "--time") secs = f(); else if (a == "--T0") T0 = f(); else if (a == "--T1") T1 = f(); else if (a == "--z0") z0 = f(); else if (a == "--z1") z1 = f(); else if (a == "--grow") gs = f(); else if (a == "--gz") gz = f(); else if (a == "--gz1") gz1 = f(); else if (a == "--dict") dict = f(); else if (a == "--order") order = f(); else if (a == "--mbud") E.mbud = f(); else if (a == "--lns") ls = f(); else if (a == "--ltau") ltau = f(); else if (a == "--lz") lz = f(); else if (a == "--lT0") lT0 = f(); else if (a == "--lT1") lT1 = f(); else if (a == "--lk") lk = f(); else if (a == "--pp") E.pp = f(); else if (a == "--pk") E.pk = f(); else if (a == "--ga") gas = f(); else if (a == "--gtau") gtau = f(); else if (a == "--pop") E.gaPop = f(); else if (a == "--probe") prb = f(); else if (a == "--pev") pev = f(); else if (a == "--p1") p1 = f(); else if (a == "--lam") lam = f(); else if (a == "--seed") seed = f(); else if (a == "--trace") trace = f(); else if (a == "--check") chk = f(); else if (a == "--tries") tries = f(); else if (a == "--cold") cold = true; }
     Puzzle p;
     while (readPuzzle(cin, p)) {
         auto rec = prune(p, recipesOf(p)); { unordered_set<u64> a(p.targets.begin(), p.targets.end()); for (u64 v : p.starts) a.erase(v); E.ntFull = a.size(); } vector<u64> set; for (auto& x : rec) set.push_back(x.first); E.rng.seed(seed); mt19937_64 rg(seed);
-        if (cold) set = E.coldSet(p, 40); if (gs > 0) { E.p1 = p1; set = E.grow(p, gs, gz, gz1, dict, order, trace); } E.init(p, set); E.best = 1 << 30; if (ls > 0) { E.p1 = p1; E.note(); E.lns(ls, lk, ltau, lz, lT0, lT1, trace); set = E.bestSet; E.init(p, set); E.best = 1 << 30; } E.lam = lam; E.stEval = E.stSwap = E.stAdd = E.stRem = 0; double t0 = nowS(); int lt = -1; E.note(); int start = E.best;
+        if (cold) set = E.coldSet(p, 40); if (gas > 0) { E.ga(p, gas, gtau, gs, gz, gz1, dict, order, trace); set = E.bestSet; } else if (gs > 0) { E.p1 = p1; set = E.grow(p, gs, gz, gz1, dict, order, trace); } E.init(p, set); E.best = 1 << 30; if (prb > 0) { E.z = 0.5; E.annealFor(gtau, 1, 0.2); E.probe(p.id, prb, pev); continue; } if (ls > 0) { E.p1 = p1; E.note(); E.lns(ls, lk, ltau, lz, lT0, lT1, trace); set = E.bestSet; E.init(p, set); E.best = 1 << 30; } E.lam = lam; E.stEval = E.stSwap = E.stAdd = E.stRem = 0; double t0 = nowS(); int lt = -1; E.note(); int start = E.best;
         for (long long it = 0;; it++) { if (!(it & 63)) { double f = (nowS() - t0) / secs; if (f >= 1) break; E.T = T0 * pow(T1 / T0, f); E.z = z0 * pow(z1 / z0, f); E.p1 = p1; int q = f * trace; if (trace && q != lt) { lt = q; cerr << "  f " << f << " z " << E.z << " cost " << E.cost() << " core " << E.core() << " best " << E.best << " tri " << E.nTri << " cand " << E.cand.size() << " free " << E.freeB.count() << " ev " << E.stEval << " sw " << E.stSwap << " add " << E.stAdd << " rem " << E.stRem << " pair " << E.stPair << "/" << E.stPairEv << " imp " << E.stPairImp << "\n"; } }
             E.step(); if (chk && it % chk == 0 && !E.check()) { cerr << "CHECK FAILED at " << it << "\n"; return 1; } }
         E.init(p, E.bestSet); auto nd = prune(p, E.nodes()); unordered_map<u64, double> hint; int k = 0; for (auto& x : rec) hint[x.first] = k++;
