@@ -1,6 +1,6 @@
 # Santa 2026 — plan
 
-Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No fixed milestones: build, measure, keep what wins.
+Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No fixed milestones: build, measure, keep what wins. Before building something new, check `docs/ideas_280/README.md` (280 ideas another competitor tested, compared with ours).
 
 ## Where the competition stands (21 Dec)
 
@@ -25,7 +25,7 @@ that cannot close the gap. We need a **different basin**, not more polishing.
 ## Where the research stands (22 Dec) — read this first
 
 Three sessions worked in parallel on 21–22 Dec (main: exp 1–21, 22c; research: exp 22, 22b, 23–28 and the survey
-below; engine: E1–E17); their branches were merged here. The Strategy section further down is the original plan and is out of date.
+below; engine: E1–E19); their branches were merged here. The Strategy section further down is the original plan and is out of date.
 Bank: `data/best.csv` = **123,905** (all public programs up to 22 Dec evening, plus our own). Our own wins, all from rough starts with hot (shi=40)
 slow cooling: scored_0275 135 -> 132 (27c), scored_0757 118 -> 117 and scored_0574 92 -> 91 (E10).
 
@@ -135,8 +135,8 @@ On 19 Dec: 2 teams below 120k, 4 at or below 121k, 16 at or below 122k, 53 at or
 
 ## What the "280 ideas" notebook adds (22 Dec)
 
-Source: public Kaggle notebook "Santa 2026: 280 ideas, one by one" (discussion 771227; given to us by the team owner, not copied here, licence not stated in the
-file). One competitor's own log; they grade many of their tests as weak: only ~18 of ~130 rejections came from a sound test (#201). Numbers are theirs unless marked *ours*.
+Source: public Kaggle notebook "Santa 2026: 280 ideas, one by one" (discussion 771227; given to us by the team owner, licence not stated in the
+file). **Copy, one-line index of all ideas and a full comparison with our experiments: `docs/ideas_280/README.md`; read single ideas with `python -m tools.idea ID`.** One competitor's own log; they grade many of their tests as weak: only ~18 of ~130 rejections came from a sound test (#201). Numbers are theirs unless marked *ours*.
 
 | finding | theirs | what it means for us |
 |---|---|---|
@@ -230,6 +230,7 @@ The leaders' edge is therefore probably not in the small tricks; the hot start i
 | E15 | 22 Dec | Same hard class, shi = 40 for **3300 s**, 4 puzzles from the bank; plus `experiments/author_anatomy.py` (who wrote the best independent programs, and are they built differently?) | **0 improved, no shorter value set even without the register limit.** Best set vs bank: 0993 206 / 193, 0251 195 / 191, 0786 263 / 226, 0444 257 / 228; the last two are *worse* than after 300 s (241, 241), i.e. a long hot run first loses the bank program. Hot starts are the wrong tool here. On the 197 puzzles with >= 6 instr/target the best programs were not mainly from the slow-cooling line: liuyfu 61, alexchilton 47, goodpjw2008 20, deepios 12, sefacicek46 9. Style does not differ: every author reaches 7.2–7.3 target bits per value on independent puzzles. |
 | E16 | 22 Dec | Merged `ishankarnick/santa-2026-frontier-programs` (version of 22 Dec, 123,909): 164 puzzles shorter, **bank 124,127 -> 123,905**. `experiments/diff_anatomy.py`: what did the new author takuyakataiwa22fb055 (146 of these puzzles, −201) change? Sources per puzzle: `docs/credits_22dec.csv` (the lists say Apache 2.0) | **The missing step is big and near.** All 146 puzzles have >= 5 instr/target (of 344 in that class), 114 end at 48 registers. A saving of 1–2 instructions replaces a median of **37 helpers** (smallest case 11), in about 11 separate groups, the largest linked one 19; 50–90 % of our program is kept in 132 of 146. So: neither a fresh start nor a local swap, but long drift around the best program at constant length within 48 registers (interpretation, his code is not readable for us). 8 of the 12 puzzles where E13 found nothing are among the improved ones, so E13's null was our method, not the puzzles. **These 146 pairs are a test bed:** start from the old bank (124,127), see which method finds the known improvement. |
 | E17 | 22 Dec | Test bed of E16: 12 puzzles where a shorter program is known, start = old bank program, unchanged slow cooling (`bin/gcg`) with start temperature shi 0.3 / 1 / 4, 600 s each (`runs/sweep_testbed.jsonl`) | **0 of 36 runs find any improvement.** It is not only the registers: at shi 0.3 and 1 almost no end state is even as short as the start ignoring registers (0 unplaceable sets, except 5 of start length on scored_0781). On the roomier puzzles the cooling ends 1–10 instructions longer with only 40–88 % of the start kept: it leaves the good region and does not come back. At shi 4 the register-full puzzles (0165, 0781, 0183) produce 46–139 sets without a 48-register program, all longer than the start. Conclusion: one long cooling is the wrong shape; walk at constant length instead (E18) |
+| E18 | 22 Dec | Drift at constant length (`tools/build_drift.py ENGINE_DIR gcw`, plan=5): short coolings from the current program, keep every result that is not longer and fits 48 registers, placement warm-started from the current schedule (warm=2), overflow allowed as a soft energy. Same 12 puzzles as E17, 120 s, blocks of 0.4 ms at rhs 0.2 and 2 ms at rhs 1; a third setting (10 ms, rhs 4) stopped after 4 puzzles | **Registers solved, search not.** 0 of 24 runs improve (0 of 4 for the third setting). The warm start cuts placement from ~80 % of the time to a few % on roomy puzzles, and 5,500-73,000 equal programs per run are accepted, also on register-full puzzles (6 s smoke tests with large blocks: 0-8). But the walk is never more than 14-30 helpers from its start, no more than after 6 s: a **closed pocket**. Not one shorter set was seen, even ignoring registers. The same is reported in the 280-ideas notebook (#143) and by the research session's regwalk. Next: E19, regional melting (running) |
 
 ## Strategy
 
