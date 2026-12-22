@@ -1,5 +1,5 @@
 """Paired test of register-aware search (bin/rw, src/regwalk.cpp) on puzzles with a KNOWN shorter program: start = old bank (124,127),
-reference = present bank. Also runs the slow-cooling engine (arm text starting with 'gcg ', cfg after it) from the same starts.
+reference = present bank. Arm text starting with 'rc ' = bin/rc (src/regcool.cpp), 'gcg ' = the unchanged slow-cooling engine from the same starts.
 Programs shorter than data/best.csv are merged.  Every result is appended to runs/reg_runs.jsonl.
 usage: python experiments/reg_arms.py NAME SECS "arm=cfg;arm=gcg cfg" [--puzzles N] [--seeds N] [--ids a,b] [--jobs 4] [--sel known|tight]"""
 import argparse, json, random, re, subprocess, sys, threading, statistics as st
@@ -23,13 +23,13 @@ def job(j):
     if c.startswith('gcg'):
         Path(f'{t}.cfg').write_text(arm + ' ' + (c[3:].strip() or 'deep=1 h=1 M=200 shi=1 slo=0.01 shr=0.03') + '\n')
         cmd = ['bin/gcg', '--puzzles', 'data/puzzles.csv', '--best', 'data/best.csv', '--jobs', f'{t}.jobs', '--threads', '1', '--secs', str(a.secs), '--cyc', str(a.secs), '--repair', str(max(3, a.secs // 20)), '--rb', '0.5', '--cfg', f'{t}.cfg', '--out', f'{t}.out']
-    else: cmd = ['bin/rw', '--jobs', f'{t}.jobs', '--out', f'{t}.out', '--cfg', c]
+    else: cmd = ['bin/rc' if c.startswith('rc') else 'bin/rw', '--jobs', f'{t}.jobs', '--out', f'{t}.out', '--cfg', c.removeprefix('rc').strip()]
     r = subprocess.run(cmd, capture_output=True, text=True); L = Path(f'{t}.out').read_text().split('\n') if Path(f'{t}.out').exists() else []; prog = None
     if L and L[0].startswith('R '): prog = [[x[0], *map(int, x[1:])] for x in map(str.split, L[1:1 + int(L[0].split()[3])])]
     if prog is None or not is_valid(P[k], prog): prog = None
     n = len(prog) if prog else None
     with lock:
-        D[k, s, arm] = n if n else len(g); print(k, arm, 'seed', s, len(g), '->', n, 'known', ref[k], '|', ' '.join(re.findall(r'tbest \d+ kept [\d.]+|blocks.*?unfit \d+|add \d+ rej \d+|ends.*', r.stdout))[:260] if not c.startswith('gcg') else '', r.stderr[:200], flush=True)
+        D[k, s, arm] = n if n else len(g); print(k, arm, 'seed', s, len(g), '->', n, 'known', ref[k], '|', ' '.join(re.findall(r'tbest \d+ kept [\d.]+|blocks.*?unfit \d+|batches \d+ undone \d+|layout \d+%|add \d+ rej \d+|ends.*', r.stdout))[:260] if not c.startswith('gcg') else '', r.stderr[:200], flush=True)
         with open('runs/reg_runs.jsonl', 'a') as f: f.write(json.dumps(dict(name=a.name, secs=a.secs, k=k, seed=s, arm=arm, cfg=c, start=len(g), known=ref[k], len=n, p=prog), separators=(',', ':')) + '\n')
         if prog and n < len(B[k]): print(f'** NEW BEST {k} {len(B[k])} -> {n} [{arm}]', flush=True); B[k] = prog; write_submission('data/best.csv', P, B)
 J = [(k, s, arm) for s in range(a.seed0, a.seed0 + a.seeds) for k in ids for arm in ARM]
