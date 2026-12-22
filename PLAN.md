@@ -25,7 +25,7 @@ that cannot close the gap. We need a **different basin**, not more polishing.
 ## Where the research stands (22 Dec) — read this first
 
 Three sessions worked in parallel on 21–22 Dec (main: exp 1–21, 22c; research: exp 22, 22b, 23–28 and the survey
-below; engine: E1–E10); their branches were merged here. The Strategy section further down is the original plan and is out of date.
+below; engine: E1–E12); their branches were merged here. The Strategy section further down is the original plan and is out of date.
 Bank: `data/best.csv` = **124,127** (all public programs, 124,132, plus our own). Our own wins, all from rough starts with hot (shi=40)
 slow cooling: scored_0275 135 -> 132 (27c), scored_0757 118 -> 117 and scored_0574 92 -> 91 (E10).
 
@@ -202,6 +202,8 @@ The leaders' edge is therefore probably not in the small tricks; the hot start i
 | E8 | 22 Dec | Engineering notes for whoever continues `src/tri.cpp` | Tier census of the exact attach on 0174 (growth): 1 target with 3 new values, 8 with 4, 13 with 5, 5 with 6. Speed: 5–16k accepted swaps/s on big puzzles, 35–95k on small. Two bugs made false gains look real before they were fixed: partial programs counted as best, and a stale free-set in the pair move that dropped targets. `--check N` now verifies tables, targets and derivability; use it after every change. |
 | E9 | 22 Dec | `experiments/gc_arms.py`, shi = 1 vs 40 on 12 **easy** puzzles (< 3.9 instr/target; this class is 387 puzzles, 38.4k instructions), 240 s, 1 start, seed 11 | **Hot start helps here too, and much sooner than on hard puzzles.** Excess over best 3.63 % -> 1.10 %; −2.52 pp (se 1.30), 6 better / 6 equal / 0 worse. The mean leans on scored_0420 (137 vs 119). Hot runs matched the best known length on 3 of 12 (0757, 0174, 0760), none beat it. Follow-up: E10. |
 | E10 | 22 Dec | Same 12 easy puzzles and starts, shi = 40: one 960 s run vs four 240 s runs (seeds 11–14) | **Two new bests, both from the 960 s runs: 0757 118 -> 117, 0574 92 -> 91.** Excess over the new bank: single 240 s run 1.50 %, best of four 0.85 %, one 960 s run 0.75 % (vs best of four −0.10 pp, se 0.19: a tie; vs a single run −0.75 pp, se 0.28). **Returns flatten close to the bank:** on 0420, 0116, 0174, 0178 all 5 runs ended at the same length, on three of them 1–2 above the bank (one start per puzzle). Yield: 2 instructions for about 6.4 core hours. If the 960 s yield held, all 387 easy puzzles (103 core hours) would give very roughly 65 instructions; that rests on 2 wins only. |
+| E11 | 22 Dec | `tools/sweep.py`: 24 random easy puzzles (not the 12 of E10), shi = 40, 960 s, 1 seed, started **from the bank program** | **0 improved.** 14 of 24 came back to exactly the bank length, 10 ended 1–2 above. Some of these ties may be the old program surviving: in 100 s runs from the bank, 29–68 % of its helpers were still in the end state (4 puzzles; not measured at 960 s; from rough starts 1–28 % of the start survives). With E10: 2 instructions from 36 puzzles at 960 s, so about 20 for the whole easy class, not the ~65 guessed in E10. |
+| E12 | 22 Dec | Helper overlap between the five E10/E9 hot runs and the bank, puzzles where all runs end at one length | **No single missing move.** 0178: five runs, all 66 helpers, only 4–16 in common pairwise and 3–7 with the bank (64 helpers). 0116: all 52, 2–18 in common pairwise (bank 51). So unrelated programs land on the same length, which points to a floor for this kind of search, not one trap. 0420 and 0174 do share a core (41 and 45 helpers in all five runs). |
 
 ## Strategy
 

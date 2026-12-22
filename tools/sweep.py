@@ -5,7 +5,7 @@ Finished (id, secs, shi, seed) runs are kept in runs/sweep.jsonl and skipped on 
 import argparse, json, random, re, subprocess, threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from santa.core import load_puzzles, read_submission, write_submission, is_valid
+from santa.core import load_puzzles, read_submission, write_submission, is_valid, recipes_of, needed_recipes
 q = argparse.ArgumentParser(); q.add_argument('secs', type=int); q.add_argument('n', type=int); q.add_argument('--max', type=float, default=3.9)
 q.add_argument('--min', type=float, default=0); q.add_argument('--shi', type=float, default=40); q.add_argument('--seed', type=int, default=1)
 q.add_argument('--jobs', type=int, default=4); q.add_argument('--skip', default=''); a = q.parse_args()
@@ -14,6 +14,7 @@ done = {(r['k'], r['secs'], r['shi'], r['seed']) for r in map(json.loads, LOG.op
 skip = set(a.skip.split(',')); r = lambda k: len(B[k]) / len(P[k].targets)
 ids = sorted(k for k in P if len(P[k].targets) >= 28 and a.min <= r(k) < a.max and k not in skip); random.Random(7).shuffle(ids)
 ids = [k for k in ids if (k, a.secs, a.shi, a.seed) not in done][:a.n]; lock = threading.Lock(); res = []
+V = lambda k, g: set(needed_recipes(P[k], recipes_of(P[k], g))) - set(P[k].targets)
 def job(k):
     g = B[k]; t = T / f'{k}_{a.seed}'
     Path(f'{t}.cfg').write_text(f'c deep=1 h=1 M=200 shi={a.shi} slo=0.01 shr=0.03\n')
@@ -24,12 +25,13 @@ def job(k):
     L = Path(f'{t}.out').read_text().split('\n') if Path(f'{t}.out').exists() else []
     if L and L[0].startswith('R '): prog = [[x[0], *map(int, x[1:])] for x in map(str.split, L[1:1 + int(L[0].split()[3])])]
     if prog is not None and not is_valid(P[k], prog): prog = None
+    kept = round(len(V(k, prog) & V(k, g)) / max(1, len(V(k, prog))), 3) if prog else None   # share of the end state's helpers that were in the bank program
     n = len(prog) if prog else len(g); sh = int(s[2]) if s else None; fresh = min(x for x in (int(m[3]) if m else 9999, sh or 9999))
     with lock:
         w = n < len(B[k]); res.append((len(g), min(n, len(g)), fresh))
-        with LOG.open('a') as f: f.write(json.dumps(dict(k=k, secs=a.secs, shi=a.shi, seed=a.seed, old=len(g), new=n, fresh=fresh, ok=m is not None, p=prog if w else None), separators=(',', ':')) + '\n')
+        with LOG.open('a') as f: f.write(json.dumps(dict(k=k, secs=a.secs, shi=a.shi, seed=a.seed, old=len(g), new=n, fresh=fresh, ok=m is not None, kept=kept, p=prog if w else None), separators=(',', ':')) + '\n')
         if w: B[k] = prog; write_submission('data/best.csv', P, B)
-        print(k, len(g), '->', n, 'fresh result', fresh, '** NEW BEST' if w else '', '' if m else 'NO OUTPUT', flush=True)
+        print(k, len(g), '->', n, 'fresh result', fresh, 'kept', kept, '** NEW BEST' if w else '', '' if m else 'NO OUTPUT', flush=True)
     for x in ('cfg', 'jobs', 'out'): Path(f'{t}.{x}').unlink(missing_ok=True)
 with ThreadPoolExecutor(a.jobs) as ex: list(ex.map(job, ids))
 print(f'{len(res)} puzzles, {sum(x[0] > x[1] for x in res)} improved, {sum(x[0] - x[1] for x in res)} instructions saved, bank {sum(map(len, B.values()))}')
