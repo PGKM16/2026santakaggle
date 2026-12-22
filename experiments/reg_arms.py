@@ -29,7 +29,7 @@ def job(j):
     if prog is None or not is_valid(P[k], prog): prog = None
     n = len(prog) if prog else None
     with lock:
-        D[k, s, arm] = n if n else len(g); print(k, arm, 'seed', s, len(g), '->', n, 'known', ref[k], '|', ' '.join(re.findall(r'tbest \d+ kept [\d.]+|blocks.*?tie \d+|add \d+ rej \d+|ends.*', r.stdout))[:260] if not c.startswith('gcg') else '', r.stderr[:200], flush=True)
+        D[k, s, arm] = n if n else len(g); print(k, arm, 'seed', s, len(g), '->', n, 'known', ref[k], '|', ' '.join(re.findall(r'tbest \d+ kept [\d.]+|blocks.*?unfit \d+|add \d+ rej \d+|ends.*', r.stdout))[:260] if not c.startswith('gcg') else '', r.stderr[:200], flush=True)
         with open('runs/reg_runs.jsonl', 'a') as f: f.write(json.dumps(dict(name=a.name, secs=a.secs, k=k, seed=s, arm=arm, cfg=c, start=len(g), known=ref[k], len=n, p=prog), separators=(',', ':')) + '\n')
         if prog and n < len(B[k]): print(f'** NEW BEST {k} {len(B[k])} -> {n} [{arm}]', flush=True); B[k] = prog; write_submission('data/best.csv', P, B)
 J = [(k, s, arm) for s in range(a.seed0, a.seed0 + a.seeds) for k in ids for arm in ARM]
