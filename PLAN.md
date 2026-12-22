@@ -9,7 +9,7 @@ Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No 
 | LB #1 (wata) | **119,366** |
 | LB #2 / #3 / #4 | 119,482 / 120,300 / 120,498 |
 | best published lengths (liuzewen123, no programs) | 124,053 |
-| **our bank** = all public programs + our own improvements (`data/best.csv`, 22 Dec) | **124,127** |
+| **our bank** = all public programs + our own improvements (`data/best.csv`, 22 Dec evening) | **123,905** |
 
 The public frontier is a local optimum ~4,800 instructions (3.9%) above #1. Public teams polish it at ~1 instr/hour;
 that cannot close the gap. We need a **different basin**, not more polishing.
@@ -25,8 +25,8 @@ that cannot close the gap. We need a **different basin**, not more polishing.
 ## Where the research stands (22 Dec) — read this first
 
 Three sessions worked in parallel on 21–22 Dec (main: exp 1–21, 22c; research: exp 22, 22b, 23–28 and the survey
-below; engine: E1–E14); their branches were merged here. The Strategy section further down is the original plan and is out of date.
-Bank: `data/best.csv` = **124,127** (all public programs, 124,132, plus our own). Our own wins, all from rough starts with hot (shi=40)
+below; engine: E1–E17); their branches were merged here. The Strategy section further down is the original plan and is out of date.
+Bank: `data/best.csv` = **123,905** (all public programs up to 22 Dec evening, plus our own). Our own wins, all from rough starts with hot (shi=40)
 slow cooling: scored_0275 135 -> 132 (27c), scored_0757 118 -> 117 and scored_0574 92 -> 91 (E10).
 
 **What we know**
@@ -206,6 +206,8 @@ The leaders' edge is therefore probably not in the small tricks; the hot start i
 | E12 | 22 Dec | Helper overlap between the five E10/E9 hot runs and the bank, puzzles where all runs end at one length | **No single missing move.** 0178: five runs, all 66 helpers, only 4–16 in common pairwise and 3–7 with the bank (64 helpers). 0116: all 52, 2–18 in common pairwise (bank 51). So unrelated programs land on the same length, which points to a floor for this kind of search, not one trap. 0420 and 0174 do share a core (41 and 45 helpers in all five runs). |
 | E13 | 22 Dec | `tools/sweep.py`, 12 random puzzles with >= 6 instr/target (197 puzzles, 41.7k instructions), from the bank, 300 s, shi = 1 vs 40 | **0 improved in either arm.** shi = 1: never below the bank, 52–88 % of the end state's helpers still from the bank (6 puzzles with a program). shi = 40: the shortest value set **with registers ignored** is still 6.8 % above the bank on average (1.3–13.0 %), and on 9 of 12 puzzles 47–61 sets had no 48-register program. So at 300 s the length itself is the first problem; registers are a second one on top. |
 | E14 | 22 Dec | `experiments/counting_floor.py`: how short can programs be at all? First-moment bound with instruction order divided out (exp 10 counted every ordering as a new program). Exact recurrence for acyclic recipe systems, checked against brute force on 5 small cases; registers ignored | **The slack sits in the independent family.** Independent (215 puzzles, 42.5k): floor 21 % below the bank (25.6 % in the loosest version), very uniform (bank/floor 1.21–1.32). Mixed (30.1k): 9 %. Multiplicative (10.2k): 2.6 %. Shared (36.8k): bank already at or below it. The bound assumes random targets, so it is only valid for independent; on the other families structured targets allow shorter programs and the number is only a yardstick. It says programs may exist, not that they can be found, and 48 registers push the real floor up. **For 115k:** 9,127 instructions are needed; the whole independent slack is about 9,000. |
+| E15 | 22 Dec | Same hard class, shi = 40 for **3300 s**, 4 puzzles from the bank; plus `experiments/author_anatomy.py` (who wrote the best independent programs, and are they built differently?) | **0 improved, no shorter value set even without the register limit.** Best set vs bank: 0993 206 / 193, 0251 195 / 191, 0786 263 / 226, 0444 257 / 228; the last two are *worse* than after 300 s (241, 241), i.e. a long hot run first loses the bank program. Hot starts are the wrong tool here. On the 197 puzzles with >= 6 instr/target the best programs were not mainly from the slow-cooling line: liuyfu 61, alexchilton 47, goodpjw2008 20, deepios 12, sefacicek46 9. Style does not differ: every author reaches 7.2–7.3 target bits per value on independent puzzles. |
+| E16 | 22 Dec | Merged `ishankarnick/santa-2026-frontier-programs` (version of 22 Dec, 123,909): 164 puzzles shorter, **bank 124,127 -> 123,905**. `experiments/diff_anatomy.py`: what did the new author takuyakataiwa22fb055 (146 of these puzzles, −201) change? Sources per puzzle: `docs/credits_22dec.csv` (the lists say Apache 2.0) | **The missing step is big and near.** All 146 puzzles have >= 5 instr/target (of 344 in that class), 114 end at 48 registers. A saving of 1–2 instructions replaces a median of **37 helpers** (smallest case 11), in about 11 separate groups, the largest linked one 19; 50–90 % of our program is kept in 132 of 146. So: neither a fresh start nor a local swap, but long drift around the best program at constant length within 48 registers (interpretation, his code is not readable for us). 8 of the 12 puzzles where E13 found nothing are among the improved ones, so E13's null was our method, not the puzzles. **These 146 pairs are a test bed:** start from the old bank (124,127), see which method finds the known improvement. Running: E17, shi 0.3 / 1 / 4 at 600 s on 12 of them. |
 
 ## Strategy
 
