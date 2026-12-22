@@ -4,8 +4,8 @@ import collections, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from santa.core import load_puzzles, read_submission, recipes_of, needed_recipes
-def cones(p, prog):
-    R = needed_recipes(p, recipes_of(p, prog)); keep = set(p.starts) | set(p.targets); us = collections.defaultdict(set); out = {}
+def cones(p, prog, R=None):
+    R = R or needed_recipes(p, recipes_of(p, prog)); keep = set(p.starts) | set(p.targets); us = collections.defaultdict(set); out = {}
     for v, r in R.items():
         for o in r[1:]: us[o].add(v)
     for X in R:
