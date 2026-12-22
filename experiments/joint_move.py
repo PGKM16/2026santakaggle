@@ -1,5 +1,5 @@
 """Exp 26: does the joint repair move (src/joint_inc.h) help slow cooling? Paired: same start, seed and seconds; arms differ
-only in the share of repair attempts that are joint. Hard puzzles only (>= 4.2 instr/target in the best bank).
+only in the share of repair attempts that are joint. A share like 0.2x3 also gets 3 times the seconds (cost-free upper bound). Hard puzzles only (>= 4.2 instr/target in the best bank).
 usage: python experiments/joint_move.py ENGINE_DIR [PUZZLES=12] [STARTS=2] [SECS=30] [SHARES=0,0.05,0.2] [SEED=1]"""
 import sys, csv, json, random, re, subprocess, collections, statistics as st
 from pathlib import Path
@@ -18,7 +18,7 @@ with open(T + '.puz', 'w') as f, open(T + '.jobs', 'w') as h:
         for s in range(NS):
             p, g = P[k], S[k][s]; f.write(f'{k}_a{s},"{json.dumps(p.starts)}","{json.dumps(p.targets)}",{p.limit},48\n')
             h.write(f'J {k}_a{s} {SECS} {SEED * 10 + s} {len(g)}\n' + ''.join('%s %d %d %d\n' % tuple(x) for x in g))
-open(T + '.cfg', 'w').write(''.join(f'j{x} deep=1 h=1 M=200 shi=1 slo=0.01 shr=0.03 joint={x}\n' for x in SH)); Path(T + '.out').unlink(missing_ok=True)
+open(T + '.cfg', 'w').write(''.join(f'j{x} deep=1 h=1 M=200 shi=1 slo=0.01 shr=0.03 joint={x.split('x')[0]} tmul={(x + 'x1').split('x')[1]}\n' for x in SH)); Path(T + '.out').unlink(missing_ok=True)
 o = subprocess.run(['bin/gcj', '--puzzles', T + '.puz', '--best', 'data/best.csv', '--jobs', T + '.jobs', '--threads', '4', '--secs', str(SECS), '--cyc', str(SECS), '--repair', '3',
                     '--rb', '0.5', '--cfg', T + '.cfg', '--out', T + '.out'], capture_output=True, text=True).stdout; Path(T + '.log').write_text(o)
 R = collections.defaultdict(dict); J = collections.defaultdict(lambda: [0] * 4); cur = None; miss = 0
