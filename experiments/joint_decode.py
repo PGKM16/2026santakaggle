@@ -17,7 +17,8 @@ from santa.schedule import schedule
 
 def enum(pool, lim, targets, K, cap, slack=int(__import__("os").environ.get("SLACK", 1))):
     line = f"J {lim} {len(pool)} {' '.join(map(str, pool))} {len(targets)} {' '.join(map(str, targets))} {K}\n"
-    out = subprocess.run(['bin/mitm', 'enum', str(cap), str(slack)], input=line, capture_output=True, text=True).stdout
+    wb = __import__("os").environ.get("WB", "300000000")
+    out = subprocess.run(['bin/mitm', 'enum', str(cap), str(slack), wb], input=line, capture_output=True, text=True).stdout
     opts, cst, cur = {}, {}, None
     for ln in out.split('\n'):
         if ln.startswith('O '):

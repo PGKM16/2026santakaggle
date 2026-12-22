@@ -158,6 +158,7 @@ static void pairsMode(const vector<u64>& tg, int K, int topn) {
 }
 
 // ── enum mode: many cheapest trees per target (for joint selection) ───────────────────────────────
+static long long WB = 300'000'000;   // enum mode: work budget per target (solve() steps)
 static void enumerate(u64 t, int k, vector<vector<Step>>& out, size_t cap) {
     // all split trees of cost <= k (not only the stored one): t = A op B, A taken from level a (one stored tree),
     // B enumerated recursively. Duplicates (same value set) are removed by the caller.
@@ -169,7 +170,8 @@ static void enumerate(u64 t, int k, vector<vector<Step>>& out, size_t cap) {
     Inv iv[6];
     for (int a = 0; a <= min((k - 1) / 2, ML); a++)
         for (u64 A : LV[a]) {
-            int n = inverses(t, A, iv);
+            if (work > WB) return;
+            int n = inverses(t, A, iv); work += n;
             for (int i = 0; i < n; i++) {
                 u64 B = iv[i].b; if (B == t) continue;
                 int kb = k - 1 - a;
@@ -200,10 +202,12 @@ int main(int argc, char** argv) {
         if (pairs) { pairsMode(tg, K, topn); continue; }
         if (argc > 1 && string(argv[1]) == "enum") {
             int slack = argc > 3 ? atoi(argv[3]) : 1; mt19937_64 rg(12345);
+            if (argc > 4) WB = atoll(argv[4]);
             for (int l = 0; l < 3; l++) shuffle(LV[l].begin(), LV[l].end(), rg);
             for (u64 t : tg) {
                 int c = K + 1; for (int k = 0; k <= K; k++) if (solve(t, k, nullptr)) { c = k; break; }
                 vector<vector<Step>> opts;
+                work = 0;
                 if (c <= K) for (int k = c; k <= min(K, c + slack); k++) { enumerate(t, k, opts, (size_t)topn * (k - c + 1)); }
                 cout << "O " << t << " " << c << " " << opts.size() << "\n";
                 for (auto& o : opts) { for (auto& st : o) cout << st.r << " " << st.op << " " << st.a << " " << st.b << " ; "; cout << "\n"; }
