@@ -9,3 +9,4 @@
 * **`docs/ideas_280/README.md` — 280 ideas tested by another competitor, compared with ours: check here before building something new** (`python3 -m tools.idea ID` reads one)
 
 Inputs go in `data/` (see `data/README.md`; not committed).
+* `docs/BOUNDS.md` — lower bounds and headroom per puzzle (`bounds/`, table in `data/bounds.csv`)
