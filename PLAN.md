@@ -1,6 +1,6 @@
 # Santa 2026 — plan
 
-Deadline 28 Jan 2027. No fixed milestones: build, measure, keep what wins.
+Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No fixed milestones: build, measure, keep what wins.
 
 ## Where the competition stands (21 Dec)
 
@@ -9,7 +9,7 @@ Deadline 28 Jan 2027. No fixed milestones: build, measure, keep what wins.
 | LB #1 (wata) | **119,366** |
 | LB #2 / #3 / #4 | 119,482 / 120,300 / 120,498 |
 | best published lengths (liuzewen123, no programs) | 124,053 |
-| **our bank** = merge of all public programs (`data/best.csv`, 22 Dec) | **124,132** |
+| **our bank** = all public programs + our own improvements (`data/best.csv`, 22 Dec) | **124,127** |
 
 The public frontier is a local optimum ~4,800 instructions (3.9%) above #1. Public teams polish it at ~1 instr/hour;
 that cannot close the gap. We need a **different basin**, not more polishing.
@@ -24,9 +24,10 @@ that cannot close the gap. We need a **different basin**, not more polishing.
 
 ## Where the research stands (22 Dec) — read this first
 
-Three sessions worked in parallel on 21–22 Dec (main: exp 1–21, 22c; research: exp 22, 22b, 23–26 and the survey
-below; engine: E1–E8); their branches were merged here. The Strategy section further down is the original plan and is out of date.
-Bank: `data/best.csv` = **124,132** (merge of all public programs, 22 Dec). Nothing we built has beaten a best program yet.
+Three sessions worked in parallel on 21–22 Dec (main: exp 1–21, 22c; research: exp 22, 22b, 23–28 and the survey
+below; engine: E1–E10); their branches were merged here. The Strategy section further down is the original plan and is out of date.
+Bank: `data/best.csv` = **124,127** (all public programs, 124,132, plus our own). Our own wins, all from rough starts with hot (shi=40)
+slow cooling: scored_0275 135 -> 132 (27c), scored_0757 118 -> 117 and scored_0574 92 -> 91 (E10).
 
 **What we know**
 
@@ -106,8 +107,9 @@ Chubachi 123.0k → 120.3k, thoth 130.0k → 121.1k. yuito komine reached 121.8k
 thoth 121.1k with 6. So ~121–122k is reachable by an offline solver in days, not by slow public merging.
 
 **Inference (not proven):** the leaders run an independent-start annealer that is much stronger per second than the public ones.
-Not found in what we read: (1) near-miss moves that repair several targets jointly, (2) thousands of annealing replicas on a GPU,
+Not found in what we read: (1) near-miss moves that repair several targets jointly (correction: the public GPU code, `walk.h` / `deep_inc.h`, does have a group move), (2) thousands of annealing replicas on a GPU,
 (3) both together. Slower cooling alone is not enough: 4x time buys ~1.3 pp and 640 s still sits at +7.7 %.
+(That was measured from cold starts, shi=1. With shi=40 it is +5.0 % at 600 s and +3.0 % at 3300 s, exp 27.)
 Exp 23's melt is a crude version of slow cooling without near-miss moves.
 **115k** is 7.4 % below our bank and 3.7 % below #1: no evidence for or against it yet.
 
@@ -188,6 +190,7 @@ The leaders' edge is therefore probably not in the small tricks; the hot start i
 | 27b | 22 Dec | same runner, shi = 1 vs 12 at 600 s, 8 of the 27a puzzles (register-limited 0129 and 0207 left out, also 0045 and 0708) x 2 starts, seed 3 | **Hot start wins clearly once it has time to cool.** Excess 8.48 % -> 5.56 %; −2.92 pp (se 0.81), 12 better / 2 equal / 2 worse. Start values kept 26 % vs 4 %. Mean length on these 16 starts: shi=1 160.3 (90 s) -> 156.8 (600 s); shi=12 158.7 -> 152.6. So exps 23-26, all run at shi=1, compared moves in a regime still held by the start. Still no new best: these are runs from rough starts. |
 | 27c | 22 Dec | 27b plus shi = 40 at 600 s, same 8 puzzles x 2 starts | **shi=40 is at least as good as 12.** vs shi=1: −3.80 pp (se 0.77), 15/0/1; vs shi=12: −0.88 pp (se 0.65), 9/0/7, not significant. **First new best from a rough start: scored_0275 135 -> 132, bank 124,129.** (Percentages in this row use the new bank.) |
 | 28 | 22 Dec | `experiments/crossover.py` + `tools/build_cross.py`: cool the union of two independent 600 s shi=12 programs for 300 s, vs reheating the better parent alone; 8 puzzles, 1 seed, shi 1 and 4 | **No gain from pooling.** Independent runs share only 2-11 % of their values. Child vs better parent: union +1.75 / +1.03 %, better parent alone −0.06 / +0.15 %. Union minus alone +1.81 pp (se 0.70) at shi=1, +0.87 (se 0.83) at shi=4. One failed placement counted as unchanged. |
+| 27d | 22 Dec | same runner, shi = 40 at 3300 s, the 8 puzzles of 27b x 1 start, seed 3 | **Longer cooling still helps.** Mean excess over the bank 3.00 % vs 4.98 % at 600 s (−1.98 pp, se 1.17). No new best; scored_0332 equals the bank (126) from a rough start. Start values kept 4 %. Every final set had a 48-register program. But 5.5x the time: against the better of two 600 s runs (3.68 %) it is only −0.67 pp (se 1.09), see 27e. |
 | E1 | 22 Dec | `src/tri.cpp` (needs AVX-512): own engine. a+b=c and a·b=c are undirected triangles, so one pair table serves forward ops and inverses; bit-parallel dominator sets (`D[v]` = values v cannot be derived without) test **all removals for all targets at once**, exactly. From the bank: single swaps, 171 gap puzzles, 8 s each | **0 saved.** Bank programs are swap-optimal at this run length, also where a shorter program provably exists. From scratch the engine is **not competitive on big puzzles**: +62 % over the bank after 4 s growth + 7 s annealing (4 puzzles, 2 seeds). |
 | E2 | 22 Dec | Coupled pair move (`--pp`): insert w1 and a w2 built from it, drop >= 2 values, exact joint test | **From scratch on 13 small puzzles (6–18 targets): −4.6 pp (se 1.2), as much as 4x run time (−4.1, se 1.3).** Best rate about 0.3 (0.7: no better; 1.0 with 20 tries: worse). **No clear gain on big puzzles** (+0.4 se 0.8 at 0.3; −0.6 se 0.2 at 0.8; 4 puzzles, 2 seeds). From the bank: 0 saved on the 171 gap puzzles (7 s) and on 134 small puzzles (1.3 s). |
 | E3 | 22 Dec | Joint multi-target move (`--lns`): detach k related targets, re-anneal the rest, attach them again by exact tiered MITM (3–6 new values), accept by temperature | **No gain found.** From the bank, k <= 5, 9 s: 0 saved on 32 gap puzzles. From scratch on 0174 (one seed, 35 s): k<=1 159, k<=3 159, k<=6 164 (bank 115). Early "143" readings were a bookkeeping bug (partial programs counted), fixed. |
@@ -196,7 +199,8 @@ The leaders' edge is therefore probably not in the small tricks; the hot start i
 | E6 | 22 Dec | Side results of the same engine: plateau guide, one-triangle values, rough starts, temperature | **All negative or descriptive.** Triangle bonus `--lam` 0.1 / 0.25 / 0.5: no trend (one seed, puzzle sets not identical, so weak evidence). Also proposing values with a single triangle (`--p1 0.3`): +0.4 pp (se 1.3). Rough complete starts are far too long (0174: 226–241 values, stuck at 187–190 after 10 s). |
 | E7 | 22 Dec | What happens at a constant number of spare values (0174, `--z0 = --z1 = 20`)? | **The search does not forget its start.** From the bank program the length settles at about 142–147; from a rough start at about 250, same temperature, 6–12 s. On two small puzzles (best 33 / 35) a mean of 15 spares inflates the set to 57–68: large sets win by sheer number, so heat does not lead to better basins. Short runs, 1–2 puzzles. |
 | E8 | 22 Dec | Engineering notes for whoever continues `src/tri.cpp` | Tier census of the exact attach on 0174 (growth): 1 target with 3 new values, 8 with 4, 13 with 5, 5 with 6. Speed: 5–16k accepted swaps/s on big puzzles, 35–95k on small. Two bugs made false gains look real before they were fixed: partial programs counted as best, and a stale free-set in the pair move that dropped targets. `--check N` now verifies tables, targets and derivability; use it after every change. |
-| E9 | 22 Dec | `experiments/gc_arms.py`, shi = 1 vs 40 on 12 **easy** puzzles (< 3.9 instr/target; this class is 387 puzzles, 38.4k instructions), 240 s, 1 start, seed 11 | **Hot start helps here too, and much sooner than on hard puzzles.** Excess over best 3.63 % -> 1.10 %; −2.52 pp (se 1.30), 6 better / 6 equal / 0 worse. The mean leans on scored_0420 (137 vs 119). Hot runs matched the best known length on 3 of 12 (0757, 0174, 0760), none beat it. Follow-up running: one 960 s run vs three more 240 s runs. |
+| E9 | 22 Dec | `experiments/gc_arms.py`, shi = 1 vs 40 on 12 **easy** puzzles (< 3.9 instr/target; this class is 387 puzzles, 38.4k instructions), 240 s, 1 start, seed 11 | **Hot start helps here too, and much sooner than on hard puzzles.** Excess over best 3.63 % -> 1.10 %; −2.52 pp (se 1.30), 6 better / 6 equal / 0 worse. The mean leans on scored_0420 (137 vs 119). Hot runs matched the best known length on 3 of 12 (0757, 0174, 0760), none beat it. Follow-up: E10. |
+| E10 | 22 Dec | Same 12 easy puzzles and starts, shi = 40: one 960 s run vs four 240 s runs (seeds 11–14) | **Two new bests, both from the 960 s runs: 0757 118 -> 117, 0574 92 -> 91.** Excess over the new bank: single 240 s run 1.50 %, best of four 0.85 %, one 960 s run 0.75 % (vs best of four −0.10 pp, se 0.19: a tie; vs a single run −0.75 pp, se 0.28). **Returns flatten close to the bank:** on 0420, 0116, 0174, 0178 all 5 runs ended at the same length, on three of them 1–2 above the bank (one start per puzzle). Yield: 2 instructions for about 6.4 core hours. If the 960 s yield held, all 387 easy puzzles (103 core hours) would give very roughly 65 instructions; that rests on 2 wins only. |
 
 ## Strategy
 
