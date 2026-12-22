@@ -24,28 +24,58 @@ that cannot close the gap. We need a **different basin**, not more polishing.
 
 ## Where the research stands (22 Dec) — read this first
 
-The Strategy section below is the original plan; experiments 1–21 overtook it. Current picture:
+Two sessions worked in parallel on 21–22 Dec (main: exp 1–21, 22c; research: exp 22, 22b, 23–25 and the survey
+below); their branches were merged here. The Strategy section further down is the original plan and is out of date.
+Bank: `data/best.csv` = **124,132** (merge of all public programs, 22 Dec). Nothing we built has beaten a best program yet.
 
-* **Local repair is exhausted.** Every repair of existing programs gives 0 (exp 1–4, 7, public GPU LNS). Joint
-  decoding (exp 16: exact enumeration of trees per target + CP-SAT minimum-union selection) re-finds the reference
-  tails exactly but never beats them. Recombining public lineages gives nothing (exp 15).
-* **Number-theory shortcuts are measured and dead** as a cost saving: value limit (exp 13), hidden shared divisors
-  (real but 4–6 instr per target to exploit vs 1–2 today, exp 18–20), short generators (exp 19).
-* **There is slack in principle**: independent programs use ~66 % of the per-instruction choice capacity (exp 10).
-* **Programs are designed backwards (exp 21).** A small-number dictionary (10–19 bits) is built first (the first
-  target appears at ~25 % of the program); target-sized partners are built late; target = partner op dictionary value.
-  The partner is built a median 53–70 steps after the dictionary value, so no step-by-step score can see the
-  dictionary (only 23–32 % of early shared choices get a positive Hcub-style score, vs 5–10 % of random alternatives).
-  Late choices are visible (60–93 %). 39–62 % of partners feed more than one target.
+**What we know**
 
-**Dictionary swap test (exp 22):** tuned on mixed/shared puzzles, so there it must be designed together with the targets; independent puzzles only weakly (+12.5, exp 22b).
+1. **Repairing existing programs is exhausted.** Every local or exact repair gives 0: private-chain MITM (exp 1),
+   re-completion (3), anchored ACO (4), cut-and-regrow (7), lineage recombination with a proven-optimal CP-SAT (15),
+   public GPU LNS (Ross Wade: 4.4M exact depth-5 repairs, 0). Joint decoding (exp 16: `bin/mitm enum` lists many
+   cheapest trees per target, CP-SAT picks the set with the fewest distinct new values) re-finds the best programs'
+   tails *exactly* (scored_0008: 102 = 102) but never beats them.
+2. **Number-theory shortcuts are measured and dead as savings.** Value limit carries no information (exp 13). Hidden
+   shared divisors t_i = q_i·d + r_i are statistically real on many puzzles (exp 18) but cost 4–6 instructions per
+   target to use vs 1–2 today (exp 20). No short generator programs (exp 19).
+3. **There is room in principle.** Independent programs use ~66 % of the per-instruction choice capacity (exp 10);
+   from a fixed generic pool a target needs ≥ 7 ops (exp 12) — the pool must be designed for the targets.
+4. **Programs are designed backwards (exp 21).** A small-number dictionary (median 10–19 bits) comes first (first
+   target at ~25 % of the program); target-sized partners come late; target = partner op dictionary value. The
+   partner is built a median 53–70 steps after the dictionary value, so a step-by-step (greedy / beam / Hcub) score
+   sees only 23–32 % of the early choices (random alternatives 5–10 %). Late choices are visible (60–93 %).
+5. **The dictionary is tuned to its targets (exp 22, 22b, 22c — two independent measures agree).** Full rebuild with a
+   random size-matched dictionary: +38.8 (mixed), +37.1 (shared), +12.5 (independent) instructions. Exact distance:
+   real targets are 0.65 ops closer to their own dictionary than to a random one on all 11 puzzles; the original
+   dictionary is no better than random for random targets. Tuning is weakest on independent puzzles.
+6. **The leaders run an offline solver (survey).** 124k → 119.5k within 9 days, 121.8k with 2 submissions. The best
+   public engine is fleongg's slow-cooling "grand canonical" annealer (`gcg.cpp`) from rough independent starts:
+   +7.9 % over our bank after 25 s (exp 24a), one best-known match (scored_0174 = 115). Our melt-and-cool escapes the
+   basin but lands 12–17 % longer (exp 23). Waypoints (values that independent runs agree on) were real on one puzzle
+   only (exp 24b).
+
+**What this implies.** A whole-program search (annealing) can tune the dictionary and the partners together; a
+step-by-step constructor cannot (points 4–5). The survey lists *moves that repair several targets jointly* as missing
+from every public engine; our joint decoder (point 1) is exactly that, and it reproduces the best tails.
+
+**Recommended next steps**
+1. **Joint repair inside slow cooling:** use `bin/mitm enum` + the CP-SAT minimum-union selection
+   (`experiments/joint_decode.py`: `enum`, `select`) as a near-miss move in the slow-cooling annealer: rip out the
+   cones of k targets, re-solve them jointly, accept by temperature. Not tried yet by anyone we know of.
+2. ~~Run exp 25~~ done: fixed waypoints exist on 1 of 4 puzzles only; more time with the same moves barely helps hard puzzles.
+3. Late-phase anatomy (open question below).
+4. Spend Kaggle CPU only once one of these beats a best program on our own cores.
 
 **Open research question (late-phase anatomy):** how are the partners built so cheaply? What are they made from, how
 often do two partners share a value and how many levels down, and do two targets with a shared partner differ by a
-dictionary value? Tools: `experiments/partner_timing.py`, `experiments/scaffold_rank.py` (+ `bin/rank`),
-`experiments/joint_decode.py` (+ `bin/mitm enum`), `santa/core.py` (replay, recipes_of, needed_recipes).
-Build with `make`; data: `data/puzzles.csv`, `data/best.csv` (our 124,156 bank), families in
-`data/raw/santa-2026-dag-lns-programs/families.csv` (not committed; competition data stays out of the repo).
+dictionary value?
+
+**Tools** (build with `make`): `bin/mitm` (exact min tree size over a pool; modes default / `pairs` / `enum CAP SLACK
+WB`), `bin/rank` (exp 21 score), `bin/hidden` (Pollard-rho divisor census), `bin/swap` (exp 22 rebuild), `bin/elf`
+(core engine: resched / recomplete / aco / grow), `src/melt.patch` (applies to public triwalk). Python: `santa/core.py`
+(replay = exact referee, recipes_of, needed_recipes, write_submission), `santa/schedule.py` (48-register scheduler).
+Data (not committed, download from Kaggle): `data/puzzles.csv`, families in
+`data/raw/santa-2026-dag-lns-programs/families.csv`. Run logs go to `runs/` (not committed).
 
 ## Survey of public methods (22 Dec) — what exists, what is missing
 
@@ -97,6 +127,7 @@ Exp 23's melt is a crude version of slow cooling without near-miss moves.
 | 21 | 21 Dec | `src/rank.cpp` + `experiments/scaffold_rank.py`: can an Hcub-style exact distance score (drop in distance to the open targets once a value is added, value as an operand of a target's final op or one level below, horizon 5 ops) recognise the values the best programs chose? Real register contents as pool, rank of the chosen value among 400 random one-op alternatives, 12 puzzles (4 per family), 940 steps. `experiments/partner_timing.py`: for early shared values that are direct operands of a target's final op, when is the partner built? | **Late steps visible, scaffold blind.** Chosen values with a positive score: late shared 0.91–0.93 (mixed/shared), 0.60 (independent); **early shared (first third) only 0.23–0.32**, random alternatives 0.05–0.10; top-5 % hits early 0.19–0.20. Early scaffold values are *not* deep: height 1 (direct operand of a target) 136, height 2 141, height 3+ 40. They are invisible because **the partner in the target's final op is built later in 86–90 % of cases, median 53–70 steps later**. Early values are small (median 10–19 bits), partners near target size (26–40 bits; targets 32–47). So a step-by-step builder (greedy, beam, Hcub) cannot see the scaffold; the programs are designed backwards: a small-number dictionary first, target-sized partners late, target = partner op small. |
 | 22 | 22 Dec | `src/swap.cpp` + `experiments/dictionary_swap.py`: is the early dictionary (everything before the first target) generic or tuned? Replace it by random one-op values of matched bit length, rebuild the rest with `grow` and no reference fallback (stuck target = 7 ops), vs the original dictionary | **Tuned on mixed/shared, open on independent.** Random − original: mixed +38.8 (se 6.6), shared +37.1 (se 6.8), no random dictionary better in 8 puzzles (5 each). Independent: +4.8 (se 9.7), not usable (scored_0774, 32 targets, all stuck; others only 3 tours). Caveats: the rebuilder ends ~29 above the best programs even with the original dictionary; the `none` arm is mostly all-stuck and its penalty of 7 is too low, so ignore it. Takes ~2m15s at the default settings. |
 | 22b | 22 Dec | exp 22 repeated on 8 more independent puzzles (28–31 targets, seed 2, `bin/swap 3 4 2`, 4 random dictionaries each) | **Weakly tuned.** 5 puzzles where every arm finished (0677, 0688, 0875, 0248, 0776): random − original +12.5 (se 2.3), no random dictionary better, vs +37…39 on mixed/shared. The other 3 (0845, 0771, 0249) had stuck targets and are excluded (flat charge of 7 is too low); only 3–7 tours per arm. Independent puzzles are the least tied to their dictionary, so the most promising place for a from-scratch (melt-and-cool) search. |
+| 22c | 22 Dec | (main session; same question as 22, different measure) `experiments/dict_tuned.py` (+ `dict_swap.py`, a full joint-decoding rebuild per arm: too slow and memory-hungry, >4 GB at pool 129, stopped after scored_0008): is the early dictionary (all values before the first target) generic or tuned? Exact min cost (depth ≤ 6, 7 = farther) of each target from starts + dictionary: original dictionary vs real targets, vs random targets of the same bit lengths (3 reps), and random size-matched dictionaries vs real targets (3 reps); 11 puzzles (scored_0265 stopped after 30 min) | **Tuned, on every puzzle.** Real targets are 0.65 ops closer to their own dictionary than to a random size-matched one (min 0.18, max 0.97; a lower bound, the cap at 7 compresses it), and 0.66 closer than random targets are to the same dictionary. For random targets the original dictionary is no better than a random one (mean difference −0.01, max 0.17). So the dictionary carries information about these specific targets; "generic dictionary + search only the visible late phase" is ruled out. Full rebuild (scored_0008): first round reaches 27/28 targets from the original dictionary, 12/28 from a random one. |
 | 23 | 22 Dec | `src/melt.patch` (public triwalk + melt-and-cool, forgets the incumbent; `--tabu` = reference values may leave but not return) + `experiments/melt_kick.py`: can annealing escape the current basin? | **Escape works, but the other basins found are worse.** (a) Heat alone does not escape: at up-move probability 0.3–1 the set grows (147 → 229) around the old core and overlap rises again on cooling (0688 74 → 92, 0139 94 → 116). (b) Tabu for the whole run does escape on 0082 / 0190 (0–2 of 63, 1–6 of 76 old values left) but ends +12–17 % longer, and time barely helps: 0082 104–107 at 7 s, 108 at 28 s, 104 at 100 s (ref 92); 0190 120–123, 120, 121 (ref 106). Few seeds. (c) Lifting the ban after 10–40 %: 0688 and 0139 regain the old values (0688 about 38 → 95 of 119) and the old length = one funnel; 0082 / 0190 reach the old length or within 1–5 with only 40–80 % of the old values = many near-equal solutions. 4 puzzles only. (d) Paired test, 28 puzzles with a published shorter length, 8 s per arm: plain annealing saved 0, ban-and-lift saved 0 (end − ref +0.32 vs +0.68). Too short to exclude rare gains. |
 | 24a | 22 Dec | fleongg's slow-cooling engine (`gcg.cpp`, Apache 2.0, not committed) from its rough non-public starts, 8 puzzles, one seed, 25 s per run, 1 thread each | **Best engine so far; adopt as base.** Mean excess over our bank +15.9 % → +7.9 %; scored_0174 143 → 115 = best known. Our own exp 23 melt was still +13–14 % after 100 s (other puzzles). No new best. All newly downloaded public files together add 0 to the bank. |
 | 24b | 22 Dec | `experiments/waypoints.py`: do independent runs agree on intermediate values ("waypoints", in >= 4 of 6 runs), and does locking them help? 13 puzzles, 6–8 s runs; phase 2 on 6 puzzles x 3 seeds | **Real on one puzzle, not general at this run length.** 0174: 15 of 27 waypoints are in the best known program (never shown to the search) vs 8 of 321 once-only values and 8 of 110 start values. Elsewhere waypoints are mostly leftovers of the common start (0–7 new values per puzzle; 0174 has 12) and match the best program about as rarely as the start does. Locking waypoints vs nothing: −0.07 % (se 0.43); vs locking random values: no clear difference (+0.55 %, se 0.70 for random − free). Limits: all seeds share one start and 6–8 s does not forget it, so long independent runs could still show waypoints. |
