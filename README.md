@@ -6,5 +6,6 @@
 * `tools/frontier.py` — `score`, `merge` (best valid per puzzle over many banks), `gaps` (puzzles where a shorter program provably exists)
 * `tests/test_core.py` — `python3 -m tests.test_core`
 * `PLAN.md` — research log and strategy
+* **`docs/ideas_280/README.md` — 280 ideas tested by another competitor, compared with ours: check here before building something new** (`python3 -m tools.idea ID` reads one)
 
 Inputs go in `data/` (see `data/README.md`; not committed).

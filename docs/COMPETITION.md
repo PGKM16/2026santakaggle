@@ -103,3 +103,14 @@ longest between 18 Nov and 28 Jan. Winners must publish a detailed write-up with
   licence of any public code or program we reuse.
 
 This is a summary, not the legal text. Check the Rules page before anything that depends on exact wording.
+
+## Computing power we have (from the team owner, 22 Dec)
+
+| resource | amount | good for |
+|---|---|---|
+| Kaggle notebooks with T4 GPU | about 30 hours a week | massively parallel exact lookups (e.g. exhaustive depth 4, all-target tests) |
+| Kaggle notebooks, CPU only | no weekly limit | sweeps with a finished search program |
+| each cloud session | 4 cores, about 96 core hours a day, shared by whatever runs in it | building and testing |
+
+Session length, cores per notebook and how many run at once are Kaggle settings: check them on Kaggle before planning a sweep.
+Owner's view: in a search space this large only a much more efficient algorithm explains the leaders' lead, so algorithm first, machines second.
