@@ -76,7 +76,8 @@ triangle engine (`src/tri.cpp`; its commits say "Exp 26").
    cones of k targets, re-solve them jointly, accept by temperature. Not tried yet by anyone we know of.
 2. ~~Run exp 25~~ done: fixed waypoints exist on 1 of 4 puzzles only; more time with the same moves barely helps hard puzzles.
 3. Late-phase anatomy (open question below).
-4. Spend Kaggle CPU only once one of these beats a best program on our own cores.
+4. Spend Kaggle time only once one of these beats a best program on our own cores. We have ~30 h of T4 GPU a week and CPU notebooks
+   without a weekly limit (`docs/COMPETITION.md`, last section).
 
 **Open research question (late-phase anatomy):** how are the partners built so cheaply? What are they made from, how
 often do two partners share a value and how many levels down, and do two targets with a shared partner differ by a
