@@ -133,6 +133,25 @@ On 19 Dec: 2 teams below 120k, 4 at or below 121k, 16 at or below 122k, 53 at or
 * Per-puzzle lengths of private teams are not public, so *which* puzzles they improved is unknown.
 * Working hypothesis (untested): leaders = hot start + long cooling + a lot of CPU. Test: how does the excess of hot runs fall with run time?
 
+## What the "280 ideas" notebook adds (22 Dec)
+
+Source: public Kaggle notebook "Santa 2026: 280 ideas, one by one" (discussion 771227; given to us by the team owner, not copied here, licence not stated in the
+file). One competitor's own log; they grade many of their tests as weak: only ~18 of ~130 rejections came from a sound test (#201). Numbers are theirs unless marked *ours*.
+
+| finding | theirs | what it means for us |
+|---|---|---|
+| Smallest change that makes a public program shorter, proven by CP-SAT for 169 of 290 pairs (#195b) | median 27 values: 14 out, 13 in (the full difference is 59) | *Our* 37 in E16 is the full difference, so it overstates what is needed by about 2x |
+| Shape of that change (#212, #198, #228) | one connected block in 146 of 169; 98 % of new values within 3 instructions of old ones; about 4 joins | the unit of search is **one linked block of ~13 helpers**, not scattered edits |
+| How far uphill (#199, #221, #202) | swap steps: median 3 extra values where solved (58 of 169, large cases unsolved); raising the search's own limit from 2 to 8 did not help | no high wall; the difficulty is choosing the ~13 together from 25,000-75,000 one-step candidates |
+| Too-small moves | two values for one: 0 of 1,000 programs (#171, sound); 54 of 54 planted two-value chains made the program longer (#232); joint rebuild of 3-6 targets: 0 of 24 known gains (#175) | **a pair move, or a joint move on a few targets, cannot improve a polished program.** This closes our open "coupled pair move in gcg" for programs from the bank |
+| Walk at constant length stays near the start (#143, #223) | median lowest similarity 0.85 | same as *our* E18 drift: closed pocket |
+| Exact block rebuild (#196) | works with 2 spare values, 0 of 8 with 4-5 | exact solvers do not reach the needed size; the rebuild step must be an annealer |
+| Yield | public wins on polished puzzles ~0.035 per CPU hour (#162); their walker 2.5-3.8 hits per CPU hour on 24 puzzles with a known one-instruction gain (#202) | a scale for our tests; at the public rate 4,400 instructions = ~125,000 CPU hours, so the leaders' search must be far more efficient or have far more machines |
+
+**Gap in their list, our next test (E19): regional melting.** Cooling a whole program ends ~1-3 % (several instructions) too long. If that loss grows with the
+number of melted helpers, melting one connected block of 10-60 and freezing the rest should lose far less and hit -1 far more often per CPU second. They rebuilt
+blocks with a beam and with exact solvers, never with slow cooling. Built: `tools/build_drift.py ENGINE_DIR gcr`, option `reg=`.
+
 ## Remix ledger (22 Dec) — which small gains are left to combine?
 
 Targets: #1 is 3.8 % below our bank (21 Dec); 115k is 7.4 % below our bank and 3.7 % below #1. So copying the leaders is worth ~119k at most;
