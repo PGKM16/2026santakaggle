@@ -111,6 +111,12 @@ Not found in what we read: (1) near-miss moves that repair several targets joint
 Exp 23's melt is a crude version of slow cooling without near-miss moves.
 **115k** is 7.4 % below our bank and 3.7 % below #1: no evidence for or against it yet.
 
+## Lower bounds and headroom (22 Dec): see `docs/BOUNDS.md`, per puzzle `data/bounds.csv`
+
+* About 90 % of the estimated headroom is in the 424 independent and mixed puzzles, most per puzzle at large targets. Structured puzzles look nearly finished.
+* Family labels in the public `families.csv` are partly wrong (62 "shared"/"multiplicative" puzzles are mixed, 54 "mixed" ones structured). Use `data/bounds.csv`.
+* The estimated optimum is ~118k (range 115k-119.4k). The 48-register limit matters only for 10^17 targets.
+
 ## What the leaderboard history says (22 Dec)
 
 From `top100_by_snapshot.csv` (branch `claude/kaggle-downloads`; public history by mahdiseddigh, 24 Nov – 19 Dec, nothing between 10 and 19 Dec).

@@ -9,7 +9,7 @@ storage and with 48 registers, and which puzzles are far from it? Per-puzzle num
 | level | total | status |
 |---|---:|---|
 | trivial (one instruction per target) | 26,898 | proven |
-| **counting theorem + exhaustive search** | **65,692** | **proven**, under the uniform-target law (verified, section 1) |
+| **counting theorem + exhaustive search** | **66,453** | **proven**, under the uniform-target law (verified, section 1) |
 | estimated true optimum | **~118,000** (range 115,000 - 119,400) | estimate, section 4 |
 | leader | 119,366 | achieved |
 | bank | 124,129 | achieved |
@@ -59,7 +59,7 @@ We report the L that fails with probability < 2^-20 per puzzle (< 1 in 2,000 for
 |---|---:|---:|---:|
 | independent (215) | 42,549 | 30,355 | 71 % |
 | mixed (209) | 33,870 | 18,290 | 54 % |
-| structured (426) | 43,169 | 14,261 | 33 % |
+| structured (426) | 43,169 | 15,022 | 35 % |
 | all smaller puzzles (150) | 4,541 | 2,786 | 61 % |
 
 The bound for one particular structured puzzle stays weak: excluding all programs of length 100 by search is hopeless,
@@ -124,7 +124,8 @@ against 5 % on mixed and 8 % on independent puzzles; and almost nobody has publi
   the mean is 57.7, sd 2.1; a normal tail to 48 costs ~20 bits, about 2 instructions at ~10 bits each. This is rough:
   the scheduler is heuristic, so real widths are a little smaller.
 * In practice (engine anneals without the limit, then places the result in 48 registers):
-  measurement still running.
+  the final set fits for 3 of 3 puzzles at 10^11, 1 of 2 at 10^14 and 0 of 2 at 10^17 (7 puzzles, one seed, 240 s). Same pattern
+  as the theory. These runs ended 8-13 % above the bank, so they do not give a price in instructions.
 
 ## 6. What this suggests
 
