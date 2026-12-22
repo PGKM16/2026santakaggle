@@ -9,7 +9,7 @@ Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No 
 | LB #1 (wata) | **119,366** |
 | LB #2 / #3 / #4 | 119,482 / 120,300 / 120,498 |
 | best published lengths (liuzewen123, no programs) | 124,053 |
-| **our bank** = merge of all public programs (`data/best.csv`, 22 Dec) | **124,132** |
+| **our bank** = all public programs + our own improvements (`data/best.csv`, 22 Dec) | **124,129** |
 
 The public frontier is a local optimum ~4,800 instructions (3.9%) above #1. Public teams polish it at ~1 instr/hour;
 that cannot close the gap. We need a **different basin**, not more polishing.
@@ -26,7 +26,8 @@ that cannot close the gap. We need a **different basin**, not more polishing.
 
 Two sessions worked in parallel on 21–22 Dec (main: exp 1–21, 22c; research: exp 22, 22b, 23–25 and the survey
 below); their branches were merged here. The Strategy section further down is the original plan and is out of date.
-Bank: `data/best.csv` = **124,132** (merge of all public programs, 22 Dec). Nothing we built has beaten a best program yet.
+Bank: `data/best.csv` = **124,129** (all public programs, 124,132, plus our own). Only win of our own so far: scored_0275 135 -> 132,
+from a rough start with a hot slow-cooling run (exp 27c).
 
 **What we know**
 
@@ -96,8 +97,9 @@ Chubachi 123.0k → 120.3k, thoth 130.0k → 121.1k. yuito komine reached 121.8k
 thoth 121.1k with 6. So ~121–122k is reachable by an offline solver in days, not by slow public merging.
 
 **Inference (not proven):** the leaders run an independent-start annealer that is much stronger per second than the public ones.
-Not found in what we read: (1) near-miss moves that repair several targets jointly, (2) thousands of annealing replicas on a GPU,
+Not found in what we read: (1) near-miss moves that repair several targets jointly (correction: the public GPU code, `walk.h` / `deep_inc.h`, does have a group move), (2) thousands of annealing replicas on a GPU,
 (3) both together. Slower cooling alone is not enough: 4x time buys ~1.3 pp and 640 s still sits at +7.7 %.
+(That was measured from cold starts, shi=1. With shi=40 it is +5.0 % at 600 s and +3.0 % at 3300 s, exp 27.)
 Exp 23's melt is a crude version of slow cooling without near-miss moves.
 **115k** is 7.4 % below our bank and 3.7 % below #1: no evidence for or against it yet.
 
@@ -139,6 +141,7 @@ Exp 23's melt is a crude version of slow cooling without near-miss moves.
 | 27b | 22 Dec | same runner, shi = 1 vs 12 at 600 s, 8 of the 27a puzzles (register-limited 0129 and 0207 left out, also 0045 and 0708) x 2 starts, seed 3 | **Hot start wins clearly once it has time to cool.** Excess 8.48 % -> 5.56 %; −2.92 pp (se 0.81), 12 better / 2 equal / 2 worse. Start values kept 26 % vs 4 %. Mean length on these 16 starts: shi=1 160.3 (90 s) -> 156.8 (600 s); shi=12 158.7 -> 152.6. So exps 23-26, all run at shi=1, compared moves in a regime still held by the start. Still no new best: these are runs from rough starts. |
 | 27c | 22 Dec | 27b plus shi = 40 at 600 s, same 8 puzzles x 2 starts | **shi=40 is at least as good as 12.** vs shi=1: −3.80 pp (se 0.77), 15/0/1; vs shi=12: −0.88 pp (se 0.65), 9/0/7, not significant. **First new best from a rough start: scored_0275 135 -> 132, bank 124,129.** (Percentages in this row use the new bank.) |
 | 28 | 22 Dec | `experiments/crossover.py` + `tools/build_cross.py`: cool the union of two independent 600 s shi=12 programs for 300 s, vs reheating the better parent alone; 8 puzzles, 1 seed, shi 1 and 4 | **No gain from pooling.** Independent runs share only 2-11 % of their values. Child vs better parent: union +1.75 / +1.03 %, better parent alone −0.06 / +0.15 %. Union minus alone +1.81 pp (se 0.70) at shi=1, +0.87 (se 0.83) at shi=4. One failed placement counted as unchanged. |
+| 27d | 22 Dec | same runner, shi = 40 at 3300 s, the 8 puzzles of 27b x 1 start, seed 3 | **Longer cooling still helps.** Mean excess over the bank 3.00 % vs 4.98 % at 600 s (−1.98 pp, se 1.17). No new best; scored_0332 equals the bank (126) from a rough start. Start values kept 4 %. Every final set had a 48-register program. But 5.5x the time: against the better of two 600 s runs (3.68 %) it is only −0.67 pp (se 1.09), see 27e. |
 
 ## Strategy
 
