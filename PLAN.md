@@ -9,7 +9,7 @@ Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No 
 | LB #1 (wata) | **119,366** |
 | LB #2 / #3 / #4 | 119,482 / 120,300 / 120,498 |
 | best published lengths (liuzewen123, no programs) | 124,053 |
-| **our bank** = all public programs + our own improvements (`data/best.csv`, 22 Dec evening) | **123,905** |
+| **our bank** = all public programs + our own improvements (`data/best.csv`, 22 Dec evening) | **123,903** |
 
 The public frontier is a local optimum ~4,800 instructions (3.9%) above #1. Public teams polish it at ~1 instr/hour;
 that cannot close the gap. We need a **different basin**, not more polishing.
@@ -26,7 +26,7 @@ that cannot close the gap. We need a **different basin**, not more polishing.
 
 Three sessions worked in parallel on 21–22 Dec (main: exp 1–21, 22c; research: exp 22, 22b, 23–28 and the survey
 below; engine: E1–E19); their branches were merged here. The Strategy section further down is the original plan and is out of date.
-Bank: `data/best.csv` = **123,905** (all public programs up to 22 Dec evening, plus our own). Our own wins, all from rough starts with hot (shi=40)
+Bank: `data/best.csv` = **123,903** (all public programs up to 22 Dec evening, plus our own). Our own wins, all from rough starts with hot (shi=40)
 slow cooling: scored_0275 135 -> 132 (27c), scored_0757 118 -> 117 and scored_0574 92 -> 91 (E10).
 
 **What we know**
@@ -164,6 +164,15 @@ file). **Copy, one-line index of all ideas and a full comparison with our experi
 number of melted helpers, melting one connected block of 10-60 and freezing the rest should lose far less and hit -1 far more often per CPU second. They rebuilt
 blocks with a beam and with exact solvers, never with slow cooling. Built: `tools/build_drift.py ENGINE_DIR gcr`, option `reg=`.
 
+## Genetic algorithms (22 Dec, G1-G8): tested, not a route
+
+Recombination of public or own programs does not find shorter ones, and we know why: a gain is one linked change of ~29 values, other lineages hold
+about a sixth of the values it needs, and with even one value missing the search usually fails. Do not spend more CPU on crossover.
+**Usable by-products:** (1) `python -m tools.gene_pool` finds public gains before they reach the merged banks (two on the first run); re-run it daily.
+(2) The 0.2 s restricted cooling (`recombine` in `src/ga_inc.h`) is a cheap, checked test of any *guessed* value list: a generator that proposes a complete
+set of ~13 linked values is what is missing. (3) Any new method can be measured on the G4/G7 task "one needed value missing" (now 3 of 26), a much easier
+goal than the full test bed, where everything scores 0.
+
 ## Remix ledger (22 Dec) — which small gains are left to combine?
 
 Targets: #1 is 3.8 % below our bank (21 Dec); 115k is 7.4 % below our bank and 3.7 % below #1. So copying the leaders is worth ~119k at most;
@@ -229,6 +238,13 @@ The leaders' edge is therefore probably not in the small tricks; the hot start i
 | 31 | 22 Dec | `src/barrier.cpp` + `experiments/barrier.py`: lowest path from our old value set to a shorter one, using only values of old and known new program, steps = add a value / drop values, registers ignored. 162 pairs | Median wall +8 instructions (54 % at 8 or less), and still 8 when the path may stop at the first shorter program. **Loose upper bound:** the 280-ideas notebook gets 4 (add/remove steps) from CP-SAT-minimal changes, so our beam does not find the smallest change. Use their number. |
 | 32 | 22 Dec | What makes slow cooling forget its start? `bin/gcg`, shi = 40, 40 s, rebuild move off / on (`--rb 0` / `0.5`), 2 rough starts | **The rebuild move does all the melting.** Helpers kept: 86 % / 59 % without it, 3 % / 10 % with it. Adding and removing spares alone leaves the core intact even with 75 removable values present. A version of the move limited to the present order does not melt either: relations must be usable in both directions (x = a + b also gives a = x - b), so the order must be free to turn around. |
 | 33 | 22 Dec | **`src/regcool.cpp`** (`tools/build_regcool.py` -> `bin/rc`): the unchanged gcg moves at full speed, register limit inside the cooling. After each small batch of moves the order is repaired from the old order; a batch that does not fit is undone; the limit starts loose (r0) and tightens to 48; batch size adapts | First check, one 40 s run each from rough starts: scored_0275 melts fully (22 % of values kept incl. targets), 148 -> 146, always placeable, layout < 1 % of the time. scored_0129 (heavily register-bound) does not: 78 % kept, no fit at the end. Self-checks passed. **Running (rc1): 12 puzzles of exp 30, 240 s, three temperature settings.** |
+| G1 | 22 Dec | **Genetic algorithm (branch `claude/elegant-euler-zhbik0`).** `src/ga_inc.h` + `tools/build_ga.py` (plan=6 in the slow-cooling engine), `experiments/ga_arms.py`. Mutation = short cooling of one member; crossover = cooling restricted to the union of two value sets, so every differing part is chosen separately (partition crossover, as GPX for the TSP). E16 test bed, 24 puzzles, 30 s, 5 arms | 0 of 120 runs improve. **The two GA arms of this run are void:** the crossover operator was too cold (G3). Repeated as G8. |
+| G2 | 22 Dec | `experiments/ga_exact.py core`: smallest edit (values added + dropped) of the old program that already saves one instruction, inside the union of old and new program, all triangles allowed (CP-SAT) | 28 pairs, 13 with the final model solved to optimality: **21-61 changes, median 29**, about half in, half out. Agrees with the 280-ideas notebook (#195b, median 27). No smaller gain exists inside the two parents: the gain is one piece, so there is nothing for a partition crossover to pick out. |
+| G3 | 22 Dec | Positive control: old program + exactly the values the edit needs | Old operator: 0 of 13 (bug: adds drawn from values already present, about 10x too cold). Repaired: **11 of 13 found within 8 s, one crossover takes 0.2 s.** The two misses are register limits. So the operator works if the genes are there. |
+| G4, G7 | 22 Dec | Dose-response: same, with part of the needed values removed; crossover plus ordinary mutation, 15-20 s, 13 puzzles | **A cliff.** All needed values: 8 of 13. One missing: 3 of 26. Two missing: 2 of 26. 75 / 50 / 25 % present: 0 of 13 each. Good parts are worth almost nothing until the set is complete, which is the opposite of what a GA needs. |
+| G5 | 22 Dec | `tools/gene_pool.py`: all versions of the public datasets (about 2,000 versions, 9.5k distinct programs within 12 of the bank, median 10 per big puzzle). `experiments/ga_genes.py`: are the needed values in there? Then crossover of the bank with all lineages, 850 big puzzles, 5 s each | **Public programs hold only 16.6 % of the needed values, never all of them (0 of 27 puzzles).** 13,478 pair crossovers + 6,702 whole-pool grafts: **0 own gains.** Eight children were shorter than both parents, all in lineages worse than the bank. Side result: newest goodpjw2008 version (@1121, @1122) had two shorter programs, merged: **bank 123,903** (0594 197 -> 196, 0546 136 -> 135; public work, not ours). |
+| G6 | 22 Dec | From rough starts, 12 puzzles, 90 s, one seed: one hot cooling / 4 coolings + mutation / the same + crossover / siblings (one trunk cooled to s = 1, then 4 branches sharing about 50 % of their values) + crossover | **No effect of crossover.** Excess 8.97 / 8.76 / 8.62 / 9.24 %, se of the differences about 0.7. 729 crossovers, none shorter than both parents, also not between siblings. Effects below about 1.5 pp would not be visible here. |
+| G8 | 22 Dec | G1 repeated with the repaired operator: population of 6, 25 s, 24 puzzles, with and without crossover | 0 of 24 in both arms; 959 crossovers, 528 new equal programs, none shorter. |
 | E1 | 22 Dec | `src/tri.cpp` (needs AVX-512): own engine. a+b=c and a·b=c are undirected triangles, so one pair table serves forward ops and inverses; bit-parallel dominator sets (`D[v]` = values v cannot be derived without) test **all removals for all targets at once**, exactly. From the bank: single swaps, 171 gap puzzles, 8 s each | **0 saved.** Bank programs are swap-optimal at this run length, also where a shorter program provably exists. From scratch the engine is **not competitive on big puzzles**: +62 % over the bank after 4 s growth + 7 s annealing (4 puzzles, 2 seeds). |
 | E2 | 22 Dec | Coupled pair move (`--pp`): insert w1 and a w2 built from it, drop >= 2 values, exact joint test | **From scratch on 13 small puzzles (6–18 targets): −4.6 pp (se 1.2), as much as 4x run time (−4.1, se 1.3).** Best rate about 0.3 (0.7: no better; 1.0 with 20 tries: worse). **No clear gain on big puzzles** (+0.4 se 0.8 at 0.3; −0.6 se 0.2 at 0.8; 4 puzzles, 2 seeds). From the bank: 0 saved on the 171 gap puzzles (7 s) and on 134 small puzzles (1.3 s). |
 | E3 | 22 Dec | Joint multi-target move (`--lns`): detach k related targets, re-anneal the rest, attach them again by exact tiered MITM (3–6 new values), accept by temperature | **No gain found.** From the bank, k <= 5, 9 s: 0 saved on 32 gap puzzles. From scratch on 0174 (one seed, 35 s): k<=1 159, k<=3 159, k<=6 164 (bank 115). Early "143" readings were a bookkeeping bug (partial programs counted), fixed. |
