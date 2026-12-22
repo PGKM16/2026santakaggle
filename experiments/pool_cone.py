@@ -13,10 +13,11 @@ from santa.core import load_puzzles, read_submission, write_submission, recipes_
 from santa.warm import warm_schedule
 from santa.schedule import schedule
 from santa.place import place as anneal_place
+from tools.repair_sets import repair as engine_repair
 from private_cones import cones
 q = argparse.ArgumentParser(); q.add_argument('bank'); q.add_argument('ids'); q.add_argument('out'); q.add_argument('--jobs', type=int, default=3); q.add_argument('--rounds', type=int, default=3)
 q.add_argument('--pool', type=int, default=120); q.add_argument('--K', type=int, default=30); q.add_argument('--umax', type=int, default=4); q.add_argument('--fmin', type=int, default=5)
-q.add_argument('--merge', action='store_true'); q.add_argument('--all_w', type=int, default=0, help='1: also non-target values as w'); q.add_argument('--tag', default='pc'); q.add_argument('--seed', type=int, default=1)
+q.add_argument('--merge', action='store_true'); q.add_argument('--all_w', type=int, default=0, help='1: also non-target values as w'); q.add_argument('--tag', default='pc'); q.add_argument('--seed', type=int, default=1); q.add_argument('--rep', type=float, default=90, help='seconds of engine repair for a hit no quick placer fits')
 a = q.parse_args()
 P = load_puzzles('data/puzzles.csv'); B = read_submission(a.bank); ids = Path(a.ids).read_text().strip().split(','); T = Path('runs/pc_tmp'); T.mkdir(parents=True, exist_ok=True)
 def users(R):
@@ -63,6 +64,9 @@ def place(p, prog, rec, save=None):
         if g is not None and is_valid(p, g): return g
     g = schedule(p, rec, tries=200, seed=1)
     if g is not None and is_valid(p, g): return g
+    if a.rep > 0:                                          # the engine's repair walk (tools/repair_sets.py)
+        g, _ = engine_repair(p.id, prog, [sorted(rec)], a.rep, tmp=f'runs/rep_tmp/{save or p.id}')
+        if g is not None and is_valid(p, g) and len(g) <= len(rec): return g
     if save:                                               # a shorter value set without a 48-register program: keep it for a later repair
         Path('runs/pc_unfit').mkdir(exist_ok=True); Path(f'runs/pc_unfit/{save}.json').write_text(json.dumps({str(v): x for v, x in rec.items()}))
     return None
