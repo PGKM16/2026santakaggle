@@ -22,3 +22,8 @@ bin/rank: src/rank.cpp src/mitm.cpp
 
 bin/swap: src/swap.cpp src/elf.cpp
 	mkdir -p bin && $(CXX) $(CXXFLAGS) -o $@ src/swap.cpp
+
+# escape annealer (exp 23): the public triwalk.cpp (goodpjw2008/santa-2026-dag-lns-programs, not committed) + our patch
+TRIWALK ?= data/raw/santa-2026-dag-lns-programs/triwalk.cpp
+bin/melt: $(TRIWALK) src/melt.patch
+	mkdir -p bin runs && patch -s -o runs/melt.cpp $(TRIWALK) src/melt.patch && $(CXX) -O3 -march=native -std=c++20 -w -o $@ runs/melt.cpp
