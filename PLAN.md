@@ -109,6 +109,25 @@ Not found in what we read: (1) near-miss moves that repair several targets joint
 Exp 23's melt is a crude version of slow cooling without near-miss moves.
 **115k** is 7.4 % below our bank and 3.7 % below #1: no evidence for or against it yet.
 
+## Remix ledger (22 Dec) — which small gains are left to combine?
+
+Targets: #1 is 3.8 % below our bank (21 Dec); 115k is 7.4 % below our bank and 3.7 % below #1. So copying the leaders is worth ~119k at most;
+115k needs something not yet shown by anyone. Effects are from from-scratch runs unless stated and **need not add up**.
+
+| ingredient | measured effect | already in `gcg.cpp`? | left to gain |
+|---|---|---|---|
+| slow cooling with a controlled number of spare values | 9.1 vs 10.4 % (160 s), 7.7 vs 9.7 % (640 s) against triwalk | yes | – |
+| near-miss rebuild (single value) | −4.2 pp (se 0.6) where >= 3.9 instr/target | yes | – |
+| 12x faster engine | −5.8 pp (se 1.2) below 3.9 instr/target, 0 above | partly | easy puzzles only (32 % of big-puzzle instructions) |
+| GPU deep search instead of near-miss | no better | – | none seen |
+| joint repair of 2–3 values | −0.07 / +0.31 pp at equal time (26a) | our patch | only if ~10x cheaper; cost-compensated test open |
+| coupled pair move, exact all-target test | −4.6 pp (se 1.2) small puzzles, none visible on big (27b) | not checked | test in gcg |
+| more time | 4x = ~1.3 pp; 60x moved 0576 by ~3 instr (25) | – | poor |
+| merging public programs / lineages | adds 0 now (24a), recombination 0 (15) | – | none now |
+
+Reading: the ingredients we can name are mostly in the best public engine already, and that engine still sits ~8–10 % above the bank per run.
+The leaders' edge is therefore probably not in this list.
+
 ## Experiments log
 
 | # | date | question | result |
