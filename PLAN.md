@@ -22,6 +22,33 @@ that cannot close the gap. We need a **different basin**, not more polishing.
   mostly 1–3). Targets are made by + (43%), − (39%), × (18%). Packing: 8.3 target-bits / instruction; a counting bound
   (≈ log2(4·48²) per instruction) is ≈ 13, so there is room in principle.
 
+## Where the research stands (22 Dec) — read this first
+
+The Strategy section below is the original plan; experiments 1–21 overtook it. Current picture:
+
+* **Local repair is exhausted.** Every repair of existing programs gives 0 (exp 1–4, 7, public GPU LNS). Joint
+  decoding (exp 16: exact enumeration of trees per target + CP-SAT minimum-union selection) re-finds the reference
+  tails exactly but never beats them. Recombining public lineages gives nothing (exp 15).
+* **Number-theory shortcuts are measured and dead** as a cost saving: value limit (exp 13), hidden shared divisors
+  (real but 4–6 instr per target to exploit vs 1–2 today, exp 18–20), short generators (exp 19).
+* **There is slack in principle**: independent programs use ~66 % of the per-instruction choice capacity (exp 10).
+* **Programs are designed backwards (exp 21).** A small-number dictionary (10–19 bits) is built first (the first
+  target appears at ~25 % of the program); target-sized partners are built late; target = partner op dictionary value.
+  The partner is built a median 53–70 steps after the dictionary value, so no step-by-step score can see the
+  dictionary (only 23–32 % of early shared choices get a positive Hcub-style score, vs 5–10 % of random alternatives).
+  Late choices are visible (60–93 %). 39–62 % of partners feed more than one target.
+
+**Running now:** dictionary swap test — replace the early small values by random cheap small values of the same sizes
+and rebuild the rest with the same solver, against a control rebuild that keeps the original dictionary. Generic
+dictionary ⇒ build it cheaply and search only the (visible) late phase; tuned dictionary ⇒ it must be designed backwards.
+
+**Open research question (late-phase anatomy):** how are the partners built so cheaply? What are they made from, how
+often do two partners share a value and how many levels down, and do two targets with a shared partner differ by a
+dictionary value? Tools: `experiments/partner_timing.py`, `experiments/scaffold_rank.py` (+ `bin/rank`),
+`experiments/joint_decode.py` (+ `bin/mitm enum`), `santa/core.py` (replay, recipes_of, needed_recipes).
+Build with `make`; data: `data/puzzles.csv`, `data/best.csv` (our 124,156 bank), families in
+`data/raw/santa-2026-dag-lns-programs/families.csv` (not committed; competition data stays out of the repo).
+
 ## Experiments log
 
 | # | date | question | result |
