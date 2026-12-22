@@ -47,6 +47,29 @@ dictionary value? Tools: `experiments/partner_timing.py`, `experiments/scaffold_
 Build with `make`; data: `data/puzzles.csv`, `data/best.csv` (our 124,156 bank), families in
 `data/raw/santa-2026-dag-lns-programs/families.csv` (not committed; competition data stays out of the repo).
 
+## Survey of public methods (22 Dec) — what exists, what is missing
+
+Read: READMEs, headers and result tables of the public datasets; none of these engines was run here.
+
+| method | who (Kaggle) | what is reported |
+|---|---|---|
+| merge best-of per puzzle | everybody | most of the public total; converges to the same basins |
+| plateau walk on value sets (triwalk) | goodpjw2008 | +11.1 / 10.4 / 9.7 % over the public best after 40 / 160 / 640 s from rough independent starts (measured by fleongg, 47 puzzles) |
+| **slow cooling, "grand canonical"** (`gcg.cpp`: spare values are added / removed at balanced rates, their mean number is cooled slowly) | fleongg | +9.1 / 7.7 % after 160 / 640 s, same puzzles. **Near-miss rebuild moves: −4.2 pp (se 0.6)** on puzzles with >= 3.9 instr/target; **12x faster engine: −5.8 pp (se 1.2)** below 3.9, no gain above; GPU deep search instead of near-miss: no better |
+| exact local repair on GPU (depth 3–5 MITM) | vibekaggler, lightningv08, others | small gains at the public frontier (13–75 instr per source) |
+| from-scratch backward beam | raunakdey07 (169,463), sefacicek46 `co_beam` | constructor alone is far away |
+| rip K targets / hubs + beam rebuild | sefacicek46 `mega_lns`, `rb_wrs` | closest to our "big move"; no isolated gain reported |
+
+**Leaderboard history** (mahdiseddigh; no snapshots between 10 and 19 Dec): in those 9 days "67" 124.2k → 119.5k, wata 122.4k → 119.5k,
+Chubachi 123.0k → 120.3k, thoth 130.0k → 121.1k. yuito komine reached 121.8k with **2 submissions**, kAIto47802 122.0k with 2,
+thoth 121.1k with 6. So ~121–122k is reachable by an offline solver in days, not by slow public merging.
+
+**Inference (not proven):** the leaders run an independent-start annealer that is much stronger per second than the public ones.
+Not found in what we read: (1) near-miss moves that repair several targets jointly, (2) thousands of annealing replicas on a GPU,
+(3) both together. Slower cooling alone is not enough: 4x time buys ~1.3 pp and 640 s still sits at +7.7 %.
+Exp 23's melt is a crude version of slow cooling without near-miss moves.
+**115k** is 7.4 % below our bank and 3.7 % below #1: no evidence for or against it yet.
+
 ## Experiments log
 
 | # | date | question | result |
