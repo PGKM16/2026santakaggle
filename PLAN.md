@@ -24,7 +24,32 @@ that cannot close the gap. We need a **different basin**, not more polishing.
   mostly 1–3). Targets are made by + (43%), − (39%), × (18%). Packing: 8.3 target-bits / instruction; a counting bound
   (≈ log2(4·48²) per instruction) is ≈ 13, so there is room in principle.
 
-## Where the research stands (22 Dec) — read this first
+## Status across all branches (23 Dec, 14:45 UTC) — read this first
+
+Collected from the branches of all sessions; rows with other prefixes (B, O, G, own 26-28) are in the `PLAN.md` of the branch named.
+
+**Where gains come from**
+1. **New public programs, by far the cheapest source.** Refreshing `ozertuu/santa-2026-sota-portfolio-programs` took one branch from 124,132 to
+   123,877, and today's 13:34 UTC version gave 4 more. Refresh it daily and merge per puzzle (validate first).
+2. **Long hot cooling of mixed puzzles** (exp 39-40, `experiments/pop_cool.py`, 2400 s per run). All 6 wins (11 instructions) are on mixed puzzles, 5 of them with a
+   bank up to 140; about 27 core hours for the 40 runs on mixed puzzles. Whether copying strong runs helps is open: +0.7 and +0.5 pp for it in exp 39, -0.4 pp against it in B6.
+3. **Equal-length drift + cone rebuilds** (E20-E29, exp 38): six wins in the night of 22-23 Dec, now about 1 per 8 core hours or worse; new seeds alone gave 0 of 424 (B4).
+
+**Where the room is** (`data/bounds.csv` and `docs/BEYOND_115K.md`, branch `claude/peaceful-lamport-oo1kun`; estimates, not proofs): structured
+puzzles (426 big, 343 of the 402 with a bank of 90-139) are close to finished; independent (215) and mixed (209) hold nearly all of it. Inside a family a large `headroom` predicts gains (B3).
+
+**Tested and not worth repeating as they are**
+* Restarting the cooling from the bank at low heat: 0 of 36 (E17), 0 of 36 (B2), 0 of 24 (own 26c, `beautiful-tesla`).
+* Crossover / gene pools of public programs: public programs hold 17 % of the values needed (G5, G6, G8, `elegant-euler`).
+* Search for linked value sets, star joins, longer walks: planted cases found, real ones 0 of 164 each; the +2 walk 0 of 850 on the current bank (G9-G16).
+* Random deletion + rebuild + recombination (O7), joint repair of annealer end states (own 28), register search (34), knock-out of values (37), joint Bos-Coster move and layered
+  re-solving (`sleepy-carson` 26-27), backward splitting as a constructor (`pensive-bohr` 27).
+* Picking test puzzles from `starts.csv` and scaling the result to all puzzles: those 68 are mostly mixed. It made us overestimate a sweep three times over (exp 41).
+
+**Running now:** exp 42, Kaggle CPU sweep of the 144 mixed puzzles with a bank of 90-179 (until about 22:45 UTC). **Open:** independent puzzles and mixed ones of 180+, where hot
+cooling ends 2-17 % above the bank and nothing has paid yet. The Kaggle API token and its rate limit are shared by all sessions: few calls, please.
+
+## Where the research stood on 22 Dec
 
 Three sessions worked in parallel on 21–22 Dec (main: exp 1–21, 22c; research: exp 22, 22b, 23–28 and the survey
 below; engine: E1–E19); their branches were merged here. The Strategy section further down is the original plan and is out of date.
