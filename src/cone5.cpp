@@ -57,6 +57,15 @@ static bool diff2(const vector<u64>& A, const vector<u64>& B, u64 t, u64& p, u64
     while (i < A.size() && j < B.size()) { if (A[i] < B[j] + t) i++; else if (A[i] > B[j] + t) j++; else { p = A[i]; q = B[j]; return true; } }
     return false;
 }
+// E27b (cone5): 3-helper shapes beyond C1 op C2: v in C3 = C2 op o (chain of three) and v in D = C1 op C1 (needs the C2 table)
+static bool derive3(u64 v, vector<Step>& out) {
+    if (!okv(v)) return false;
+    for (u64 o : V) { bool hit = false; inv(v, o, [&](u64 c, char op, u64 a, u64 b) { if (!hit && okv(c) && f2(c) && in(C2, c)) { vector<Step> s; if (derive(c, s)) { out.insert(out.end(), s.begin(), s.end()); out.push_back({v, op, a, b}); hit = true; } } }); if (hit) return true; }
+    u64 p, q; auto two = [&](u64 a, u64 b, char op) { vector<Step> s; if (okv(a) && okv(b) && derive(a, s) && derive(b, s)) { out.insert(out.end(), s.begin(), s.end()); out.push_back({v, op, a, b}); return true; } return false; };
+    if (sum2(C1, C1, v, p, q) && two(p, q, '+')) return true;
+    if (diff2(C1, C1, v, p, q) && two(p, q, '-')) return true;
+    for (u64 c : C1) { if (c > 1 && v % c == 0 && v / c > 1 && in(C1, v / c)) { if (two(c, v / c, '*')) return true; } if ((i128)v * c <= L && in(C1, v * c) && two(v * c, c, '/')) return true; }
+    return false; }
 int main(int argc, char** argv) {
     ifstream in_(argv[1]); FILE* fo = fopen(argv[2], "a"); bool h5 = argc <= 3 || atoi(argv[3]); int slack = argc > 4 ? atoi(argv[4]) : 0; int K = argc > 5 ? atoi(argv[5]) : 1;   // K > 1: report up to K different derivations with h <= f - 1 + slack (h <= 3 shapes)   // slack 1: also report ties (self-test: the cone itself)
     string tag; vector<u64> BASE;
@@ -96,30 +105,33 @@ int main(int argc, char** argv) {
         // h <= 4: X = a op b
         for (u64 a : V) inv(X, a, [&](u64 b, char op, u64 x, u64 y) { int c = cost(b); if (c <= 2 && P2(c)) { if (K > 1) emitAll(X, op, x, y); else { vector<Step> s; if (emitPair(X, op, x, y, s)) rec((int)s.size() - 1, s); } } });
         for (u64 a : C1) if (K > 1 ? lim >= 2 && (int)alts.size() < K : bh > 2) inv(X, a, [&](u64 b, char op, u64 x, u64 y) { int c = cost1(b); if (c >= 1 && c <= 2 && P2(1 + c)) { if (K > 1) emitAll(X, op, x, y); else { vector<Step> s; if (emitPair(X, op, x, y, s)) rec((int)s.size() - 1, s); } } });
+        if (!noC2 && lim >= 3 && (K > 1 ? (int)alts.size() < K : bh > 3)) for (u64 a : V) inv(X, a, [&](u64 b, char op, u64 x, u64 y) {   // X = o op (C3 or D)
+            if ((K > 1 ? (int)alts.size() >= K : bh <= 3) || cost(b) <= 2) return; vector<Step> s; if (derive3(b, s)) { s.push_back({X, op, x, y}); rec((int)s.size() - 1, s); } });
         if (!noC2 && bh > 4 && lim >= 4) { u64 p, q; vector<Step> s;
             if (sum2(C2, C2, X, p, q) && emitPair(X, '+', p, q, s)) rec((int)s.size() - 1, s);
             else if (diff2(C2, C2, X, p, q) && emitPair(X, '-', p, q, s)) rec((int)s.size() - 1, s);
             else for (u64 a : C2) { if (a > 1 && X % a == 0 && in(C2, X / a) && emitPair(X, '*', a, X / a, s)) { rec((int)s.size() - 1, s); break; } if ((i128)X * a <= L && in(C2, X * a) && emitPair(X, '/', X * a, a, s)) { rec((int)s.size() - 1, s); break; } } }
         double tq = chrono::duration<double>(chrono::steady_clock::now() - t0).count(); long sweeps = 0;
         // h = 5: X = a op (c op o), a, c in C2
-        if (!noC2 && h5 && bh > 5 && f - 1 + slack >= 5) {
+        auto go5 = [&]() { return K > 1 ? (int)alts.size() < K : bh > 5; };
+        if (!noC2 && h5 && go5() && f - 1 + slack >= 5) {
             vector<u64> sc;
-            for (u64 o : V) { if (bh <= 5) break; u64 p, q;
+            for (u64 o : V) { if (!go5()) break; u64 p, q;
                 // additive: a + c = t or a - c = t, t = X -+ o (see the table in PLAN.md, E20)
                 u64 ts[3] = {X - min(X, o), X + o <= L ? X + o : 0, o > X ? o - X : 0};
-                for (int k = 0; k < 3 && bh > 5; k++) { u64 t = ts[k]; if (!t) continue; sweeps++;
+                for (int k = 0; k < 3 && go5(); k++) { u64 t = ts[k]; if (!t) continue; sweeps++;
                     if (sum2(C2, C2, t, p, q)) {   // p + q = X - o: X = p + (q + o); = X + o: X = p + (q - o) or (p - o) + q; = o - X: X = (o - q) - p
                         vector<Step> s; if (derive(p, s) && derive(q, s)) {
                             if (k == 0) { s.push_back({q + o, '+', q, o}); s.push_back({X, '+', p, q + o}); }
                             else if (k == 1) { if (q > o) { s.push_back({q - o, '-', q, o}); s.push_back({X, '+', p, q - o}); } else if (p > o) { s.push_back({p - o, '-', p, o}); s.push_back({X, '+', p - o, q}); } }
                             else if (o > q) { s.push_back({o - q, '-', o, q}); s.push_back({X, '-', o - q, p}); }
                             rec((int)s.size() - 1, s); } }
-                    if (k < 2 && bh > 5) { sweeps++; if (diff2(C2, C2, t, p, q)) {   // p - q = X - o: X = (p + o) - q; p - q = X + o: X = p - (q + o)
+                    if (k < 2 && go5()) { sweeps++; if (diff2(C2, C2, t, p, q)) {   // p - q = X - o: X = (p + o) - q; p - q = X + o: X = p - (q + o)
                         vector<Step> s; if (derive(p, s) && derive(q, s)) {
                             if (k == 0) { s.push_back({p + o, '+', p, o}); s.push_back({X, '-', p + o, q}); } else { s.push_back({q + o, '+', q, o}); s.push_back({X, '-', p, q + o}); }
                             rec((int)s.size() - 1, s); } } } }
                 // multiplicative inner step: X = a +- o * c, or o * c - a
-                if (bh > 5 && o > 1) { sc.clear(); for (u64 c : C2) { if ((i128)c * o > L) break; sc.push_back(c * o); } sweeps += 3;
+                if (go5() && o > 1) { sc.clear(); for (u64 c : C2) { if ((i128)c * o > L) break; sc.push_back(c * o); } sweeps += 3;
                     auto fin = [&](u64 a, u64 cs, char outer, bool rev) { u64 c = cs / o; vector<Step> s; if (!derive(a, s) || !derive(c, s) || !okv(cs)) return; s.push_back({cs, '*', c, o});
                         if (outer == '+') s.push_back({X, '+', a, cs}); else if (!rev) s.push_back({X, '-', a, cs}); else s.push_back({X, '-', cs, a}); rec((int)s.size() - 1, s); };
                     if (sum2(C2, sc, X, p, q)) fin(p, q, '+', false); else if (diff2(C2, sc, X, p, q)) fin(p, q, '-', false); else if (diff2(sc, C2, X, p, q)) fin(q, p, '-', true); } }
