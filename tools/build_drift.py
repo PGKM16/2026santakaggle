@@ -9,7 +9,7 @@ the final prune, spares are added as usual. stay=1: always melt the start progra
 melted in every block (oracle test), plus a random region of about reg helpers (reg=0: only them).
 plan=7 n= seg= k= rs0= (population cooling, exp 39): see runPop below.
 plan=3 (replica exchange, in the original engine) also uses warm=: shorter sets are placed from the start program's schedule first; pq=<seconds> between quenches."""
-import shutil, subprocess, sys
+import os, shutil, subprocess, sys
 from pathlib import Path
 exe = sys.argv[2] if len(sys.argv) > 2 else 'gcd'; src, dst = Path(sys.argv[1]), Path(f'runs/{exe}_src'); shutil.copytree(src, dst, dirs_exist_ok=True)
 def sub(f, a, b):
@@ -80,4 +80,4 @@ sub('gc_inc.h', 'double t0 = clk(); best = cost(); bestSet = curSetOrdered(); st
 sub('gc_inc.h', 'if (clk() - lastQ > max(0.5, secs * 0.002))', 'if (clk() - lastQ > (drPq > 0 ? drPq : max(0.5, secs * 0.002)))')
 sub('gc_inc.h', 'pruneAll(-1); int c = cost(); if (c < best) endCycle(); }', 'pruneAll(-1); int c = cost(); drN++; if (c == startLen) drTie++; else if (c > startLen) drLong++; if (c < best) { printf("  PTWIN %d at %.1f s\\n", c, clk() - t0); endCycle(); } }')
 sub('gcg.cpp', 'printf(" | add %lld rem %lld try', 'printf(" | EV add %lld rem %lld try')
-subprocess.run(['g++', '-O3', '-march=x86-64-v4', '-std=c++20', '-pthread', '-w', str(dst / 'gcg.cpp'), '-o', f'bin/{exe}'], check=True); print('built', exe)
+subprocess.run(['g++', '-O3', '-march=' + os.environ.get('MARCH', 'x86-64-v4'), '-std=c++20', '-pthread', '-w', str(dst / 'gcg.cpp'), '-o', f'bin/{exe}'], check=True); print('built', exe)
