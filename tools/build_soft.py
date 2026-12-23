@@ -2,7 +2,7 @@
 price of lambda instructions, so its private helpers dissolve by the normal moves. The mark goes away when the other values can build the target again, either by
 themselves or by a near-miss plan of at most lambda new values. lambda rises from l0 to l1 while fr (share of the run) goes from 0 to f1; after f1 no new marks, and
 the remaining ones are completed with up to 5 new values, from f1 + 0.1 on with as many as needed (nearest-sum chain). A run with a mark left at the end counts as failed (the start program is returned).
-Options in the cfg line: soft=1 l0=1.5 l1=5 f1=0.6 pf=0.05 (soft moves per event) pc=0.2 (share of near-miss attempts on a marked target).  usage: python tools/build_soft.py ENGINE_DIR"""
+Options in the cfg line: soft=1 l0=1.5 l1=5 f1=0.6 pf=0.05 (soft moves per event) pc=0.2 (share of near-miss attempts on a marked target) mx=99 (most marks at once).  usage: python tools/build_soft.py ENGINE_DIR"""
 import shutil, subprocess, sys
 from pathlib import Path
 src, dst = Path(sys.argv[1]), Path('runs/gcsoft_src'); shutil.copytree(src, dst, dirs_exist_ok=True)
@@ -28,7 +28,7 @@ sub('walk.h', 'bool ok = applyPlan(x, Rm, bestPlan, up1 ? 1 : 0);', 'bool ok = a
 sub('gcg.cpp', '            evs++;\n', '            evs++;\n            if (soft && rng.u() < pf) softMove();\n')
 sub('gcg.cpp', 'gcUp = min(0.5, s / max((size_t)50, pt.cand.size()));', 'gcUp = min(0.5, s / max((size_t)50, pt.cand.size())); if (soft) { sFr = fr; int q = min(9, (int)(fr * 10)); hF[q] += nF; hN[q]++; hC[q] += cost(); }')
 sub('gcg.cpp', '        pRbL = pRb;\n    }', '        pRbL = pRb; if (soft) softEnd();\n    }')
-sub('gcg.cpp', '    // one cooling from s = hi', '''    int soft = 0; double l0 = 1.5, l1 = 5, f1 = 0.6, pf = 0.05, pc = 0.2, sFr = 0; ll nMk = 0, nUn = 0, nCp = 0, nCt = 0, nFail = 0, nLate = 0; double hF[10] = {}, hN[10] = {}, hC[10] = {}; vector<int> tsl;
+sub('gcg.cpp', '    // one cooling from s = hi', '''    int soft = 0, mx = 99; double l0 = 1.5, l1 = 5, f1 = 0.6, pf = 0.05, pc = 0.2, sFr = 0; ll nMk = 0, nUn = 0, nCp = 0, nCt = 0, nFail = 0, nLate = 0; double hF[10] = {}, hN[10] = {}, hC[10] = {}; vector<int> tsl;
     bool complete(int t, int lim) { nCt++; frcX = t; frcLim = lim; bool ok = rebuildMove(); frcX = -1; if (!ok) return false; if (fUnmark(t)) { nCp++; return true; } return false; }
     // guaranteed way back: x = p +- r with p the nearest value of K or K o K (K = values derivable without t), then the same for r, until r is in K or K o K
     bool fallback(int t) {
@@ -39,7 +39,7 @@ sub('gcg.cpp', '    // one cooling from s = hi', '''    int soft = 0; double l0 
     ll nFb = 0, nFbV = 0;
     void softMove() {
         u64 tv = P.targets[rng(P.targets.size())]; int t = look(tv); if (t < 0 || isS[t] || t == one) return; const bool late = sFr >= f1; const double lam = l0 + (l1 - l0) * min(1.0, sFr / f1);
-        if (!isF[t]) { if (!late && rng.u() < pow(gcUp, lam)) { fMark(t); nMk++; } return; }
+        if (!isF[t]) { if (!late && nF < mx && rng.u() < pow(gcUp, lam)) { fMark(t); nMk++; } return; }
         if (fUnmark(t)) { nUn++; return; }
         if (sFr > f1 + 0.1 && fallback(t)) return;
         if (rng.u() < pc) complete(t, late ? 5 : max(1, (int)(lam + rng.u())));
@@ -48,7 +48,7 @@ sub('gcg.cpp', '    // one cooling from s = hi', '''    int soft = 0; double l0 
         nLate += nF; for (int r = 0; r < 60 && nF; r++) for (u64 tv : P.targets) { int t = look(tv); if (t >= 0 && isF[t] && !fUnmark(t) && !complete(t, 5)) fallback(t); }
         if (nF) { nFail++; vector<u64> S = bestSet; loadSet(S); } }
     // one cooling from s = hi''')
-sub('gc_inc.h', '        oDeep = (int)c.get("deep", 0);', '        soft = (int)c.get("soft", 0); l0 = c.get("l0", l0); l1 = c.get("l1", l1); f1 = c.get("f1", f1); pf = c.get("pf", pf); pc = c.get("pc", pc);\n        oDeep = (int)c.get("deep", 0);')
+sub('gc_inc.h', '        oDeep = (int)c.get("deep", 0);', '        soft = (int)c.get("soft", 0); mx = (int)c.get("mx", mx); l0 = c.get("l0", l0); l1 = c.get("l1", l1); f1 = c.get("f1", f1); pf = c.get("pf", pf); pc = c.get("pc", pc);\n        oDeep = (int)c.get("deep", 0);')
 sub('gc_inc.h', '    void extra() {', '''    void extra() {
         if (soft) { printf("  SOFT marks %lld unmarked %lld completed %lld of %lld tries, fallback %lld (%lld values), left at the end %lld, failed %lld | marked by tenth of the run", nMk, nUn, nCp, nCt, nFb, nFbV, nLate, nFail); for (int i = 0; i < 10; i++) printf(" %.1f", hF[i] / max(1.0, hN[i])); printf(" | length"); for (int i = 0; i < 10; i++) printf(" %.0f", hC[i] / max(1.0, hN[i])); printf("\\n"); }''')
 subprocess.run(['g++', '-O3', '-march=x86-64-v4', '-std=c++20', '-pthread', '-w', str(dst / 'gcg.cpp'), '-o', 'bin/gcsoft'], check=True); print('built bin/gcsoft')
