@@ -22,6 +22,8 @@ q.add_argument('--pool', type=int, default=120); q.add_argument('--K', type=int,
 q.add_argument('--merge', action='store_true'); q.add_argument('--all_w', type=int, default=0, help='1: also non-target values as w'); q.add_argument('--tag', default='pc'); q.add_argument('--seed', type=int, default=1); q.add_argument('--rep', type=float, default=90, help='seconds of engine repair for a hit no quick placer fits')
 q.add_argument('--drift', type=float, default=0); q.add_argument('--limit', type=float, default=1e9); a = q.parse_args(); T00 = time.time(); LOCK = threading.Lock()
 P = load_puzzles('data/puzzles.csv'); B = read_submission(a.bank); ids = Path(a.ids).read_text().strip().split(','); T = Path('runs/pc_tmp'); T.mkdir(parents=True, exist_ok=True)
+if a.drift and Path(a.out).exists():                    # restart: skip puzzles this pass (tag) has already finished
+    fin = {r['k'] for r in map(json.loads, Path(a.out).open()) if r['tag'] == a.tag}; ids = [k for k in ids if k not in fin]
 def users(R):
     us = collections.defaultdict(set)
     for v, r in R.items():
