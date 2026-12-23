@@ -1,8 +1,8 @@
 """E21: equal-length drift (bin/gcw, E18) alternated with the cone-rebuild search (bin/cone, E20). Per puzzle and round: drift D seconds from the current
 program (the walk's last placeable equal-length program comes back), then search every cone with >= FMIN helpers that is new or whose kept values changed
 by >= 3 since it was last searched. Shorter programs are checked by the referee and kept.
-usage: python experiments/drift_cone.py BANK.csv IDS_FILE OUT.jsonl [--rounds 6] [--drift 10] [--fmin 5] [--jobs 3] [--h5 1] [--merge]"""
-import argparse, collections, json, subprocess, sys, time
+usage: python experiments/drift_cone.py BANK.csv IDS_FILE OUT.jsonl [--rounds 6] [--drift 10] [--fmin 5] [--jobs 3] [--h5 1] [--merge] [--fast [--frac 0.35]]   (--fast: bin/conefast, exp 35)"""
+import argparse, collections, json, subprocess, sys, time, zlib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1])); sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -12,7 +12,7 @@ from santa.schedule import schedule
 from private_cones import cones
 q = argparse.ArgumentParser(); q.add_argument('bank'); q.add_argument('ids'); q.add_argument('out'); q.add_argument('--rounds', type=int, default=6); q.add_argument('--drift', type=float, default=10)
 q.add_argument('--fmin', type=int, default=5); q.add_argument('--jobs', type=int, default=3); q.add_argument('--h5', type=int, default=1); q.add_argument('--merge', action='store_true')
-q.add_argument('--cfg', default='plan=5 rhs=0.2 bt=0.0004 shr=0 warm=2 to=1'); q.add_argument('--seed', type=int, default=1); a = q.parse_args()
+q.add_argument('--cfg', default='plan=5 rhs=0.2 bt=0.0004 shr=0 warm=2 to=1'); q.add_argument('--fast', action='store_true'); q.add_argument('--frac', type=float, default=0.35); q.add_argument('--seed', type=int, default=1); a = q.parse_args()
 P = load_puzzles('data/puzzles.csv'); B = read_submission(a.bank); ids = Path(a.ids).read_text().strip().split(','); T = Path('runs/dc_tmp'); T.mkdir(parents=True, exist_ok=True)
 def drift(k, prog, sd):
     t = T / f'{k}_{sd}'; Path(f'{t}.cfg').write_text(f'c deep=1 h=1 M=200 shi=40 slo=0.01 {a.cfg}\n'); Path(f'{t}.jobs').write_text(f'J {k} {a.drift} {sd} {len(prog)}\n' + ''.join('%s %d %d %d\n' % tuple(x) for x in prog))
@@ -38,7 +38,7 @@ def cone_jobs(k, prog, seen):
 def search(k, R, C, jobs, prog, tag):
     if not jobs: return None, 0
     f, o = T / f'{tag}.jobs', T / f'{tag}.out'; f.write_text(''.join(j for _, j in jobs)); o.unlink(missing_ok=True)
-    subprocess.run(['bin/cone4', str(f), str(o), str(a.h5)], capture_output=True, text=True); L = o.read_text().split('\n') if o.exists() else []; best = None; i = 0
+    subprocess.run(['bin/conefast', str(f), str(o), str(a.frac), str(zlib.crc32(tag.encode()))] if a.fast else ['bin/cone4', str(f), str(o), str(a.h5)], capture_output=True, text=True); L = o.read_text().split('\n') if o.exists() else []; best = None; i = 0
     while i < len(L):
         w = L[i].split(); i += 1
         if not w or w[0] != 'H': continue
