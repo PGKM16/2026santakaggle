@@ -31,7 +31,7 @@ Collected from the branches of all sessions; rows with other prefixes (B, O, G, 
 **Where gains come from**
 1. **New public programs, by far the cheapest source.** Refreshing `ozertuu/santa-2026-sota-portfolio-programs` took one branch from 124,132 to
    123,877, and today's 13:34 UTC version gave 4 more. Refresh it daily and merge per puzzle (validate first).
-2. **Long hot cooling of mixed puzzles** (exp 39-40, `experiments/pop_cool.py`, 2400 s per run). All 6 wins (11 instructions) are on mixed puzzles, 5 of them with a
+2. **Long hot cooling of mixed puzzles** (exp 39-40, `experiments/pop_cool.py`, 2400 s per run). All 6 wins (10 instructions) are on mixed puzzles, 5 of them with a
    bank up to 140; about 27 core hours for the 40 runs on mixed puzzles. Whether copying strong runs helps is open: +0.7 and +0.5 pp for it in exp 39, -0.4 pp against it in B6.
 3. **Equal-length drift + cone rebuilds** (E20-E29, exp 38): six wins in the night of 22-23 Dec, now about 1 per 8 core hours or worse; new seeds alone gave 0 of 424 (B4).
 
@@ -47,7 +47,7 @@ puzzles (426 big, 343 of the 402 with a bank of 90-139) are close to finished; i
 * Picking test puzzles from `starts.csv` and scaling the result to all puzzles: those 68 are mostly mixed. It made us overestimate a sweep three times over (exp 41).
 
 **Running now:** exp 42, Kaggle CPU sweep of the 144 mixed puzzles with a bank of 90-179 (until about 22:45 UTC). **Open:** independent puzzles and mixed ones of 180+, where hot
-cooling ends 2-17 % above the bank and nothing has paid yet. The Kaggle API token and its rate limit are shared by all sessions: few calls, please.
+cooling usually ends 2-12 % above the bank and nothing has paid yet. The Kaggle API token and its rate limit are shared by all sessions: few calls, please.
 
 ## Where the research stood on 22 Dec
 
