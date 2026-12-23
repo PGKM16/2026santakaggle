@@ -2,6 +2,20 @@
 
 Deadline 28 Jan 2027. No fixed milestones: build, measure, keep what wins.
 
+## State on 23 Dec: read this first (supersedes the recommendations below)
+
+* Re-downloading the public files took the bank from 124,132 to 123,877. Refresh `ozertuu/santa-2026-sota-portfolio-programs` regularly.
+* **Exp 26: the public slow-cooling engine was under-tested.** With AVX-512 and 120 s (exp 24a used 25 s), 9 of 12 puzzles below
+  3.9 instr/target ended 0-2 above the record from rough starts (the others +5, +11, +16; four harder puzzles +10 to +36). One seed each. From our bank, shi = 0.3-1 leaves the basin
+  (about 33-90 % of the helper values survive) and returns within 0-2 after 55 s. PGO / -march=native builds are not faster.
+* **Production:** `tools/campaign.py` (needs `bin/gcg`, built from the engine dataset with `-O3 -march=x86-64-v4 -std=c++20 -pthread`).
+  Every result is replayed by the referee; yields per arm are logged in `runs/campaign.csv`.
+* **Exp 27: counting floor for independent puzzles (estimate, not a proof).** Distinct programs of n instructions
+  ~ n! * 4^n (hash-consed binary DAGs) * 1.5^n (unordered operands, three useful ops). Setting this equal to the number of
+  possible target sets gives 76-81 % of our current length. A total of **100k needs 80.7 % over the whole set**, i.e. programs at the
+  counting floor, while #1 is at 96.4 %. The older "13 bits per instruction, there is room" bound ignored that
+  reordering instructions gives the same program.
+
 ## Where the competition stands (21 Dec)
 
 | | total |
