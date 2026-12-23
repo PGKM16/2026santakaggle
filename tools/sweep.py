@@ -32,7 +32,10 @@ def job(k):
     with lock:
         w = n < len(B[k]); res.append((len(g), min(n, len(g)), fresh))
         with LOG.open('a') as f: f.write(json.dumps(dict(k=k, secs=a.secs, shi=a.shi, seed=a.seed, old=len(g), new=n, fresh=fresh, ok=m is not None, kept=kept, unfit=[int(x) for x in u.groups()] if u else None, ends=int(m[3]) if m else None, shr=sh, arm=a.extra, drift=(re.search(r'DRIFT (.*)', o) or [None, None])[1], p=prog if n < len(g) else None), separators=(',', ':')) + '\n')
-        if w: B[k] = prog; write_submission('data/best.csv', P, B)
+        if w:   # re-read: other scripts may have merged meanwhile
+            M = read_submission('data/best.csv')
+            if len(prog) < len(M[k]): M[k] = prog; write_submission('data/best.csv', P, M)
+            B[k] = prog
         print(k, len(g), '->', n, 'fresh result', fresh, 'kept', kept, 'unfit/min/tried/repaired', u.groups() if u else None, '** NEW BEST' if w else 'shorter than start' if n < len(g) else '', '' if m else 'NO OUTPUT', flush=True)
     for x in ('cfg', 'jobs', 'out'): Path(f'{t}.{x}').unlink(missing_ok=True)
 with ThreadPoolExecutor(a.jobs) as ex: list(ex.map(job, ids))
