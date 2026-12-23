@@ -9,7 +9,7 @@ Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No 
 | LB #1 (wata) | **119,366** |
 | LB #2 / #3 / #4 | 119,482 / 120,300 / 120,498 |
 | best published lengths (liuzewen123, no programs) | 124,053 |
-| **our bank** = all public programs + our own improvements (`data/best.csv`, 23 Dec) | **123,902** |
+| **our bank** = all public programs + our own improvements (`data/best.csv`, 23 Dec) | **123,898** |
 
 The public frontier is a local optimum ~4,800 instructions (3.9%) above #1. Public teams polish it at ~1 instr/hour;
 that cannot close the gap. We need a **different basin**, not more polishing.
@@ -159,9 +159,10 @@ so most comparisons are ties. Big independent and mixed puzzles, rough starts. T
 
 * **The inner loop of `gcg.cpp` is not the bottleneck.** ~25 % of adds become real swaps (~20k/s). A divisor cache and a profile-guided build gave no measurable speed-up
   (same binary varies +-10 % between repeats). Do not spend time on micro-optimisation. The `-DPROF` build overstates small hot spots.
-* **The hot part of the schedule is wasted.** Until s = 2.5 the state says nothing about the final length (r <= 0.25); at s = 1.0 / 0.4 / 0.25 r = 0.46 / 0.64 / 0.79 (O3).
-  Starting at s = 10 instead of 40 gains ~1.5 pp at 40 s and at 160 s (O1, O2). Starting at 4 may add ~1 pp more (O4, not significant).
-* **Suggested setting for runs up to a few minutes: `shi=4 slo=0.1`** instead of `shi=40 slo=0.01`. Not shown for long runs: 27c (600 s) leaned to 40 over 12. A 600 s test is O6.
+* **The hot part of the schedule is wasted in short runs only.** Until s = 2.5 the state says nothing about the final length (r <= 0.25); at s = 1.0 / 0.4 / 0.25 r = 0.46 / 0.64 / 0.79 (O3).
+  Starting at s = 10 instead of 40 gains ~1.5 pp at 40 s and at 160 s (O1, O2; at 160 s only 1.7 se). Starting at 4 may add ~1 pp more (O4, not significant).
+* **At 600 s no proven difference (O6):** value sets -1.20 pp (se 0.83) for the cooler start, placed programs +0.11 pp (se 0.50). 27c (600 s) leaned the other way (40 over 12).
+* **Suggested setting: `shi=4 slo=0.1` for runs up to a few minutes; keep `shi=40 slo=0.01` for 600 s and longer** until something shows a clear difference there.
 * **Stopping bad runs early does not pay for hot runs**, although it would for cold ones (O3, O5).
 
 ## Remix ledger (22 Dec) — which small gains are left to combine?
@@ -248,6 +249,7 @@ The leaders' edge is therefore probably not in the small tricks; the hot start i
 | O3 | 22 Dec | `experiments/predictability.py`: when does a run show how it will end? 8 puzzles, 36 runs of 60 s, shi=10 slo=0.1 | Correlation with the final length: s = 4.0: -0.04, 2.5: 0.25, 1.0: 0.46, 0.4: 0.64, 0.25: 0.79. Cold runs (fleongg's traces, shi=1) are predictable much earlier: 0.64 at 30 % of the run |
 | O4 | 23 Dec | Lower starts, 160 s, 24 puzzles, vs shi=10 slo=0.1 | shi=4 slo=0.1: -1.11 pp (se 0.74); 4 / 0.03: -0.71 (0.67); 2 / 0.1: -0.49 (0.76). A flat optimum around 2-10. **New best: scored_0756 138 -> 137** (shi=2, 160 s, rough start) |
 | O5 | 22 Dec | Race (start 8 runs, keep the best 2 at 30 %) replayed on fleongg's cold traces | Quality of best of 8 for the price of 3.8 runs: 2x cheaper than plain best-of-n. **For hot runs it should lose** (order statistics with the O3 correlations; not run): the outcome is only visible after ~80 % of the time |
+| O6 | 23 Dec | shi=4 slo=0.1 vs today's 40 / 0.01 at 600 s, 20 puzzles, rough start | **No proven difference.** Sets -1.20 pp (se 0.83), 11 better / 2 equal / 7 worse; programs +0.11 pp (se 0.50), 8 / 6 / 6. The first 6 puzzles alone said +1.27 pp (se 1.08): too few to read. No new best |
 
 ## Strategy
 
