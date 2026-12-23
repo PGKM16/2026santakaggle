@@ -6,10 +6,11 @@ import argparse,csv,json,re,subprocess,threading,os
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from santa.core import load_puzzles,read_submission,write_submission,is_valid
-q=argparse.ArgumentParser();q.add_argument('secs',type=int);q.add_argument('seed',type=int);q.add_argument('--jobs',type=int,default=4)
+q=argparse.ArgumentParser();q.add_argument('secs',type=int);q.add_argument('seed',type=int);q.add_argument('--jobs',type=int,default=4);q.add_argument('--top',type=int,default=None,help='only the TOP puzzles by relative headroom (default: all for seed 1, 212 for later seeds)')
 q.add_argument('--cfg',default='plan=5 rhs=0.2 bt=0.0004 shr=0 warm=2 to=1');a=q.parse_args()
 P=load_puzzles('data/puzzles.csv');B=read_submission('data/best.csv');R={r['id']:r for r in csv.DictReader(open('data/bounds.csv'))}
 ids=sorted((k for k in P if len(P[k].targets)>=26 and R[k]['family'] in('independent','mixed')),key=lambda k:-float(R[k]['headroom'])/len(B[k]))
+ids=ids[:a.top if a.top is not None else (len(ids) if a.seed==1 else 212)]
 LOG=Path('runs/drift_sweep.jsonl');done=set();lock=threading.Lock();T=Path('runs/drift_tmp');T.mkdir(exist_ok=True)
 if LOG.exists():
     for l in LOG.open(): r=json.loads(l); done.add((r['k'],r['secs'],r['seed'],r['cfg']))
