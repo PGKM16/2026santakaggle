@@ -79,6 +79,12 @@ one op away from it. Moves for the slow-cooling engine:
 
 ### 4.2 Hub design as an approximate-common-divisor problem (from G and H)
 
+**Result (exp 28, 23 Dec): parked.** In the best programs, targets rarely hang on a shared value as t = Q·hub + r
+(Q is a program value in 18 % of cases, r in 14 %). With a dictionary built from the starts alone, voting finds no
+more hubs for the real targets than for random ones on 8 of 10 puzzles. On the two puzzles with real 4-target hubs,
+building and locking a hub, then annealing, returns to the best known length every time and never goes below it.
+See PLAN.md, exp 28.
+
 Choose a 25–32-bit hub p so that the quotients qᵢ = round(tᵢ/p) are cheap (one op from the dictionary, e.g. dₐ·d_b or
 dₐ ± d_b), and so that the remainders rᵢ = tᵢ − qᵢ·p can be built cheaply from a *shared* mid layer. Detection (exp 18)
 asked whether such a p exists by accident. Design inverts this: for each target and each cheap quotient Q from the
