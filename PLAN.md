@@ -6,8 +6,10 @@ Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No 
 
 | | total |
 |---|---:|
-| LB #1 (wata) | **119,366** |
-| LB #2 / #3 / #4 | 119,482 / 120,300 / 120,498 |
+| LB #1 (Isaiah @ Tufa Labs), 23 Dec, reported by the user | **118,811** |
+| LB #2 (wata), 23 Dec, reported by the user | 119,117 |
+| LB #1 (wata), 21 Dec | 119,366 |
+| LB #2 / #3 / #4, 21 Dec | 119,482 / 120,300 / 120,498 |
 | best published lengths (liuzewen123, no programs) | 124,053 |
 | **our bank** = all public programs + our own improvements (`data/best.csv`, 23 Dec 03:35 UTC) | **123,899** |
 
