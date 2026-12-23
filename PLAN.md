@@ -17,6 +17,12 @@ Deadline 28 Jan 2027. No fixed milestones: build, measure, keep what wins.
 * **Exp 26d: long pass on the puzzles with a published shorter length.** 64 runs on 53 puzzles (mostly 450 s, shi 0.1 / 0.3 / 1):
   **1 gain (scored_0273 166 -> 165, the first from our own search)**, 4 ties, the other scheduled ends 1-10 longer, 20 end states without a
   48-register order (their size was not logged; the driver now logs it). About 1 instruction per 7 core-hours.
+* **Exp 28: joint repair does not help annealer end states either; dropped.** `experiments/end_repair.py`: tails of 15 / 30 / 45 instructions of 24
+  end states (from 120 s reheats, mostly 0-6 above the bank) decoded jointly (depth 5, 500 trees per target): **0 of 72 shorter**, 33 equal, 39 longer. The search
+  moves of the engine already leave tails that this decoder cannot improve, so "joint repair inside slow cooling" (step 1 below) is not worth
+  building in this form. Not tested: tails > 45, depth 6, choosing related targets instead of the last ones.
+* **Exp 28b: the 48-register limit hides no gains so far.** In 38 reheats (shi 0.3, 120 s, 0 gains), 9 end states had no 48-register order; their
+  value sets were 0-7 larger than the bank, none smaller.
 * **Exp 27: counting floor for independent puzzles (estimate, not a proof).** Distinct programs of n instructions
   ~ n! * 4^n (hash-consed binary DAGs) * 1.5^n (unordered operands, three useful ops). Setting this equal to the number of
   possible target sets gives 76-81 % of our current length. A total of **100k needs 80.7 % over the whole set**, i.e. programs at the
