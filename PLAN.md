@@ -14,6 +14,9 @@ Deadline 28 Jan 2027. No fixed milestones: build, measure, keep what wins.
   final states 0-2 longer than the bank. Next: gentler reheats (shi 0.03-0.3) on puzzles with >= 3.9 instr/target.
 * **Exp 26c: random hard puzzles, also 0 gains.** 24 runs on puzzles >= 3.9 instr/target (shi 0.03 / 0.1 / 0.3, 60-280 s): final states 0-5
   longer than the bank, 3 end states did not fit 48 registers. Next: 500 s runs on the 53 puzzles with a published shorter length (75 instr).
+* **Exp 26d: long pass on the puzzles with a published shorter length.** 64 runs on 53 puzzles (mostly 450 s, shi 0.1 / 0.3 / 1):
+  **1 gain (scored_0273 166 -> 165, the first from our own search)**, 4 ties, the other scheduled ends 1-10 longer, 20 end states without a
+  48-register order (their size was not logged; the driver now logs it). About 1 instruction per 7 core-hours.
 * **Exp 27: counting floor for independent puzzles (estimate, not a proof).** Distinct programs of n instructions
   ~ n! * 4^n (hash-consed binary DAGs) * 1.5^n (unordered operands, three useful ops). Setting this equal to the number of
   possible target sets gives 76-81 % of our current length. A total of **100k needs 80.7 % over the whole set**, i.e. programs at the
