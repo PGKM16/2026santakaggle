@@ -10,6 +10,6 @@ hard8 = ["scored_" + x for x in "0012 0054 0076 0148 0154 0275 0294 0332".split(
 J = lambda ids, secs, seed, tag, n=8, k=2: [dict(id=i, cfg=f"{Q}n={n} k={k}", secs=secs, seed=seed, tag=tag) for i in ids]
 open_ = [i for i in B if i not in tried and F.get(i) in ("independent", "mixed")]
 short = [i for i in open_ if 90 <= B[i] < 160]; rnd.shuffle(short); long_ = sorted((i for i in open_ if B[i] >= 175), key=lambda i: -H[i] / B[i])[:60]; rnd.shuffle(long_)
-W = {"k1-short": J(short[:64], 2400, 11, "q8"), "k2-short": J(short[64:128], 2400, 11, "q8"), "k3-time": J(hard8, 18000, 11, "q8"), "k4-pop": J(hard8, 18000, 11, "q32", 32, 8), "k5-long": J(long_[:12], 11400, 11, "q8")}
+W = {"k1-short": J(short[:33], 4800, 11, "q8"), "k2-short": J(short[33:66], 4800, 11, "q8"), "k3-time": J(hard8, 18000, 11, "q8"), "k4-pop": J(hard8, 18000, 11, "q32", 32, 8), "k5-long": J(long_[:12], 11400, 11, "q8")}
 for n, j in W.items(): json.dump(j, open(O / f"{n}.json", "w")); print(n, len(j), "jobs", round(sum(x["secs"] for x in j) * 1.05 / 14400, 1), "h on 4 threads; bank", min(B[x["id"]] for x in j), "-", max(B[x["id"]] for x in j))
 print("pool: short", len(short), "families", {f: sum(F.get(i) == f for i in B) for f in set(F.values())})
