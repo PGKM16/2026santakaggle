@@ -1,8 +1,8 @@
 """E22: pooled two-step cone rebuild (the shape of the leader's wins, E20/E21). Per program:
   (1) equal-length alternatives: for each target w and each upper part U of its private cone (cone minus a part closed under operands, 1-4 values),
-      all rebuilds of w with |U| new helpers from the other values (bin/cone2, shared tables, K per job). Shorter ones are taken at once.
+      all rebuilds of w with |U| new helpers from the other values (bin/cone6, shared tables, K per job). Shorter ones are taken at once.
   (2) for each value X with a private cone of >= 5: pool = new values of the alternatives that X could use (they read nothing of X's cone, X or its
-      descendants and remove nothing of X's cone); rebuild X with one helper fewer than its cone from the other values plus the pool (bin/cone).
+      descendants and remove nothing of X's cone); rebuild X with one helper fewer than its cone from the other values plus the pool (bin/cone6, bin/conefast).
   (3) a hit = the alternatives whose values it uses (each equal length) + the X rebuild (one shorter): apply, place keeping the old order, referee.
 usage: python experiments/pool_cone.py BANK.csv IDS_FILE OUT.jsonl [--jobs 3] [--rounds 3] [--pool 120] [--K 30] [--merge] [--all_w 0] [--drift SECS] [--limit SECS]
   --drift D (exp 38): an equal-length drift of D seconds (bin/gcp, E18 walk) before every round, so each round searches a different program of the same length;
@@ -23,7 +23,7 @@ q.add_argument('--merge', action='store_true'); q.add_argument('--all_w', type=i
 q.add_argument('--xparts', type=int, default=0, help='1: (E27) the receiving side may be any value X with a private cone: rebuild an upper part of its cone (1..xumax values) with one fewer, using the pool'); q.add_argument('--xumax', type=int, default=5)
 q.add_argument('--release', type=int, default=0, help='1: (E28) X may also take over a shared operand v whose only other user u gets an equal-length alternative without v'); q.add_argument('--rmin', type=int, default=3)
 q.add_argument('--joint', type=int, default=0, help='1: (E29) joint rebuild of X and the other user u of a shared operand v, u built from X\'s new helpers'); q.add_argument('--jmin', type=int, default=4); q.add_argument('--jK', type=int, default=400); q.add_argument('--jh5', type=int, default=0, help='1: also 5-helper rebuilds of X in joint jobs (~100 s per job)')
-q.add_argument('--drift', type=float, default=0); q.add_argument('--limit', type=float, default=1e9); a = q.parse_args(); T00 = time.time(); LOCK = threading.Lock()
+q.add_argument('--drift', type=float, default=0); q.add_argument('--limit', type=float, default=1e9); q.add_argument('--supply', default='', help='O8: only write the new values of every equal-length alternative to DIR/ID.pool (one group per line, for experiments/pool_union.py)'); a = q.parse_args(); T00 = time.time(); LOCK = threading.Lock()
 P = load_puzzles('data/puzzles.csv'); B = read_submission(a.bank); ids = Path(a.ids).read_text().strip().split(','); T = Path('runs/pc_tmp'); T.mkdir(parents=True, exist_ok=True)
 if a.drift and Path(a.out).exists():                    # restart: skip puzzles this pass (tag) has already finished
     fin = {r['k'] for r in map(json.loads, Path(a.out).open()) if r['tag'] == a.tag}; ids = [k for k in ids if k not in fin]
@@ -132,7 +132,7 @@ def joint(k, p, prog, R, C, us, desc, base, S, alts, rng, st, rnd):
     st['joint'] = len(info)
     if not info: return None
     fj, oj = T / f'{a.tag}_{k}_{rnd}_J.jobs', T / f'{a.tag}_{k}_{rnd}_J.out'; fj.write_text(''.join(txt)); oj.unlink(missing_ok=True); tj = time.time()
-    subprocess.run(['bin/cone5', str(fj), str(oj), str(a.jh5), '0', str(a.jK)], capture_output=True); st['tJ'] = round(time.time() - tj)
+    subprocess.run(['bin/cone6', str(fj), str(oj), str(a.jh5), '0', str(a.jK)], capture_output=True); st['tJ'] = round(time.time() - tj)
     c1 = {}; nb = 0
     for tg, X, f, h, steps in parse(oj):
         X, v, u, removed, ok, pool, keep = info[tg]; H = {z[0] for z in steps} - {X}; extra = len(removed) - 1 - len(H)
@@ -182,13 +182,15 @@ def one_round(k, prog, rnd):
     for w in W:                                            # tables per w (without w and its descendants); each job excludes only its part U
         dw = desc(w); Us = upper_parts(R, C[w])
         if not Us: continue
-        bw = base - dw - {w}; txt.append(f"B {k} {p.limit} {len(bw)}\n{' '.join(map(str, sorted(bw)))}\n")
+        bw = base - dw - {w}; blk = {'b': [], 'm': [], 'B': []}   # bin/cone6: rebuilds of 1-2 / 3 / 4 values need no / a cheap / the full table of two-step values
         for U in Us:
             for v in [None] + sorted(relc.get(w, ())):     # with v: alternatives that do not use v (release jobs)
                 if v in U: continue
-                E = U | ({v} if v else set()); F = dw | E; jobs.append((w, U)); txt.append(f"Q {len(jobs) - 1} {w} {len(U)} {p.limit} {len(E)} {len(F)}\n{' '.join(map(str, sorted(E)))}\n{' '.join(map(str, sorted(F)))}\n")
+                E = U | ({v} if v else set()); F = dw | E; jobs.append((w, U)); blk['b' if len(U) < 3 else 'm' if len(U) == 3 else 'B'].append(f"Q {len(jobs) - 1} {w} {len(U)} {p.limit} {len(E)} {len(F)}\n{' '.join(map(str, sorted(E)))}\n{' '.join(map(str, sorted(F)))}\n")
+        for t in 'bmB':
+            if blk[t]: txt += [f"{t} {k} {p.limit} {len(bw)}\n{' '.join(map(str, sorted(bw)))}\n"] + blk[t]
     st['wjobs'] = len(jobs); fa, oa = T / f'{a.tag}_{k}_{rnd}_A.jobs', T / f'{a.tag}_{k}_{rnd}_A.out'; fa.write_text(''.join(txt)); oa.unlink(missing_ok=True)
-    subprocess.run(['bin/cone4', str(fa), str(oa), '0', '1', str(a.K)], capture_output=True)
+    subprocess.run(['bin/cone6', str(fa), str(oa), '0', '1', str(a.K)], capture_output=True)
     alts = []
     for tg, w, f, h, steps in parse(oa):
         w_, U = jobs[int(tg)]; new = {s[0] for s in steps if s[0] != w_}; ops = {o for s in steps for o in s[2:]}
@@ -199,6 +201,9 @@ def one_round(k, prog, rnd):
             if g is not None and len(g) < len(prog): st['direct'] = True; return g, st
             continue
         alts.append(dict(w=w_, U=U, steps=steps, new=new, ops=ops))
+    if a.supply:
+        Path(a.supply).mkdir(parents=True, exist_ok=True); G = {(len(al['U']), frozenset(al['new'])) for al in alts}
+        Path(a.supply, f'{k}.pool').write_text(''.join(f"{k} A {n} 0 0 0 {len(g)} {' '.join(map(str, sorted(g)))}\n" for n, g in sorted(G, key=lambda z: (z[0], sorted(z[1]))) if g)); st['alts'] = len(alts); st['tA'] = round(time.time() - t0); return None, st
     st['alts'] = len(alts); st['tA'] = round(time.time() - t0); rng = random.Random(a.seed * 7919 + rnd); xj = []; info = {}
     for X, c in sorted(C.items(), key=lambda z: -len(z[1])):
         if len(c) < a.fmin: continue
@@ -249,10 +254,10 @@ def one_round(k, prog, rnd):
                 xp.append(f"Q {tg} {X} {len(U)} {p.limit} {len(U)} {len(F)}\n{' '.join(map(str, sorted(U)))}\n{' '.join(map(str, sorted(F)))}\n"); st['xparts'] = st.get('xparts', 0) + 1
     if not xj and not xp: return None, st
     fb, ob = T / f'{a.tag}_{k}_{rnd}_B.jobs', T / f'{a.tag}_{k}_{rnd}_B.out'; fb.write_text(''.join(j for _, j in xj)); ob.unlink(missing_ok=True)
-    if xj: subprocess.run(['bin/cone4', str(fb), str(ob), '0', '0'], capture_output=True)   # <= 4 new helpers, all cones
+    if xj: subprocess.run(['bin/cone6', str(fb), str(ob), '0', '0'], capture_output=True)   # <= 4 new helpers, all cones
     if xp:
         fx = T / f'{a.tag}_{k}_{rnd}_P.jobs'; fx.write_text(''.join(xp)); tx = time.time()
-        subprocess.run(['bin/cone5', str(fx), str(ob), '0', '0'], capture_output=True); st['tP'] = round(time.time() - tx)
+        subprocess.run(['bin/cone6', str(fx), str(ob), '0', '0'], capture_output=True); st['tP'] = round(time.time() - tx)
     f6 = ''.join(j for f, j in xj if f >= 6)
     if f6:                                                 # 5 new helpers: bin/conefast (engine session, src/conefast.cpp), all old values (FRAC 1.0)
         f6p = T / f'{a.tag}_{k}_{rnd}_B6.jobs'; o6 = T / f'{a.tag}_{k}_{rnd}_B6.out'; f6p.write_text(f6); o6.unlink(missing_ok=True)

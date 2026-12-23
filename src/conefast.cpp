@@ -62,7 +62,8 @@ int main(int argc, char** argv) {
                     scan(c2, LB(C2, t + 1), C2.size(), 1, t, 1); drain([&](u64 a, u64 y) { if (y > o) ends(a, y, y - o, '-', y, o, '-', a, y - o); else if (o > y) ends(a, y, o - y, '-', o, y, '+', a, o - y); }); }
                 u64 t = X + o; if (t < (1ULL << 62)) { scan(c2, LB(C2, t / 2), min(C2.size(), LB(C2, t)), 1, t, 0); drain([&](u64 a, u64 y) { if (y > o) ends(a, y, y - o, '-', y, o, '+', a, y - o); else if (a > o) ends(a, y, a - o, '-', a, o, '+', a - o, y); });
                     scan(c2, LB(C2, t + 1), C2.size(), 1, t, 1); drain([&](u64 a, u64 y) { if (y + o <= L) ends(a, y, y + o, '+', y, o, '-', a, y + o); }); }
-                if (o > X) { u64 t = o - X; scan(c2, LB(C2, t / 2), LB(C2, t), 1, t, 0); drain([&](u64 a, u64 y) { ends(a, y, o - a, '-', o, a, '-', o - a, y); }); } }
+                if (o > X) { u64 t = o - X; scan(c2, LB(C2, t / 2), LB(C2, t), 1, t, 0); drain([&](u64 a, u64 y) { ends(a, y, o - a, '-', o, a, '-', o - a, y); });
+                    scan(c2, LB(C2, t + 1), C2.size(), 1, t, 1); drain([&](u64 a, u64 y) { if (y + o <= L) ends(a, y, y + o, '+', y, o, '-', y + o, a); }); } }   // X = (y + o) - a with o > X (gap found in E29)
             auto products = [&](const vector<u64>& A, u64 m, size_t from) {        // X = y + p, p - y, y - p with p = v * m
                 auto fin = [&](int md) { drain([&](u64 v, u64 y) { vector<Step> s; if (!derive(v, s) || !derive(m, s) || !derive(y, s)) return; u64 p = v * m; s.push_back({p, '*', v, m}); if (md == 0) s.push_back({X, '+', y, p}); else if (md == 1) s.push_back({X, '-', p, y}); else s.push_back({X, '-', y, p}); rec(s); }); };
                 size_t e1 = LB(A, (X - 1) / m + 1), e2 = LB(A, L / m + 1), e3 = L > X ? LB(A, (L - X) / m + 1) : 0; from = max(from, LB(A, 2)); scan(A.data(), from, e1, m, X, 0); fin(0); scan(A.data(), max(from, LB(A, X / m + 1)), e2, m, X, 1); fin(1); scan(A.data(), from, e3, m, X, 2); fin(2); };
