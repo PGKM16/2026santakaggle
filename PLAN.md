@@ -10,6 +10,8 @@ Deadline 28 Jan 2027. No fixed milestones: build, measure, keep what wins.
   (about 33-90 % of the helper values survive) and returns within 0-2 after 55 s. PGO / -march=native builds are not faster.
 * **Production:** `tools/campaign.py` (needs `bin/gcg`, built from the engine dataset with `-O3 -march=x86-64-v4 -std=c++20 -pthread`).
   Every result is replayed by the referee; yields per arm are logged in `runs/campaign.csv`.
+* **Exp 26b: easy puzzles look saturated.** 12 campaign runs below 3.9 instr/target (shi 0.3 / 1, 240-720 s, from the bank): 0 gains,
+  final states 0-2 longer than the bank. Next: gentler reheats (shi 0.03-0.3) on puzzles with >= 3.9 instr/target.
 * **Exp 27: counting floor for independent puzzles (estimate, not a proof).** Distinct programs of n instructions
   ~ n! * 4^n (hash-consed binary DAGs) * 1.5^n (unordered operands, three useful ops). Setting this equal to the number of
   possible target sets gives 76-81 % of our current length. A total of **100k needs 80.7 % over the whole set**, i.e. programs at the

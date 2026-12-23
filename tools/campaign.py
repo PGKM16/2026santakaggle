@@ -4,7 +4,7 @@ python3 tools/campaign.py --hours 1.9 [--workers 4]
 Each job anneals one puzzle from its current best program (or a rough start) with a random arm; every result is
 logged to runs/campaign.csv so arms and puzzle classes can be compared. Safe to stop and restart at any time.
 """
-import argparse, csv, json, os, random, subprocess, sys, threading, time
+import argparse, csv, os, re, random, subprocess, sys, threading, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1])); sys.path.insert(0, str(Path(__file__).resolve().parent))
 from santa.core import load_puzzles, read_submission, replay, write_submission
@@ -26,7 +26,7 @@ lock, busy, end = threading.Lock(), set(), time.time() + 3600 * a.hours
 ntry = {}
 if LOG.exists():
     for r in csv.DictReader(open(LOG)): ntry[r["id"]] = ntry.get(r["id"], 0) + 1
-else: LOG.write_text("time,id,shi,secs,start,end,seed\n")
+else: LOG.write_text("time,id,shi,secs,start,end,shrink,seed\n")
 
 def ratio(i): return len(B[i]) / len(P[i].targets)
 def pick():
@@ -55,11 +55,12 @@ def worker(k):
         Path(w + ".out").unlink(missing_ok=True)
         subprocess.run(["bin/gcg", "--jobs", w + ".job", "--puzzles", "data/puzzles.csv", "--best", BEST, "--threads", "1",
                         "--secs", str(secs), "--cyc", str(secs), "--rb", "0.5", "--repair", str(secs // 10), "--cfg", w + ".cfg",
-                        "--out", w + ".out"], stdout=subprocess.DEVNULL)
+                        "--out", w + ".out"], stdout=open(w + ".txt", "w"))
+        m = re.search(r"SHR n \d+ end \d+ shrink (\d+)", open(w + ".txt").read()); shr = int(m[1]) if m else -1
         new = parse(w + ".out", i)
         with lock:
             busy.discard(i); n0 = len(prog); n = len(new) if new else -1
-            with open(LOG, "a") as f: f.write(f"{int(time.time())},{i},{shi},{secs},{n0},{n},{seed}\n")
+            with open(LOG, "a") as f: f.write(f"{int(time.time())},{i},{shi},{secs},{n0},{n},{shr},{seed}\n")
             if new and n <= len(B[i]):
                 gain = n < len(B[i]); B[i] = new
                 if gain: print(f"{i} {n0} -> {n}  total {write_submission(BEST, P, B):,}", flush=True)
