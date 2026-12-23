@@ -1,7 +1,7 @@
 """Run exp 39-41 (population cooling, bin/gcpop) on private Kaggle CPU notebooks.
 build   : writes runs/kaggle/NAME-i/{run.py,kernel-metadata.json}; everything is packed into run.py (private, no internet, no GPU)
 collect : reads results.jsonl files, checks every program with our own referee, stores the shorter ones in data/best.csv
-usage: python experiments/kaggle_pop.py build NAME OWNER --parts 7 --secs 2400 --seed 5 [--ids a,b] [--lo 90 --hi 140]
+usage: python experiments/kaggle_pop.py build NAME OWNER --parts 7 --secs 2400 --seed 5 [--ids a,b] [--lo 90 --hi 140] [--bounds runs/bounds.csv --family mixed]
        python experiments/kaggle_pop.py collect FILE...
 Nothing here uploads or submits; pushing a notebook is a separate `kaggle kernels push -p DIR`."""
 import argparse, base64, csv, io, json, random, sys, tarfile
@@ -36,7 +36,10 @@ def build(a):
     csv.field_size_limit(1 << 30); B = read_submission('data/best.csv'); S = {}
     for r in csv.DictReader(open('data/raw/slow-cooling/starts.csv')): S.setdefault(r['id'], json.loads(r['program']))
     K = ['scored_' + i for i in a.ids.split(',')] if a.ids else sorted(k for k in B if a.lo <= len(B[k]) < a.hi)
-    random.Random(a.seed).shuffle(K); rows = list(csv.reader(open('data/puzzles.csv')))
+    random.Random(a.seed).shuffle(K)
+    if a.bounds:   # only one family, largest estimated headroom relative to the length first
+        R = {r['id']: r for r in csv.DictReader(open(a.bounds))}; K = sorted((k for k in K if R[k]['family'] == a.family), key=lambda k: -float(R[k]['headroom']) / len(B[k]))
+    rows = list(csv.reader(open('data/puzzles.csv')))
     for i in range(a.parts):
         ks = K[i::a.parts]; d = Path(f'runs/kaggle/{a.name}-{i + 1}'); d.mkdir(parents=True, exist_ok=True); b = io.BytesIO(); p = d / 'puzzles.csv'; q = d / 'best.csv'
         with p.open('w', newline='') as f: w = csv.writer(f); w.writerow(rows[0]); w.writerows(r for r in rows[1:] if any(x in ks for x in r))
@@ -55,5 +58,5 @@ def collect(a):
         if h and len(h) < len(B[k]): print('** NEW BEST', k, len(B[k]), '->', len(h)); win += len(B[k]) - len(h); B[k] = h
     if win: write_submission('data/best.csv', P, B)
     print(n, 'runs', bad, 'invalid', tie, 'as short as the bank or shorter; saved', win, 'instructions; bank', sum(map(len, B.values())))
-q = argparse.ArgumentParser(); s = q.add_subparsers(dest='cmd', required=True); b = s.add_parser('build'); b.add_argument('name'); b.add_argument('owner'); b.add_argument('--parts', type=int, default=7); b.add_argument('--secs', type=int, default=2400); b.add_argument('--seed', type=int, default=5); b.add_argument('--ids'); b.add_argument('--lo', type=int, default=90); b.add_argument('--hi', type=int, default=140); b.add_argument('--limit', type=int, default=41400)
+q = argparse.ArgumentParser(); s = q.add_subparsers(dest='cmd', required=True); b = s.add_parser('build'); b.add_argument('name'); b.add_argument('owner'); b.add_argument('--parts', type=int, default=7); b.add_argument('--secs', type=int, default=2400); b.add_argument('--seed', type=int, default=5); b.add_argument('--ids'); b.add_argument('--bounds', help='data/bounds.csv of the bounds session'); b.add_argument('--family', default='mixed'); b.add_argument('--lo', type=int, default=90); b.add_argument('--hi', type=int, default=140); b.add_argument('--limit', type=int, default=41400)
 c = s.add_parser('collect'); c.add_argument('files', nargs='+'); a = q.parse_args(); {'build': build, 'collect': collect}[a.cmd](a)
