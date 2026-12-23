@@ -32,6 +32,10 @@ Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No 
     The mixed puzzles of 90-179 belong to exp 42 of the sister session (`santa-pop-a-1..3`), do not repeat them.
   * **Limits:** 5 CPU batch sessions at once for the whole account (all our sessions share them), 4 threads each. The CPU seen (AMD EPYC 7B12, no AVX-512) makes 0.39-0.56 x
     (mean 0.46) as many moves per second as our cloud cores in 4 paired jobs, so 18,000 s there is about 8,000 s here, and exp 42's 2400 s about 1,100 s.
+* **Exp T1 (running since 15:00 UTC, 23 Dec): factorial screen of 15 engine settings at once** (`experiments/factorial.py`, `tools/build_tune.py` -> `bin/gct`). Each 160 s run
+  draws every setting at random, so all runs inform every effect (expected se 0.2-0.4 pp instead of 0.6-0.9 in one-at-a-time tests). Two new knobs: `upm` (rebuilds may end one
+  longer more often) and `f2p` (less effort on rebuilds with 2 freed values). With defaults `bin/gct` gives the same run as `bin/gcpop` (checked at fixed work).
+* **Dropped without building:** targets "on loan" (removed or free for a while). By exp 12 a target cut loose needs >= 7 new instructions to come back, so it would not return cheaply.
 * **Exp 27: counting floor for independent puzzles (estimate, not a proof).** Distinct programs of n instructions
   ~ n! * 4^n (hash-consed binary DAGs) * 1.5^n (unordered operands, three useful ops). Setting this equal to the number of
   possible target sets gives 76-81 % of our current length. A total of **100k needs 80.7 % over the whole set**, i.e. programs at the
