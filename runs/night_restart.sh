@@ -1,7 +1,7 @@
 #!/bin/bash
 # Restart the overnight runs after a worker restart: merge saved programs, then run only the puzzles not yet in the result files.
 cd /home/user/2026santakaggle
-python3 -m tools.merge_side runs/pool_bank.jsonl runs/drift_cone_tk.jsonl runs/drift_cone_nontk.jsonl $(ls runs/drift_cone_tk_s*.jsonl 2>/dev/null)
+python3 -m tools.merge_side $(ls runs/pool_allw.jsonl 2>/dev/null) runs/pool_bank.jsonl runs/drift_cone_tk.jsonl runs/drift_cone_nontk.jsonl $(ls runs/drift_cone_tk_s*.jsonl 2>/dev/null)
 python3 - <<'P'
 import json
 def done(f):
