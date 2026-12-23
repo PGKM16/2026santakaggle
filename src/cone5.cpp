@@ -113,24 +113,25 @@ int main(int argc, char** argv) {
             else for (u64 a : C2) { if (a > 1 && X % a == 0 && in(C2, X / a) && emitPair(X, '*', a, X / a, s)) { rec((int)s.size() - 1, s); break; } if ((i128)X * a <= L && in(C2, X * a) && emitPair(X, '/', X * a, a, s)) { rec((int)s.size() - 1, s); break; } } }
         double tq = chrono::duration<double>(chrono::steady_clock::now() - t0).count(); long sweeps = 0;
         // h = 5: X = a op (c op o), a, c in C2
-        if (!noC2 && h5 && bh > 5 && f - 1 + slack >= 5) {
+        auto go5 = [&]() { return K > 1 ? (int)alts.size() < K : bh > 5; };
+        if (!noC2 && h5 && go5() && f - 1 + slack >= 5) {
             vector<u64> sc;
-            for (u64 o : V) { if (bh <= 5) break; u64 p, q;
+            for (u64 o : V) { if (!go5()) break; u64 p, q;
                 // additive: a + c = t or a - c = t, t = X -+ o (see the table in PLAN.md, E20)
                 u64 ts[3] = {X - min(X, o), X + o <= L ? X + o : 0, o > X ? o - X : 0};
-                for (int k = 0; k < 3 && bh > 5; k++) { u64 t = ts[k]; if (!t) continue; sweeps++;
+                for (int k = 0; k < 3 && go5(); k++) { u64 t = ts[k]; if (!t) continue; sweeps++;
                     if (sum2(C2, C2, t, p, q)) {   // p + q = X - o: X = p + (q + o); = X + o: X = p + (q - o) or (p - o) + q; = o - X: X = (o - q) - p
                         vector<Step> s; if (derive(p, s) && derive(q, s)) {
                             if (k == 0) { s.push_back({q + o, '+', q, o}); s.push_back({X, '+', p, q + o}); }
                             else if (k == 1) { if (q > o) { s.push_back({q - o, '-', q, o}); s.push_back({X, '+', p, q - o}); } else if (p > o) { s.push_back({p - o, '-', p, o}); s.push_back({X, '+', p - o, q}); } }
                             else if (o > q) { s.push_back({o - q, '-', o, q}); s.push_back({X, '-', o - q, p}); }
                             rec((int)s.size() - 1, s); } }
-                    if (k < 2 && bh > 5) { sweeps++; if (diff2(C2, C2, t, p, q)) {   // p - q = X - o: X = (p + o) - q; p - q = X + o: X = p - (q + o)
+                    if (k < 2 && go5()) { sweeps++; if (diff2(C2, C2, t, p, q)) {   // p - q = X - o: X = (p + o) - q; p - q = X + o: X = p - (q + o)
                         vector<Step> s; if (derive(p, s) && derive(q, s)) {
                             if (k == 0) { s.push_back({p + o, '+', p, o}); s.push_back({X, '-', p + o, q}); } else { s.push_back({q + o, '+', q, o}); s.push_back({X, '-', p, q + o}); }
                             rec((int)s.size() - 1, s); } } } }
                 // multiplicative inner step: X = a +- o * c, or o * c - a
-                if (bh > 5 && o > 1) { sc.clear(); for (u64 c : C2) { if ((i128)c * o > L) break; sc.push_back(c * o); } sweeps += 3;
+                if (go5() && o > 1) { sc.clear(); for (u64 c : C2) { if ((i128)c * o > L) break; sc.push_back(c * o); } sweeps += 3;
                     auto fin = [&](u64 a, u64 cs, char outer, bool rev) { u64 c = cs / o; vector<Step> s; if (!derive(a, s) || !derive(c, s) || !okv(cs)) return; s.push_back({cs, '*', c, o});
                         if (outer == '+') s.push_back({X, '+', a, cs}); else if (!rev) s.push_back({X, '-', a, cs}); else s.push_back({X, '-', cs, a}); rec((int)s.size() - 1, s); };
                     if (sum2(C2, sc, X, p, q)) fin(p, q, '+', false); else if (diff2(C2, sc, X, p, q)) fin(p, q, '-', false); else if (diff2(sc, C2, X, p, q)) fin(q, p, '-', true); } }
