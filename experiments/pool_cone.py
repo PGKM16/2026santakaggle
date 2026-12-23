@@ -22,6 +22,7 @@ q.add_argument('--pool', type=int, default=120); q.add_argument('--K', type=int,
 q.add_argument('--merge', action='store_true'); q.add_argument('--all_w', type=int, default=0, help='1: also non-target values as w'); q.add_argument('--tag', default='pc'); q.add_argument('--seed', type=int, default=1); q.add_argument('--rep', type=float, default=90, help='seconds of engine repair for a hit no quick placer fits')
 q.add_argument('--xparts', type=int, default=0, help='1: (E27) the receiving side may be any value X with a private cone: rebuild an upper part of its cone (1..xumax values) with one fewer, using the pool'); q.add_argument('--xumax', type=int, default=5)
 q.add_argument('--release', type=int, default=0, help='1: (E28) X may also take over a shared operand v whose only other user u gets an equal-length alternative without v'); q.add_argument('--rmin', type=int, default=3)
+q.add_argument('--joint', type=int, default=0, help='1: (E29) joint rebuild of X and the other user u of a shared operand v, u built from X\'s new helpers'); q.add_argument('--jmin', type=int, default=4); q.add_argument('--jK', type=int, default=400); q.add_argument('--jh5', type=int, default=0, help='1: also 5-helper rebuilds of X in joint jobs (~100 s per job)')
 q.add_argument('--drift', type=float, default=0); q.add_argument('--limit', type=float, default=1e9); a = q.parse_args(); T00 = time.time(); LOCK = threading.Lock()
 P = load_puzzles('data/puzzles.csv'); B = read_submission(a.bank); ids = Path(a.ids).read_text().strip().split(','); T = Path('runs/pc_tmp'); T.mkdir(parents=True, exist_ok=True)
 if a.drift and Path(a.out).exists():                    # restart: skip puzzles this pass (tag) has already finished
@@ -75,6 +76,96 @@ def place(p, prog, rec, save=None):
         if g is not None and is_valid(p, g) and len(g) <= len(rec): return g
     if save:                                               # a shorter value set without a 48-register program: keep it for a later repair
         Path('runs/pc_unfit').mkdir(exist_ok=True); Path(f'runs/pc_unfit/{save}.json').write_text(json.dumps({str(v): x for v, x in rec.items()}))
+    return None
+def invs(t, a, L):
+    """all b with t = a op b or t = b op a (1 <= b <= L)"""
+    out = {t - a, a - t, t + a, t * a}
+    if t % a == 0: out.add(t // a)
+    if a % t == 0: out.add(a // t)
+    return {b for b in out if 1 <= b <= L}
+def mk(v, a_, b_):
+    """a recipe (op, x, y) with v = x op y, or None"""
+    for x, y in ((a_, b_), (b_, a_)):
+        if x + y == v: return ('+', x, y)
+        if x - y == v: return ('-', x, y)
+        if x * y == v: return ('*', x, y)
+        if y and x % y == 0 and x // y == v: return ('/', x, y)
+    return None
+def bridge(u, K, H, L, C1K, extra):
+    """steps that rebuild u from K (old values) and H (new helpers of X) with <= extra new values; at least one H value used. None if none."""
+    KH = K | H
+    for y in H:                                            # u = y op b, b in K or H
+        for b in invs(u, y, L):
+            if b in KH: return [(u, *mk(u, y, b))]
+    if extra < 1: return None
+    for y in H:                                            # u = y op t, t in C1(K) (t = k op k')
+        for t in invs(u, y, L):
+            if t in C1K and t not in KH: return [(t, *C1K[t]), (u, *mk(u, y, t))]
+    for a_ in K:                                           # u = a op t, t = y op k
+        for t in invs(u, a_, L):
+            if t in KH: continue
+            for y in H:
+                for k2 in invs(t, y, L):
+                    if k2 in KH: return [(t, *mk(t, y, k2)), (u, *mk(u, a_, t))]
+    return None
+def joint(k, p, prog, R, C, us, desc, base, S, alts, rng, st, rnd):
+    """E29: X (cone c) and the only other user u of a shared operand v of c are rebuilt together; u's new recipe uses X's new helpers.
+    Frees c + v + cone(v) + cone(u); costs X's helpers + <= 1 extra value for u."""
+    txt = []; info = {}
+    for X, c in C.items():
+        if len(c) < a.jmin or X in S: continue
+        dX = desc(X); cX = c | {X}
+        for v in sorted({o for y in cX for o in R[y][1:]} - c - S - dX - {X}):
+            O = us[v] - cX
+            if len(O) != 1: continue
+            u = next(iter(O))
+            if u in S or u in c: continue
+            du = desc(u); cv = c | {v} | C.get(v, set()); cu = C.get(u, set()) - cv; removed = cv | cu; nfree = len(removed)
+            if X in du or v in du: continue
+            bad = removed | {X, u} | dX | du
+            ok = [al for al in alts if al['w'] not in (X, u) and al['w'] not in removed and not (al['U'] & bad) and not (al['ops'] & bad) and not (al['new'] & bad)]
+            pool = set().union(*(al['new'] for al in ok)) - base if ok else set()
+            if len(pool) > a.pool: pool = set(rng.sample(sorted(pool), a.pool))
+            keep = (base - removed - {X, u} - dX - du) | pool; F = dX | du | removed | {u}
+            tg = f'j{len(info)}'; info[tg] = (X, v, u, removed, ok, pool, keep)
+            txt.append(f"J {tg} {X} {nfree} {p.limit} {len(keep)} {len(F)}\n{' '.join(map(str, sorted(keep)))}\n{' '.join(map(str, sorted(F)))}\n")
+    st['joint'] = len(info)
+    if not info: return None
+    fj, oj = T / f'{a.tag}_{k}_{rnd}_J.jobs', T / f'{a.tag}_{k}_{rnd}_J.out'; fj.write_text(''.join(txt)); oj.unlink(missing_ok=True); tj = time.time()
+    subprocess.run(['bin/cone5', str(fj), str(oj), str(a.jh5), '0', str(a.jK)], capture_output=True); st['tJ'] = round(time.time() - tj)
+    c1 = {}; nb = 0
+    for tg, X, f, h, steps in parse(oj):
+        X, v, u, removed, ok, pool, keep = info[tg]; H = {z[0] for z in steps} - {X}; extra = len(removed) - 1 - len(H)
+        if extra < 0: continue
+        if tg not in c1:                                     # C1 of the old values usable by u
+            K0 = sorted(keep - pool); d = {}
+            for i, x in enumerate(K0):
+                for y in K0[i:]:
+                    for t, r in ((x + y, ('+', x, y)), (y - x, ('-', y, x)), (x * y, ('*', x, y)), (y // x if y % x == 0 else 0, ('/', y, x))):
+                        if 1 <= t <= p.limit and t not in d: d[t] = r
+            c1[tg] = d
+        Ku = keep | ({X} if X not in desc(u) else set())
+        bs = bridge(u, Ku, H, p.limit, c1[tg], extra)
+        if bs is None: continue
+        nb += 1; allst = list(steps) + bs; used = {o for z in allst for o in z[2:]} & pool; chosen = []; cover = set()
+        for al in sorted(ok, key=lambda al: -len(al['new'] & used)):
+            if not (al['new'] & used - cover): continue
+            if any(b['w'] == al['w'] for b in chosen) or al['U'] & ({o for z in allst for o in z[2:]} | set().union(*(b['ops'] for b in chosen))): continue
+            chosen.append(al); cover |= al['new']
+        if used - cover: continue
+        rec = dict(R)
+        for al in chosen:
+            for x in al['U']: rec.pop(x, None)
+            for x, op, y, z in al['steps']: rec[x] = (op, y, z)
+        for x in removed: rec.pop(x, None)
+        for x, op, y, z in allst: rec[x] = (op, y, z)
+        try: rec = needed_recipes(p, rec)
+        except KeyError: continue
+        if len(rec) >= len(R): continue
+        st['jhit'] = st.get('jhit', 0) + 1
+        g = place(p, prog, rec, save=f'{k}_{len(rec)}_{tg}')
+        if g is not None and len(g) < len(prog): st['applied'] += 1; st['moves'] = ['joint', len(removed), len(H), len(bs)]; return g
+    st['bridges'] = nb
     return None
 def one_round(k, prog, rnd):
     p = P[k]; S = set(p.starts); TT = set(p.targets); R = needed_recipes(p, recipes_of(p, prog)); _, C = cones(p, None, R); us = users(R); desc = descf(us)
@@ -137,6 +228,9 @@ def one_round(k, prog, rnd):
                 keep = (base - cv - {X} - dX) | pool; tg = f'r{len(info)}'; info[tg] = (X, cv, ok, pool, rel); nr += 1
                 xj.append((len(cv), f"J {tg} {X} {len(cv)} {p.limit} {len(keep)} {len(dX | cv)}\n{' '.join(map(str, sorted(keep)))}\n{' '.join(map(str, sorted(dX | cv)))}\n"))
         st['rel'] = nr
+    if a.joint:
+        g = joint(k, p, prog, R, C, us, desc, base, S, alts, rng, st, rnd)
+        if g is not None: return g, st
     xp = []                                                 # E27: upper parts of any value's cone, rebuilt with one value fewer from base + pool
     if a.xparts:
         for X, c in C.items():

@@ -115,26 +115,34 @@ int main(int argc, char** argv) {
         // h = 5: X = a op (c op o), a, c in C2
         auto go5 = [&]() { return K > 1 ? (int)alts.size() < K : bh > 5; };
         if (!noC2 && h5 && go5() && f - 1 + slack >= 5) {
-            vector<u64> sc;
-            for (u64 o : V) { if (!go5()) break; u64 p, q;
+            vector<u64> sc;   // K > 1 (list mode): every pair of each sum / difference, not only the first
+            auto S2 = [&](const vector<u64>& A, const vector<u64>& B, u64 t, auto fn) { if (K <= 1) { u64 p, q; if (sum2(A, B, t, p, q)) fn(p, q); return; }
+                if (A.empty() || B.empty()) return; size_t i = 0; long j = (long)B.size() - 1;
+                while (i < A.size() && j >= 0 && go5()) { u64 z = A[i] + B[j]; if (z == t) { fn(A[i], B[j]); i++; j--; } else if (z < t) i++; else j--; } };
+            auto D2 = [&](const vector<u64>& A, const vector<u64>& B, u64 t, auto fn) { if (K <= 1) { u64 p, q; if (diff2(A, B, t, p, q)) fn(p, q); return; }
+                size_t i = 0, j = 0; while (i < A.size() && j < B.size() && go5()) { if (A[i] < B[j] + t) i++; else if (A[i] > B[j] + t) j++; else { fn(A[i], B[j]); i++; j++; } } };
+            for (u64 o : V) { if (!go5()) break;
                 // additive: a + c = t or a - c = t, t = X -+ o (see the table in PLAN.md, E20)
                 u64 ts[3] = {X - min(X, o), X + o <= L ? X + o : 0, o > X ? o - X : 0};
                 for (int k = 0; k < 3 && go5(); k++) { u64 t = ts[k]; if (!t) continue; sweeps++;
-                    if (sum2(C2, C2, t, p, q)) {   // p + q = X - o: X = p + (q + o); = X + o: X = p + (q - o) or (p - o) + q; = o - X: X = (o - q) - p
+                    S2(C2, C2, t, [&](u64 p, u64 q) {   // p + q = X - o: X = p + (q + o); = X + o: X = p + (q - o) or (p - o) + q; = o - X: X = (o - q) - p
                         vector<Step> s; if (derive(p, s) && derive(q, s)) {
                             if (k == 0) { s.push_back({q + o, '+', q, o}); s.push_back({X, '+', p, q + o}); }
                             else if (k == 1) { if (q > o) { s.push_back({q - o, '-', q, o}); s.push_back({X, '+', p, q - o}); } else if (p > o) { s.push_back({p - o, '-', p, o}); s.push_back({X, '+', p - o, q}); } }
                             else if (o > q) { s.push_back({o - q, '-', o, q}); s.push_back({X, '-', o - q, p}); }
-                            rec((int)s.size() - 1, s); } }
-                    if (k < 2 && go5()) { sweeps++; if (diff2(C2, C2, t, p, q)) {   // p - q = X - o: X = (p + o) - q; p - q = X + o: X = p - (q + o)
+                            rec((int)s.size() - 1, s); } });
+                    if (k < 2 && go5()) { sweeps++; D2(C2, C2, t, [&](u64 p, u64 q) {   // p - q = X - o: X = (p + o) - q; p - q = X + o: X = p - (q + o)
                         vector<Step> s; if (derive(p, s) && derive(q, s)) {
                             if (k == 0) { s.push_back({p + o, '+', p, o}); s.push_back({X, '-', p + o, q}); } else { s.push_back({q + o, '+', q, o}); s.push_back({X, '-', p, q + o}); }
-                            rec((int)s.size() - 1, s); } } } }
+                            rec((int)s.size() - 1, s); } }); }
+                    if (k == 2 && go5()) { sweeps++; D2(C2, C2, t, [&](u64 p, u64 q) {   // E29: p - q = o - X: X = (q + o) - p (o > X; missing before)
+                        vector<Step> s; if (q + o <= L && derive(p, s) && derive(q, s)) { s.push_back({q + o, '+', q, o}); s.push_back({X, '-', q + o, p}); rec((int)s.size() - 1, s); } }); } }
                 // multiplicative inner step: X = a +- o * c, or o * c - a
                 if (go5() && o > 1) { sc.clear(); for (u64 c : C2) { if ((i128)c * o > L) break; sc.push_back(c * o); } sweeps += 3;
                     auto fin = [&](u64 a, u64 cs, char outer, bool rev) { u64 c = cs / o; vector<Step> s; if (!derive(a, s) || !derive(c, s) || !okv(cs)) return; s.push_back({cs, '*', c, o});
                         if (outer == '+') s.push_back({X, '+', a, cs}); else if (!rev) s.push_back({X, '-', a, cs}); else s.push_back({X, '-', cs, a}); rec((int)s.size() - 1, s); };
-                    if (sum2(C2, sc, X, p, q)) fin(p, q, '+', false); else if (diff2(C2, sc, X, p, q)) fin(p, q, '-', false); else if (diff2(sc, C2, X, p, q)) fin(q, p, '-', true); } }
+                    if (K > 1) { S2(C2, sc, X, [&](u64 p, u64 q) { fin(p, q, '+', false); }); D2(C2, sc, X, [&](u64 p, u64 q) { fin(p, q, '-', false); }); D2(sc, C2, X, [&](u64 p, u64 q) { fin(q, p, '-', true); }); }
+                    else { u64 p, q; if (sum2(C2, sc, X, p, q)) fin(p, q, '+', false); else if (diff2(C2, sc, X, p, q)) fin(p, q, '-', false); else if (diff2(sc, C2, X, p, q)) fin(q, p, '-', true); } } }
         }
         double tt = chrono::duration<double>(chrono::steady_clock::now() - t0).count();
         if (K > 1) { for (auto& al : alts) { int hh = 0; set<u64> nn; for (auto& z : al) if (z.v != X && !in(V, z.v)) nn.insert(z.v); fprintf(fo, "H %s %llu %d %zu\n", id.c_str(), X, f, nn.size()); for (auto& z : al) fprintf(fo, "%llu %c %llu %llu\n", z.v, z.op, z.a, z.b); } if (alts.empty()) fprintf(fo, "N %s %llu %d\n", id.c_str(), X, f); }
