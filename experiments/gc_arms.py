@@ -10,11 +10,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from santa.core import load_puzzles, read_submission, write_submission, is_valid, recipes_of, needed_recipes
 q = argparse.ArgumentParser(); q.add_argument('E'); q.add_argument('name'); q.add_argument('secs', type=int); q.add_argument('arms')
 q.add_argument('--puzzles', type=int, default=12); q.add_argument('--starts', type=int, default=2); q.add_argument('--seed', type=int, default=1)
-q.add_argument('--min', type=float, default=4.2); q.add_argument('--ids', default=''); q.add_argument('--jobs', type=int, default=4); a = q.parse_args()
+q.add_argument('--min', type=float, default=4.2); q.add_argument('--ids', default=''); q.add_argument('--jobs', type=int, default=4); q.add_argument('--bank', action='store_true', help='start from the bank program instead of starts.csv'); q.add_argument('--bin', default='bin/gcg'); a = q.parse_args()
 P = load_puzzles('data/puzzles.csv'); B = read_submission('data/best.csv'); csv.field_size_limit(1 << 30); S = collections.defaultdict(list)
 for r in csv.DictReader(open(a.E + '/starts.csv')):
     k, g = r['id'], json.loads(r['program'])
     if len(P[k].targets) >= 28 and is_valid(P[k], g): S[k].append(g)
+if a.bank: S = {k: [g] * a.starts for k, g in B.items()}
 ids = a.ids.split(',') if a.ids else sorted(k for k in S if len(S[k]) >= a.starts and len(B[k]) / len(P[k].targets) >= a.min)
 if not a.ids: random.Random(a.seed).shuffle(ids); ids = ids[:a.puzzles]
 ARM = dict(x.split('=', 1) for x in a.arms.split(';')); BASE = {k: v for k, v in (x.split('=') for x in 'deep=1 h=1 M=200 shi=1 slo=0.01 shr=0.03'.split())}
@@ -30,7 +31,7 @@ def job(j):
     t = tmp / f'{a.name}_{k}_{s}_{arm}_{a.seed}'; g = S[k][s]; cfg = {**BASE, **dict(x.split('=') for x in ARM[arm].split())}
     Path(f'{t}.cfg').write_text(arm + ' ' + ' '.join(f'{x}={y}' for x, y in cfg.items()) + '\n')
     Path(f'{t}.jobs').write_text(f'J {k} {a.secs} {10 * a.seed + s} {len(g)}\n' + ''.join('%s %d %d %d\n' % tuple(x) for x in g)); Path(f'{t}.out').unlink(missing_ok=True)
-    o = subprocess.run(['bin/gcg', '--puzzles', 'data/puzzles.csv', '--best', 'data/best.csv', '--jobs', f'{t}.jobs', '--threads', '1', '--secs', str(a.secs), '--cyc', str(a.secs), '--repair', str(max(3, a.secs // 20)),
+    o = subprocess.run([a.bin, '--puzzles', 'data/puzzles.csv', '--best', 'data/best.csv', '--jobs', f'{t}.jobs', '--threads', '1', '--secs', str(a.secs), '--cyc', str(a.secs), '--repair', str(max(3, a.secs // 20)),
                         '--rb', '0.5', '--cfg', f'{t}.cfg', '--out', f'{t}.out'], capture_output=True, text=True).stdout
     m = re.search(r'start (\d+) end (\d+) .*?ends (\d+)', o); L = Path(f'{t}.out').read_text().split('\n') if Path(f'{t}.out').exists() else []
     prog = None
