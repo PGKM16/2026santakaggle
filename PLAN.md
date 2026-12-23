@@ -11,7 +11,7 @@ Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No 
 | LB #1 (wata), 21 Dec | 119,366 |
 | LB #2 / #3 / #4, 21 Dec | 119,482 / 120,300 / 120,498 |
 | best published lengths (liuzewen123, no programs) | 124,053 |
-| **our bank** = all public programs + our own improvements (`data/best.csv`, 23 Dec) | **123,894** |
+| **our bank** = all public programs + our own improvements (`data/best.csv`, 23 Dec) | **123,893** |
 
 The public frontier is a local optimum ~4,800 instructions (3.9%) above #1. Public teams polish it at ~1 instr/hour;
 that cannot close the gap. We need a **different basin**, not more polishing.
