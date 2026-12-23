@@ -57,6 +57,15 @@ static bool diff2(const vector<u64>& A, const vector<u64>& B, u64 t, u64& p, u64
     while (i < A.size() && j < B.size()) { if (A[i] < B[j] + t) i++; else if (A[i] > B[j] + t) j++; else { p = A[i]; q = B[j]; return true; } }
     return false;
 }
+// E27b (cone5): 3-helper shapes beyond C1 op C2: v in C3 = C2 op o (chain of three) and v in D = C1 op C1 (needs the C2 table)
+static bool derive3(u64 v, vector<Step>& out) {
+    if (!okv(v)) return false;
+    for (u64 o : V) { bool hit = false; inv(v, o, [&](u64 c, char op, u64 a, u64 b) { if (!hit && okv(c) && f2(c) && in(C2, c)) { vector<Step> s; if (derive(c, s)) { out.insert(out.end(), s.begin(), s.end()); out.push_back({v, op, a, b}); hit = true; } } }); if (hit) return true; }
+    u64 p, q; auto two = [&](u64 a, u64 b, char op) { vector<Step> s; if (okv(a) && okv(b) && derive(a, s) && derive(b, s)) { out.insert(out.end(), s.begin(), s.end()); out.push_back({v, op, a, b}); return true; } return false; };
+    if (sum2(C1, C1, v, p, q) && two(p, q, '+')) return true;
+    if (diff2(C1, C1, v, p, q) && two(p, q, '-')) return true;
+    for (u64 c : C1) { if (c > 1 && v % c == 0 && v / c > 1 && in(C1, v / c)) { if (two(c, v / c, '*')) return true; } if ((i128)v * c <= L && in(C1, v * c) && two(v * c, c, '/')) return true; }
+    return false; }
 int main(int argc, char** argv) {
     ifstream in_(argv[1]); FILE* fo = fopen(argv[2], "a"); bool h5 = argc <= 3 || atoi(argv[3]); int slack = argc > 4 ? atoi(argv[4]) : 0; int K = argc > 5 ? atoi(argv[5]) : 1;   // K > 1: report up to K different derivations with h <= f - 1 + slack (h <= 3 shapes)   // slack 1: also report ties (self-test: the cone itself)
     string tag; vector<u64> BASE;
@@ -96,6 +105,8 @@ int main(int argc, char** argv) {
         // h <= 4: X = a op b
         for (u64 a : V) inv(X, a, [&](u64 b, char op, u64 x, u64 y) { int c = cost(b); if (c <= 2 && P2(c)) { if (K > 1) emitAll(X, op, x, y); else { vector<Step> s; if (emitPair(X, op, x, y, s)) rec((int)s.size() - 1, s); } } });
         for (u64 a : C1) if (K > 1 ? lim >= 2 && (int)alts.size() < K : bh > 2) inv(X, a, [&](u64 b, char op, u64 x, u64 y) { int c = cost1(b); if (c >= 1 && c <= 2 && P2(1 + c)) { if (K > 1) emitAll(X, op, x, y); else { vector<Step> s; if (emitPair(X, op, x, y, s)) rec((int)s.size() - 1, s); } } });
+        if (!noC2 && lim >= 3 && (K > 1 ? (int)alts.size() < K : bh > 3)) for (u64 a : V) inv(X, a, [&](u64 b, char op, u64 x, u64 y) {   // X = o op (C3 or D)
+            if ((K > 1 ? (int)alts.size() >= K : bh <= 3) || cost(b) <= 2) return; vector<Step> s; if (derive3(b, s)) { s.push_back({X, op, x, y}); rec((int)s.size() - 1, s); } });
         if (!noC2 && bh > 4 && lim >= 4) { u64 p, q; vector<Step> s;
             if (sum2(C2, C2, X, p, q) && emitPair(X, '+', p, q, s)) rec((int)s.size() - 1, s);
             else if (diff2(C2, C2, X, p, q) && emitPair(X, '-', p, q, s)) rec((int)s.size() - 1, s);
