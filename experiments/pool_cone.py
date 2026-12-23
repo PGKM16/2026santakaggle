@@ -168,6 +168,26 @@ def joint(k, p, prog, R, C, us, desc, base, S, alts, rng, st, rnd):
         if g is not None and len(g) < len(prog): st['applied'] += 1; st['moves'] = ['joint', len(removed), len(H), len(bs)]; return g
     st['bridges'] = nb
     return None
+def cover_search(used, ok, sops, chosen, budget=2000):
+    """supplying alternatives that together make every value of used, pairwise compatible (distinct w, no alternative removes an operand
+    of the rebuild or of another chosen alternative); None if there is none within budget tries"""
+    cnt = [0]
+    def compat(al, ch):
+        if any(b['w'] == al['w'] for b in ch): return False
+        if al['U'] & (sops | set().union(*(b['ops'] for b in ch))): return False
+        return not any(b['U'] & al['ops'] for b in ch)
+    def rec(ch, cov):
+        left = used - cov
+        if not left: return ch
+        cnt[0] += 1
+        if cnt[0] > budget: return None
+        u = min(left, key=lambda v: sum(v in al['new'] for al in ok))
+        for al in sorted((al for al in ok if u in al['new']), key=lambda al: -len(al['new'] & left)):
+            if compat(al, ch):
+                r = rec(ch + [al], cov | al['new'])
+                if r is not None: return r
+        return None
+    return rec(list(chosen), set().union(*(b['new'] for b in chosen)) if chosen else set())
 def one_round(k, prog, rnd):
     p = P[k]; S = set(p.starts); TT = set(p.targets); R = needed_recipes(p, recipes_of(p, prog)); _, C = cones(p, None, R); us = users(R); desc = descf(us)
     base = set(R) | S; st = dict(wjobs=0, alts=0, X=0, pool=0, hits=0, applied=0); t0 = time.time()
@@ -200,7 +220,7 @@ def one_round(k, prog, rnd):
             if g is not None and len(g) < len(prog): st['direct'] = True; return g, st
             continue
         alts.append(dict(w=w_, U=U, steps=steps, new=new, ops=ops))
-    st['alts'] = len(alts); st['tA'] = round(time.time() - t0); rng = random.Random(a.seed * 7919 + rnd); xj = []; info = {}
+    st['alts'] = len(alts); st['tA'] = round(time.time() - t0); rng = random.Random(a.seed * 7919 + rnd); xj = []; info = {}; spec = {}
     for X, c in sorted(C.items(), key=lambda z: -len(z[1])):
         if len(c) < a.fmin: continue
         dX = desc(X); bad = c | {X} | dX
@@ -214,7 +234,7 @@ def one_round(k, prog, rnd):
             if len(pool) > a.pool: pool = set(rng.sample(sorted(pool), a.pool)); st['cut'] = True
             chunks = [pool]
         for ch in chunks:
-            keep = (base - c - {X} - dX) | ch; tg = f'x{len(xj)}'; info[tg] = (X, c, ok, pool); leaves = sorted(pool - ch)
+            keep = (base - c - {X} - dX) | ch; tg = f'x{len(xj)}'; info[tg] = (X, c, ok, pool); leaves = sorted(pool - ch); spec[tg] = (X, c, keep, dX | c, leaves)
             jl = f"J {tg} {X} {len(c)} {p.limit} {len(keep)} {len(dX | c)}\n{' '.join(map(str, sorted(keep)))}\n{Fx}\n"
             six = None if len(c) < 6 else (jl if not leaves else f"JL {tg} {X} {len(c)} {p.limit} {len(keep)} {len(dX | c)} {len(leaves)}\n{' '.join(map(str, sorted(keep)))}\n{Fx}\n{' '.join(map(str, leaves))}\n")
             xj.append((len(c), jl, six))
@@ -268,26 +288,47 @@ def one_round(k, prog, rnd):
         if o6.exists():
             with ob.open('a') as f: f.write(o6.read_text())
     st['tB'] = round(time.time() - t0) - st['tA']
-    for tg, X, f, h, steps in parse(ob):
-        X, c, ok, pool = info[tg][:4]; forced = info[tg][4] if len(info[tg]) > 4 else None; st['hits'] += 1
-        used = {o for s in steps for o in s[2:]} & pool; ownX = {s[0] for s in steps}; chosen = [forced] if forced else []; cover = set(forced['new']) if forced else set()
-        for al in sorted(ok, key=lambda al: -len(al['new'] & used)):
-            if not (al['new'] & used - cover): continue
-            if any(b['w'] == al['w'] for b in chosen) or al['U'] & ({o for s in steps for o in s[2:]} | set().union(*(b['ops'] for b in chosen))): continue
-            chosen.append(al); cover |= al['new']
-        if used - cover: continue
-        rec = dict(R)
-        for al in chosen:
-            for v in al['U']: rec.pop(v, None)
-            for v, op, x, y in al['steps']: rec[v] = (op, x, y)
-        for v in c: rec.pop(v, None)
-        for v, op, x, y in steps: rec[v] = (op, x, y)
-        try: rec = needed_recipes(p, rec)
-        except KeyError: continue
-        g = place(p, prog, rec, save=f'{k}_{len(rec)}_{tg}')
-        if g is None: st['unfit'] = st.get('unfit', 0) + 1
-        if g is not None and len(g) < len(prog): st['applied'] += 1; st['moves'] = [len(al['U']) for al in chosen] + [f, h]; return g, st
-    return None, st
+    def apply_hits(ob):
+        retry = {}
+        for tg, X, f, h, steps in parse(ob):
+            X, c, ok, pool = info[tg][:4]; forced = info[tg][4] if len(info[tg]) > 4 else None; st['hits'] += 1
+            used = {o for s in steps for o in s[2:]} & pool; sops = {o for s in steps for o in s[2:]}
+            chosen = cover_search(used, ok, sops, [forced] if forced else [])   # E30: search over combinations (the greedy order failed on 0069)
+            if chosen is None and tg in spec and tg.count('r') < 2:            # E30: retry without the old values the needed supplying moves remove
+                conf = set().union(*(al['U'] for al in ok if al['new'] & used)) & sops
+                if conf: retry.setdefault(tg, set()).update(conf)
+            if chosen is None:
+                st['nocover'] = st.get('nocover', 0) + 1; Path('runs/pc_nocover').mkdir(exist_ok=True)
+                Path(f'runs/pc_nocover/{k}_{tg}_{st["nocover"]}.json').write_text(json.dumps({'used': sorted(used), 'sops': sorted(sops), 'steps': steps, 'alts': [{x: sorted(al[x]) if isinstance(al[x], (set, frozenset)) else al[x] for x in ('w', 'U', 'ops', 'new')} for al in ok if al['new'] & used]}))
+                continue
+            rec = dict(R)
+            for al in chosen:
+                for v in al['U']: rec.pop(v, None)
+                for v, op, x, y in al['steps']: rec[v] = (op, x, y)
+            for v in c: rec.pop(v, None)
+            for v, op, x, y in steps: rec[v] = (op, x, y)
+            try: rec = needed_recipes(p, rec)
+            except KeyError: continue
+            g = place(p, prog, rec, save=f'{k}_{len(rec)}_{tg}')
+            if g is None: st['unfit'] = st.get('unfit', 0) + 1
+            if g is not None and len(g) < len(prog): st['applied'] += 1; st['moves'] = [len(al['U']) for al in chosen] + [f, h]; return g, st
+        if retry:                                              # one more engine pass on the conflicted jobs; their hits go through the same apply step
+            rj, r6 = [], []
+            for tg, conf in retry.items():
+                X, c, keep, F, leaves = spec[tg]; keep = keep - conf; nt = f'{tg}r{len(conf)}'; info[nt] = info[tg]; spec[nt] = (X, c, keep, F, leaves)
+                hd = f"{nt} {X} {len(c)} {p.limit} {len(keep)} {len(F)}"; ks, fs = ' '.join(map(str, sorted(keep))), ' '.join(map(str, sorted(F)))
+                rj.append(f"J {hd}\n{ks}\n{fs}\n")
+                if len(c) >= 6: r6.append(f"JL {hd} {len(leaves)}\n{ks}\n{fs}\n{' '.join(map(str, leaves))}\n" if leaves else f"J {hd}\n{ks}\n{fs}\n")
+            st['retry'] = st.get('retry', 0) + len(rj); fr, orr = T / f'{a.tag}_{k}_{rnd}_R.jobs', T / f'{a.tag}_{k}_{rnd}_R.out'; orr.unlink(missing_ok=True)
+            fr.write_text(''.join(rj)); subprocess.run(['bin/cone4', str(fr), str(orr), '0', '0'], capture_output=True)
+            if r6:
+                f6p, o6 = T / f'{a.tag}_{k}_{rnd}_R6.jobs', T / f'{a.tag}_{k}_{rnd}_R6.out'; f6p.write_text(''.join(r6)); o6.unlink(missing_ok=True)
+                subprocess.run(['bin/conefast', str(f6p), str(o6), '1.0', str(a.seed), '0', '1'], capture_output=True)
+                if o6.exists():
+                    with orr.open('a') as f_: f_.write(o6.read_text())
+            return apply_hits(orr)
+        return None, st
+    return apply_hits(ob)
 def drift(k, prog, sd):                                    # as in drift_cone.py: another program of the same length (or shorter), or prog itself
     t = T / f'{a.tag}_{k}_{sd}_d'; Path(f'{t}.cfg').write_text('c deep=1 h=1 M=200 shi=40 slo=0.01 plan=5 rhs=0.2 bt=0.0004 shr=0 warm=2 to=1\n')
     Path(f'{t}.jobs').write_text(f'J {k} {a.drift} {sd} {len(prog)}\n' + ''.join('%s %d %d %d\n' % tuple(x) for x in prog)); o = Path(f'{t}.out'); o.unlink(missing_ok=True)
