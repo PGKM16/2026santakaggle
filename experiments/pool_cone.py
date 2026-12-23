@@ -4,8 +4,10 @@
   (2) for each value X with a private cone of >= 5: pool = new values of the alternatives that X could use (they read nothing of X's cone, X or its
       descendants and remove nothing of X's cone); rebuild X with one helper fewer than its cone from the other values plus the pool (bin/cone).
   (3) a hit = the alternatives whose values it uses (each equal length) + the X rebuild (one shorter): apply, place keeping the old order, referee.
-usage: python experiments/pool_cone.py BANK.csv IDS_FILE OUT.jsonl [--jobs 3] [--rounds 3] [--pool 120] [--K 30] [--merge] [--all_w 0]"""
-import argparse, collections, json, random, subprocess, sys, time
+usage: python experiments/pool_cone.py BANK.csv IDS_FILE OUT.jsonl [--jobs 3] [--rounds 3] [--pool 120] [--K 30] [--merge] [--all_w 0] [--drift SECS] [--limit SECS]
+  --drift D (exp 38): an equal-length drift of D seconds (bin/gcp, E18 walk) before every round, so each round searches a different program of the same length;
+  no early stop, every shorter program goes into data/best.csv at once. --limit: start no new puzzle or round after SECS."""
+import argparse, collections, json, random, subprocess, sys, threading, time, zlib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1])); sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -18,8 +20,10 @@ from private_cones import cones
 q = argparse.ArgumentParser(); q.add_argument('bank'); q.add_argument('ids'); q.add_argument('out'); q.add_argument('--jobs', type=int, default=3); q.add_argument('--rounds', type=int, default=3)
 q.add_argument('--pool', type=int, default=120); q.add_argument('--K', type=int, default=30); q.add_argument('--umax', type=int, default=4); q.add_argument('--fmin', type=int, default=5)
 q.add_argument('--merge', action='store_true'); q.add_argument('--all_w', type=int, default=0, help='1: also non-target values as w'); q.add_argument('--tag', default='pc'); q.add_argument('--seed', type=int, default=1); q.add_argument('--rep', type=float, default=90, help='seconds of engine repair for a hit no quick placer fits')
-a = q.parse_args()
+q.add_argument('--drift', type=float, default=0); q.add_argument('--limit', type=float, default=1e9); a = q.parse_args(); T00 = time.time(); LOCK = threading.Lock()
 P = load_puzzles('data/puzzles.csv'); B = read_submission(a.bank); ids = Path(a.ids).read_text().strip().split(','); T = Path('runs/pc_tmp'); T.mkdir(parents=True, exist_ok=True)
+if a.drift and Path(a.out).exists():                    # restart: skip puzzles this pass (tag) has already finished
+    fin = {r['k'] for r in map(json.loads, Path(a.out).open()) if r['tag'] == a.tag}; ids = [k for k in ids if k not in fin]
 def users(R):
     us = collections.defaultdict(set)
     for v, r in R.items():
@@ -133,12 +137,31 @@ def one_round(k, prog, rnd):
         if g is None: st['unfit'] = st.get('unfit', 0) + 1
         if g is not None and len(g) < len(prog): st['applied'] += 1; st['moves'] = [len(al['U']) for al in chosen] + [f, h]; return g, st
     return None, st
+def drift(k, prog, sd):                                    # as in drift_cone.py: another program of the same length (or shorter), or prog itself
+    t = T / f'{a.tag}_{k}_{sd}_d'; Path(f'{t}.cfg').write_text('c deep=1 h=1 M=200 shi=40 slo=0.01 plan=5 rhs=0.2 bt=0.0004 shr=0 warm=2 to=1\n')
+    Path(f'{t}.jobs').write_text(f'J {k} {a.drift} {sd} {len(prog)}\n' + ''.join('%s %d %d %d\n' % tuple(x) for x in prog)); o = Path(f'{t}.out'); o.unlink(missing_ok=True)
+    subprocess.run(['bin/gcp', '--puzzles', 'data/puzzles.csv', '--best', 'data/best.csv', '--jobs', f'{t}.jobs', '--threads', '1', '--secs', str(a.drift), '--cyc', str(a.drift), '--repair', '1', '--rb', '0.5', '--cfg', f'{t}.cfg', '--out', str(o)], capture_output=True)
+    L = o.read_text().split('\n') if o.exists() else []; g = [[x[0], *map(int, x[1:])] for x in map(str.split, L[1:1 + int(L[0].split()[3])])] if L and L[0].startswith('R ') else None
+    return g if g is not None and is_valid(P[k], g) and len(g) <= len(prog) else prog
+def store(k, g):
+    with LOCK:
+        M = read_submission('data/best.csv')
+        if len(g) < len(M[k]) and is_valid(P[k], g): old = len(M[k]); M[k] = g; write_submission('data/best.csv', P, M); print('** NEW BEST', k, old, '->', len(g), 'bank', sum(map(len, M.values())), flush=True)
 def work(k):
     cur = B[k]; t0 = time.time(); log = []
     for r in range(a.rounds):
+        if time.time() - T00 > a.limit: break
+        if a.drift:
+            d = drift(k, cur, a.seed * 1000 + zlib.crc32(k.encode()) % 1000 + r); mv = len(set(recipes_of(P[k], d)) - set(recipes_of(P[k], cur))); win = len(d) < len(cur); cur = d
+            if win: store(k, cur)
         g, st = one_round(k, cur, r); log.append(st)
-        if g is None: break
+        if a.drift: st['moved'] = mv
+        if g is None:
+            if a.drift: continue
+            break
+        if a.drift: store(k, g)
         cur = g; print(k, 'round', r, len(B[k]), '->', len(g), st, flush=True)
+    if not log: return k, cur
     rec = dict(k=k, tag=a.tag, old=len(B[k]), new=len(cur), secs=round(time.time() - t0), rounds=log, p=cur if len(cur) < len(B[k]) else None)
     with open(a.out, 'a') as f: f.write(json.dumps(rec, separators=(',', ':')) + '\n')
     print(k, len(B[k]), '->', len(cur), f'{rec["secs"]} s', log[-1], flush=True)
