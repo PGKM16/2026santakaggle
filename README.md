@@ -6,5 +6,6 @@
 * `tools/frontier.py` — `score`, `merge` (best valid per puzzle over many banks), `gaps` (puzzles where a shorter program provably exists)
 * `tests/test_core.py` — `python3 -m tests.test_core`
 * `PLAN.md` — strategy
+* `docs/RELATED_PROBLEMS.md` — known problems with the same shape, and transformations worth trying
 
 Inputs go in `data/` (see `data/README.md`; not committed).
