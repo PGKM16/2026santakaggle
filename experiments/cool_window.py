@@ -4,8 +4,9 @@ program length, which is capped at the start length and mostly ties.
 usage: python3 experiments/cool_window.py NAME SECS SEED NPUZZLES START "arm=k=v k=v;arm2=..."   (START = 0..2, which rough start)
        python3 experiments/cool_window.py --read NAME       (partial or finished run, from runs/window/NAME.log)
 The same command again resumes: puzzles with all arms in the log are skipped, so a restart only loses the runs in progress.
+Environment GCG=<binary> uses another engine build (default bin/gcg), e.g. bin/gcsoft.
 base settings: deep=1 h=1 M=200 shi=40 slo=0.01 shr=0.03, rb 0.5. Big independent and mixed puzzles only (data/raw/bounds.csv from docs/BOUNDS.md)."""
-import csv, json, random, re, subprocess, sys, statistics as st
+import csv, json, os, random, re, subprocess, sys, statistics as st
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1])); csv.field_size_limit(1 << 30)
 from santa.core import read_submission
@@ -40,6 +41,6 @@ with open(D / f'{name}.jobs', 'w') as f:
 with open(D / f'{name}.cfg', 'w') as f:
     for x in arms.split(';'): a, c = x.split('=', 1); f.write(f'{a} deep=1 h=1 M=200 shi=40 slo=0.01 shr=0.03 {c}\n')
 with open(L, 'a') as log:
-    subprocess.run(['bin/gcg', '--puzzles', 'data/puzzles.csv', '--best', 'data/best.csv', '--jobs', f'{D}/{name}.jobs', '--threads', '4', '--secs', secs, '--cyc', secs, '--repair', '3',
+    subprocess.run([os.environ.get('GCG', 'bin/gcg'), '--puzzles', 'data/puzzles.csv', '--best', 'data/best.csv', '--jobs', f'{D}/{name}.jobs', '--threads', '4', '--secs', secs, '--cyc', secs, '--repair', '3',
                     '--rb', '0.5', '--cpu', '1', '--cfg', f'{D}/{name}.cfg', '--out', f'{D}/{name}.out', '--trace', f'{D}/{name}.trace'], stdout=log, check=True)
 read(name)
