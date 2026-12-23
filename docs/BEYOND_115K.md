@@ -88,6 +88,33 @@ puzzles is unsolved, and would be the way to measure the search gap properly.
    Our plants cannot answer it, because they are easier than real puzzles. A plant that looks real would need a mostly multiplicative program
    whose targets carry no lattice relation; if the engine misses such plants by > 10 %, a new algorithm could still pay.
 
+   **Test B5 (23 Dec, `bounds/hidden_share.py`, results in `bounds/results/hidden_share.jsonl`).** Realistic plants built from real
+   puzzles: for 8 real independent puzzles (28-32 targets), variant P adds 8 targets that are intermediate values of the bank program
+   (so they cost 0 extra instructions: the optimum of P is at most the bank length), variant C adds 8 uniform random targets with the
+   same spacing. Each variant: rough start (bank-free Horner chains) + 600 s engine, seed 1. The share (P-R)/(C-R) is 0 if the engine
+   gets the hidden targets for free and 1 if it pays for them like random ones.
+
+   | puzzle | bank | R | P | C | share (set) |
+   |---|---|---|---|---|---|
+   | 0042 | 154 | 159 | 185 | 198 | 0.67 |
+   | 0139 | 163 | 184 | 191 | 216 | 0.22 |
+   | 0322 | 161 | 173 | 191 | 211 | 0.47 |
+   | 0633 | 152 | 169 | 174 | 197 | 0.18 |
+   | 0724 | 151 | 156 | 183 | 197 | 0.66 |
+   | 0836 | 171 | 181 | 194 | 214 | 0.39 |
+   | 0875 | 151 | 158 | 183 | 197 | 0.64 |
+   | 0968 | 148 | 159 | 177 | 197 | 0.47 |
+
+   (lengths are the engine's best before register placement; 0139 R and 0836 C did not place into 48 registers.)
+
+   **Mean share 0.46 (se 0.06).** The engine pays about half the price of a random target for a target the bank program already
+   computes. On P it ends 23-31 above the known upper bound of the optimum (about +15 %), while on the real puzzles R it ends +7 (+4.5 %).
+   So a short run from a rough start does not find hidden shared structure that a long-optimised program contains. This says the
+   search, not only the puzzle, explains part of a short run's gap. It does not show that the **bank** is far from optimal: the bank
+   programs had orders of magnitude more compute, and B2/B4 show that from the bank the engine finds almost nothing more. The test that
+   would settle the question for the bank is the same plant built on top of a bank program and run with bank-scale compute, which we cannot afford.
+
+
 ## Sources
 
 - Yao, On the evaluation of powers (1976) and Pippenger, On the evaluation of powers and monomials, SIAM J. Comput. 9 (1980): https://core.ac.uk/download/70974097.pdf
