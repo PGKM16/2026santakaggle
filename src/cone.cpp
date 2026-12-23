@@ -12,7 +12,10 @@ typedef unsigned long long u64; typedef __int128 i128;
 static u64 L, X; static vector<u64> V, F, C1, C2;
 static inline bool in(const vector<u64>& s, u64 v) { return binary_search(s.begin(), s.end(), v); }
 static inline bool okv(u64 v) { return v >= 1 && v <= L && v != X && !in(F, v); }
-static inline int cost(u64 v) { if (in(V, v)) return 0; if (in(C1, v)) return 1; if (in(C2, v)) return 2; return 9; }
+static vector<u64> FB;                                       // bit filter over C2 (2^29 bits): most misses cost one memory access
+static inline u64 hb(u64 v) { return (v * 0x9E3779B97F4A7C15ull) >> 35; }
+static inline bool f2(u64 v) { u64 h = hb(v); return FB[h >> 6] >> (h & 63) & 1; }
+static inline int cost(u64 v) { if (in(V, v)) return 0; if (in(C1, v)) return 1; if (f2(v) && in(C2, v)) return 2; return 9; }
 struct Step { u64 v; char op; u64 a, b; };
 // all (op, b) with t = a op b or t = b op a; returns t's recipe operands in order
 template <class Fn> static inline void inv(u64 t, u64 a, Fn f) {
@@ -29,10 +32,11 @@ template <class Fn> static void fwd(u64 a, u64 b, Fn f) {     // all a op b
     if (b > 1 && a % b == 0) f(a / b, '/', a, b); if (a > 1 && b % a == 0) f(b / a, '/', b, a);
 }
 // derivation of v with cost <= 2 (v in V, C1 or C2); appends the new steps
-static bool derive(u64 v, vector<Step>& out) {
+static bool derive(u64 v, vector<Step>& out, int depth = 2) {
     if (in(V, v)) return true;
-    for (size_t i = 0; i < V.size(); i++) for (size_t j = i; j < V.size(); j++) { bool hit = false; fwd(V[i], V[j], [&](u64 w, char op, u64 a, u64 b) { if (!hit && w == v) { out.push_back({v, op, a, b}); hit = true; } }); if (hit) return true; }
-    for (u64 o : V) { bool hit = false; inv(v, o, [&](u64 c, char op, u64 a, u64 b) { if (!hit && in(C1, c)) { vector<Step> s; if (derive(c, s)) { out.insert(out.end(), s.begin(), s.end()); out.push_back({v, op, a, b}); hit = true; } } }); if (hit) return true; }
+    for (u64 a : V) { bool hit = false; inv(v, a, [&](u64 b, char op, u64 x, u64 y) { if (!hit && in(V, b)) { out.push_back({v, op, x, y}); hit = true; } }); if (hit) return true; }
+    if (depth < 2) return false;
+    for (u64 o : V) { bool hit = false; inv(v, o, [&](u64 c, char op, u64 a, u64 b) { if (!hit && in(C1, c)) { vector<Step> s; if (okv(c) && derive(c, s, 1)) { out.insert(out.end(), s.begin(), s.end()); out.push_back({v, op, a, b}); hit = true; } } }); if (hit) return true; }
     return false;
 }
 static bool emitPair(u64 t, char op, u64 a, u64 b, vector<Step>& out) { vector<Step> s; if (!derive(a, s) || !derive(b, s)) return false; out = s; out.push_back({t, op, a, b}); return true; }
@@ -48,26 +52,44 @@ static bool diff2(const vector<u64>& A, const vector<u64>& B, u64 t, u64& p, u64
     return false;
 }
 int main(int argc, char** argv) {
-    ifstream in_(argv[1]); FILE* fo = fopen(argv[2], "a"); bool h5 = argc <= 3 || atoi(argv[3]); int slack = argc > 4 ? atoi(argv[4]) : 0;   // slack 1: also report ties (self-test: the cone itself)
-    string tag;
-    while (in_ >> tag) {
-        string id; int f; size_t nv, nf; in_ >> id >> X >> f >> L >> nv >> nf; V.resize(nv); F.resize(nf); for (auto& v : V) in_ >> v; for (auto& v : F) in_ >> v;
-        sort(V.begin(), V.end()); sort(F.begin(), F.end()); auto t0 = chrono::steady_clock::now();
+    ifstream in_(argv[1]); FILE* fo = fopen(argv[2], "a"); bool h5 = argc <= 3 || atoi(argv[3]); int slack = argc > 4 ? atoi(argv[4]) : 0; int K = argc > 5 ? atoi(argv[5]) : 1;   // K > 1: report up to K different derivations with h <= f - 1 + slack (h <= 3 shapes)   // slack 1: also report ties (self-test: the cone itself)
+    string tag; vector<u64> BASE;
+    auto build = [&]() {
         C1.clear(); for (size_t i = 0; i < V.size(); i++) for (size_t j = i; j < V.size(); j++) fwd(V[i], V[j], [&](u64 w, char, u64, u64) { if (okv(w) && !in(V, w)) C1.push_back(w); });
         sort(C1.begin(), C1.end()); C1.erase(unique(C1.begin(), C1.end()), C1.end());
         C2.clear(); for (u64 c : C1) for (u64 o : V) fwd(c, o, [&](u64 w, char, u64, u64) { if (okv(w) && !in(V, w) && !in(C1, w)) C2.push_back(w); });
         sort(C2.begin(), C2.end()); C2.erase(unique(C2.begin(), C2.end()), C2.end());
-        vector<Step> best; int bh = 99;
+        FB.assign((1ull << 29) / 64, 0); for (u64 v : C2) { u64 h = hb(v); FB[h >> 6] |= 1ull << (h & 63); } };
+    // shared-base mode: "B id limit n" + n values builds C1, C2 once; then "Q id X f limit nE nF" + excluded values (not usable) + forbidden new values
+    // runs a job on base minus excluded with the shared tables (derivations are re-checked against the job's values, so nothing invalid is reported)
+    while (in_ >> tag) {
+        if (tag == "B") { string bid; size_t n; in_ >> bid >> L >> n; BASE.resize(n); for (auto& v : BASE) in_ >> v; sort(BASE.begin(), BASE.end()); V = BASE; F.clear(); X = 0; build(); continue; }
+        string id; int f; size_t nv, nf; in_ >> id >> X >> f >> L >> nv >> nf; auto t0 = chrono::steady_clock::now();
+        if (tag == "Q") { vector<u64> E(nv); for (auto& v : E) in_ >> v; F.resize(nf); for (auto& v : F) in_ >> v; sort(E.begin(), E.end()); sort(F.begin(), F.end());
+            V.clear(); for (u64 v : BASE) if (!binary_search(E.begin(), E.end(), v)) V.push_back(v); }
+        else { V.resize(nv); F.resize(nf); for (auto& v : V) in_ >> v; for (auto& v : F) in_ >> v; sort(V.begin(), V.end()); sort(F.begin(), F.end()); build(); }
+        vector<Step> best; int bh = 99; const int lim = f - 1 + slack; vector<vector<Step>> alts; set<vector<u64>> altKey;
         auto rec = [&](int h, vector<Step>& s) {   // keep only arithmetic-checked, in-range, well-ordered derivations; h = distinct new helpers
             if (s.empty() || s.back().v != X) return; set<u64> have(V.begin(), V.end()); set<u64> nw; bool good = true;
             for (auto& z : s) { u64 r = z.op == '+' ? z.a + z.b : z.op == '-' ? z.a - z.b : z.op == '*' ? z.a * z.b : (z.b ? z.a / z.b : 0);
                 good &= have.count(z.a) && have.count(z.b) && r == z.v && (z.op != '/' || z.a % z.b == 0) && (z.op != '-' || z.a > z.b) && (z.op != '*' || (i128)z.a * z.b <= L) && z.v >= 1 && z.v <= L && (z.v == X || okv(z.v));
                 if (!have.count(z.v)) { have.insert(z.v); if (z.v != X) nw.insert(z.v); } }
-            h = (int)nw.size(); if (good && h < bh) { bh = h; best = s; } };
+            h = (int)nw.size(); if (good && K > 1 && h <= lim && (int)alts.size() < K) { vector<u64> kk(nw.begin(), nw.end()); if (altKey.insert(kk).second) alts.push_back(s); }
+            if (good && h < bh) { bh = h; best = s; } };
+        auto P2 = [&](int c) { return K > 1 ? c <= lim : c < bh; };
+        auto opts = [&](u64 v) {   // all ways to make v with its own new helpers (2-step values: every inner value)
+            vector<vector<Step>> o; if (in(V, v)) { o.push_back({}); return o; }
+            if (in(C1, v)) { vector<Step> s; if (derive(v, s)) o.push_back(s); return o; }
+            for (u64 w : V) inv(v, w, [&](u64 c, char op2, u64 x2, u64 y2) { if ((int)o.size() < 64 && in(C1, c) && okv(c)) { vector<Step> s; if (derive(c, s)) { s.push_back({v, op2, x2, y2}); o.push_back(s); } } });
+            return o; };
+        auto emitAll = [&](u64 t, char op, u64 x, u64 y) {
+            if ((int)alts.size() >= K) return;
+            auto ox = opts(x), oy = opts(y);
+            for (auto& sx : ox) for (auto& sy : oy) { vector<Step> s = sx; s.insert(s.end(), sy.begin(), sy.end()); s.push_back({t, op, x, y}); rec((int)s.size() - 1, s); } };
         // h <= 4: X = a op b
-        for (u64 a : V) inv(X, a, [&](u64 b, char op, u64 x, u64 y) { int c = cost(b); if (c <= 2 && c < bh) { vector<Step> s; if (emitPair(X, op, x, y, s)) rec((int)s.size() - 1, s); } });
-        for (u64 a : C1) if (bh > 2) inv(X, a, [&](u64 b, char op, u64 x, u64 y) { int c = cost(b); if (c >= 1 && c <= 2 && 1 + c < bh) { vector<Step> s; if (emitPair(X, op, x, y, s)) rec((int)s.size() - 1, s); } });
-        if (bh > 4) { u64 p, q; vector<Step> s;
+        for (u64 a : V) inv(X, a, [&](u64 b, char op, u64 x, u64 y) { int c = cost(b); if (c <= 2 && P2(c)) { if (K > 1) emitAll(X, op, x, y); else { vector<Step> s; if (emitPair(X, op, x, y, s)) rec((int)s.size() - 1, s); } } });
+        for (u64 a : C1) if (K > 1 ? lim >= 2 && (int)alts.size() < K : bh > 2) inv(X, a, [&](u64 b, char op, u64 x, u64 y) { int c = cost(b); if (c >= 1 && c <= 2 && P2(1 + c)) { if (K > 1) emitAll(X, op, x, y); else { vector<Step> s; if (emitPair(X, op, x, y, s)) rec((int)s.size() - 1, s); } } });
+        if (bh > 4 && (K <= 1 || lim >= 4)) { u64 p, q; vector<Step> s;
             if (sum2(C2, C2, X, p, q) && emitPair(X, '+', p, q, s)) rec((int)s.size() - 1, s);
             else if (diff2(C2, C2, X, p, q) && emitPair(X, '-', p, q, s)) rec((int)s.size() - 1, s);
             else for (u64 a : C2) { if (a > 1 && X % a == 0 && in(C2, X / a) && emitPair(X, '*', a, X / a, s)) { rec((int)s.size() - 1, s); break; } if ((i128)X * a <= L && in(C2, X * a) && emitPair(X, '/', X * a, a, s)) { rec((int)s.size() - 1, s); break; } } }
@@ -96,7 +118,8 @@ int main(int argc, char** argv) {
                     if (sum2(C2, sc, X, p, q)) fin(p, q, '+', false); else if (diff2(C2, sc, X, p, q)) fin(p, q, '-', false); else if (diff2(sc, C2, X, p, q)) fin(q, p, '-', true); } }
         }
         double tt = chrono::duration<double>(chrono::steady_clock::now() - t0).count();
-        if (bh <= f - 1 + slack) { fprintf(fo, "H %s %llu %d %d\n", id.c_str(), X, f, bh); for (auto& s : best) fprintf(fo, "%llu %c %llu %llu\n", s.v, s.op, s.a, s.b); }
+        if (K > 1) { for (auto& al : alts) { int hh = 0; set<u64> nn; for (auto& z : al) if (z.v != X && !in(V, z.v)) nn.insert(z.v); fprintf(fo, "H %s %llu %d %zu\n", id.c_str(), X, f, nn.size()); for (auto& z : al) fprintf(fo, "%llu %c %llu %llu\n", z.v, z.op, z.a, z.b); } if (alts.empty()) fprintf(fo, "N %s %llu %d\n", id.c_str(), X, f); }
+        else if (bh <= f - 1 + slack) { fprintf(fo, "H %s %llu %d %d\n", id.c_str(), X, f, bh); for (auto& s : best) fprintf(fo, "%llu %c %llu %llu\n", s.v, s.op, s.a, s.b); }
         else fprintf(fo, "N %s %llu %d\n", id.c_str(), X, f);
         fflush(fo); fprintf(stderr, "%s X %llu f %d | kept %zu C1 %zu C2 %zu | best h %d | %.1f s (h<=4 %.1f s, %ld sweeps)\n", id.c_str(), X, f, V.size(), C1.size(), C2.size(), bh, tt, tq, sweeps);
     }
