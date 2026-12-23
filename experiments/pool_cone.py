@@ -1,0 +1,145 @@
+"""E22: pooled two-step cone rebuild (the shape of the leader's wins, E20/E21). Per program:
+  (1) equal-length alternatives: for each target w and each upper part U of its private cone (cone minus a part closed under operands, 1-4 values),
+      all rebuilds of w with |U| new helpers from the other values (bin/cone2, shared tables, K per job). Shorter ones are taken at once.
+  (2) for each value X with a private cone of >= 5: pool = new values of the alternatives that X could use (they read nothing of X's cone, X or its
+      descendants and remove nothing of X's cone); rebuild X with one helper fewer than its cone from the other values plus the pool (bin/cone).
+  (3) a hit = the alternatives whose values it uses (each equal length) + the X rebuild (one shorter): apply, place keeping the old order, referee.
+usage: python experiments/pool_cone.py BANK.csv IDS_FILE OUT.jsonl [--jobs 3] [--rounds 3] [--pool 120] [--K 30] [--merge] [--all_w 0]"""
+import argparse, collections, json, random, subprocess, sys, time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1])); sys.path.insert(0, str(Path(__file__).resolve().parent))
+from santa.core import load_puzzles, read_submission, write_submission, recipes_of, needed_recipes, is_valid
+from santa.warm import warm_schedule
+from santa.schedule import schedule
+from santa.place import place as anneal_place
+from tools.repair_sets import repair as engine_repair
+from private_cones import cones
+q = argparse.ArgumentParser(); q.add_argument('bank'); q.add_argument('ids'); q.add_argument('out'); q.add_argument('--jobs', type=int, default=3); q.add_argument('--rounds', type=int, default=3)
+q.add_argument('--pool', type=int, default=120); q.add_argument('--K', type=int, default=30); q.add_argument('--umax', type=int, default=4); q.add_argument('--fmin', type=int, default=5)
+q.add_argument('--merge', action='store_true'); q.add_argument('--all_w', type=int, default=0, help='1: also non-target values as w'); q.add_argument('--tag', default='pc'); q.add_argument('--seed', type=int, default=1); q.add_argument('--rep', type=float, default=90, help='seconds of engine repair for a hit no quick placer fits')
+a = q.parse_args()
+P = load_puzzles('data/puzzles.csv'); B = read_submission(a.bank); ids = Path(a.ids).read_text().strip().split(','); T = Path('runs/pc_tmp'); T.mkdir(parents=True, exist_ok=True)
+def users(R):
+    us = collections.defaultdict(set)
+    for v, r in R.items():
+        for o in r[1:]: us[o].add(v)
+    return us
+def descf(us):
+    memo = {}
+    def d(v):
+        if v not in memo:
+            out, st = set(), [v]
+            while st:
+                for u in us[st.pop()]:
+                    if u not in out: out.add(u); st.append(u)
+            memo[v] = out
+        return memo[v]
+    return d
+def upper_parts(R, c):
+    """U = c - D for every D closed under operands inside c (D stays, U is rebuilt), 1 <= |U| <= umax."""
+    m = sorted(c); out = set()
+    if len(m) > 12: return out
+    for mask in range(1 << len(m)):
+        D = {m[i] for i in range(len(m)) if mask >> i & 1}
+        if any(o in c and o not in D for y in D for o in R[y][1:]): continue
+        U = frozenset(c - D)
+        if 1 <= len(U) <= a.umax: out.add(U)
+    return out
+def parse(path):
+    L = path.read_text().split('\n') if path.exists() else []; res = []; i = 0
+    while i < len(L):
+        w = L[i].split(); i += 1
+        if not w or w[0] != 'H': continue
+        st = []
+        while i < len(L) and L[i] and L[i][0].isdigit(): v, op, x, y = L[i].split(); st.append((int(v), op, int(x), int(y))); i += 1
+        res.append((w[1], int(w[2]), int(w[3]), int(w[4]), st))
+    return res
+def place(p, prog, rec, save=None):
+    for sd in range(10):
+        g = warm_schedule(p, prog, rec, noise=0.3 * sd, seed=sd)
+        if g is not None and is_valid(p, g): return g
+    for sd in range(4):                                    # order + recipe annealing (santa/place.py)
+        g = anneal_place(p, prog, rec, iters=60000, seed=sd)
+        if g is not None and is_valid(p, g): return g
+    g = schedule(p, rec, tries=200, seed=1)
+    if g is not None and is_valid(p, g): return g
+    if a.rep > 0:                                          # the engine's repair walk (tools/repair_sets.py)
+        g, _ = engine_repair(p.id, prog, [sorted(rec)], a.rep, tmp=f'runs/rep_tmp/{save or p.id}')
+        if g is not None and is_valid(p, g) and len(g) <= len(rec): return g
+    if save:                                               # a shorter value set without a 48-register program: keep it for a later repair
+        Path('runs/pc_unfit').mkdir(exist_ok=True); Path(f'runs/pc_unfit/{save}.json').write_text(json.dumps({str(v): x for v, x in rec.items()}))
+    return None
+def one_round(k, prog, rnd):
+    p = P[k]; S = set(p.starts); TT = set(p.targets); R = needed_recipes(p, recipes_of(p, prog)); _, C = cones(p, None, R); us = users(R); desc = descf(us)
+    base = set(R) | S; st = dict(wjobs=0, alts=0, X=0, pool=0, hits=0, applied=0); t0 = time.time()
+    W = [w for w in R if C[w] and (w in TT or a.all_w)]; jobs = []; txt = []
+    for w in W:                                            # tables per w (without w and its descendants); each job excludes only its part U
+        dw = desc(w); Us = upper_parts(R, C[w])
+        if not Us: continue
+        bw = base - dw - {w}; txt.append(f"B {k} {p.limit} {len(bw)}\n{' '.join(map(str, sorted(bw)))}\n")
+        for U in Us:
+            E = U; F = dw | U; jobs.append((w, U)); txt.append(f"Q {len(jobs) - 1} {w} {len(U)} {p.limit} {len(E)} {len(F)}\n{' '.join(map(str, sorted(E)))}\n{' '.join(map(str, sorted(F)))}\n")
+    st['wjobs'] = len(jobs); fa, oa = T / f'{a.tag}_{k}_{rnd}_A.jobs', T / f'{a.tag}_{k}_{rnd}_A.out'; fa.write_text(''.join(txt)); oa.unlink(missing_ok=True)
+    subprocess.run(['bin/cone4', str(fa), str(oa), '0', '1', str(a.K)], capture_output=True)
+    alts = []
+    for tg, w, f, h, steps in parse(oa):
+        w_, U = jobs[int(tg)]; new = {s[0] for s in steps if s[0] != w_}; ops = {o for s in steps for o in s[2:]}
+        if h < len(U):                                     # shorter rebuild of w: take it
+            rec = {v: x for v, x in R.items() if v not in U}
+            for v, op, x, y in steps: rec[v] = (op, x, y)
+            g = place(p, prog, needed_recipes(p, rec))
+            if g is not None and len(g) < len(prog): st['direct'] = True; return g, st
+            continue
+        alts.append(dict(w=w_, U=U, steps=steps, new=new, ops=ops))
+    st['alts'] = len(alts); st['tA'] = round(time.time() - t0); rng = random.Random(a.seed * 7919 + rnd); xj = []; info = {}
+    for X, c in sorted(C.items(), key=lambda z: -len(z[1])):
+        if len(c) < a.fmin: continue
+        dX = desc(X); bad = c | {X} | dX
+        ok = [al for al in alts if al['w'] != X and al['w'] not in c and not (al['U'] & bad) and not (al['ops'] & bad) and not (al['new'] & bad)]
+        pool = set().union(*(al['new'] for al in ok)) - base if ok else set()
+        if not pool: continue
+        if len(pool) > a.pool: pool = set(rng.sample(sorted(pool), a.pool)); st['cut'] = True
+        keep = (base - c - {X} - dX) | pool; tg = f'x{len(xj)}'; info[tg] = (X, c, ok, pool)
+        xj.append((len(c), f"J {tg} {X} {len(c)} {p.limit} {len(keep)} {len(dX | c)}\n{' '.join(map(str, sorted(keep)))}\n{' '.join(map(str, sorted(dX | c)))}\n"))
+        st['X'] += 1; st['pool'] += len(pool)
+    if not xj: return None, st
+    fb, ob = T / f'{a.tag}_{k}_{rnd}_B.jobs', T / f'{a.tag}_{k}_{rnd}_B.out'; fb.write_text(''.join(j for _, j in xj)); ob.unlink(missing_ok=True)
+    subprocess.run(['bin/cone4', str(fb), str(ob), '1', '0'], capture_output=True); st['tB'] = round(time.time() - t0) - st['tA']
+    for tg, X, f, h, steps in parse(ob):
+        X, c, ok, pool = info[tg]; st['hits'] += 1
+        used = {o for s in steps for o in s[2:]} & pool; ownX = {s[0] for s in steps}; chosen = []; cover = set()
+        for al in sorted(ok, key=lambda al: -len(al['new'] & used)):
+            if not (al['new'] & used - cover): continue
+            if any(b['w'] == al['w'] for b in chosen) or al['U'] & ({o for s in steps for o in s[2:]} | set().union(*(b['ops'] for b in chosen))): continue
+            chosen.append(al); cover |= al['new']
+        if used - cover: continue
+        rec = dict(R)
+        for al in chosen:
+            for v in al['U']: rec.pop(v, None)
+            for v, op, x, y in al['steps']: rec[v] = (op, x, y)
+        for v in c: rec.pop(v, None)
+        for v, op, x, y in steps: rec[v] = (op, x, y)
+        try: rec = needed_recipes(p, rec)
+        except KeyError: continue
+        g = place(p, prog, rec, save=f'{k}_{len(rec)}_{tg}')
+        if g is None: st['unfit'] = st.get('unfit', 0) + 1
+        if g is not None and len(g) < len(prog): st['applied'] += 1; st['moves'] = [len(al['U']) for al in chosen] + [f, h]; return g, st
+    return None, st
+def work(k):
+    cur = B[k]; t0 = time.time(); log = []
+    for r in range(a.rounds):
+        g, st = one_round(k, cur, r); log.append(st)
+        if g is None: break
+        cur = g; print(k, 'round', r, len(B[k]), '->', len(g), st, flush=True)
+    rec = dict(k=k, tag=a.tag, old=len(B[k]), new=len(cur), secs=round(time.time() - t0), rounds=log, p=cur if len(cur) < len(B[k]) else None)
+    with open(a.out, 'a') as f: f.write(json.dumps(rec, separators=(',', ':')) + '\n')
+    print(k, len(B[k]), '->', len(cur), f'{rec["secs"]} s', log[-1], flush=True)
+    return k, cur
+with ThreadPoolExecutor(a.jobs) as ex: res = dict(ex.map(work, ids))
+print('improved', sum(len(res[k]) < len(B[k]) for k in ids), 'of', len(ids), 'saved', sum(len(B[k]) - len(res[k]) for k in ids), flush=True)
+if a.merge:
+    M = read_submission('data/best.csv'); n = 0
+    for k, g in res.items():
+        if len(g) < len(M[k]) and is_valid(P[k], g): M[k] = g; n += 1
+    write_submission('data/best.csv', P, M); print('merged', n, 'bank', sum(map(len, M.values())))
