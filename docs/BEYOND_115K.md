@@ -115,6 +115,10 @@ puzzles is unsolved, and would be the way to measure the search gap properly.
    would settle the question for the bank is the same plant built on top of a bank program and run with bank-scale compute, which we cannot afford.
 
 
+6. **Population cooling (B6, 23 Dec).** On 8 puzzles exp 39 did not use, with the same rough start and time, population cooling and the best of four
+   plain hot coolings tie (+0.41 pp, se 0.45). The wins of exps 39-40 come from spending about 40 core minutes of hot cooling per
+   puzzle on puzzles with a bank up to 140, not from the population mechanism.
+
 ## Sources
 
 - Yao, On the evaluation of powers (1976) and Pippenger, On the evaluation of powers and monomials, SIAM J. Comput. 9 (1980): https://core.ac.uk/download/70974097.pdf
