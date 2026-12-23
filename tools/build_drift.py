@@ -7,6 +7,7 @@ to=<T>: (with warm) register overflow is a soft energy: a program that does not 
 reg=<m>: (with warm) each block melts only a connected region of m/2 to 3m/2 helpers of the current program; all other helpers are frozen (not removable) until
 the final prune, spares are added as usual. stay=1: always melt the start program again (no drift). Environment GCR_HOT=<dir>: the values in <dir>/<id>.txt are
 melted in every block (oracle test), plus a random region of about reg helpers (reg=0: only them).
+plan=7 n= seg= k= rs0= (population cooling, exp 39): see runPop below.
 plan=3 (replica exchange, in the original engine) also uses warm=: shorter sets are placed from the start program's schedule first; pq=<seconds> between quenches."""
 import shutil, subprocess, sys
 from pathlib import Path
@@ -49,10 +50,23 @@ sub('gc_inc.h', '    void runGC(double secs) {\n        if (plan) {', '''    dou
         set<u64> a(drS0.begin(), drS0.end()); for (u64 v : C) drWalk += !a.count(v);
         if (drStay && !bestProg.empty()) best = min(best, (int)bestProg.size()); ends.push_back(best);
     }
+    // plan=7, population cooling: n=<replicas> cool side by side in seg=<steps> equal log steps from shi to slo and share the time; after each step with
+    // s <= rs0 every replica is measured (pruned length of a copy) and the k=<k> longest are replaced by copies of the k shortest (k=0: independent runs)
+    int ppSeg = 24, ppK = 2; double ppS0 = 12;
+    void runPop(double secs) {
+        best = cost(); bestSet = curSetOrdered(); startLen = best; int n = ptN; vector<vector<u64>> S(n, bestSet); vector<int> c(n, best), anc(n); iota(anc.begin(), anc.end(), 0);
+        double r = pow(slo / shi, 1.0 / ppSeg), t0 = clk();
+        for (int g = 0; g < ppSeg; g++) { double hi = shi * pow(r, g), lo = hi * r;
+            for (int i = 0; i < n; i++) { double left = secs - (clk() - t0), T = left / ((ppSeg - g) * n - i); loadSet(S[i]); coolLoop(clk(), T, hi, lo); gcMode = false; S[i] = curSetOrdered(); if (g + 1 == ppSeg) { endCycle(); c[i] = ends.back(); } else { pruneAll(-1); c[i] = cost(); } }
+            printf("  POP s %.3f len", lo); for (int i = 0; i < n; i++) printf(" %d/%d", c[i], anc[i]); printf("\\n"); fflush(stdout);
+            if (g + 1 < ppSeg && lo <= ppS0 && ppK > 0) { vector<int> o(n); iota(o.begin(), o.end(), 0); shuffle(o.begin(), o.end(), mt19937((unsigned)rng(1u << 30))); stable_sort(o.begin(), o.end(), [&](int a, int b) { return c[a] < c[b]; });
+                for (int j = 0; j < ppK && j < n / 2; j++) { int a = o[j], b = o[n - 1 - j]; if (c[a] < c[b]) { S[b] = S[a]; c[b] = c[a]; anc[b] = anc[a]; } } } }
+    }
     void runGC(double secs) {
         if (plan == 5) { runDrift(secs); return; }
+        if (plan == 7) { runPop(secs); return; }
         if (plan) {''')
-sub('gc_inc.h', 'plan = (int)c.get("plan", 0);', 'plan = (int)c.get("plan", 0); drT = c.get("bt", 5); drPl = c.get("pl", 0.5); drUp = c.get("up", 0); drWarm = (int)c.get("warm", 0); drTo = c.get("to", 0); drReg = (int)c.get("reg", 0); drStay = (int)c.get("stay", 0); drPq = c.get("pq", 0);')
+sub('gc_inc.h', 'plan = (int)c.get("plan", 0);', 'plan = (int)c.get("plan", 0); ppSeg = (int)c.get("seg", 24); ppK = (int)c.get("k", 2); ppS0 = c.get("rs0", 12); drT = c.get("bt", 5); drPl = c.get("pl", 0.5); drUp = c.get("up", 0); drWarm = (int)c.get("warm", 0); drTo = c.get("to", 0); drReg = (int)c.get("reg", 0); drStay = (int)c.get("stay", 0); drPq = c.get("pq", 0);')
 sub('gc_inc.h', '    double repSecs = 120;', '    double drPq = 0; double repSecs = 120;')
 sub('gc_inc.h', '    void extra() {\n', '    void extra() {\n        if (plan == 5 || plan == 3) printf("  DRIFT blocks %lld same %lld tie %lld win %lld longer %lld unfit %lld | values not in the start %lld | placing %.1f s | accepted %lld mean overflow %.2f, shorter but unfit %lld (cold fit %lld), hits %lld\\n", drN, drSame, drTie, drWin, drLong, drUnfit, drWalk, drPlT, drAcc, drE / max(1ll, drAcc), drLow, drCold, drHits);\n')
 sub('gcg.cpp', 'vector<Ins> endProg = w->bestProg; if (', 'vector<Ins> endProg = w->bestProg; if ((w->plan == 5 || w->plan == 3) && endProg.empty()) endProg = J.prog; if (')
