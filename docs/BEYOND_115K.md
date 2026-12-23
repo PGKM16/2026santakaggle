@@ -45,7 +45,7 @@ instructions, but 9 of 10 other plants were found or beaten, so this is not a ge
 | multiple constant multiplication (Hcub, Voronenko & Pueschel 2007; exact ILP) | grow an adder graph greedily with a distance estimate; ILP for small cases | exp 21: early (dictionary) choices are invisible to step-by-step scores; ILP only for tiny programs | no |
 | random constraint problems, statistical physics (clustering, overlap gap property: Gamarnik 2021) | between existence and algorithmic thresholds, near-optimal solutions form far-apart clusters; local and "stable" algorithms stall above the optimum | signature present: independent runs share 2-11 % of values (exp 28), many near-equal solutions with low overlap (exp 25); more time gives log gains | explains why compute alone stalls; real puzzles sit around 1.12-1.19 x threshold for good local search |
 | planted / quiet instances (Krzakala & Zdeborova) | plant a known solution to measure an algorithm's gap | built here (`bounds/planted.py`); plants are only "quiet" if they look like real puzzles, and ours mostly do not (point 2) | best tool for tuning engines on unlimited fresh instances; see 4 |
-| population annealing / parallel tempering (Machta; Wang, Machta & Katzgraber 2015) | many replicas, resampling or exchange; about as good as PT and much better than plain annealing for spin-glass ground states; scales to many cores | gcg already has PT (`plan=3`) and successive halving (`plan=1`); not in our experiment log | cheapest untested engine change: try before anything new |
+| population annealing / parallel tempering (Machta; Wang, Machta & Katzgraber 2015) | many replicas, resampling or exchange; about as good as PT and much better than plain annealing for spin-glass ground states; scales to many cores | gcg already has PT (`plan=3`) and successive halving (`plan=1`) | **tested 22-23 Dec, no gain**: a tie with one hot run from rough starts (B1), 0 of 36 known improvements from the bank (B2) |
 | subset-sum representation technique (Howgrave-Graham & Joux; Becker, Coron & Joux) | meet in the middle on several decompositions at once, filtered modulo a number | our MITM tests (exp 1, 12, 16, E3) are the single-decomposition version and gave 0 | only worth it as part of a new constructor |
 
 ## 3. The planted test in detail (`bounds/planted.py`, `bounds/control.py`, results in `bounds/results/planted.jsonl`)
@@ -74,10 +74,12 @@ puzzles is unsolved, and would be the way to measure the search gap properly.
 
 ## 4. What I would do
 
-1. **Aim at ~118k, not 115k.** Put CPU into hot start + long cooling on the 424 independent and mixed puzzles, ordered by
-   `headroom` in `data/bounds.csv`. That matches the leaders' likely method and our measured gains (exp 27).
-2. **Test parallel tempering / population annealing in gcg** (`plan=3`, `plan=1`) against the current hot-start setting, at
-   equal CPU on hard independent puzzles. This is the one well-supported method from other fields we have not measured.
+1. **Aim at ~118k, not 115k.** Put CPU into the 424 independent and mixed puzzles, ordered by relative `headroom` in
+   `data/bounds.csv`. Checked afterwards (B3): headroom predicts where the 22 Dec public wins happened, also within one
+   instructions-per-target class (class 5: 12 % of the low-headroom half improved, 34 % of the high half).
+2. ~~Test parallel tempering / population annealing in gcg~~ done (B1, B2 in `PLAN.md`): no gain from rough starts or from the
+   bank. Like every restart-style search since E17, it leaves the good region and does not come back. The wins now come from
+   targeted moves near the best program (equal-length drift, cone rebuilds: E20-E26), at about 1 instruction per 5 core hours.
 3. **Tune engines on synthetic puzzles, not only on real ones.** Uniform random targets from the right decades
    behave like real independent puzzles. There are unlimited such puzzles, so there is no overfitting, and their scores
    can be read against the threshold.
