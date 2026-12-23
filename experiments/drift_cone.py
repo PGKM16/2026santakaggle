@@ -38,7 +38,7 @@ def cone_jobs(k, prog, seen):
 def search(k, R, C, jobs, prog, tag):
     if not jobs: return None, 0
     f, o = T / f'{tag}.jobs', T / f'{tag}.out'; f.write_text(''.join(j for _, j in jobs)); o.unlink(missing_ok=True)
-    subprocess.run(['bin/cone', str(f), str(o), str(a.h5)], capture_output=True, text=True); L = o.read_text().split('\n') if o.exists() else []; best = None; i = 0
+    subprocess.run(['bin/cone4', str(f), str(o), str(a.h5)], capture_output=True, text=True); L = o.read_text().split('\n') if o.exists() else []; best = None; i = 0
     while i < len(L):
         w = L[i].split(); i += 1
         if not w or w[0] != 'H': continue
@@ -61,7 +61,7 @@ def work(k):
         log.append(dict(round=r, moved=moved, searched=n, max_cone=max(map(len, C.values())), found=len(g) if g else None))
         cur = g if g else cur2
         if g: print(k, 'round', r, len(B[k]), '->', len(g), flush=True)
-    rec = dict(k=k, old=len(B[k]), new=len(cur), secs=round(time.time() - t0), cfg=a.cfg, drift=a.drift, rounds=log)
+    rec = dict(k=k, old=len(B[k]), new=len(cur), secs=round(time.time() - t0), cfg=a.cfg, drift=a.drift, rounds=log, p=cur if len(cur) < len(B[k]) else None)
     with open(a.out, 'a') as f: f.write(json.dumps(rec) + '\n')
     print(k, len(B[k]), '->', len(cur), [(x['moved'], x['searched'], x['max_cone'], x['found']) for x in log], f"{rec['secs']} s", flush=True)
     return k, cur
