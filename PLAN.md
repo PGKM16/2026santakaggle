@@ -25,9 +25,13 @@ Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No 
   value sets were 0-7 larger than the bank, none smaller.
 * **All session branches merged on 23 Dec 14:20 UTC (bank 123,859).** Best lead in them: hot population cooling (exp 39/40), 5 wins / 7 instructions
   in 20 core hours on puzzles up to 140. It is compute-bound, so it goes to Kaggle.
-* **Kaggle wave 1 (K1-K5), ready, not started:** `tools/kaggle_run.py` (push / status / fetch, private CPU notebooks with everything embedded) and
-  `tools/kaggle_plan.py` (job lists). K1/K2: q8, 2400 s, untried independent and mixed puzzles with a bank below 160. K3: q8 on the 8 hard puzzles at 18,000 s
-  (known at 600 / 2400 / 3300 s): does the excess keep falling with time? K4: same with 32 replicas. K5: 12 long puzzles (bank >= 175), 11,400 s.
+* **Kaggle wave 1** (`tools/kaggle_run.py` push / status / fetch, job lists `tools/kaggle_plan.py`; private CPU notebooks, everything embedded):
+  * **Running since 14:35 UTC, about 10.5 h:** `santa26-k3-time` (q8, 8 hard puzzles of exp 39, 18,000 s each: does the excess keep falling with time?) and
+    `santa26-k4-pop` (same puzzles and time, 32 replicas instead of 8).
+  * **Waiting for a free slot:** `k5-long` (6 mixed + 6 independent of 180+, 11,400 s), `k6-longmix` (32 mixed of 180+, 4800 s), `k1-ind` (32 independent below 180, 4800 s).
+    The mixed puzzles of 90-179 belong to exp 42 of the sister session (`santa-pop-a-1..3`), do not repeat them.
+  * **Limits:** 5 CPU batch sessions at once for the whole account (all our sessions share them), 4 threads each. The CPU seen (AMD EPYC 7B12, no AVX-512) makes 0.39-0.56 x
+    (mean 0.46) as many moves per second as our cloud cores in 4 paired jobs, so 18,000 s there is about 8,000 s here, and exp 42's 2400 s about 1,100 s.
 * **Exp 27: counting floor for independent puzzles (estimate, not a proof).** Distinct programs of n instructions
   ~ n! * 4^n (hash-consed binary DAGs) * 1.5^n (unordered operands, three useful ops). Setting this equal to the number of
   possible target sets gives 76-81 % of our current length. A total of **100k needs 80.7 % over the whole set**, i.e. programs at the
