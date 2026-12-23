@@ -23,6 +23,7 @@ q.add_argument('--merge', action='store_true'); q.add_argument('--all_w', type=i
 q.add_argument('--xparts', type=int, default=0, help='1: (E27) the receiving side may be any value X with a private cone: rebuild an upper part of its cone (1..xumax values) with one fewer, using the pool'); q.add_argument('--xumax', type=int, default=5)
 q.add_argument('--release', type=int, default=0, help='1: (E28) X may also take over a shared operand v whose only other user u gets an equal-length alternative without v'); q.add_argument('--rmin', type=int, default=3)
 q.add_argument('--joint', type=int, default=0, help='1: (E29) joint rebuild of X and the other user u of a shared operand v, u built from X\'s new helpers'); q.add_argument('--jmin', type=int, default=4); q.add_argument('--jK', type=int, default=400); q.add_argument('--jh5', type=int, default=0, help='1: also 5-helper rebuilds of X in joint jobs (~100 s per job)')
+q.add_argument('--batch', type=int, default=0, help='E30: >0: instead of a random cap, split the pool into batches of this size for the tables; the 5-helper engine gets the whole pool as leaf-only values (JL jobs)')
 q.add_argument('--drift', type=float, default=0); q.add_argument('--limit', type=float, default=1e9); q.add_argument('--supply', default='', help='O8: only write the new values of every equal-length alternative to DIR/ID.pool (one group per line, for experiments/pool_union.py)'); a = q.parse_args(); T00 = time.time(); LOCK = threading.Lock()
 P = load_puzzles('data/puzzles.csv'); B = read_submission(a.bank); ids = Path(a.ids).read_text().strip().split(','); T = Path('runs/pc_tmp'); T.mkdir(parents=True, exist_ok=True)
 if a.drift and Path(a.out).exists():                    # restart: skip puzzles this pass (tag) has already finished
@@ -211,10 +212,17 @@ def one_round(k, prog, rnd):
         ok = [al for al in alts if al['w'] != X and al['w'] not in c and not (al['U'] & bad) and not (al['ops'] & bad) and not (al['new'] & bad)]
         pool = set().union(*(al['new'] for al in ok)) - base if ok else set()
         if not pool: continue
-        if len(pool) > a.pool: pool = set(rng.sample(sorted(pool), a.pool)); st['cut'] = True
-        keep = (base - c - {X} - dX) | pool; tg = f'x{len(xj)}'; info[tg] = (X, c, ok, pool)
-        xj.append((len(c), f"J {tg} {X} {len(c)} {p.limit} {len(keep)} {len(dX | c)}\n{' '.join(map(str, sorted(keep)))}\n{' '.join(map(str, sorted(dX | c)))}\n"))
-        st['X'] += 1; st['pool'] += len(pool)
+        st['X'] += 1; st['pool'] += len(pool); Fx = ' '.join(map(str, sorted(dX | c)))
+        if a.batch:                                         # E30: every pool value is in the tables of one batch and a leaf in all
+            pl = sorted(pool); rng.shuffle(pl); chunks = [set(pl[i:i + a.batch]) for i in range(0, len(pl), a.batch)]
+        else:
+            if len(pool) > a.pool: pool = set(rng.sample(sorted(pool), a.pool)); st['cut'] = True
+            chunks = [pool]
+        for ch in chunks:
+            keep = (base - c - {X} - dX) | ch; tg = f'x{len(xj)}'; info[tg] = (X, c, ok, pool); leaves = sorted(pool - ch)
+            jl = f"J {tg} {X} {len(c)} {p.limit} {len(keep)} {len(dX | c)}\n{' '.join(map(str, sorted(keep)))}\n{Fx}\n"
+            six = None if len(c) < 6 else (jl if not leaves else f"JL {tg} {X} {len(c)} {p.limit} {len(keep)} {len(dX | c)} {len(leaves)}\n{' '.join(map(str, sorted(keep)))}\n{Fx}\n{' '.join(map(str, leaves))}\n")
+            xj.append((len(c), jl, six))
     if a.release:                                           # E28: release a shared operand v of X's cone (seen in 3 of 4 leader wins we missed: 0287, 0321, 0403)
         nr = 0
         for X, c in C.items():
@@ -231,7 +239,7 @@ def one_round(k, prog, rnd):
                 pool = (set().union(*(al['new'] for al in ok)) - base) | rel['new']
                 if len(pool) > a.pool: pool = set(rng.sample(sorted(pool - rel['new']), max(0, a.pool - len(rel['new'])))) | rel['new']
                 keep = (base - cv - {X} - dX) | pool; tg = f'r{len(info)}'; info[tg] = (X, cv, ok, pool, rel); nr += 1
-                xj.append((len(cv), f"J {tg} {X} {len(cv)} {p.limit} {len(keep)} {len(dX | cv)}\n{' '.join(map(str, sorted(keep)))}\n{' '.join(map(str, sorted(dX | cv)))}\n"))
+                jl = f"J {tg} {X} {len(cv)} {p.limit} {len(keep)} {len(dX | cv)}\n{' '.join(map(str, sorted(keep)))}\n{' '.join(map(str, sorted(dX | cv)))}\n"; xj.append((len(cv), jl, jl if len(cv) >= 6 else None))
         st['rel'] = nr
     if a.joint:
         g = joint(k, p, prog, R, C, us, desc, base, S, alts, rng, st, rnd)
@@ -253,12 +261,12 @@ def one_round(k, prog, rnd):
                 tg = f'p{len(info)}'; info[tg] = (X, set(U), ok, pool); F = dX | set(U) | {X}
                 xp.append(f"Q {tg} {X} {len(U)} {p.limit} {len(U)} {len(F)}\n{' '.join(map(str, sorted(U)))}\n{' '.join(map(str, sorted(F)))}\n"); st['xparts'] = st.get('xparts', 0) + 1
     if not xj and not xp: return None, st
-    fb, ob = T / f'{a.tag}_{k}_{rnd}_B.jobs', T / f'{a.tag}_{k}_{rnd}_B.out'; fb.write_text(''.join(j for _, j in xj)); ob.unlink(missing_ok=True)
+    fb, ob = T / f'{a.tag}_{k}_{rnd}_B.jobs', T / f'{a.tag}_{k}_{rnd}_B.out'; fb.write_text(''.join(j for _, j, _ in xj)); ob.unlink(missing_ok=True)
     if xj: subprocess.run(['bin/cone6', str(fb), str(ob), '0', '0'], capture_output=True)   # <= 4 new helpers, all cones
     if xp:
         fx = T / f'{a.tag}_{k}_{rnd}_P.jobs'; fx.write_text(''.join(xp)); tx = time.time()
         subprocess.run(['bin/cone6', str(fx), str(ob), '0', '0'], capture_output=True); st['tP'] = round(time.time() - tx)
-    f6 = ''.join(j for f, j in xj if f >= 6)
+    f6 = ''.join(x for _, _, x in xj if x)
     if f6:                                                 # 5 new helpers: bin/conefast (engine session, src/conefast.cpp), all old values (FRAC 1.0)
         f6p = T / f'{a.tag}_{k}_{rnd}_B6.jobs'; o6 = T / f'{a.tag}_{k}_{rnd}_B6.out'; f6p.write_text(f6); o6.unlink(missing_ok=True)
         subprocess.run(['bin/conefast', str(f6p), str(o6), '1.0', str(a.seed), '0', '1'], capture_output=True)
