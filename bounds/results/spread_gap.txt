@@ -1,0 +1,4 @@
+scored_0096 L (135, 145, 155, 165) plain [-23, 83, 198, 284] spread [-45, 40, 146, 263] threshold plain 137.2 spread 140.3
+scored_0013 L (130, 140, 150, 160) plain [-86, 10, 115, 227] spread [-115, -14, 89, 192] threshold plain 138.9 spread 141.4
+scored_0015 L (165, 175, 185, 195) plain [-19, 85, 184, 281] spread [-70, -7, None, 245] threshold plain 166.8 spread nan
+scored_0067 L (195, 205, 215, 225) plain [-12, 104, 188, 287] spread [-53, 38, 142, 263] threshold plain 196.0 spread 200.9
