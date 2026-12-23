@@ -1,4 +1,4 @@
-// included inside struct Walker: targets may be left unbuilt for a while (exp 43). An unbuilt target is a temporary seed (isS) that costs lam
+// included inside struct Walker: targets may be left unbuilt for a while (exp 44). An unbuilt target is a temporary seed (isS) that costs lam
 // instructions. drop: free a target, remove its private chain. attach: the usual rebuild search with a budget of lam new values.
 int maxU = 2; double lam0 = 0, lam1 = 0, lamEnd = 0.6, pDrop = 0.1, pAtt = 0.3, lamNow = 0, frU = 0; bool lamOn = false, lamOpen = false;
 vector<int> src; ll nDrop = 0, nAtt = 0, nForce = 0, nStuck = 0; double srcSum[10] = {}; ll srcN[10] = {}; vector<u64> tgtV;

@@ -1,4 +1,4 @@
-"""Slow-cooling engine + unbuilt targets (exp 43). usage: python tools/build_unbuilt.py ENGINE_DIR -> bin/gcu
+"""Slow-cooling engine + unbuilt targets (exp 44). usage: python tools/build_unbuilt.py ENGINE_DIR -> bin/gcu
 Options in the arm string: lam0, lam1 (price of an unbuilt target, linear until lamend), lamend (share of the run), pdrop, patt, maxu (most targets unbuilt at once). lam0=0: unchanged engine."""
 import shutil, subprocess, sys
 from pathlib import Path

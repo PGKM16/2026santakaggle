@@ -1,4 +1,4 @@
-"""Fair score for gc_arms.py runs (exp 43). usage: python experiments/unb_report.py NAME [NAME...]
+"""Fair score for gc_arms.py runs (exp 44). usage: python experiments/unb_report.py NAME [NAME...]
 gc_arms.py writes the START length for a run without a 48-register program, which flatters runs started from the bank. Here:
 set  = size of the final value set, every run (ignores registers); prog = real program length, only pairs where both arms have a program."""
 import json, sys, statistics as st, collections
