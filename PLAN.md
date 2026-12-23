@@ -9,7 +9,7 @@ Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No 
 | LB #1 (wata) | **119,366** |
 | LB #2 / #3 / #4 | 119,482 / 120,300 / 120,498 |
 | best published lengths (liuzewen123, no programs) | 124,053 |
-| **our bank** = all public programs + our own improvements (`data/best.csv`, 23 Dec 01:00 UTC) | **123,903** |
+| **our bank** = all public programs + our own improvements (`data/best.csv`, 23 Dec 01:25 UTC) | **123,901** |
 
 The public frontier is a local optimum ~4,800 instructions (3.9%) above #1. Public teams polish it at ~1 instr/hour;
 that cannot close the gap. We need a **different basin**, not more polishing.
@@ -26,7 +26,7 @@ that cannot close the gap. We need a **different basin**, not more polishing.
 
 Three sessions worked in parallel on 21–22 Dec (main: exp 1–21, 22c; research: exp 22, 22b, 23–28 and the survey
 below; engine: E1–E19); their branches were merged here. The Strategy section further down is the original plan and is out of date.
-Bank: `data/best.csv` = **123,903** (all public programs up to 22 Dec evening, plus our own). Our own wins, all from rough starts with hot (shi=40)
+Bank: `data/best.csv` = **123,901** (all public programs up to 22 Dec evening, plus our own). Four wins on 23 Dec (0594, 0349, 0552, 0725) come from equal-length drift and cone rebuilds (E22-E23, engine session). Earlier own wins, all from rough starts with hot (shi=40)
 slow cooling: scored_0275 135 -> 132 (27c), scored_0757 118 -> 117 and scored_0574 92 -> 91 (E10).
 
 **What we know**
