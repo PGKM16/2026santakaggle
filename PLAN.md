@@ -9,7 +9,7 @@ Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No 
 | LB #1 (wata) | **119,366** |
 | LB #2 / #3 / #4 | 119,482 / 120,300 / 120,498 |
 | best published lengths (liuzewen123, no programs) | 124,053 |
-| **our bank** = all public programs + our own improvements (`data/best.csv`, 22 Dec evening) | **123,905** |
+| **our bank** = all public programs + our own improvements (`data/best.csv`, 23 Dec) | **123,902** |
 
 The public frontier is a local optimum ~4,800 instructions (3.9%) above #1. Public teams polish it at ~1 instr/hour;
 that cannot close the gap. We need a **different basin**, not more polishing.
@@ -152,6 +152,18 @@ file). **Copy, one-line index of all ideas and a full comparison with our experi
 number of melted helpers, melting one connected block of 10-60 and freezing the rest should lose far less and hit -1 far more often per CPU second. They rebuilt
 blocks with a beam and with exact solvers, never with slow cooling. Built: `tools/build_drift.py ENGINE_DIR gcr`, option `reg=`.
 
+## Optimizer session (22-23 Dec): where does the CPU go, and does it pay?
+
+Method: all arms inside one `bin/gcg` process on the CPU clock, judged by the shortest value set ("set"), not the program length: the length is capped at the start,
+so most comparisons are ties. Big independent and mixed puzzles, rough starts. Tool: `experiments/cool_window.py`.
+
+* **The inner loop of `gcg.cpp` is not the bottleneck.** ~25 % of adds become real swaps (~20k/s). A divisor cache and a profile-guided build gave no measurable speed-up
+  (same binary varies +-10 % between repeats). Do not spend time on micro-optimisation. The `-DPROF` build overstates small hot spots.
+* **The hot part of the schedule is wasted.** Until s = 2.5 the state says nothing about the final length (r <= 0.25); at s = 1.0 / 0.4 / 0.25 r = 0.46 / 0.64 / 0.79 (O3).
+  Starting at s = 10 instead of 40 gains ~1.5 pp at 40 s and at 160 s (O1, O2). Starting at 4 may add ~1 pp more (O4, not significant).
+* **Suggested setting for runs up to a few minutes: `shi=4 slo=0.1`** instead of `shi=40 slo=0.01`. Not shown for long runs: 27c (600 s) leaned to 40 over 12. A 600 s test is O6.
+* **Stopping bad runs early does not pay for hot runs**, although it would for cold ones (O3, O5).
+
 ## Remix ledger (22 Dec) — which small gains are left to combine?
 
 Targets: #1 is 3.8 % below our bank (21 Dec); 115k is 7.4 % below our bank and 3.7 % below #1. So copying the leaders is worth ~119k at most;
@@ -231,6 +243,11 @@ The leaders' edge is therefore probably not in the small tricks; the hot start i
 | E16 | 22 Dec | Merged `ishankarnick/santa-2026-frontier-programs` (version of 22 Dec, 123,909): 164 puzzles shorter, **bank 124,127 -> 123,905**. `experiments/diff_anatomy.py`: what did the new author takuyakataiwa22fb055 (146 of these puzzles, −201) change? Sources per puzzle: `docs/credits_22dec.csv` (the lists say Apache 2.0) | **The missing step is big and near.** All 146 puzzles have >= 5 instr/target (of 344 in that class), 114 end at 48 registers. A saving of 1–2 instructions replaces a median of **37 helpers** (smallest case 11), in about 11 separate groups, the largest linked one 19; 50–90 % of our program is kept in 132 of 146. So: neither a fresh start nor a local swap, but long drift around the best program at constant length within 48 registers (interpretation, his code is not readable for us). 8 of the 12 puzzles where E13 found nothing are among the improved ones, so E13's null was our method, not the puzzles. **These 146 pairs are a test bed:** start from the old bank (124,127), see which method finds the known improvement. |
 | E17 | 22 Dec | Test bed of E16: 12 puzzles where a shorter program is known, start = old bank program, unchanged slow cooling (`bin/gcg`) with start temperature shi 0.3 / 1 / 4, 600 s each (`runs/sweep_testbed.jsonl`) | **0 of 36 runs find any improvement.** It is not only the registers: at shi 0.3 and 1 almost no end state is even as short as the start ignoring registers (0 unplaceable sets, except 5 of start length on scored_0781). On the roomier puzzles the cooling ends 1–10 instructions longer with only 40–88 % of the start kept: it leaves the good region and does not come back. At shi 4 the register-full puzzles (0165, 0781, 0183) produce 46–139 sets without a 48-register program, all longer than the start. Conclusion: one long cooling is the wrong shape; walk at constant length instead (E18) |
 | E18 | 22 Dec | Drift at constant length (`tools/build_drift.py ENGINE_DIR gcw`, plan=5): short coolings from the current program, keep every result that is not longer and fits 48 registers, placement warm-started from the current schedule (warm=2), overflow allowed as a soft energy. Same 12 puzzles as E17, 120 s, blocks of 0.4 ms at rhs 0.2 and 2 ms at rhs 1; a third setting (10 ms, rhs 4) stopped after 4 puzzles | **Registers solved, search not.** 0 of 24 runs improve (0 of 4 for the third setting). The warm start cuts placement from ~80 % of the time to a few % on roomy puzzles, and 5,500-73,000 equal programs per run are accepted, also on register-full puzzles (6 s smoke tests with large blocks: 0-8). But the walk is never more than 14-30 helpers from its start, no more than after 6 s: a **closed pocket**. Not one shorter set was seen, even ignoring registers. The same is reported in the 280-ideas notebook (#143) and by the research session's regwalk. Next: E19, regional melting (running) |
+| O1 | 22 Dec | Cooling window, 40 s, 24 puzzles, 5 arms, vs shi=40 slo=0.01 | shi=10 slo=0.1: **-1.50 pp (se 0.53)**; 5 / 0.1: -1.17 (0.63); 10 / 0.01: -0.81 (0.62); 40 / 0.1: +0.22 (0.53). The hot end is the waste, cutting only the cold end does nothing |
+| O2 | 22 Dec | Confirmation, 160 s, new seed and starts, 17 puzzles (planned 24, stopped early) + two candidates from a 20 s screen of 41 puzzles: rebuild moves mostly below s = 1.5 (screen -0.89, se 0.36), fewer helpers of 20-60 % of the target's bit length (screen -0.60, se 0.34; the engine's programs hold too many of these) | Window 10 / 0.1: **-1.42 pp (se 0.83)**, same size as O1. **The two screen winners did not replicate:** adding them gave -1.28 (0.93) and -0.42 (0.94) vs today, i.e. nothing on top of the window. Dropped |
+| O3 | 22 Dec | `experiments/predictability.py`: when does a run show how it will end? 8 puzzles, 36 runs of 60 s, shi=10 slo=0.1 | Correlation with the final length: s = 4.0: -0.04, 2.5: 0.25, 1.0: 0.46, 0.4: 0.64, 0.25: 0.79. Cold runs (fleongg's traces, shi=1) are predictable much earlier: 0.64 at 30 % of the run |
+| O4 | 23 Dec | Lower starts, 160 s, 24 puzzles, vs shi=10 slo=0.1 | shi=4 slo=0.1: -1.11 pp (se 0.74); 4 / 0.03: -0.71 (0.67); 2 / 0.1: -0.49 (0.76). A flat optimum around 2-10. **New best: scored_0756 138 -> 137** (shi=2, 160 s, rough start) |
+| O5 | 22 Dec | Race (start 8 runs, keep the best 2 at 30 %) replayed on fleongg's cold traces | Quality of best of 8 for the price of 3.8 runs: 2x cheaper than plain best-of-n. **For hot runs it should lose** (order statistics with the O3 correlations; not run): the outcome is only visible after ~80 % of the time |
 
 ## Strategy
 
