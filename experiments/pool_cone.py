@@ -20,6 +20,7 @@ from private_cones import cones
 q = argparse.ArgumentParser(); q.add_argument('bank'); q.add_argument('ids'); q.add_argument('out'); q.add_argument('--jobs', type=int, default=3); q.add_argument('--rounds', type=int, default=3)
 q.add_argument('--pool', type=int, default=120); q.add_argument('--K', type=int, default=30); q.add_argument('--umax', type=int, default=4); q.add_argument('--fmin', type=int, default=5)
 q.add_argument('--merge', action='store_true'); q.add_argument('--all_w', type=int, default=0, help='1: also non-target values as w'); q.add_argument('--tag', default='pc'); q.add_argument('--seed', type=int, default=1); q.add_argument('--rep', type=float, default=90, help='seconds of engine repair for a hit no quick placer fits')
+q.add_argument('--xparts', type=int, default=0, help='1: (E27) the receiving side may be any value X with a private cone: rebuild an upper part of its cone (1..xumax values) with one fewer, using the pool'); q.add_argument('--xumax', type=int, default=5)
 q.add_argument('--drift', type=float, default=0); q.add_argument('--limit', type=float, default=1e9); a = q.parse_args(); T00 = time.time(); LOCK = threading.Lock()
 P = load_puzzles('data/puzzles.csv'); B = read_submission(a.bank); ids = Path(a.ids).read_text().strip().split(','); T = Path('runs/pc_tmp'); T.mkdir(parents=True, exist_ok=True)
 if a.drift and Path(a.out).exists():                    # restart: skip puzzles this pass (tag) has already finished
@@ -40,7 +41,7 @@ def descf(us):
             memo[v] = out
         return memo[v]
     return d
-def upper_parts(R, c):
+def upper_parts(R, c, umax=None):
     """U = c - D for every D closed under operands inside c (D stays, U is rebuilt), 1 <= |U| <= umax."""
     m = sorted(c); out = set()
     if len(m) > 12: return out
@@ -48,7 +49,7 @@ def upper_parts(R, c):
         D = {m[i] for i in range(len(m)) if mask >> i & 1}
         if any(o in c and o not in D for y in D for o in R[y][1:]): continue
         U = frozenset(c - D)
-        if 1 <= len(U) <= a.umax: out.add(U)
+        if 1 <= len(U) <= (umax or a.umax): out.add(U)
     return out
 def parse(path):
     L = path.read_text().split('\n') if path.exists() else []; res = []; i = 0
@@ -107,9 +108,28 @@ def one_round(k, prog, rnd):
         keep = (base - c - {X} - dX) | pool; tg = f'x{len(xj)}'; info[tg] = (X, c, ok, pool)
         xj.append((len(c), f"J {tg} {X} {len(c)} {p.limit} {len(keep)} {len(dX | c)}\n{' '.join(map(str, sorted(keep)))}\n{' '.join(map(str, sorted(dX | c)))}\n"))
         st['X'] += 1; st['pool'] += len(pool)
-    if not xj: return None, st
+    xp = []                                                 # E27: upper parts of any value's cone, rebuilt with one value fewer from base + pool
+    if a.xparts:
+        for X, c in C.items():
+            if not c or X in S: continue
+            dX = desc(X); bad = c | {X} | dX
+            ok = [al for al in alts if al['w'] != X and al['w'] not in c and not (al['U'] & bad) and not (al['ops'] & bad) and not (al['new'] & bad)]
+            pool = set().union(*(al['new'] for al in ok)) - base if ok else set()
+            if not pool: continue
+            if len(pool) > a.pool: pool = set(rng.sample(sorted(pool), a.pool))
+            Us = [U for U in upper_parts(R, c, a.xumax) if not (U == c and len(c) >= a.fmin)]
+            if not Us: continue
+            bx = (base - {X} - dX) | pool; bt = 'b' if max(map(len, Us)) <= 3 else 'B'   # b: cone5 without the C2 table (enough for <= 2 new helpers)
+            xp.append(f"{bt} {k} {p.limit} {len(bx)}\n{' '.join(map(str, sorted(bx)))}\n")
+            for U in Us:
+                tg = f'p{len(info)}'; info[tg] = (X, set(U), ok, pool); F = dX | set(U) | {X}
+                xp.append(f"Q {tg} {X} {len(U)} {p.limit} {len(U)} {len(F)}\n{' '.join(map(str, sorted(U)))}\n{' '.join(map(str, sorted(F)))}\n"); st['xparts'] = st.get('xparts', 0) + 1
+    if not xj and not xp: return None, st
     fb, ob = T / f'{a.tag}_{k}_{rnd}_B.jobs', T / f'{a.tag}_{k}_{rnd}_B.out'; fb.write_text(''.join(j for _, j in xj)); ob.unlink(missing_ok=True)
-    subprocess.run(['bin/cone4', str(fb), str(ob), '0', '0'], capture_output=True)   # <= 4 new helpers, all cones
+    if xj: subprocess.run(['bin/cone4', str(fb), str(ob), '0', '0'], capture_output=True)   # <= 4 new helpers, all cones
+    if xp:
+        fx = T / f'{a.tag}_{k}_{rnd}_P.jobs'; fx.write_text(''.join(xp)); tx = time.time()
+        subprocess.run(['bin/cone5', str(fx), str(ob), '0', '0'], capture_output=True); st['tP'] = round(time.time() - tx)
     f6 = ''.join(j for f, j in xj if f >= 6)
     if f6:                                                 # 5 new helpers: bin/conefast (engine session, src/conefast.cpp), all old values (FRAC 1.0)
         f6p = T / f'{a.tag}_{k}_{rnd}_B6.jobs'; o6 = T / f'{a.tag}_{k}_{rnd}_B6.out'; f6p.write_text(f6); o6.unlink(missing_ok=True)
