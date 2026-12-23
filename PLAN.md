@@ -9,7 +9,7 @@ Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No 
 | LB #1 (wata) | **119,366** |
 | LB #2 / #3 / #4 | 119,482 / 120,300 / 120,498 |
 | best published lengths (liuzewen123, no programs) | 124,053 |
-| **our bank** = all public programs + our own improvements (`data/best.csv`, 23 Dec, four branches merged) | **123,897** |
+| **our bank** = all public programs + our own improvements (`data/best.csv`, 23 Dec, best program per puzzle over all session branches) | **123,863** |
 
 The public frontier is a local optimum ~4,800 instructions (3.9%) above #1. Public teams polish it at ~1 instr/hour;
 that cannot close the gap. We need a **different basin**, not more polishing.
@@ -26,7 +26,7 @@ that cannot close the gap. We need a **different basin**, not more polishing.
 
 Three sessions worked in parallel on 21–22 Dec (main: exp 1–21, 22c; research: exp 22, 22b, 23–28 and the survey
 below; engine: E1–E19); their branches were merged here. The Strategy section further down is the original plan and is out of date.
-Bank: `data/best.csv` = **123,897** (all public programs up to 22 Dec evening, plus our own). Six wins on 23 Dec (0594, 0349, 0552, 0725, 0058, 0067) come from equal-length drift and cone rebuilds (E22-E23, E26, exp 38). Earlier own wins, all from rough starts with hot (shi=40)
+Bank: `data/best.csv` = **123,863** (all public programs up to 22 Dec evening, plus our own). Six wins on 23 Dec (0594, 0349, 0552, 0725, 0058, 0067) come from equal-length drift and cone rebuilds (E22-E23, E26, exp 38). Earlier own wins, all from rough starts with hot (shi=40)
 slow cooling: scored_0275 135 -> 132 (27c), scored_0757 118 -> 117 and scored_0574 92 -> 91 (E10).
 
 **What we know**
@@ -173,8 +173,8 @@ about a sixth of the values it needs, and with even one value missing the search
 set of ~13 linked values is what is missing. (3) Any new method can be measured on the G4/G7 task "one needed value missing" (now 3 of 26), a much easier
 goal than the full test bed, where everything scores 0.
 **The generator was built (G9-G12, `src/gen.cpp`) and finds nothing on the test bed**, although it finds every planted saving. Pairs of small linked moves are not
-enough: the known edits need 5-10 new values at once, often with several values rebuilt jointly. Do not run it on the current bank as it is. Open idea (untested):
-a search that may be 1-2 longer for a while, where the largest step inside the known edits drops to 3-6 values.
+enough: the known edits need 5-10 new values at once, often with several values rebuilt jointly. Do not run it on the current bank as it is.
+A walk that may be 1-2 longer for a while (G13-G16) helps clearly on one test puzzle (0036) but found nothing on the other 163 and 0 of 850 on the current bank.
 
 ## Optimizer session (22-23 Dec): where does the CPU go, and does it pay?
 Method: all arms inside one `bin/gcg` process on the CPU clock, judged by the shortest value set ("set"), not the program length: the length is capped at the start,
@@ -266,7 +266,7 @@ The leaders' edge is therefore probably not in the small tricks; the hot start i
 | G13 | 23 Dec | Would going longer on the way help? `experiments/clump_cost.py`: number of candidates at each step when the linked block of 10 known smallest edits is added one value at a time, guided by the number of relations to the program | **No visible trail.** Until the last one or two values each has mostly just one relation, like 36,000-84,000 other values; blocks of 5 cost 61-65 bits in sequence, larger ones 80-142 (any order of the block works, so about 7 bits less for blocks of 5). Each extra instruction allowed only removes one value from the last jump (G11). |
 | G14 | 23 Dec | `gen --star`: a value costing 1-3 instructions that shortens several rebuilds at once, exact join over all possible values. Planted `experiments/star_plant.py` | Planted 23 of 24, but `--walk` solves 24 of 24: relations are reversible, so the shared value can be made from one of its targets for one instruction and the longer detour is not needed. **Test bed: 0 of 164** (10 s each). |
 | G15 | 23 Dec | Drift engine allowed to be +0 / +1 / +2 longer (`tools/build_pocket.py`, `DR_XS`), same time per arm, 164 puzzles of the old bank, 10 s each | +0: 0, +1: 0, +2: **1 of 164** (scored_0036, 215 -> 214, replay-validated; the bank already has 214). Repeats on 0036 with 16 other seeds: +0 0, +1 2, +2 2 wins. 64 further seeds on 0036: **+0 0 of 64, +2 8 of 64** (Fisher p = 0.006). Whole test bed again, new seed, 20 s: +0 0 of 164, +2 0 of 164. So allowing +2 helps clearly on one puzzle, but over the bed it is 1 win in 1.4 core hours against 0: not shown to help in general. |
-| G16 | 23 Dec | The +2 walk on the current bank (123,897), all 850 big puzzles, 20 s each | Running. |
+| G16 | 23 Dec | The +2 walk on the current bank (123,897), all 850 big puzzles, 20 s each (4.7 core hours) | **0 of 850.** The engine reported 259 -> 258 for scored_0051, but that is not a win: it counts distinct values, and the program (still 259) computes one value twice for lack of registers. One shorter set each found in two blocks of 0258, not placed in 48 registers. The +2 walk is not worth more CPU as it is. |
 | 33 | 22 Dec | **`src/regcool.cpp`** (`tools/build_regcool.py` -> `bin/rc`): the unchanged gcg moves at full speed, register limit inside the cooling. After each small batch of moves the order is repaired from the old order; a batch that does not fit is undone; the limit starts loose (r0) and tightens to 48; batch size adapts | First check, one 40 s run each from rough starts: scored_0275 melts fully (22 % of values kept incl. targets), 148 -> 146, always placeable, layout < 1 % of the time. scored_0129 (heavily register-bound) does not: 78 % kept, no fit at the end. Self-checks passed. Main test: exp 34. |
 | 34 | 22 Dec | regcool (`bin/rc`) on the 12 puzzles of exp 30 from the old bank, 240 s, one seed: hi = 1 (30 s blocks), 4 (60 s), 40 (one block, r0 = 120). Reference: `bin/gcg` shi = 40, 300 s, 6 of these puzzles | **0 of 36 improved.** hi = 1 mostly returns to the start length, hi = 4 ends 0-9 longer, hi = 40 ends 6-29 longer, or without a 48-register fit on 5 of 12. On scored_0725 and scored_0671 every batch was undone (never moved, so these 6 runs test nothing; cause not looked into). The reference gave no 48-register program on 5 of 6 and +18 on the sixth: regcool fixes much of the fitting, not the search. |
 | 35 | 22 Dec | `src/conefast.cpp` (`experiments/cone_search.py --fast`): the engine session's cone rebuild (E20) as a fast vectorised lookup, 5-helper shapes +-a+-c+-o, +-y+-c*o, +-y+-d1*d2. Check: 24 planted rebuilds. Then all 199 cones with 6 helpers in the old bank (124,127), all shapes, one round | Planted: 24 of 24 found. About 1-16 s per cone on one core. **Real cones: 0 hits in 199.** Rough chance estimate from 4 sampled cones (lookups x density of two-step values near X) was ~4 hits, probably too high. So the rebuild alone gives nothing on programs as they stand; it needs equal-length moves first (as E20 says), then a new search from each variant. |
