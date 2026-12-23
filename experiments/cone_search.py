@@ -1,6 +1,6 @@
 """E20: cone rebuild. For every value X whose private cone (helpers only X needs) has >= FMIN values, ask bin/cone for a way to build X from the rest of
 the program with fewer new helpers; apply the best hit per puzzle, fit it into 48 registers, check it with the referee, repeat on the new program.
-usage: python experiments/cone_search.py BANK.csv IDS_FILE|big FMIN OUT.csv [--jobs 3] [--rounds 3] [--h5 1] [--merge]
+usage: python experiments/cone_search.py BANK.csv IDS_FILE|big FMIN OUT.csv [--jobs 3] [--rounds 3] [--h5 1] [--merge] [--fast [--frac 0.35] [--seed 1]]   (--fast: bin/conefast)
   OUT.csv gets every puzzle of BANK with the shortest program found; --merge also writes shorter programs into data/best.csv."""
 import argparse, collections, json, os, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
@@ -12,6 +12,7 @@ from santa.warm import warm_schedule
 from private_cones import cones
 q = argparse.ArgumentParser(); q.add_argument('bank'); q.add_argument('ids'); q.add_argument('fmin', type=int); q.add_argument('out')
 q.add_argument('--jobs', type=int, default=3); q.add_argument('--rounds', type=int, default=3); q.add_argument('--h5', type=int, default=1); q.add_argument('--merge', action='store_true')
+q.add_argument('--fast', action='store_true'); q.add_argument('--frac', type=float, default=0.35); q.add_argument('--seed', type=int, default=1)
 q.add_argument('--tag', default='cone'); q.add_argument('--slack', type=int, default=0); q.add_argument('--partial', type=int, default=0, help='1: also upper parts of cones: cone minus one member y and what only y needs, if >= FMIN values remain (y stays)'); q.add_argument('--only_partial', type=int, default=0); a = q.parse_args()
 P = load_puzzles('data/puzzles.csv'); B = read_submission(a.bank); ids = [k for k in P if len(P[k].targets) >= 28] if a.ids == 'big' else Path(a.ids).read_text().strip().split(',')
 T = Path('runs/cone_tmp'); T.mkdir(parents=True, exist_ok=True); LOG = Path('runs/cone.jsonl')
@@ -50,7 +51,7 @@ def apply(k, prog, R, C, X, steps, f=None):
     return None
 def run_chunk(i, txt):
     f, o = T / f'{a.tag}_{i}.jobs', T / f'{a.tag}_{i}.out'; f.write_text(txt); o.unlink(missing_ok=True)
-    e = subprocess.run(['bin/cone', str(f), str(o), str(a.h5), str(a.slack)], capture_output=True, text=True).stderr
+    e = subprocess.run([*(['bin/conefast', str(f), str(o), str(a.frac), str(a.seed), str(a.slack)] if a.fast else ['bin/cone', str(f), str(o), str(a.h5), str(a.slack)])], capture_output=True, text=True).stderr
     return o.read_text() if o.exists() else '', e
 cur = {k: B[k] for k in ids}; best = dict(B); t0 = time.time()
 for rnd in range(a.rounds):

@@ -105,7 +105,14 @@ def one_round(k, prog, rnd):
         st['X'] += 1; st['pool'] += len(pool)
     if not xj: return None, st
     fb, ob = T / f'{a.tag}_{k}_{rnd}_B.jobs', T / f'{a.tag}_{k}_{rnd}_B.out'; fb.write_text(''.join(j for _, j in xj)); ob.unlink(missing_ok=True)
-    subprocess.run(['bin/cone4', str(fb), str(ob), '1', '0'], capture_output=True); st['tB'] = round(time.time() - t0) - st['tA']
+    subprocess.run(['bin/cone4', str(fb), str(ob), '0', '0'], capture_output=True)   # <= 4 new helpers, all cones
+    f6 = ''.join(j for f, j in xj if f >= 6)
+    if f6:                                                 # 5 new helpers: bin/conefast (engine session, src/conefast.cpp), all old values (FRAC 1.0)
+        f6p = T / f'{a.tag}_{k}_{rnd}_B6.jobs'; o6 = T / f'{a.tag}_{k}_{rnd}_B6.out'; f6p.write_text(f6); o6.unlink(missing_ok=True)
+        subprocess.run(['bin/conefast', str(f6p), str(o6), '1.0', str(a.seed), '0', '1'], capture_output=True)
+        if o6.exists():
+            with ob.open('a') as f: f.write(o6.read_text())
+    st['tB'] = round(time.time() - t0) - st['tA']
     for tg, X, f, h, steps in parse(ob):
         X, c, ok, pool = info[tg]; st['hits'] += 1
         used = {o for s in steps for o in s[2:]} & pool; ownX = {s[0] for s in steps}; chosen = []; cover = set()
