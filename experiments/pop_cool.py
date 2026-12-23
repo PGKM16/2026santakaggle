@@ -1,5 +1,5 @@
 """Exp 39: population cooling (bin/gcpop, plan=7 in tools/build_drift.py) against independent slow coolings with the same total time.
-Starts as in exp 27 (public rough starts). Results in runs/pop.jsonl; finished runs are skipped on restart; new bests go into data/best.csv.
+Starts as in exp 27 (public rough starts); puzzles without one start from the bank program (for those judge by "ends": len may just be the start). Results in runs/pop.jsonl; finished runs are skipped on restart; new bests go into data/best.csv.
 usage: python experiments/pop_cool.py SECS "arm=n=8 seg=24 k=2;arm2=..." SEED [--ids a,b] [--jobs 4] [--limit SECS]"""
 import argparse, csv, json, re, subprocess, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
@@ -15,7 +15,7 @@ D = {(r['k'], r['arm'], r['secs'], r['seed']): r for r in map(json.loads, LOG.op
 def run(j):
     k, arm = j; key = (k, arm, a.secs, a.seed)
     if key in D or time.time() - T0 + a.secs > a.limit: return
-    g = S[k]; t = T / f'{k}_{arm}_{a.secs}_{a.seed}'; Path(f'{t}.cfg').write_text(f'{arm} deep=1 h=1 M=200 shi=40 slo=0.01 shr=0.03 plan=7 {ARM[arm]}\n'); Path(f'{t}.out').unlink(missing_ok=True)
+    g = S.get(k) or B[k]; t = T / f'{k}_{arm}_{a.secs}_{a.seed}'; Path(f'{t}.cfg').write_text(f'{arm} deep=1 h=1 M=200 shi=40 slo=0.01 shr=0.03 plan=7 {ARM[arm]}\n'); Path(f'{t}.out').unlink(missing_ok=True)
     Path(f'{t}.jobs').write_text(f'J {k} {a.secs} {a.seed} {len(g)}\n' + ''.join('%s %d %d %d\n' % tuple(x) for x in g))
     o = subprocess.run(['bin/gcpop', '--puzzles', 'data/puzzles.csv', '--best', 'data/best.csv', '--jobs', f'{t}.jobs', '--threads', '1', '--secs', str(a.secs), '--cyc', str(a.secs), '--repair', str(max(3, a.secs // 20)), '--rb', '0.5', '--cfg', f'{t}.cfg', '--out', f'{t}.out'], capture_output=True, text=True).stdout
     Path(f'{t}.log').write_text(o); L = Path(f'{t}.out').read_text().split('\n') if Path(f'{t}.out').exists() else []; h = None
