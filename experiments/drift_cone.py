@@ -17,7 +17,7 @@ P = load_puzzles('data/puzzles.csv'); B = read_submission(a.bank); ids = Path(a.
 def drift(k, prog, sd):
     t = T / f'{k}_{sd}'; Path(f'{t}.cfg').write_text(f'c deep=1 h=1 M=200 shi=40 slo=0.01 {a.cfg}\n'); Path(f'{t}.jobs').write_text(f'J {k} {a.drift} {sd} {len(prog)}\n' + ''.join('%s %d %d %d\n' % tuple(x) for x in prog))
     Path(f'{t}.out').unlink(missing_ok=True)
-    subprocess.run(['bin/gcw', '--puzzles', 'data/puzzles.csv', '--best', 'data/best.csv', '--jobs', f'{t}.jobs', '--threads', '1', '--secs', str(a.drift), '--cyc', str(a.drift), '--repair', '1', '--rb', '0.5', '--cfg', f'{t}.cfg', '--out', f'{t}.out'], capture_output=True, text=True)
+    subprocess.run(['bin/gcp', '--puzzles', 'data/puzzles.csv', '--best', 'data/best.csv', '--jobs', f'{t}.jobs', '--threads', '1', '--secs', str(a.drift), '--cyc', str(a.drift), '--repair', '1', '--rb', '0.5', '--cfg', f'{t}.cfg', '--out', f'{t}.out'], capture_output=True, text=True)
     L = Path(f'{t}.out').read_text().split('\n') if Path(f'{t}.out').exists() else []
     g = [[x[0], *map(int, x[1:])] for x in map(str.split, L[1:1 + int(L[0].split()[3])])] if L and L[0].startswith('R ') else None
     return g if g is not None and is_valid(P[k], g) and len(g) <= len(prog) else prog
@@ -38,7 +38,7 @@ def cone_jobs(k, prog, seen):
 def search(k, R, C, jobs, prog, tag):
     if not jobs: return None, 0
     f, o = T / f'{tag}.jobs', T / f'{tag}.out'; f.write_text(''.join(j for _, j in jobs)); o.unlink(missing_ok=True)
-    subprocess.run(['bin/conefast', str(f), str(o), str(a.frac), str(zlib.crc32(tag.encode()))] if a.fast else ['bin/cone', str(f), str(o), str(a.h5)], capture_output=True, text=True); L = o.read_text().split('\n') if o.exists() else []; best = None; i = 0
+    subprocess.run(['bin/conefast', str(f), str(o), str(a.frac), str(zlib.crc32(tag.encode()))] if a.fast else ['bin/cone4', str(f), str(o), str(a.h5)], capture_output=True, text=True); L = o.read_text().split('\n') if o.exists() else []; best = None; i = 0
     while i < len(L):
         w = L[i].split(); i += 1
         if not w or w[0] != 'H': continue
@@ -61,7 +61,7 @@ def work(k):
         log.append(dict(round=r, moved=moved, searched=n, max_cone=max(map(len, C.values())), found=len(g) if g else None))
         cur = g if g else cur2
         if g: print(k, 'round', r, len(B[k]), '->', len(g), flush=True)
-    rec = dict(k=k, old=len(B[k]), new=len(cur), secs=round(time.time() - t0), cfg=a.cfg, drift=a.drift, rounds=log)
+    rec = dict(k=k, old=len(B[k]), new=len(cur), secs=round(time.time() - t0), cfg=a.cfg, drift=a.drift, rounds=log, p=cur if len(cur) < len(B[k]) else None)
     with open(a.out, 'a') as f: f.write(json.dumps(rec) + '\n')
     print(k, len(B[k]), '->', len(cur), [(x['moved'], x['searched'], x['max_cone'], x['found']) for x in log], f"{rec['secs']} s", flush=True)
     return k, cur
