@@ -73,8 +73,9 @@ one op away from it. Moves for the slow-cooling engine:
   specific, structured proposal distribution. fleongg reports −4.2 pp from generic near-miss moves on the puzzles with
   ≥ 3.9 instructions per target, so a better proposal distribution is where to look.
 
-**Experiment:** add the two moves to `gcg.cpp`, and compare 8 puzzles × 3 seeds × 25 s against plain gcg (the exp 24a
-setup).
+**Result (exp 26, 23 Dec):** the single-target Division and Approximation steps turned out to be in `gcg.cpp` already
+(`deepH`, near-miss kinds 3/4). The joint two-value version with voting is new; it was implemented in
+`src/bc_joint_inc.h` and **had no effect**: −0.19 instructions (se 0.30) over 72 paired 25 s runs. See PLAN.md, exp 26.
 
 ### 4.2 Hub design as an approximate-common-divisor problem (from G and H)
 
