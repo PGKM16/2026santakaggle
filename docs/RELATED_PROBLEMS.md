@@ -133,3 +133,22 @@ Found online on 23 Dec: [Bos–Coster, CWI report](https://ir.cwi.nl/pub/5809/58
 Cited from memory, not checked online: Downey–Leong–Sethi (NP-completeness), Olivos 1981, Pippenger, Bergeron–Berstel–
 Brlek, Shub–Smale / de Melo–Svaiter / Moreira, Howgrave-Graham (ACD), Massalin, STOKE (Schkufza et al.), Re-Pair
 (Larsson–Moffat).
+
+## 6. Status after exp 26–28 (23 Dec): the list is exhausted
+
+All three proposals were tested and parked: §4.1 (exp 26, joint Bos–Coster move, −0.19 ± 0.30), §4.3 (exp 27, layered
+re-solve: the top layer is optimal given the lower layers, and rebuilding the lower layers costs +21…+85), §4.2 (exp 28,
+hubs: nothing beyond chance with a generic dictionary, and seeding never beats the best program). Two more related
+problems were checked and dropped:
+
+* **Exact search on the small puzzles** (Countdown solvers, superoptimisation by enumeration). The 150 non-big puzzles
+  hold 4,537 instructions. Only 4 of the 171 known gaps are on small puzzles, worth 1–2 instructions each. Exact
+  search could prove these programs optimal but could save at most a handful of instructions.
+* **Register allocation / pebbling games** (48 registers). In 192 annealing runs (exp 26), only 13 produced value sets
+  that did not fit into 48 registers, and all were longer than the best set already found. The register limit does
+  not cost the search anything, so a better scheduler has nothing to recover.
+
+Common thread: the best programs are a fixed point for every partial re-solve, seeding or extra move tried here.
+What is left is raw search strength on whole programs (slow cooling at much larger scale, e.g. many replicas on a
+GPU, or far longer runs), not a transformation into another problem. Practical next step for score, not research:
+long slow-cooling runs on the 51 puzzles that still have a published shorter length (73 instructions, `data/gaps.csv`).
