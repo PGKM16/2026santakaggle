@@ -26,6 +26,7 @@ Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No 
 * **All session branches merged on 23 Dec 14:20 UTC (bank 123,859).** Best lead in them: hot population cooling (exp 39/40), 5 wins / 7 instructions
   in 20 core hours on puzzles up to 140. It is compute-bound, so it goes to Kaggle.
 * **Kaggle wave 1** (`tools/kaggle_run.py` push / status / fetch, job lists `tools/kaggle_plan.py`; private CPU notebooks, everything embedded):
+  * **Started 22:56 UTC, 23 Dec (all q8; about 8.5-11.5 h, done by about 10:30 UTC, 24 Dec):** `santa26-k5-long` (6 mixed + 6 independent of 180+, 11,400 s each), `santa26-k6-longmix` (32 mixed of 180+, 4800 s), `santa26-k1-ind` (24 independent below 180, 4800 s; the first 8 of the list run locally). All 5 CPU slots are now in use. Fetch: `python3 tools/kaggle_run.py fetch NAME`.
   * **Running since 14:35 UTC, about 10.5 h:** `santa26-k3-time` (q8, 8 hard puzzles of exp 39, 18,000 s each: does the excess keep falling with time?) and
     `santa26-k4-pop` (same puzzles and time, 32 replicas instead of 8).
   * **Waiting for a free slot:** `k5-long` (6 mixed + 6 independent of 180+, 11,400 s), `k6-longmix` (32 mixed of 180+, 4800 s), `k1-ind` (32 independent below 180, 4800 s).
