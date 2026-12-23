@@ -38,12 +38,12 @@ def run(h, secs, W):
                     if len(p) < len(B[k]): print("WIN", k, len(B[k]), "->", len(p), flush=True); B[k] = p; write_submission("data/best.csv", P, B)
                 print(k, r["set"], "bank", F.B[k], c, flush=True)
     t = [threading.Thread(target=work, args=(w,)) for w in range(W)]; [x.start() for x in t]; [x.join() for x in t]
-def jobs(path, W=4, N=8):
+def jobs(path, N=8, W=4):
     """Runs the first N jobs of a Kaggle job list here instead (local cores are about twice as fast), then the list keeps the rest."""
     from concurrent.futures import ThreadPoolExecutor
     P = load_puzzles("data/puzzles.csv"); J = json.load(open(path)); lock = threading.Lock(); todo = J[:N]; json.dump(J[N:], open(path, "w"))
     def f(x):
-        i, j = x; k = j["id"]; c = dict(n=8, kf=.25, seg=24, shi=20, slo=.08); r = one(k, read_submission("data/best.csv")[k], c, 3300, j["seed"], f"j{i}")
+        i, j = x; k = j["id"]; c = dict(n=8, kf=.25, seg=24, shi=20, slo=.08); r = one(k, read_submission("data/best.csv")[k], c, j.get("local", 3300), j["seed"], f"j{i}")
         with lock:
             open("runs/popjobs.jsonl", "a").write(json.dumps(r) + "\n"); B = read_submission("data/best.csv"); print(k, r["set"], "bank", len(B[k]), flush=True)
             for p in progs(r["out"]):
@@ -54,5 +54,5 @@ def jobs(path, W=4, N=8):
 if __name__ == "__main__":
     a = sys.argv[2:]
     if sys.argv[1] == "run": run(float(a[0]), int(a[1]) if len(a) > 1 else 1200, int(a[2]) if len(a) > 2 else 4)
-    elif sys.argv[1] == "jobs": jobs(a[0])
+    elif sys.argv[1] == "jobs": jobs(a[0], int(a[1]) if len(a) > 1 else 8)
     else: F.K = K; F.fit(LOG)
