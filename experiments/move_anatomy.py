@@ -9,6 +9,10 @@ from ortools.sat.python import cp_model
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from santa.core import load_puzzles, read_submission, recipes_of, needed_recipes
 P = load_puzzles('data/puzzles.csv'); A = read_submission(sys.argv[1]); DETAIL = True; TOL = int(sys.argv[3]); MAXIN = int(sys.argv[4])
+def opsym(v, rr):   # the operation that makes v from the operand set rr
+    r = sorted(rr)
+    if len(r) == 1: return '+' if 2 * r[0] == v else '*'
+    a, b = r; return '+' if a + b == v else '-' if b - a == v else '*' if a * b == v else '/'
 def triples(U):
     H = set(U); L = sorted(U); T = []
     for i, a in enumerate(L):
@@ -49,7 +53,7 @@ def best(p, R, U, must, old, lim, secs=5):   # derivable set within U containing
     st = s.Solve(m)
     return {v for v in x if s.Value(x[v])} if st in (cp_model.OPTIMAL, cp_model.FEASIBLE) else None
 def run(r):
-    k = r['k']; p = P[k]; S = set(p.starts); cur = set(needed_recipes(p, recipes_of(p, A[k]))) - S; In = set(r['in']); T = triples(cur | S | In); N0 = len(cur); out = []; det = []; t0 = time.time()
+    k = r['k']; p = P[k]; S = set(p.starts); cur = set(needed_recipes(p, recipes_of(p, A[k]))) - S; In = set(r['in']); T = triples(cur | S | In); N0 = len(cur); orig = set(cur); out = []; det = []; t0 = time.time()
     while len(cur) >= N0 and time.time() - t0 < 240:
         miss = In - cur; U = cur | S | miss; R = recipes(T, U, S); nb = collections.defaultdict(set); by = collections.defaultdict(list)
         for s, _, _ in T:
@@ -73,9 +77,9 @@ def run(r):
             while left:
                 for v in sorted(left):
                     rr = next((q for q in R2[v] if q <= dd), None)
-                    if rr is not None: seq.append(f"{v.bit_length()}b<-" + ','.join(('N' if o in g else 'o') + str(o.bit_length()) for o in sorted(rr))); dd.add(v); left.discard(v); break
+                    if rr is not None: seq.append(f"{v.bit_length()}b<-{opsym(v, rr)}" + ','.join(('N' if o in g else 'o' if o in orig or o in S else 'p') + str(o.bit_length()) for o in sorted(rr))); dd.add(v); left.discard(v); break
                 else: seq.append('?'); break
-            det.append(f"   {len(g)} in {len(cur - X)} out: new {' ; '.join(seq)} | sinks " + ' ; '.join(f"{v.bit_length()}b{'(target)' if v in p.targets else ''}<-" + ','.join(('N' if o in g else 'o') + str(o.bit_length()) for o in sorted(next(q for q in R2[v] if q & g))) for v in sinks) + ' | dropped bits ' + str(sorted(v.bit_length() for v in cur - X)))
+            det.append(f"   {len(g)} in {len(cur - X)} out: new {' ; '.join(seq)} | sinks " + ' ; '.join(f"{v.bit_length()}b{'(target)' if v in p.targets else ''}<-{opsym(v, next(q for q in R2[v] if q & g))}" + ','.join(('N' if o in g else 'o' if o in orig or o in S else 'p') + str(o.bit_length()) for o in sorted(next(q for q in R2[v] if q & g))) for v in sinks) + ' | dropped bits ' + str(sorted(v.bit_length() for v in cur - X)))
         cur = X
     return k, len(r['in']), out, 'done' if len(cur) < N0 else 'time', det
 if __name__ == '__main__':

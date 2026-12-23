@@ -20,6 +20,8 @@ from private_cones import cones
 q = argparse.ArgumentParser(); q.add_argument('bank'); q.add_argument('ids'); q.add_argument('out'); q.add_argument('--jobs', type=int, default=3); q.add_argument('--rounds', type=int, default=3)
 q.add_argument('--pool', type=int, default=120); q.add_argument('--K', type=int, default=30); q.add_argument('--umax', type=int, default=4); q.add_argument('--fmin', type=int, default=5)
 q.add_argument('--merge', action='store_true'); q.add_argument('--all_w', type=int, default=0, help='1: also non-target values as w'); q.add_argument('--tag', default='pc'); q.add_argument('--seed', type=int, default=1); q.add_argument('--rep', type=float, default=90, help='seconds of engine repair for a hit no quick placer fits')
+q.add_argument('--xparts', type=int, default=0, help='1: (E27) the receiving side may be any value X with a private cone: rebuild an upper part of its cone (1..xumax values) with one fewer, using the pool'); q.add_argument('--xumax', type=int, default=5)
+q.add_argument('--release', type=int, default=0, help='1: (E28) X may also take over a shared operand v whose only other user u gets an equal-length alternative without v'); q.add_argument('--rmin', type=int, default=3)
 q.add_argument('--drift', type=float, default=0); q.add_argument('--limit', type=float, default=1e9); a = q.parse_args(); T00 = time.time(); LOCK = threading.Lock()
 P = load_puzzles('data/puzzles.csv'); B = read_submission(a.bank); ids = Path(a.ids).read_text().strip().split(','); T = Path('runs/pc_tmp'); T.mkdir(parents=True, exist_ok=True)
 if a.drift and Path(a.out).exists():                    # restart: skip puzzles this pass (tag) has already finished
@@ -40,7 +42,7 @@ def descf(us):
             memo[v] = out
         return memo[v]
     return d
-def upper_parts(R, c):
+def upper_parts(R, c, umax=None):
     """U = c - D for every D closed under operands inside c (D stays, U is rebuilt), 1 <= |U| <= umax."""
     m = sorted(c); out = set()
     if len(m) > 12: return out
@@ -48,7 +50,7 @@ def upper_parts(R, c):
         D = {m[i] for i in range(len(m)) if mask >> i & 1}
         if any(o in c and o not in D for y in D for o in R[y][1:]): continue
         U = frozenset(c - D)
-        if 1 <= len(U) <= a.umax: out.add(U)
+        if 1 <= len(U) <= (umax or a.umax): out.add(U)
     return out
 def parse(path):
     L = path.read_text().split('\n') if path.exists() else []; res = []; i = 0
@@ -77,13 +79,23 @@ def place(p, prog, rec, save=None):
 def one_round(k, prog, rnd):
     p = P[k]; S = set(p.starts); TT = set(p.targets); R = needed_recipes(p, recipes_of(p, prog)); _, C = cones(p, None, R); us = users(R); desc = descf(us)
     base = set(R) | S; st = dict(wjobs=0, alts=0, X=0, pool=0, hits=0, applied=0); t0 = time.time()
-    W = [w for w in R if C[w] and (w in TT or a.all_w)]; jobs = []; txt = []
+    relc = collections.defaultdict(set)                    # E28: u -> shared operands v that u alone keeps from joining some X's cone
+    if a.release:
+        for X, c in C.items():
+            if len(c) < a.rmin or X in S: continue
+            dX = desc(X); cX = c | {X}
+            for v in {o for y in cX for o in R[y][1:]} - c - S - dX - {X}:
+                O = us[v] - cX
+                if len(O) == 1 and C.get(next(iter(O))): relc[next(iter(O))].add(v)
+    W = [w for w in R if C[w] and (w in TT or a.all_w or w in relc)]; jobs = []; txt = []
     for w in W:                                            # tables per w (without w and its descendants); each job excludes only its part U
         dw = desc(w); Us = upper_parts(R, C[w])
         if not Us: continue
         bw = base - dw - {w}; txt.append(f"B {k} {p.limit} {len(bw)}\n{' '.join(map(str, sorted(bw)))}\n")
         for U in Us:
-            E = U; F = dw | U; jobs.append((w, U)); txt.append(f"Q {len(jobs) - 1} {w} {len(U)} {p.limit} {len(E)} {len(F)}\n{' '.join(map(str, sorted(E)))}\n{' '.join(map(str, sorted(F)))}\n")
+            for v in [None] + sorted(relc.get(w, ())):     # with v: alternatives that do not use v (release jobs)
+                if v in U: continue
+                E = U | ({v} if v else set()); F = dw | E; jobs.append((w, U)); txt.append(f"Q {len(jobs) - 1} {w} {len(U)} {p.limit} {len(E)} {len(F)}\n{' '.join(map(str, sorted(E)))}\n{' '.join(map(str, sorted(F)))}\n")
     st['wjobs'] = len(jobs); fa, oa = T / f'{a.tag}_{k}_{rnd}_A.jobs', T / f'{a.tag}_{k}_{rnd}_A.out'; fa.write_text(''.join(txt)); oa.unlink(missing_ok=True)
     subprocess.run(['bin/cone4', str(fa), str(oa), '0', '1', str(a.K)], capture_output=True)
     alts = []
@@ -107,9 +119,46 @@ def one_round(k, prog, rnd):
         keep = (base - c - {X} - dX) | pool; tg = f'x{len(xj)}'; info[tg] = (X, c, ok, pool)
         xj.append((len(c), f"J {tg} {X} {len(c)} {p.limit} {len(keep)} {len(dX | c)}\n{' '.join(map(str, sorted(keep)))}\n{' '.join(map(str, sorted(dX | c)))}\n"))
         st['X'] += 1; st['pool'] += len(pool)
-    if not xj: return None, st
+    if a.release:                                           # E28: release a shared operand v of X's cone (seen in 3 of 4 leader wins we missed: 0287, 0321, 0403)
+        nr = 0
+        for X, c in C.items():
+            if len(c) < a.rmin or X in S: continue
+            dX = desc(X); cX = c | {X}
+            for v in sorted({o for y in cX for o in R[y][1:]} - c - S - dX - {X}):
+                O = us[v] - cX
+                if len(O) != 1: continue
+                u = next(iter(O)); cv = c | {v} | C.get(v, set()); bad = cv | {X} | dX
+                rel = next((al for al in alts if al['w'] != X and al['w'] not in cv and (al['w'] == u or u in al['U']) and v not in al['ops'] and v not in al['U']
+                            and not (al['U'] & bad) and not (al['ops'] & bad) and not (al['new'] & bad)), None)
+                if rel is None: continue
+                ok = [al for al in alts if al['w'] != X and al['w'] not in cv and not (al['U'] & bad) and not (al['ops'] & bad) and not (al['new'] & bad)]
+                pool = (set().union(*(al['new'] for al in ok)) - base) | rel['new']
+                if len(pool) > a.pool: pool = set(rng.sample(sorted(pool - rel['new']), max(0, a.pool - len(rel['new'])))) | rel['new']
+                keep = (base - cv - {X} - dX) | pool; tg = f'r{len(info)}'; info[tg] = (X, cv, ok, pool, rel); nr += 1
+                xj.append((len(cv), f"J {tg} {X} {len(cv)} {p.limit} {len(keep)} {len(dX | cv)}\n{' '.join(map(str, sorted(keep)))}\n{' '.join(map(str, sorted(dX | cv)))}\n"))
+        st['rel'] = nr
+    xp = []                                                 # E27: upper parts of any value's cone, rebuilt with one value fewer from base + pool
+    if a.xparts:
+        for X, c in C.items():
+            if not c or X in S: continue
+            dX = desc(X); bad = c | {X} | dX
+            ok = [al for al in alts if al['w'] != X and al['w'] not in c and not (al['U'] & bad) and not (al['ops'] & bad) and not (al['new'] & bad)]
+            pool = set().union(*(al['new'] for al in ok)) - base if ok else set()
+            if not pool: continue
+            if len(pool) > a.pool: pool = set(rng.sample(sorted(pool), a.pool))
+            Us = [U for U in upper_parts(R, c, a.xumax) if not (U == c and len(c) >= a.fmin)]
+            if not Us: continue
+            bx = (base - {X} - dX) | pool; bt = 'b' if max(map(len, Us)) <= 3 else 'B'   # b: cone5 without the C2 table (enough for <= 2 new helpers)
+            xp.append(f"{bt} {k} {p.limit} {len(bx)}\n{' '.join(map(str, sorted(bx)))}\n")
+            for U in Us:
+                tg = f'p{len(info)}'; info[tg] = (X, set(U), ok, pool); F = dX | set(U) | {X}
+                xp.append(f"Q {tg} {X} {len(U)} {p.limit} {len(U)} {len(F)}\n{' '.join(map(str, sorted(U)))}\n{' '.join(map(str, sorted(F)))}\n"); st['xparts'] = st.get('xparts', 0) + 1
+    if not xj and not xp: return None, st
     fb, ob = T / f'{a.tag}_{k}_{rnd}_B.jobs', T / f'{a.tag}_{k}_{rnd}_B.out'; fb.write_text(''.join(j for _, j in xj)); ob.unlink(missing_ok=True)
-    subprocess.run(['bin/cone4', str(fb), str(ob), '0', '0'], capture_output=True)   # <= 4 new helpers, all cones
+    if xj: subprocess.run(['bin/cone4', str(fb), str(ob), '0', '0'], capture_output=True)   # <= 4 new helpers, all cones
+    if xp:
+        fx = T / f'{a.tag}_{k}_{rnd}_P.jobs'; fx.write_text(''.join(xp)); tx = time.time()
+        subprocess.run(['bin/cone5', str(fx), str(ob), '0', '0'], capture_output=True); st['tP'] = round(time.time() - tx)
     f6 = ''.join(j for f, j in xj if f >= 6)
     if f6:                                                 # 5 new helpers: bin/conefast (engine session, src/conefast.cpp), all old values (FRAC 1.0)
         f6p = T / f'{a.tag}_{k}_{rnd}_B6.jobs'; o6 = T / f'{a.tag}_{k}_{rnd}_B6.out'; f6p.write_text(f6); o6.unlink(missing_ok=True)
@@ -118,8 +167,8 @@ def one_round(k, prog, rnd):
             with ob.open('a') as f: f.write(o6.read_text())
     st['tB'] = round(time.time() - t0) - st['tA']
     for tg, X, f, h, steps in parse(ob):
-        X, c, ok, pool = info[tg]; st['hits'] += 1
-        used = {o for s in steps for o in s[2:]} & pool; ownX = {s[0] for s in steps}; chosen = []; cover = set()
+        X, c, ok, pool = info[tg][:4]; forced = info[tg][4] if len(info[tg]) > 4 else None; st['hits'] += 1
+        used = {o for s in steps for o in s[2:]} & pool; ownX = {s[0] for s in steps}; chosen = [forced] if forced else []; cover = set(forced['new']) if forced else set()
         for al in sorted(ok, key=lambda al: -len(al['new'] & used)):
             if not (al['new'] & used - cover): continue
             if any(b['w'] == al['w'] for b in chosen) or al['U'] & ({o for s in steps for o in s[2:]} | set().union(*(b['ops'] for b in chosen))): continue
