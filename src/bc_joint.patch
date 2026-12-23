@@ -1,0 +1,40 @@
+Only in eng_bc: bc_joint_inc.h
+diff -ru engine/gc_inc.h eng_bc/gc_inc.h
+--- engine/gc_inc.h	2026-12-17 18:16:10.000000000 +0000
++++ eng_bc/gc_inc.h	2026-12-23 09:02:43.800957193 +0000
+@@ -96,7 +96,7 @@
+     ll nUse = 0, nSelf = 0; u64 jobSeed = 0;
+     // ---- options of one configuration (--cfg file: "name key=value ...")
+     void setCfg(const Cfg& c) {
+-        shi = c.get("shi", shi); slo = c.get("slo", slo); rbShare = c.get("rb", rbShare); schP = c.get("pw", 1); wSel = (int)c.get("wsel", 0);
++        bcShare = c.get("bc", 0); shi = c.get("shi", shi); slo = c.get("slo", slo); rbShare = c.get("rb", rbShare); schP = c.get("pw", 1); wSel = (int)c.get("wsel", 0);
+         gHot = c.get("g", 1); gPriv = (int)c.get("gpriv", 1); shrShare = c.get("shr", 0); shrS = c.get("shrs", 1);
+         plan = (int)c.get("plan", 0); shN = (int)c.get("n", 4); rhS = c.get("rhs", 2); chFirst = c.get("cf", 0.5); chLen = c.get("cl", 0.125); ptN = (int)c.get("n", 8); ptSl = c.get("sl", 0.05);
+         oDeep = (int)c.get("deep", 0); oDeepMin = (int)c.get("dmin", 3); oRmCap = (int)c.get("rmcap", oDeep ? 9 : 6); oM = (int)c.get("M", 48); oT3 = (int)c.get("t3", 0); oNA = (int)c.get("na", 16); oPref = (int)c.get("pref", 0); oH = (int)c.get("h", 0); oR1 = (int)c.get("r1", 1); oNeu = c.get("dneu", 1); oDup = c.get("dup", 1); sDeep = c.get("sd", 1e9); oDp = c.get("dp", 1);
+diff -ru engine/gcg.cpp eng_bc/gcg.cpp
+--- engine/gcg.cpp	2026-12-17 18:16:10.000000000 +0000
++++ eng_bc/gcg.cpp	2026-12-23 09:02:43.800860707 +0000
+@@ -69,6 +69,7 @@
+             if (evMode) { ensureR(); double tot = s + nM; if (!nM || rng.u() * tot < s) addOne(); else evRemove(); }
+             else { double tot = s + nal; if (rng.u() * tot < s) addOne(); else remOne(); }
+             evs++;
++            if (bcShare > 0 && (it & 7) == 0 && (double)bcCyc < bcShare * (double)(__rdtsc() - tc0)) bcMove();
+             if (det) { rbDue = (double)(nAdd - a0) * detRb; if (nRb < rbDue) { rebuildMove(); nRb++; } continue; }
+             if (rbShare > 0 && rng.u() < pRb) { u64 t1 = __rdtsc(); tEv += (double)(t1 - tl); rebuildMove(); nRb++; tl = __rdtsc(); tRb += (double)(tl - t1); }
+         }
+@@ -76,6 +77,7 @@
+         pRbL = pRb;
+     }
+ #include "gc_inc.h"
++#include "bc_joint_inc.h"
+     ll detAdds = getenv("GC_DET") ? atoll(getenv("GC_DET")) : 0; double detRb = getenv("GC_DETRB") ? atof(getenv("GC_DETRB")) : 0.18;   // test mode: schedule by number of adds
+     // GC_CHECK=1: compares the incremental structures with their definition
+     bool bruteRem(int u) {   // closure of the starts over values (no triples used) covers V \ u ?
+@@ -125,6 +127,7 @@
+         for (auto& I : J.prog) { u64 x = R[I.a], y = R[I.b]; R[I.d] = I.op == '+' ? x + y : I.op == '-' ? x - y : I.op == '*' ? x * y : x / y; S.push_back(R[I.d]); }
+         if (!w->loadSet(S)) { printf("bad %s\n", J.id.c_str()); delete w; continue; }
+         if (!ckd.empty()) w->ckpt = ckd + "/" + J.id + "_" + to_string(J.seed) + ".ck"; w->best = w->cost(); w->cap = 3; w->rbUpP = 0.1; w->repSecs = repS; if (fin) { double el = 0; if (!w->finishFromCk(el)) { printf("no checkpoint %s %llu\n", J.id.c_str(), J.seed); delete w; continue; } printf("  FIN %s from a state at %.0f s\n", J.id.c_str(), el); } else if (w->plan == 3) w->runPT(secs * C.get("tmul", 1), C, J.seed); else w->runGC(secs * C.get("tmul", 1));
++        if (w->bcShare > 0) printf("  BC n %lld pairs %lld hits %lld offers %lld acc %lld neg %lld gain %lld\n", w->bcN, w->bcPairs, w->bcHits, w->bcOffers, w->bcAcc, w->bcNeg, w->bcGain);
+         w->endBest = w->best; w->finish(repS); if (w->best < w->startLen && validateProg(p, w->bestProg) != w->best) { printf("INCONSISTENT %s %d\n", J.id.c_str(), w->best); w->best = w->startLen; w->bestProg.clear(); } if (w->shrBest < w->best) { w->best = w->shrBest; w->bestProg = w->shrProg; }
+         vector<Ins> endProg = w->bestProg; if (endProg.empty() && !w->schedule(endProg, 6, 250000) && !w->schedule(endProg, 30, 1000000)) endProg.clear();
+         lock_guard<mutex> g(m); int b = refLen ? refLen : bl[J.id]; if (b <= 0) b = 1; cnt++; ex0 += 100.0 * ((int)J.prog.size() - b) / b; ex1 += 100.0 * (w->best - b) / b; ret += w->best <= b; beat += w->best < b;
