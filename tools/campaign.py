@@ -28,7 +28,7 @@ lock, busy, end = threading.Lock(), set(), time.time() + 3600 * a.hours
 ntry = {}
 if LOG.exists():
     for r in csv.DictReader(open(LOG)): ntry[r["id"]] = ntry.get(r["id"], 0) + 1
-else: LOG.write_text("time,id,shi,secs,start,end,shrink,seed\n")
+else: LOG.write_text("time,id,shi,secs,start,end,shrink,seed,unscheduled_len\n")
 
 def ratio(i): return len(B[i]) / len(P[i].targets)
 def pick():
@@ -61,9 +61,12 @@ def worker(k):
                         "--out", w + ".out"], stdout=open(w + ".txt", "w"))
         m = re.search(r"SHR n \d+ end \d+ shrink (\d+)", open(w + ".txt").read()); shr = int(m[1]) if m else -1
         new = parse(w + ".out", i)
+        out = open(w + ".out").read() if os.path.exists(w + ".out") else ""
+        v = re.search(r"^V \S+ (\d+)", out, re.M); vlen = int(v[1]) if v else 0   # size of an end state without a 48-register order
+        with lock, open("runs/ends.txt", "a") as f: f.write(out)                  # every end state, for repair experiments
         with lock:
             busy.discard(i); n0 = len(prog); n = len(new) if new else -1
-            with open(LOG, "a") as f: f.write(f"{int(time.time())},{i},{shi},{secs},{n0},{n},{shr},{seed}\n")
+            with open(LOG, "a") as f: f.write(f"{int(time.time())},{i},{shi},{secs},{n0},{n},{shr},{seed},{vlen}\n")
             if new and n <= len(B[i]):
                 gain = n < len(B[i]); B[i] = new
                 if gain: print(f"{i} {n0} -> {n}  total {write_submission(BEST, P, B):,}", flush=True)
