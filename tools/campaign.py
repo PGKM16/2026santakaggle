@@ -1,4 +1,4 @@
-"""Persistent annealing campaign: 1 gcg process per core, referee-checked merge into data/best.csv.
+"""Persistent annealing campaign: 1 gcg process per core, referee-checked merge into runs/bank.csv (starts from data/best.csv).
 
 python3 tools/campaign.py --hours 1.9 [--workers 4]
 Each job anneals one puzzle from its current best program (or a rough start) with a random arm; every result is
@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1])); sys.path.insert(0,
 from santa.core import load_puzzles, read_submission, replay, write_submission
 from gc_jobs import starts, write
 
-BEST, LOG = "data/best.csv", Path("runs/campaign.csv")
+BANK, BEST, LOG = "data/best.csv", "runs/bank.csv", Path("runs/campaign.csv")   # copy BEST over BANK to commit gains
 ap = argparse.ArgumentParser()
 ap.add_argument("--hours", type=float, default=1.9)
 ap.add_argument("--workers", type=int, default=4)
@@ -18,8 +18,10 @@ ap.add_argument("--rmax", type=float, default=3.9, help="only puzzles with instr
 ap.add_argument("--rmin", type=float, default=0)
 ap.add_argument("--arms", default="0.3:240,1:240,0.3:720,1:720", help="shi:seconds, ...")
 ap.add_argument("--gapfirst", type=int, default=1)
+ap.add_argument("--gaponly", type=int, default=0, help="only puzzles with a published shorter length")
 a = ap.parse_args()
-P, B = load_puzzles("data/puzzles.csv"), read_submission(BEST)
+P, B = load_puzzles("data/puzzles.csv"), read_submission(BANK)
+write_submission(BEST, P, B)
 arms = [(float(x.split(":")[0]), int(x.split(":")[1])) for x in a.arms.split(",")]
 gap = {r["id"]: int(r["best_known"]) for r in csv.DictReader(open("data/gaps.csv"))}
 lock, busy, end = threading.Lock(), set(), time.time() + 3600 * a.hours
@@ -30,7 +32,8 @@ else: LOG.write_text("time,id,shi,secs,start,end,shrink,seed\n")
 
 def ratio(i): return len(B[i]) / len(P[i].targets)
 def pick():
-    c = [i for i in P if i not in busy and a.rmin <= ratio(i) < a.rmax and len(B[i]) >= 20]
+    c = [i for i in P if i not in busy and a.rmin <= ratio(i) < a.rmax and len(B[i]) >= 20
+         and (not a.gaponly or gap.get(i, 999) < len(B[i]))]
     return min(c, key=lambda i: (ntry.get(i, 0) - (a.gapfirst and gap.get(i, 999) < len(B[i])), random.random()))
 def parse(path, i):
     best, cur = None, None
