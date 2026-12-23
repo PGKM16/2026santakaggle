@@ -33,7 +33,9 @@ Collected from the branches of all sessions; rows with other prefixes (B, O, G, 
    123,877, and today's 13:34 UTC version gave 4 more. Refresh it daily and merge per puzzle (validate first).
 2. **Long hot cooling of mixed puzzles** (exp 39-40, `experiments/pop_cool.py`, 2400 s per run). All 6 wins (10 instructions) are on mixed puzzles, 5 of them with a
    bank up to 140; about 27 core hours for the 40 runs on mixed puzzles. Whether copying strong runs helps is open: +0.7 and +0.5 pp for it in exp 39, -0.4 pp against it in B6.
-3. **Equal-length drift + cone rebuilds** (E20-E29, exp 38): six wins in the night of 22-23 Dec, now about 1 per 8 core hours or worse; new seeds alone gave 0 of 424 (B4).
+3. **Equal-length drift + cone rebuilds** (E20-E29, exp 38): six wins in the night of 22-23 Dec, now about 1 per 8 core hours or worse; new seeds alone gave 0 of 424 (B4). Joint rebuild of a value together with the one other
+   user of its operand: 0 on 4 puzzles, dropped (E29). `pool_cone --batch 100` (E30) offers two supplied values at once and finds the leader's 0249 move on the old bank (239 -> 238); it is
+   running on the 192 puzzles with a cone of 5 or more.
 
 **Where the room is** (`data/bounds.csv` and `docs/BEYOND_115K.md`, branch `claude/peaceful-lamport-oo1kun`; estimates, not proofs): structured
 puzzles (426 big, 343 of the 402 with a bank of 90-139) are close to finished; independent (215) and mixed (209) hold nearly all of it. Inside a family a large `headroom` predicts gains (B3).
