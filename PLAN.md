@@ -9,7 +9,7 @@ Deadline 28 Jan 2027. No fixed milestones: build, measure, keep what wins.
 | LB #1 (wata) | **119,366** |
 | LB #2 / #3 / #4 | 119,482 / 120,300 / 120,498 |
 | best published lengths (liuzewen123, no programs) | 124,053 |
-| **our bank** = merge of all public programs (`data/best.csv`, 22 Dec) | **124,132** |
+| **our bank** (`data/best.csv`, 23 Dec) | **123,855** |
 
 The public frontier is a local optimum ~4,800 instructions (3.9%) above #1. Public teams polish it at ~1 instr/hour;
 that cannot close the gap. We need a **different basin**, not more polishing.
@@ -77,6 +77,31 @@ WB`), `bin/rank` (exp 21 score), `bin/hidden` (Pollard-rho divisor census), `bin
 Data (not committed, download from Kaggle): `data/puzzles.csv`, families in
 `data/raw/santa-2026-dag-lns-programs/families.csv`. Run logs go to `runs/` (not committed).
 
+## Counting view (23 Dec) — why every number-theory shortcut came out at 0
+
+The puzzle is a multi-target addition-chain problem with `*` and `/` (Pippenger 1980: n targets of b bits need about
+b + nb/log2(nb) additions). It obeys a counting law: a target of b bits needs b bits of instruction choices.
+
+* A chain op on a private value (private ∘ register) chooses among ≤ 4·48 options: ≤ 7.6 bits.
+* A fresh op (register ∘ register) chooses among ≤ 2·48²: ≤ 12.2 bits, but each extra fresh branch needs a merge op
+  that only chooses the operator (~2 bits).
+* So a target built privately costs ≥ b / ~8.5 ops: 47-bit independent targets need ≥ 5.5 ops. Our bank pays 6.6 on
+  independent puzzles, incl. scaffold. Only values used by several targets can beat this.
+
+Every shortcut tried so far (near-factorisations t = q·d + r, shared divisors, CRT / residues, lattice / LLL relations,
+difference chains between targets, smooth numbers) moves the same bits from one value to another and pays for them in
+the same coin. That is why exp 8, 13, 18–20 found real structure but no saving. Exp 26 adds that solutions are rigid:
+large values connect only to their own partners, so recombination and "union + exact selection" cannot work (exp 15, 26).
+
+**Consequence for the course.** No formula will close the 4.5k gap. What is left is search throughput on whole programs
+(the leaders' 124k → 119.5k in 9 days points the same way). In order of expected value:
+1. **Many independent slow-cooling replicas, keep the best.** This needs no new idea, only cores (Kaggle CPU / GPU sessions).
+   Measure first how the best-of-k length falls with k at fixed time per replica on ~10 puzzles: if best-of-16 is clearly
+   below best-of-4, scale it out.
+2. Joint near-miss repair inside the annealer (handoff step 1 above). This is the only untested move that keeps the
+   targets attached while it changes the scaffold, which rigidity says is the only kind of move that can work.
+3. Not worth more time: recombination / crossover (exp 15, 26), curriculum (27), number-theory value generators (8, 13, 18–20).
+
 ## Survey of public methods (22 Dec) — what exists, what is missing
 
 Read: READMEs, headers and result tables of the public datasets; only `gcg.cpp` was run here afterwards (exp 24a).
@@ -132,6 +157,8 @@ Exp 23's melt is a crude version of slow cooling without near-miss moves.
 | 24a | 22 Dec | fleongg's slow-cooling engine (`gcg.cpp`, Apache 2.0, not committed) from its rough non-public starts, 8 puzzles, one seed, 25 s per run, 1 thread each | **Best engine so far; adopt as base.** Mean excess over our bank +15.9 % → +7.9 %; scored_0174 143 → 115 = best known. Our own exp 23 melt was still +13–14 % after 100 s (other puzzles). No new best. All newly downloaded public files together add 0 to the bank. |
 | 24b | 22 Dec | `experiments/waypoints.py`: do independent runs agree on intermediate values ("waypoints", in >= 4 of 6 runs), and does locking them help? 13 puzzles, 6–8 s runs; phase 2 on 6 puzzles x 3 seeds | **Real on one puzzle, not general at this run length.** 0174: 15 of 27 waypoints are in the best known program (never shown to the search) vs 8 of 321 once-only values and 8 of 110 start values. Elsewhere waypoints are mostly leftovers of the common start (0–7 new values per puzzle; 0174 has 12) and match the best program about as rarely as the start does. Locking waypoints vs nothing: −0.07 % (se 0.43); vs locking random values: no clear difference (+0.55 %, se 0.70 for random − free). Limits: all seeds share one start and 6–8 s does not forget it, so long independent runs could still show waypoints. |
 | 25 | 22 Dec | `experiments/waypoints_long.py`: long waypoint test, 3 separately built starts per puzzle (pairwise overlap ≤ 10 %), slow-cooling runs from each; a waypoint = non-target value found from ≥ 2 different starts and absent from all starts | **Script written, not run yet.** Needs the slow-cooling engine directory (`ENGINE_DIR`, fleongg `gcg.cpp`, not committed). |
+| 26 | 23 Dec | `experiments/crossover.py`: optimal recombination of diverse local optima (partition crossover, the mechanism behind the best TSP solvers, GPX / EAX). 4 slow-cooling runs per puzzle from fleongg's rough starts (40 s, `bin/gcg`), then CP-SAT picks the fewest values from the union of two parents' value sets (every target built, every chosen value with a recipe inside the set, acyclic) | **Exactly 0 on every pair.** 5 puzzles (0174, 0382, 0148, 0516, 0965), 3–6 pairs each, parent overlap 0.47–0.63; every best-pair child equals its better parent and CP-SAT **proves** it optimal. The union of all runs also gives nothing (CP-SAT timed out at 30 s at or above the best parent). Run stopped after 4 of 8 puzzles of the main batch, the signal was unambiguous. **Local optima are rigid**: a large value has a recipe only with its own partners; a foreign value from another optimum is no more connected than a random number (probability ~ pairs/limit ≈ 2^13/2^50). Programs cannot be mixed, only grown. |
+| 27 | 23 Dec | `experiments/curriculum.py`: homotopy over the target set. Anneal with a random 30 % of the targets, then 55 %, 80 %, 100 %, each stage warm-started from the previous result plus the rough start's cones of the new targets (time 15/20/25/40 % of the budget). Baseline: all targets from the rough start, same total time and seeds (60 s, 3 seeds, 8 puzzles) | **Worse: +2.24 % of length (se 1.04, n 5).** Also the merge step often does not fit into 48 registers (12 of 24 chains lost by the last stage; 0965, 0054, 0098 lost all). Annealing around a few targets builds a scaffold tuned to those targets (exp 22), which then has to be undone. |
 
 ## Strategy
 
