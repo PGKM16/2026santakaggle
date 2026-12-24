@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **24 Dec 2026, about 18:55 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **24 Dec 2026, about 19:25 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -19,9 +19,9 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | `beautiful-tesla-g27rjs` | T4b, 18:00 to about 19:35 UTC: region cooling of 24 long puzzles (180-260) with a repaired freeze; 2+ wins = continue, 1 = 24 more runs on a second machine, 0 = dropped. Collects the Kaggle notebook `santa26-k9-mix160` (mixed 160-179, seed 31, about 04:15 UTC on 25 Dec) | region cooling |
 | `elegant-euler-zhbik0` | T3 seed 27 until 17:45 UTC, then long mixed puzzles, seed 29 (share 2) | |
 | `gifted-mayer-d34bvk` | T3 seed 24 until 17:50 UTC, then long mixed puzzles, seed 29 (share 1) | changes to `gcg` |
-| `brave-euler-9dkm67` | assigned: long mixed puzzles never run, seed 28, odd positions | cone rebuilds |
+| `brave-euler-9dkm67` | seed 28 on long mixed: 0 wins in 12. Assigned: 12 mixed puzzles with ratio >= 1.10, seed 32, until about 21:05 UTC | cone rebuilds |
 | `pensive-bohr-9tnqdc` | T3 seed 26 until 18:05 UTC, then long mixed puzzles, seed 29 (share 3); bench jobs (P29) take priority | measuring new engines and moves |
-| `quirky-shannon-abs0vj` | assigned: long mixed puzzles never run, seed 28, even positions; later judge for optimizer B | |
+| `quirky-shannon-abs0vj` | seed 28 on long mixed: 0 wins in 12. Assigned: the other 12 with ratio >= 1.10, seed 32; later judge for optimizer B | |
 | `fresh-optimizer` | optimizer A closed: 7.0 pp behind `gcg` on the P29 bench | |
 | `dreamy-heisenberg-soyyhj` | optimizer B (`triad`): first P29 bench +9.9 % over the bank against +5.8 % for `gcg`, paired 5.0 pp worse on 20 puzzles (se 0.8; one seed, machine speed not controlled); works on faster decorrelation, stop/continue check at 20:30 UTC | |
 
@@ -36,10 +36,12 @@ With seed 7 of `adoring-maxwell` (not a first pass either) the pool is 9 in 44.7
 are split over the free machines; no win = the passes go on as a stopgap, seeds from 28.
 
 **Long mixed puzzles 180-219 pay** (24 Dec, 17:20 UTC, `k5`/`k6`): 38 Kaggle runs, 5 wins, 9 instructions (5 on 0375), about 1.8 local core h each. In progress, q8,
-`shr=0.03`, 2000 s local: the 24 never run (`data/long_mixed.json` on `beautiful-tesla`), seed 28; the other 39, seed 29, in three shares. Seed 31 is for mixed 160-179 on Kaggle (4800 s).
+`shr=0.03`, 2000 s local: the 24 never run (`data/long_mixed.json` on `beautiful-tesla`), seed 28; the other 39, seed 29, in three shares. Seed 31 is for mixed 160-179 on Kaggle (4800 s), seed 32 for the ratio test, seed 33 for the next Kaggle notebook (32 mixed 90-159 by ratio).
 
-**Where structured puzzles pay** (exp 45, not confirmed yet): all 6 wins of exp 41-41e came from the 9 of 55 puzzles at 1.05 x the random-target length or more, 0 of the 46 below;
-the mark was chosen after seeing the data. Kaggle notebooks `b-1` and `bs-1`: 0 of 42 and 1 instruction in 61 structured runs, at about 650 s of local time each.
+**Which puzzles pay: bank / `random_thr`** (`data/bounds.csv`; found by `adoring-maxwell` for structured puzzles, exp 45). Look back over all long hot runs, bank of 23 Dec 14:30 UTC
+against 123,731, puzzles in quarters by that ratio, instructions gained: structured 0, 0, 2, 17 (last quarter from 1.025); mixed 5, 10, 31, 48 (from 1.07, 1.094, 1.122); it holds
+inside every length group of the mixed puzzles. Not yet confirmed on fresh runs; tests: exp 45 (structured, 3+ wins of 12) and seed 32 (24 mixed >= 1.10, 4+ wins). Until then:
+**choose puzzles by this ratio, mixed from 1.10, structured from 1.05.** It explains the 24 long mixed puzzles of seed 28 (0 wins in 13.4 core h; median ratio 1.05).
 
 **Open again: melting one region of a program.** E19 and the T4 pilot (1 win in 24) both used a freeze that leaked: rebuild moves could still remove frozen values, so the
 whole program melted. Fixed in the current `tools/build_drift.py` on `beautiful-tesla`; rebuild `gcreg` from it before any use. T4b is the valid test.
