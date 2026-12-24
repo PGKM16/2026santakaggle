@@ -1,8 +1,11 @@
 """Exp T4: region cooling. Population cooling (plan=7 of bin/gcreg, built by tools/build_drift.py ENGINE_DIR gcreg) of ONE part of a long bank program.
 Region = a group of targets that share helpers, plus every helper only they use; all other values stay as free, frozen givens.
   python3 experiments/regpop.py JOBS.json [WORKERS=4]     job = {"id", "reg": helpers in the region (0 = whole program), "secs", "seed"}
+  python3 experiments/regpop.py list OUT.json REG SECS SEED PART PARTS [LO=160]     jobs for every PARTS-th mixed/independent puzzle with a bank >= LO, most headroom per instruction first
+  python3 experiments/regpop.py report [LOG=runs/regpop.jsonl]     wins, excess, share of the region changed, runs whose shortest value set had no 48-register program
+Build (needs data/puzzles.csv and the public engine, see "How to run this list" in PLAN.md): python3 tools/build_drift.py data/raw/slow-cooling/engine gcreg   (no AVX-512: MARCH=x86-64-v3)
 Wins are replayed and written to data/best.csv; log runs/regpop.jsonl."""
-import json, os, random, re, subprocess, sys, threading
+import csv, json, os, random, re, subprocess, sys, threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent)); sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -45,4 +48,18 @@ def main(path, W=4):
                 except (ValueError, TypeError) as x: print("INVALID", k, x, flush=True); continue
                 if len(p) < len(B[k]): print("WIN", k, len(B[k]), "->", len(p), flush=True); B[k] = p; write_submission("data/best.csv", P, B)
     with ThreadPoolExecutor(W) as e: list(e.map(f, J))
-if __name__ == "__main__": main(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 4)
+def make(out, reg, secs, seed, part, parts, lo=160):
+    B = {k: len(v) for k, v in read_submission("data/best.csv").items()}; R = {r["id"]: r for r in csv.DictReader(open("data/bounds.csv"))}
+    room = {k: (float(R[k]["headroom"] or 0) - int(R[k]["best"]) + B[k]) / B[k] for k in B if R[k]["family"] in ("mixed", "independent") and B[k] >= lo}
+    K = sorted(room, key=lambda k: -room[k])[part::parts]; json.dump([dict(id=k, reg=reg, secs=secs, seed=seed) for k in K], open(out, "w")); print(len(K), "jobs", len(K) * secs / 3600, "core h", K[:5])
+def report(log="runs/regpop.jsonl"):
+    g = {}
+    for r in map(json.loads, open(log)):
+        if r["secs"] < 300: continue
+        u = re.search(r"REP unfit (\d+) min (\d+)", r["raw"]); fit = [len(q) for q in progs(r["out"])]; m = min(r["ends"] + ([int(u[2])] if u and int(u[1]) else []))
+        g.setdefault(r["reg"], []).append((m - r["start"], min(fit) - r["start"] if fit else None, r["id"], max(r["changed"] or [0]), r["info"]))
+    for m, v in sorted(g.items()):
+        print(f"reg {m}: {len(v)} runs; shortest set vs start mean {sum(x[0] for x in v) / len(v):+.2f}; wins {sum(x[1] is not None and x[1] < 0 for x in v)}; no program {sum(x[1] is None for x in v)}; shorter set without a program {sum(x[0] < 0 and (x[1] is None or x[1] >= 0) for x in v)}")
+        for x in v: print("  ", *x)
+if __name__ == "__main__" and sys.argv[1] in ("list", "report"): make(sys.argv[2], *map(int, sys.argv[3:])) if sys.argv[1] == "list" else report(*sys.argv[2:])
+elif __name__ == "__main__": main(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 4)
