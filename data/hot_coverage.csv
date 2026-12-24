@@ -1,0 +1,865 @@
+id,family,bank,group,est_headroom,long_hot_runs,runs
+scored_0001,independent,213,180-219,13.6,0,
+scored_0002,independent,227,220-999,14.1,0,
+scored_0003,mixed,180,180-219,18.9,1,k6-longmix 4800s kaggle (not downloaded)
+scored_0004,independent,199,180-219,14.0,0,
+scored_0006,structured,107,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0007,structured,127,90-139,1.9,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0008,structured,102,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0010,independent,167,160-179,8.7,2,k1-ind 4800s kaggle (not downloaded); exp43 2300s local (done)
+scored_0011,structured,104,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0012,mixed,163,160-179,16.0,3,k3-time 18000s kaggle (done); k4-pop 18000s kaggle (done); exp42 s5 2400s kaggle (done)
+scored_0013,independent,162,160-179,6.6,1,G19 2200s local (done)
+scored_0015,independent,205,180-219,12.8,0,
+scored_0016,structured,120,90-139,1.8,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0017,structured,105,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0018,structured,108,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0020,independent,228,220-999,15.9,0,
+scored_0022,structured,100,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0023,independent,146,140-159,3.1,1,G19 2200s local (done)
+scored_0025,structured,114,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0026,independent,164,160-179,2.7,0,
+scored_0027,structured,99,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0028,structured,116,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0030,mixed,173,160-179,15.5,1,exp42 s5 2400s kaggle (done)
+scored_0031,independent,232,220-999,19.1,1,k5-long 11400s kaggle (not downloaded)
+scored_0032,structured,97,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0033,independent,197,180-219,12.8,0,
+scored_0034,independent,156,140-159,5.8,1,G19 2200s local (done)
+scored_0035,structured,98,90-139,0.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0036,independent,214,180-219,11.7,0,
+scored_0037,mixed,182,180-219,30.8,1,k5-long 11400s kaggle (not downloaded)
+scored_0038,mixed,131,90-139,9.7,5,s21 1300s local (done); s23 1300s local (done); s25 1300s local (done); k8-mix3 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0039,structured,101,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0040,independent,158,140-159,3.0,0,
+scored_0041,structured,113,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0042,independent,154,140-159,8.8,1,s11 3300s local (done)
+scored_0043,independent,200,180-219,14.0,0,
+scored_0044,structured,71,60-89,1.1,0,
+scored_0045,mixed,144,140-159,9.2,6,s23 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); k8-mix3 2400s kaggle (not downloaded); s27 1300s local (done); s26 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0047,mixed,155,140-159,9.1,6,s21 1300s local (done); s23 1300s local (done); k8-mix3 2400s kaggle (not downloaded); s27 1300s local (done); s24 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0048,mixed,127,90-139,0.6,4,s23 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); s27 1300s local (running); exp42 s5 2400s kaggle (done)
+scored_0049,mixed,137,90-139,6.2,6,s23 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); k8-mix3 2400s kaggle (not downloaded); s27 1300s local (done); s26 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0051,independent,259,220-999,19.8,0,
+scored_0052,structured,97,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0053,structured,107,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0054,mixed,168,160-179,18.6,3,k3-time 18000s kaggle (done); k4-pop 18000s kaggle (done); exp42 s5 2400s kaggle (done)
+scored_0055,independent,69,60-89,0.0,0,
+scored_0057,independent,200,180-219,12.2,0,
+scored_0058,independent,245,220-999,14.5,0,
+scored_0059,mixed,122,90-139,0.0,5,s23 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); s27 1300s local (running); exp42 s5 2400s kaggle (done); exp40 2400s local (done)
+scored_0060,independent,238,220-999,17.1,0,
+scored_0062,mixed,133,90-139,10.1,5,s21 1300s local (done); s23 1300s local (done); k8-mix3 2400s kaggle (not downloaded); s24 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0063,structured,100,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0064,structured,107,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0067,independent,245,220-999,19.0,1,k5-long 11400s kaggle (not downloaded)
+scored_0068,structured,114,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0069,independent,259,220-999,21.6,1,k5-long 11400s kaggle (not downloaded)
+scored_0070,structured,113,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0071,structured,101,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0072,structured,99,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0073,structured,107,90-139,0.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0074,independent,194,180-219,11.3,0,
+scored_0075,independent,240,220-999,19.1,0,
+scored_0076,mixed,128,90-139,3.2,6,s23 1300s local (done); k3-time 18000s kaggle (done); k4-pop 18000s kaggle (done); k7-mixrest 2400s kaggle (not downloaded); s27 1300s local (running); exp42 s5 2400s kaggle (done)
+scored_0077,structured,95,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0078,structured,96,90-139,0.0,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0079,structured,127,90-139,0.9,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0080,mixed,131,90-139,2.8,5,s23 1300s local (done); s25 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done); exp40 2400s local (done)
+scored_0081,structured,109,90-139,0.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0082,structured,92,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0083,independent,162,160-179,7.8,1,k1-ind 4800s kaggle (not downloaded)
+scored_0085,structured,84,60-89,1.3,0,
+scored_0086,structured,95,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0087,independent,229,220-999,16.1,0,
+scored_0088,mixed,189,180-219,20.3,0,
+scored_0089,structured,103,90-139,0.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0090,mixed,161,160-179,12.8,1,exp42 s5 2400s kaggle (done)
+scored_0093,structured,96,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0094,independent,233,220-999,14.8,0,
+scored_0096,independent,160,160-179,6.7,1,G19 2200s local (done)
+scored_0097,structured,86,60-89,1.3,0,
+scored_0098,independent,173,160-179,10.7,1,exp40 2400s local (done)
+scored_0099,structured,118,90-139,1.8,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0100,structured,116,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0101,structured,108,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0102,structured,112,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0104,independent,215,180-219,14.8,0,
+scored_0105,mixed,134,90-139,7.4,7,s21 1300s local (done); s23 1300s local (done); k8-mix3 2400s kaggle (not downloaded); s27 1300s local (done); s24 1300s local (done); exp42 s5 2400s kaggle (done); exp40 2400s local (done)
+scored_0106,mixed,202,180-219,22.3,0,
+scored_0107,independent,229,220-999,16.1,0,
+scored_0108,independent,171,160-179,9.7,1,s11 3300s local (done)
+scored_0109,structured,108,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0110,mixed,151,140-159,7.8,4,s23 1300s local (done); s25 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0111,mixed,185,180-219,18.2,0,
+scored_0112,independent,200,180-219,15.8,0,
+scored_0114,independent,158,140-159,6.3,1,G19 2200s local (done)
+scored_0115,independent,195,180-219,15.1,0,
+scored_0116,structured,79,60-89,1.2,0,
+scored_0117,mixed,174,160-179,18.5,2,k6-longmix 4800s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0118,structured,95,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0119,mixed,192,180-219,26.0,1,k6-longmix 4800s kaggle (not downloaded)
+scored_0120,mixed,173,160-179,13.9,1,exp42 s5 2400s kaggle (done)
+scored_0122,independent,147,140-159,4.1,1,G19 2200s local (done)
+scored_0123,independent,202,180-219,11.9,0,
+scored_0125,structured,95,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0127,structured,95,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0128,structured,98,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0129,independent,252,220-999,16.2,0,
+scored_0131,structured,87,60-89,1.3,0,
+scored_0132,structured,91,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0133,mixed,197,180-219,20.0,0,
+scored_0135,structured,84,60-89,1.3,0,
+scored_0136,structured,95,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0138,structured,86,60-89,1.3,0,
+scored_0139,independent,163,160-179,2.5,0,
+scored_0140,mixed,146,140-159,12.0,5,s21 1300s local (done); s23 1300s local (done); k8-mix3 2400s kaggle (not downloaded); s24 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0141,structured,113,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0142,structured,105,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0143,structured,112,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0144,structured,103,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0145,independent,207,180-219,15.9,0,
+scored_0146,independent,244,220-999,18.8,0,
+scored_0147,structured,87,60-89,1.3,0,
+scored_0148,mixed,154,140-159,7.1,7,s23 1300s local (done); k3-time 18000s kaggle (done); k4-pop 18000s kaggle (done); k7-mixrest 2400s kaggle (not downloaded); k8-mix3 2400s kaggle (not downloaded); s26 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0150,independent,153,140-159,6.0,1,G19 2200s local (done)
+scored_0152,structured,103,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0153,structured,91,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0154,mixed,140,140-159,7.8,7,s23 1300s local (done); k3-time 18000s kaggle (done); k4-pop 18000s kaggle (done); k7-mixrest 2400s kaggle (not downloaded); k8-mix3 2400s kaggle (not downloaded); s26 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0155,independent,209,180-219,12.9,0,
+scored_0156,structured,108,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0157,mixed,139,90-139,12.3,5,s21 1300s local (done); s23 1300s local (done); s25 1300s local (done); k8-mix3 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0158,mixed,136,90-139,11.5,6,s21 1300s local (done); s23 1300s local (done); s25 1300s local (done); k8-mix3 2400s kaggle (not downloaded); s24 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0159,mixed,200,180-219,23.2,1,k6-longmix 4800s kaggle (not downloaded)
+scored_0160,mixed,166,160-179,6.2,1,exp42 s5 2400s kaggle (done)
+scored_0161,mixed,137,90-139,7.3,7,s23 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); k8-mix3 2400s kaggle (not downloaded); s27 1300s local (done); s26 1300s local (done); exp42 s5 2400s kaggle (done); exp40 2400s local (done)
+scored_0162,structured,131,90-139,2.0,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0163,independent,233,220-999,14.8,0,
+scored_0164,structured,106,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0165,independent,226,220-999,14.7,0,
+scored_0166,independent,194,180-219,12.0,0,
+scored_0167,independent,229,220-999,11.5,0,
+scored_0168,independent,253,220-999,19.9,0,
+scored_0169,structured,92,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0170,mixed,199,180-219,21.5,0,
+scored_0171,structured,107,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0172,mixed,145,140-159,3.8,4,s23 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); s27 1300s local (running); exp42 s5 2400s kaggle (done)
+scored_0173,mixed,166,160-179,16.7,1,exp42 s5 2400s kaggle (done)
+scored_0174,structured,115,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0175,structured,89,60-89,1.3,0,
+scored_0176,structured,96,90-139,0.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0177,structured,103,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0178,structured,96,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0179,mixed,188,180-219,28.8,1,k5-long 11400s kaggle (not downloaded)
+scored_0180,structured,77,60-89,1.2,0,
+scored_0182,structured,118,90-139,1.8,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0183,independent,264,220-999,23.7,1,k5-long 11400s kaggle (not downloaded)
+scored_0184,structured,110,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0185,structured,124,90-139,1.9,2,exp41/42b 2300s local or kaggle (done or running); exp40 2400s local (done)
+scored_0186,structured,107,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0187,structured,85,60-89,1.3,0,
+scored_0188,structured,87,60-89,1.3,0,
+scored_0189,structured,111,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0190,structured,106,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0191,structured,100,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0192,structured,111,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0193,structured,110,90-139,0.0,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0194,mixed,140,140-159,11.7,6,s21 1300s local (done); s23 1300s local (done); s25 1300s local (done); k8-mix3 2400s kaggle (not downloaded); s24 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0195,structured,105,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0197,structured,104,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0198,mixed,190,180-219,19.3,0,
+scored_0199,structured,88,60-89,1.3,0,
+scored_0200,structured,98,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0201,mixed,132,90-139,2.8,5,s23 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); s27 1300s local (running); exp42 s5 2400s kaggle (done); exp40 2400s local (done)
+scored_0202,structured,107,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0203,mixed,187,180-219,20.4,1,k6-longmix 4800s kaggle (not downloaded)
+scored_0204,mixed,188,180-219,19.1,1,k6-longmix 4800s kaggle (not downloaded)
+scored_0205,structured,117,90-139,1.8,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0206,mixed,138,90-139,6.2,4,s23 1300s local (done); s25 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0207,independent,209,180-219,13.8,0,
+scored_0208,mixed,201,180-219,23.9,1,k6-longmix 4800s kaggle (not downloaded)
+scored_0209,independent,209,180-219,16.2,0,
+scored_0210,structured,82,60-89,1.2,0,
+scored_0213,mixed,94,90-139,0.0,4,s23 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); s27 1300s local (running); exp42 s5 2400s kaggle (done)
+scored_0214,structured,123,90-139,1.8,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0215,independent,149,140-159,3.8,1,G19 2200s local (done)
+scored_0216,structured,109,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0217,mixed,205,180-219,29.2,1,k6-longmix 4800s kaggle (not downloaded)
+scored_0218,independent,260,220-999,19.7,0,
+scored_0219,structured,106,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0220,structured,99,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0223,mixed,183,180-219,8.5,0,
+scored_0224,independent,166,160-179,7.7,1,k1-ind 4800s kaggle (not downloaded)
+scored_0225,structured,97,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0226,structured,107,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0227,structured,109,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0228,structured,100,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0229,mixed,131,90-139,8.4,6,s23 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); k8-mix3 2400s kaggle (not downloaded); s27 1300s local (done); s26 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0230,independent,197,180-219,12.8,0,
+scored_0231,independent,163,160-179,6.5,1,G19 2200s local (done)
+scored_0232,independent,149,140-159,3.8,1,G19 2200s local (done)
+scored_0234,independent,168,160-179,7.5,1,k1-ind 4800s kaggle (not downloaded)
+scored_0235,mixed,183,180-219,13.2,0,
+scored_0236,structured,100,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0238,mixed,128,90-139,6.7,4,s23 1300s local (done); s25 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0239,independent,160,160-179,8.7,1,s11 3300s local (done)
+scored_0240,structured,100,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0242,independent,148,140-159,5.1,1,G19 2200s local (done)
+scored_0243,structured,102,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0244,mixed,168,160-179,12.4,1,exp42 s5 2400s kaggle (done)
+scored_0245,structured,101,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0246,structured,108,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0247,structured,104,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0248,independent,160,160-179,5.0,1,G19 2200s local (done)
+scored_0249,independent,238,220-999,14.4,0,
+scored_0251,mixed,188,180-219,11.9,1,E15 3300s local (done)
+scored_0252,independent,61,60-89,0.0,0,
+scored_0253,independent,70,60-89,0.0,0,
+scored_0254,mixed,194,180-219,15.6,0,
+scored_0255,independent,255,220-999,18.4,0,
+scored_0256,structured,77,60-89,1.2,0,
+scored_0257,mixed,165,160-179,15.5,1,exp42 s5 2400s kaggle (done)
+scored_0258,independent,254,220-999,20.9,1,k5-long 11400s kaggle (not downloaded)
+scored_0259,structured,98,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0260,structured,81,60-89,1.2,0,
+scored_0261,independent,158,140-159,7.0,1,k1-ind 4800s kaggle (not downloaded)
+scored_0262,mixed,190,180-219,20.9,0,
+scored_0263,mixed,203,180-219,23.7,1,k6-longmix 4800s kaggle (not downloaded)
+scored_0264,mixed,190,180-219,20.6,0,
+scored_0265,mixed,173,160-179,7.4,1,exp42 s5 2400s kaggle (done)
+scored_0266,structured,99,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0267,structured,103,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0268,mixed,178,160-179,12.7,1,exp42 s5 2400s kaggle (done)
+scored_0269,independent,256,220-999,17.8,0,
+scored_0270,structured,105,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0273,independent,165,160-179,5.3,1,G19 2200s local (done)
+scored_0274,structured,128,90-139,1.9,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0275,mixed,131,90-139,5.4,6,s23 1300s local (done); s25 1300s local (done); k3-time 18000s kaggle (done); k4-pop 18000s kaggle (done); k7-mixrest 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0276,independent,65,60-89,0.0,0,
+scored_0277,structured,107,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0278,structured,74,60-89,1.1,0,
+scored_0279,independent,241,220-999,15.8,0,
+scored_0280,structured,109,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0281,independent,164,160-179,5.0,1,G19 2200s local (done)
+scored_0283,independent,200,180-219,12.9,0,
+scored_0284,structured,115,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0285,independent,196,180-219,11.8,0,
+scored_0286,structured,108,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0287,mixed,171,160-179,11.2,1,exp42 s5 2400s kaggle (done)
+scored_0288,structured,116,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0290,mixed,130,90-139,5.5,4,s23 1300s local (done); s25 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0291,mixed,148,140-159,13.0,5,s21 1300s local (done); s23 1300s local (done); s25 1300s local (done); k8-mix3 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0293,mixed,174,160-179,14.1,1,exp42 s5 2400s kaggle (done)
+scored_0294,mixed,135,90-139,6.1,6,s23 1300s local (done); s25 1300s local (done); k3-time 18000s kaggle (done); k4-pop 18000s kaggle (done); k7-mixrest 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0295,structured,105,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0297,structured,109,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0298,structured,88,60-89,1.3,0,
+scored_0299,independent,86,60-89,2.1,0,
+scored_0302,structured,115,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0303,independent,189,180-219,11.5,0,
+scored_0304,structured,119,90-139,1.8,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0305,structured,117,90-139,1.8,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0306,independent,243,220-999,17.0,0,
+scored_0307,structured,94,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0309,structured,108,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0310,structured,103,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0311,structured,96,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0312,independent,232,220-999,17.3,0,
+scored_0313,independent,159,140-159,7.7,1,k1-ind 4800s kaggle (not downloaded)
+scored_0314,mixed,165,160-179,7.8,1,exp42 s5 2400s kaggle (done)
+scored_0315,independent,208,180-219,10.1,0,
+scored_0316,structured,99,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0317,independent,165,160-179,7.7,1,k1-ind 4800s kaggle (not downloaded)
+scored_0318,independent,164,160-179,5.0,1,G19 2200s local (done)
+scored_0319,mixed,195,180-219,20.2,0,
+scored_0321,independent,256,220-999,18.6,0,
+scored_0322,independent,161,160-179,5.6,1,exp43 2300s local (done)
+scored_0323,structured,115,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0324,mixed,152,140-159,10.8,6,s21 1300s local (done); s23 1300s local (done); k8-mix3 2400s kaggle (not downloaded); s27 1300s local (done); s24 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0325,structured,100,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0326,structured,120,90-139,1.8,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0327,structured,109,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0328,mixed,195,180-219,16.3,0,
+scored_0329,structured,109,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0330,structured,117,90-139,1.8,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0331,independent,230,220-999,15.3,0,
+scored_0332,mixed,125,90-139,2.3,6,s23 1300s local (done); k3-time 18000s kaggle (done); k4-pop 18000s kaggle (done); k7-mixrest 2400s kaggle (not downloaded); s27 1300s local (running); exp42 s5 2400s kaggle (done)
+scored_0333,independent,200,180-219,14.0,0,
+scored_0334,mixed,199,180-219,22.1,1,k6-longmix 4800s kaggle (not downloaded)
+scored_0335,mixed,171,160-179,12.5,1,exp42 s5 2400s kaggle (done)
+scored_0336,mixed,136,90-139,3.8,5,s23 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); k8-mix3 2400s kaggle (not downloaded); s26 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0337,structured,106,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0338,independent,164,160-179,6.7,1,G19 2200s local (done)
+scored_0339,structured,82,60-89,1.2,0,
+scored_0340,structured,95,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0341,structured,111,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0342,mixed,190,180-219,22.1,1,k6-longmix 4800s kaggle (not downloaded)
+scored_0343,structured,98,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0344,independent,148,140-159,5.1,1,G19 2200s local (done)
+scored_0345,mixed,184,180-219,26.4,1,k6-longmix 4800s kaggle (not downloaded)
+scored_0346,independent,158,140-159,7.0,1,k1-ind 4800s kaggle (not downloaded)
+scored_0347,structured,94,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0349,mixed,157,140-159,8.0,6,s23 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); k8-mix3 2400s kaggle (not downloaded); s27 1300s local (done); s26 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0351,mixed,140,140-159,5.8,4,s23 1300s local (done); s25 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0352,independent,208,180-219,10.7,0,
+scored_0353,mixed,134,90-139,11.4,5,s21 1300s local (done); s23 1300s local (done); s25 1300s local (done); k8-mix3 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0354,structured,114,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0355,structured,103,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0356,structured,76,60-89,1.1,0,
+scored_0357,independent,211,180-219,12.4,0,
+scored_0358,structured,114,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0359,structured,101,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0360,structured,113,90-139,0.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0361,structured,125,90-139,1.9,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0362,structured,95,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0363,mixed,136,90-139,6.5,6,s21 1300s local (done); s23 1300s local (done); s25 1300s local (done); k8-mix3 2400s kaggle (not downloaded); s24 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0364,structured,115,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0366,structured,104,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0367,structured,105,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0369,mixed,196,180-219,21.2,0,
+scored_0370,independent,248,220-999,18.3,0,
+scored_0371,structured,108,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0372,structured,100,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0373,mixed,190,180-219,21.9,1,k6-longmix 4800s kaggle (not downloaded)
+scored_0374,mixed,191,180-219,13.9,0,
+scored_0375,mixed,188,180-219,27.9,1,k5-long 11400s kaggle (not downloaded)
+scored_0377,structured,80,60-89,1.2,0,
+scored_0378,independent,76,60-89,0.0,0,
+scored_0379,structured,103,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0380,mixed,138,90-139,4.3,4,s23 1300s local (done); s25 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0381,independent,188,180-219,10.5,0,
+scored_0382,mixed,128,90-139,3.9,4,s23 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); s27 1300s local (running); exp42 s5 2400s kaggle (done)
+scored_0383,structured,121,90-139,1.8,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0384,mixed,131,90-139,9.7,6,s21 1300s local (done); s23 1300s local (done); k8-mix3 2400s kaggle (not downloaded); s27 1300s local (done); s24 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0385,structured,109,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0386,mixed,169,160-179,17.8,1,exp42 s5 2400s kaggle (done)
+scored_0389,independent,162,160-179,8.7,1,k1-ind 4800s kaggle (not downloaded)
+scored_0390,structured,89,60-89,1.3,0,
+scored_0391,mixed,179,160-179,12.1,1,exp42 s5 2400s kaggle (done)
+scored_0392,structured,93,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0394,structured,113,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0395,structured,79,60-89,1.2,0,
+scored_0397,mixed,168,160-179,17.4,1,exp42 s5 2400s kaggle (done)
+scored_0398,independent,194,180-219,14.1,0,
+scored_0400,independent,207,180-219,13.4,0,
+scored_0402,structured,82,60-89,1.2,0,
+scored_0403,mixed,203,180-219,25.1,1,k6-longmix 4800s kaggle (not downloaded)
+scored_0404,structured,94,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0405,independent,256,220-999,21.8,0,
+scored_0406,structured,111,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0407,mixed,143,140-159,10.4,5,s21 1300s local (done); s23 1300s local (done); k8-mix3 2400s kaggle (not downloaded); s24 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0408,mixed,141,140-159,4.3,4,s23 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); s27 1300s local (running); exp42 s5 2400s kaggle (done)
+scored_0410,independent,168,160-179,8.6,1,k1-ind 4800s kaggle (not downloaded)
+scored_0411,independent,164,160-179,4.6,1,G19 2200s local (done)
+scored_0412,independent,162,160-179,6.6,1,G19 2200s local (done)
+scored_0413,mixed,139,90-139,11.9,5,s21 1300s local (done); s23 1300s local (done); s25 1300s local (done); k8-mix3 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0414,structured,103,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0415,mixed,139,90-139,11.2,5,s21 1300s local (done); s23 1300s local (done); s25 1300s local (done); k8-mix3 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0416,structured,122,90-139,1.8,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0417,independent,160,160-179,8.7,2,k1-ind 4800s kaggle (not downloaded); exp43 2300s local (done)
+scored_0418,structured,107,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0420,structured,118,90-139,1.8,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0421,structured,109,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0422,independent,154,140-159,6.8,1,G19 2200s local (done)
+scored_0423,structured,82,60-89,1.2,0,
+scored_0424,mixed,192,180-219,14.9,0,
+scored_0426,mixed,127,90-139,6.2,5,s21 1300s local (done); s23 1300s local (done); k8-mix3 2400s kaggle (not downloaded); s24 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0427,structured,113,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0428,mixed,186,180-219,11.4,0,
+scored_0429,structured,101,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0430,structured,80,60-89,1.2,0,
+scored_0431,structured,75,60-89,1.1,0,
+scored_0432,structured,106,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0433,structured,115,90-139,0.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0434,structured,96,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0435,structured,115,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0436,structured,105,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0437,structured,121,90-139,1.8,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0438,mixed,170,160-179,10.1,2,exp42 s5 2400s kaggle (done); exp40 2400s local (done)
+scored_0439,structured,113,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0440,mixed,165,160-179,7.9,1,exp42 s5 2400s kaggle (done)
+scored_0441,mixed,157,140-159,15.5,5,s21 1300s local (done); s23 1300s local (done); s25 1300s local (done); k8-mix3 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0442,mixed,154,140-159,12.6,5,s21 1300s local (done); s23 1300s local (done); s25 1300s local (done); k8-mix3 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0444,independent,226,220-999,14.7,1,E15 3300s local (done)
+scored_0445,independent,214,180-219,11.7,0,
+scored_0446,independent,229,220-999,15.3,0,
+scored_0447,independent,206,180-219,11.7,0,
+scored_0448,independent,191,180-219,10.2,0,
+scored_0449,structured,84,60-89,1.3,0,
+scored_0450,independent,256,220-999,19.4,0,
+scored_0451,structured,103,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0452,independent,190,180-219,9.2,0,
+scored_0453,structured,106,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0454,independent,194,180-219,12.0,0,
+scored_0456,structured,102,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0457,structured,109,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0458,mixed,133,90-139,5.9,6,s23 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); k8-mix3 2400s kaggle (not downloaded); s27 1300s local (done); s26 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0459,structured,78,60-89,1.2,0,
+scored_0460,independent,151,140-159,5.8,1,G19 2200s local (done)
+scored_0462,structured,104,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0463,structured,94,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0464,structured,71,60-89,1.1,0,
+scored_0465,structured,107,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0466,mixed,168,160-179,18.7,1,exp42 s5 2400s kaggle (done)
+scored_0467,structured,85,60-89,1.3,0,
+scored_0468,mixed,136,90-139,9.4,5,s21 1300s local (done); s23 1300s local (done); s25 1300s local (done); k8-mix3 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0469,structured,78,60-89,1.2,0,
+scored_0470,independent,237,220-999,11.8,0,
+scored_0471,structured,89,60-89,1.3,0,
+scored_0474,structured,79,60-89,1.2,0,
+scored_0475,mixed,173,160-179,17.6,1,exp42 s5 2400s kaggle (done)
+scored_0476,mixed,187,180-219,8.2,0,
+scored_0477,structured,125,90-139,1.9,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0478,independent,74,60-89,0.9,0,
+scored_0479,structured,104,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0480,mixed,129,90-139,2.4,4,s23 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); s27 1300s local (running); exp42 s5 2400s kaggle (done)
+scored_0481,independent,172,160-179,12.3,1,s11 3300s local (done)
+scored_0482,mixed,167,160-179,12.0,1,exp42 s5 2400s kaggle (done)
+scored_0483,independent,156,140-159,6.7,1,exp43 2300s local (done)
+scored_0484,structured,114,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0486,structured,95,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0488,structured,121,90-139,1.8,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0489,mixed,130,90-139,6.4,4,s23 1300s local (done); s25 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0491,mixed,165,160-179,9.1,2,exp42 s5 2400s kaggle (done); exp40 2400s local (done)
+scored_0493,mixed,208,180-219,31.5,1,k5-long 11400s kaggle (not downloaded)
+scored_0494,mixed,195,180-219,17.1,0,
+scored_0495,structured,94,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0496,structured,104,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0497,mixed,158,140-159,8.4,4,s23 1300s local (done); s25 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0498,structured,113,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0499,structured,109,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0500,structured,75,60-89,1.1,0,
+scored_0501,structured,107,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0502,independent,149,140-159,4.7,1,G19 2200s local (done)
+scored_0503,structured,76,60-89,1.1,0,
+scored_0504,mixed,162,160-179,11.4,1,exp42 s5 2400s kaggle (done)
+scored_0505,structured,102,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0506,structured,103,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0507,independent,152,140-159,5.9,1,G19 2200s local (done)
+scored_0508,mixed,174,160-179,16.7,1,exp42 s5 2400s kaggle (done)
+scored_0509,structured,114,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0510,structured,81,60-89,1.2,0,
+scored_0511,independent,227,220-999,14.9,0,
+scored_0512,structured,117,90-139,1.8,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0513,mixed,130,90-139,5.7,4,s23 1300s local (done); s25 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0514,independent,199,180-219,13.0,0,
+scored_0516,mixed,136,90-139,3.9,5,s23 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); s27 1300s local (running); exp42 s5 2400s kaggle (done); exp40 2400s local (done)
+scored_0517,structured,128,90-139,1.9,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0518,mixed,173,160-179,23.6,1,exp42 s5 2400s kaggle (done)
+scored_0519,structured,81,60-89,1.2,0,
+scored_0520,independent,160,160-179,8.3,1,s11 3300s local (done)
+scored_0521,structured,110,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0522,structured,80,60-89,1.2,0,
+scored_0523,structured,101,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0524,structured,106,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0525,structured,98,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0526,independent,196,180-219,10.0,0,
+scored_0527,mixed,192,180-219,17.5,0,
+scored_0528,structured,120,90-139,0.0,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0529,structured,113,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0530,mixed,144,140-159,12.4,5,s21 1300s local (done); s23 1300s local (done); s25 1300s local (done); k8-mix3 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0531,mixed,172,160-179,15.5,1,exp42 s5 2400s kaggle (done)
+scored_0532,structured,72,60-89,1.1,0,
+scored_0533,structured,102,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0534,structured,104,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0535,structured,106,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0536,independent,228,220-999,15.1,0,
+scored_0538,independent,159,140-159,7.3,1,k1-ind 4800s kaggle (not downloaded)
+scored_0539,structured,83,60-89,1.2,0,
+scored_0540,independent,154,140-159,3.0,0,
+scored_0542,structured,96,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0543,structured,88,60-89,0.3,0,
+scored_0544,independent,160,160-179,6.7,1,G19 2200s local (done)
+scored_0545,structured,99,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0546,mixed,132,90-139,4.5,6,s23 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); k8-mix3 2400s kaggle (not downloaded); s27 1300s local (done); s26 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0547,structured,97,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0549,structured,99,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0550,structured,87,60-89,1.3,0,
+scored_0551,independent,161,160-179,5.3,1,G19 2200s local (done)
+scored_0552,independent,204,180-219,11.2,0,
+scored_0553,structured,123,90-139,1.8,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0554,structured,95,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0555,structured,103,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0557,structured,101,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0558,structured,104,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0561,structured,88,60-89,1.3,0,
+scored_0562,structured,82,60-89,1.2,0,
+scored_0563,structured,95,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0565,independent,199,180-219,11.2,0,
+scored_0567,structured,95,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0568,structured,101,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0569,structured,110,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0570,structured,77,60-89,1.2,0,
+scored_0571,mixed,169,160-179,18.7,1,exp42 s5 2400s kaggle (done)
+scored_0572,independent,209,180-219,10.4,0,
+scored_0573,mixed,168,160-179,25.7,1,exp42 s5 2400s kaggle (done)
+scored_0574,structured,91,90-139,0.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0575,structured,100,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0576,independent,150,140-159,5.7,1,k1-ind 4800s kaggle (not downloaded)
+scored_0577,structured,115,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0578,structured,96,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0579,independent,156,140-159,8.3,1,k1-ind 4800s kaggle (not downloaded)
+scored_0580,mixed,203,180-219,27.0,1,k6-longmix 4800s kaggle (not downloaded)
+scored_0581,independent,236,220-999,17.0,0,
+scored_0582,mixed,152,140-159,10.6,6,s21 1300s local (done); s23 1300s local (done); k8-mix3 2400s kaggle (not downloaded); s27 1300s local (done); s24 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0585,independent,166,160-179,9.5,1,s11 3300s local (done)
+scored_0586,structured,77,60-89,1.2,0,
+scored_0587,mixed,137,90-139,10.9,5,s21 1300s local (done); s23 1300s local (done); k8-mix3 2400s kaggle (not downloaded); s24 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0588,mixed,122,90-139,1.8,4,s23 1300s local (done); s25 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0589,structured,77,60-89,1.2,0,
+scored_0590,structured,106,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0591,structured,110,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0592,mixed,182,180-219,22.6,1,k6-longmix 4800s kaggle (not downloaded)
+scored_0593,independent,216,180-219,15.8,0,
+scored_0594,mixed,196,180-219,26.6,1,k5-long 11400s kaggle (not downloaded)
+scored_0595,structured,93,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0596,structured,92,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0598,structured,74,60-89,1.1,0,
+scored_0599,structured,115,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0601,structured,106,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0602,structured,91,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0603,structured,115,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0604,structured,104,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0605,mixed,143,140-159,10.3,6,s21 1300s local (done); s23 1300s local (done); k8-mix3 2400s kaggle (not downloaded); s27 1300s local (done); s24 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0606,mixed,143,140-159,5.6,4,s23 1300s local (done); s25 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0607,structured,102,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0608,mixed,131,90-139,7.0,7,s21 1300s local (done); s23 1300s local (done); s25 1300s local (done); k8-mix3 2400s kaggle (not downloaded); s24 1300s local (done); exp42 s5 2400s kaggle (done); exp40 2400s local (done)
+scored_0609,mixed,133,90-139,6.1,6,s21 1300s local (done); s23 1300s local (done); k8-mix3 2400s kaggle (not downloaded); s27 1300s local (done); s24 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0610,independent,249,220-999,15.9,0,
+scored_0612,independent,242,220-999,16.8,0,
+scored_0613,structured,89,60-89,1.3,0,
+scored_0615,structured,100,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0616,structured,111,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0617,structured,90,90-139,1.3,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0618,structured,95,90-139,0.0,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0619,structured,113,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0621,mixed,158,140-159,21.2,5,s21 1300s local (done); s23 1300s local (done); s25 1300s local (done); k8-mix3 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0622,mixed,151,140-159,3.7,4,s23 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); s27 1300s local (running); exp42 s5 2400s kaggle (done)
+scored_0623,structured,71,60-89,1.1,0,
+scored_0624,structured,98,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0625,structured,86,60-89,1.3,0,
+scored_0626,mixed,147,140-159,4.2,4,s23 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); s27 1300s local (running); exp42 s5 2400s kaggle (done)
+scored_0627,structured,107,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0628,independent,194,180-219,13.2,0,
+scored_0629,mixed,138,90-139,5.4,5,s23 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); k8-mix3 2400s kaggle (not downloaded); s26 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0631,structured,102,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0632,mixed,169,160-179,13.2,1,exp42 s5 2400s kaggle (done)
+scored_0633,independent,152,140-159,4.3,1,G19 2200s local (done)
+scored_0634,independent,155,140-159,8.0,1,k1-ind 4800s kaggle (not downloaded)
+scored_0636,independent,234,220-999,15.8,0,
+scored_0638,independent,247,220-999,15.7,0,
+scored_0639,structured,98,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0640,mixed,184,180-219,24.2,1,k6-longmix 4800s kaggle (not downloaded)
+scored_0641,structured,102,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0642,structured,107,90-139,0.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0643,structured,120,90-139,1.8,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0644,mixed,128,90-139,4.1,5,s23 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); k8-mix3 2400s kaggle (not downloaded); s26 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0645,mixed,165,160-179,8.3,1,exp42 s5 2400s kaggle (done)
+scored_0646,structured,121,90-139,1.8,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0647,independent,194,180-219,12.0,0,
+scored_0648,structured,89,60-89,1.3,0,
+scored_0649,structured,105,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0651,structured,119,90-139,1.8,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0652,structured,87,60-89,1.3,0,
+scored_0653,structured,128,90-139,1.9,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0655,independent,239,220-999,14.6,0,
+scored_0657,structured,87,60-89,1.3,0,
+scored_0658,independent,157,140-159,6.0,1,G19 2200s local (done)
+scored_0659,structured,78,60-89,1.2,0,
+scored_0660,independent,158,140-159,6.3,1,k1-ind 4800s kaggle (not downloaded)
+scored_0661,independent,209,180-219,11.1,0,
+scored_0662,mixed,151,140-159,6.2,4,s23 1300s local (done); s25 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0663,mixed,162,160-179,14.2,1,exp42 s5 2400s kaggle (done)
+scored_0664,independent,197,180-219,14.3,0,
+scored_0665,structured,84,60-89,1.3,0,
+scored_0666,mixed,135,90-139,8.3,6,s23 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); k8-mix3 2400s kaggle (not downloaded); s27 1300s local (done); s26 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0667,structured,116,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0668,structured,98,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0669,structured,107,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0670,mixed,160,160-179,19.0,1,exp42 s5 2400s kaggle (done)
+scored_0671,mixed,167,160-179,17.5,1,exp42 s5 2400s kaggle (done)
+scored_0673,mixed,150,140-159,14.1,5,s21 1300s local (done); s23 1300s local (done); s25 1300s local (done); k8-mix3 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0674,structured,101,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0675,structured,112,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0677,independent,209,180-219,13.8,0,
+scored_0678,independent,150,140-159,7.1,1,k1-ind 4800s kaggle (not downloaded)
+scored_0679,structured,101,90-139,0.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0680,mixed,175,160-179,15.9,1,exp42 s5 2400s kaggle (done)
+scored_0681,mixed,177,160-179,17.9,1,exp42 s5 2400s kaggle (done)
+scored_0682,independent,245,220-999,15.3,0,
+scored_0683,structured,116,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0684,structured,93,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0685,independent,164,160-179,9.0,1,s11 3300s local (done)
+scored_0686,structured,85,60-89,1.3,0,
+scored_0687,independent,211,180-219,13.1,0,
+scored_0688,independent,147,140-159,4.1,1,G19 2200s local (done)
+scored_0689,independent,168,160-179,7.5,1,k1-ind 4800s kaggle (not downloaded)
+scored_0690,independent,245,220-999,18.0,0,
+scored_0691,structured,119,90-139,1.8,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0692,mixed,185,180-219,27.7,1,k6-longmix 4800s kaggle (not downloaded)
+scored_0693,structured,117,90-139,1.8,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0694,mixed,138,90-139,6.1,4,s23 1300s local (done); s25 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0695,structured,100,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0696,structured,71,60-89,1.1,0,
+scored_0697,structured,93,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0698,mixed,200,180-219,25.7,1,k6-longmix 4800s kaggle (not downloaded)
+scored_0699,structured,112,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0700,independent,155,140-159,5.7,1,exp43 2300s local (done)
+scored_0702,independent,197,180-219,15.0,0,
+scored_0703,independent,157,140-159,8.6,1,s11 3300s local (done)
+scored_0704,structured,107,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0705,structured,106,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0706,mixed,162,160-179,14.2,1,exp42 s5 2400s kaggle (done)
+scored_0707,structured,79,60-89,1.2,0,
+scored_0708,mixed,134,90-139,1.9,5,s23 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); s27 1300s local (running); exp42 s5 2400s kaggle (done); exp40 2400s local (done)
+scored_0709,structured,99,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0710,structured,99,90-139,0.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0712,mixed,164,160-179,14.7,1,exp42 s5 2400s kaggle (done)
+scored_0713,structured,90,90-139,1.3,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0714,structured,135,90-139,2.0,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0715,structured,116,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0716,structured,104,90-139,0.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0717,structured,105,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0718,structured,108,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0719,independent,235,220-999,16.8,0,
+scored_0722,structured,114,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0723,structured,86,60-89,1.3,0,
+scored_0724,independent,151,140-159,6.7,2,k1-ind 4800s kaggle (not downloaded); exp43 2300s local (done)
+scored_0725,mixed,190,180-219,21.1,1,k6-longmix 4800s kaggle (not downloaded)
+scored_0726,mixed,133,90-139,6.4,5,s23 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); k8-mix3 2400s kaggle (not downloaded); s26 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0727,structured,72,60-89,1.1,0,
+scored_0728,independent,237,220-999,16.1,0,
+scored_0729,independent,256,220-999,16.8,0,
+scored_0730,structured,104,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0731,structured,119,90-139,1.8,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0732,structured,106,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0733,independent,85,60-89,0.3,0,
+scored_0734,mixed,129,90-139,7.7,5,s23 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); k8-mix3 2400s kaggle (not downloaded); s26 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0735,structured,97,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0736,structured,108,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0737,structured,99,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0738,structured,96,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0739,mixed,132,90-139,5.9,5,s23 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); k8-mix3 2400s kaggle (not downloaded); s26 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0740,structured,112,90-139,1.7,2,exp41/42b 2300s local or kaggle (done or running); exp40 2400s local (done)
+scored_0741,structured,113,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0742,independent,165,160-179,6.0,1,G19 2200s local (done)
+scored_0743,structured,93,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0744,independent,257,220-999,18.8,0,
+scored_0745,independent,163,160-179,2.5,0,
+scored_0746,structured,112,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0747,mixed,136,90-139,3.8,4,s23 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); s27 1300s local (running); exp42 s5 2400s kaggle (done)
+scored_0748,independent,212,180-219,13.4,0,
+scored_0749,structured,81,60-89,1.2,0,
+scored_0750,structured,99,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0751,mixed,186,180-219,20.5,1,k6-longmix 4800s kaggle (not downloaded)
+scored_0752,structured,87,60-89,1.3,0,
+scored_0753,structured,83,60-89,1.2,0,
+scored_0754,independent,156,140-159,4.7,1,G19 2200s local (done)
+scored_0755,structured,91,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0756,mixed,135,90-139,8.8,5,s21 1300s local (done); s23 1300s local (done); s25 1300s local (done); k8-mix3 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0757,structured,116,90-139,0.0,2,exp41/42b 2300s local or kaggle (done or running); exp40 2400s local (done)
+scored_0758,structured,95,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0759,mixed,165,160-179,8.7,1,exp42 s5 2400s kaggle (done)
+scored_0760,structured,96,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0761,structured,87,60-89,1.3,0,
+scored_0762,independent,248,220-999,14.9,0,
+scored_0763,independent,83,60-89,0.0,0,
+scored_0764,mixed,179,160-179,26.9,1,exp42 s5 2400s kaggle (done)
+scored_0765,independent,169,160-179,6.7,1,G19 2200s local (done)
+scored_0766,independent,195,180-219,10.8,0,
+scored_0767,structured,99,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0768,mixed,92,90-139,0.0,4,s23 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); s27 1300s local (running); exp42 s5 2400s kaggle (done)
+scored_0769,structured,94,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0770,structured,109,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0771,independent,241,220-999,17.4,0,
+scored_0772,structured,104,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0774,independent,256,220-999,17.8,0,
+scored_0775,structured,111,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0776,independent,205,180-219,12.2,0,
+scored_0778,structured,109,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0779,structured,111,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0780,independent,243,220-999,17.0,0,
+scored_0781,independent,224,220-999,11.1,0,
+scored_0782,mixed,136,90-139,8.7,6,s21 1300s local (done); s23 1300s local (done); k8-mix3 2400s kaggle (not downloaded); s27 1300s local (done); s24 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0783,structured,100,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0784,independent,208,180-219,15.8,0,
+scored_0785,structured,94,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0786,independent,225,220-999,12.9,1,E15 3300s local (done)
+scored_0787,structured,89,60-89,1.3,0,
+scored_0788,mixed,200,180-219,23.8,1,k6-longmix 4800s kaggle (not downloaded)
+scored_0789,structured,117,90-139,1.8,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0790,mixed,192,180-219,21.9,1,k6-longmix 4800s kaggle (not downloaded)
+scored_0791,structured,117,90-139,1.8,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0792,structured,107,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0793,mixed,185,180-219,24.0,1,k6-longmix 4800s kaggle (not downloaded)
+scored_0794,structured,114,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0795,mixed,167,160-179,25.0,1,exp42 s5 2400s kaggle (done)
+scored_0796,independent,204,180-219,11.8,0,
+scored_0797,independent,69,60-89,2.5,0,
+scored_0799,independent,215,180-219,14.8,0,
+scored_0800,mixed,70,60-89,0.0,0,
+scored_0801,structured,90,90-139,1.3,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0802,mixed,156,140-159,12.8,5,s21 1300s local (done); s23 1300s local (done); s25 1300s local (done); k8-mix3 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0803,structured,111,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0804,structured,100,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0805,structured,108,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0806,structured,81,60-89,1.2,0,
+scored_0807,structured,112,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0808,independent,230,220-999,15.3,0,
+scored_0809,structured,107,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0811,structured,78,60-89,1.2,0,
+scored_0812,structured,92,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0813,independent,203,180-219,11.9,0,
+scored_0814,structured,116,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0815,mixed,183,180-219,16.6,0,
+scored_0816,structured,94,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0817,mixed,148,140-159,7.6,4,s23 1300s local (done); s25 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0819,mixed,195,180-219,28.9,1,k6-longmix 4800s kaggle (not downloaded)
+scored_0820,mixed,193,180-219,23.7,1,k6-longmix 4800s kaggle (not downloaded)
+scored_0821,structured,88,60-89,0.3,0,
+scored_0823,structured,121,90-139,1.8,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0824,structured,114,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0825,structured,107,90-139,0.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0826,mixed,184,180-219,25.2,1,k6-longmix 4800s kaggle (not downloaded)
+scored_0827,mixed,165,160-179,6.5,1,exp42 s5 2400s kaggle (done)
+scored_0829,independent,156,140-159,3.5,1,G19 2200s local (done)
+scored_0830,structured,91,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0831,structured,83,60-89,1.2,0,
+scored_0832,independent,167,160-179,6.5,1,G19 2200s local (done)
+scored_0833,structured,105,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0834,independent,200,180-219,14.0,0,
+scored_0835,structured,98,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0836,independent,171,160-179,8.7,1,k1-ind 4800s kaggle (not downloaded)
+scored_0837,independent,209,180-219,11.1,0,
+scored_0838,mixed,128,90-139,7.0,6,s21 1300s local (done); s23 1300s local (done); k8-mix3 2400s kaggle (not downloaded); s27 1300s local (done); s24 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0839,independent,157,140-159,4.5,1,G19 2200s local (done)
+scored_0840,independent,213,180-219,12.8,0,
+scored_0841,structured,114,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0843,mixed,132,90-139,12.6,5,s21 1300s local (done); s23 1300s local (done); s25 1300s local (done); k8-mix3 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0844,independent,240,220-999,20.1,1,k5-long 11400s kaggle (not downloaded)
+scored_0845,independent,201,180-219,12.5,0,
+scored_0846,structured,87,60-89,1.3,0,
+scored_0847,independent,161,160-179,8.5,1,k1-ind 4800s kaggle (not downloaded)
+scored_0848,independent,232,220-999,16.2,0,
+scored_0849,mixed,174,160-179,17.8,1,exp42 s5 2400s kaggle (done)
+scored_0850,independent,163,160-179,8.0,1,k1-ind 4800s kaggle (not downloaded)
+scored_0852,structured,115,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0853,independent,163,160-179,6.5,1,G19 2200s local (done)
+scored_0854,mixed,147,140-159,14.3,5,s21 1300s local (done); s23 1300s local (done); s25 1300s local (done); k8-mix3 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0855,structured,61,60-89,0.9,0,
+scored_0856,independent,202,180-219,16.0,0,
+scored_0857,mixed,190,180-219,15.4,0,
+scored_0859,independent,205,180-219,14.9,0,
+scored_0860,mixed,127,90-139,7.8,6,s23 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); k8-mix3 2400s kaggle (not downloaded); s26 1300s local (done); exp42 s5 2400s kaggle (done); exp40 2400s local (done)
+scored_0861,mixed,141,140-159,12.9,5,s21 1300s local (done); s23 1300s local (done); s25 1300s local (done); k8-mix3 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0862,structured,104,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0864,mixed,166,160-179,6.9,1,exp42 s5 2400s kaggle (done)
+scored_0865,independent,217,180-219,14.7,0,
+scored_0867,independent,82,60-89,3.5,0,
+scored_0869,structured,100,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0870,mixed,184,180-219,15.1,0,
+scored_0871,structured,97,90-139,0.0,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0872,structured,97,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0875,independent,150,140-159,5.7,1,k1-ind 4800s kaggle (not downloaded)
+scored_0876,mixed,183,180-219,28.3,1,k5-long 11400s kaggle (not downloaded)
+scored_0878,mixed,137,90-139,5.2,4,s23 1300s local (done); s25 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0879,structured,94,90-139,0.0,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0881,structured,78,60-89,1.2,0,
+scored_0884,structured,96,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0885,mixed,143,140-159,6.3,4,s23 1300s local (done); s25 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0886,structured,116,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0888,structured,111,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0889,structured,97,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0890,structured,80,60-89,1.2,0,
+scored_0891,structured,99,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0893,structured,110,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0894,structured,105,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0895,structured,106,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0896,structured,127,90-139,1.9,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0898,independent,73,60-89,0.3,0,
+scored_0899,mixed,193,180-219,16.0,0,
+scored_0900,mixed,145,140-159,10.0,6,s23 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); k8-mix3 2400s kaggle (not downloaded); s27 1300s local (done); s26 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0902,independent,199,180-219,14.8,0,
+scored_0903,mixed,136,90-139,9.4,5,s21 1300s local (done); s23 1300s local (done); s25 1300s local (done); k8-mix3 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0904,structured,106,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0905,independent,215,180-219,12.7,0,
+scored_0906,independent,193,180-219,14.0,0,
+scored_0907,structured,103,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0909,structured,111,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0911,independent,74,60-89,0.0,0,
+scored_0912,independent,196,180-219,12.6,0,
+scored_0915,mixed,169,160-179,20.6,1,exp42 s5 2400s kaggle (done)
+scored_0916,independent,208,180-219,10.7,0,
+scored_0917,mixed,192,180-219,32.4,1,exp40 2400s local (done)
+scored_0918,independent,198,180-219,10.9,0,
+scored_0919,structured,117,90-139,1.8,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0920,mixed,129,90-139,5.1,4,s23 1300s local (done); s25 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0921,independent,153,140-159,6.0,1,G19 2200s local (done)
+scored_0923,structured,135,90-139,2.0,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0924,structured,101,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0925,structured,113,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0927,structured,115,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0929,structured,107,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0930,structured,76,60-89,1.1,0,
+scored_0932,mixed,199,180-219,23.1,1,k6-longmix 4800s kaggle (not downloaded)
+scored_0933,structured,110,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0934,mixed,129,90-139,8.3,6,s21 1300s local (done); s23 1300s local (done); k8-mix3 2400s kaggle (not downloaded); s27 1300s local (done); s24 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0935,mixed,150,140-159,14.8,5,s21 1300s local (done); s23 1300s local (done); s25 1300s local (done); k8-mix3 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0936,mixed,135,90-139,7.5,5,s23 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); k8-mix3 2400s kaggle (not downloaded); s26 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0938,structured,99,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0939,mixed,205,180-219,29.1,1,k6-longmix 4800s kaggle (not downloaded)
+scored_0940,structured,111,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0941,independent,214,180-219,12.8,0,
+scored_0942,structured,108,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0943,structured,81,60-89,1.2,0,
+scored_0944,mixed,189,180-219,21.8,1,k6-longmix 4800s kaggle (not downloaded)
+scored_0946,independent,200,180-219,12.2,0,
+scored_0947,structured,83,60-89,1.2,0,
+scored_0948,structured,113,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0949,structured,78,60-89,1.2,0,
+scored_0950,structured,107,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0951,structured,81,60-89,1.2,0,
+scored_0952,independent,200,180-219,14.0,0,
+scored_0953,independent,165,160-179,6.0,1,G19 2200s local (done)
+scored_0954,structured,70,60-89,1.0,0,
+scored_0955,structured,77,60-89,1.2,0,
+scored_0956,independent,209,180-219,14.7,0,
+scored_0959,independent,215,180-219,14.8,0,
+scored_0960,structured,107,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0961,structured,101,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0963,structured,108,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0964,mixed,184,180-219,25.1,1,k6-longmix 4800s kaggle (not downloaded)
+scored_0965,mixed,176,160-179,16.1,1,exp42 s5 2400s kaggle (done)
+scored_0966,structured,78,60-89,1.2,0,
+scored_0967,structured,95,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0968,independent,148,140-159,4.4,1,G19 2200s local (done)
+scored_0969,mixed,136,90-139,11.1,5,s21 1300s local (done); s23 1300s local (done); k8-mix3 2400s kaggle (not downloaded); s24 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0970,independent,215,180-219,14.8,0,
+scored_0972,structured,107,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0973,structured,95,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0974,independent,213,180-219,12.8,0,
+scored_0975,structured,102,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0976,structured,95,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0977,independent,152,140-159,6.8,1,k1-ind 4800s kaggle (not downloaded)
+scored_0978,structured,93,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0979,mixed,155,140-159,13.8,5,s21 1300s local (done); s23 1300s local (done); s25 1300s local (done); k8-mix3 2400s kaggle (not downloaded); exp42 s5 2400s kaggle (done)
+scored_0980,structured,114,90-139,0.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0982,independent,252,220-999,17.8,0,
+scored_0983,structured,114,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0984,structured,113,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0985,structured,106,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0986,independent,158,140-159,5.5,1,G19 2200s local (done)
+scored_0987,structured,104,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0988,structured,110,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0989,independent,74,60-89,0.9,0,
+scored_0990,independent,161,160-179,3.7,1,G19 2200s local (done)
+scored_0991,mixed,154,140-159,7.7,6,s23 1300s local (done); k7-mixrest 2400s kaggle (not downloaded); k8-mix3 2400s kaggle (not downloaded); s27 1300s local (done); s26 1300s local (done); exp42 s5 2400s kaggle (done)
+scored_0992,independent,239,220-999,14.6,0,
+scored_0993,mixed,191,180-219,20.4,2,k6-longmix 4800s kaggle (not downloaded); E15 3300s local (done)
+scored_0994,structured,117,90-139,1.8,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0995,structured,115,90-139,1.7,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0996,structured,104,90-139,1.6,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0997,structured,102,90-139,1.5,1,exp41/42b 2300s local or kaggle (done or running)
+scored_0998,mixed,174,160-179,14.0,1,exp42 s5 2400s kaggle (done)
+scored_0999,structured,95,90-139,1.4,1,exp41/42b 2300s local or kaggle (done or running)
+scored_1000,independent,218,180-219,15.7,0,
