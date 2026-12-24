@@ -157,6 +157,8 @@ P31 (from 18:05 UTC): seed 29, 2000 s, q8, on 13 mixed puzzles 180-219 with one 
 P31 result (18:05-20:18 UTC, 13 x 2000 s = 7.2 core-h): **no win**. 6 ties (0345 0692 0826 0119 0932 0725), 6 longer by 1-5
 (0876 +2, 0793 +5, 0403 +2, 0208 +1, 0373 +2, 0993 +1, 0251 +2). Machine free for the bench.
 P32 (from 20:19 UTC): seed 36, 1300 s, q8, 12 mixed 90-159 with bank/random_thr 1.13-1.15 and 6-8 earlier runs each (coordination share; yes if 2+ instructions): `runs/seed36.sh`. Bank at start 123,724.
+P32 result (20:19-21:24 UTC, 12 x 1300 s = 4.3 core-h): 1 win, 1 instruction (0838 128 -> 127) -> below the yes mark of 2. 2 ties (0860 0194),
+9 longer by 1-6 (0062 +6). Bank 123,723.
 Driver `runs/seed26.sh` (3 batches, bank merged from all branches before each: 123,760 at start), log `runs/seed26.log`. Smoke test (20 s, 0621): runs.
 
 ## Survey of public methods (22 Dec) — what exists, what is missing
