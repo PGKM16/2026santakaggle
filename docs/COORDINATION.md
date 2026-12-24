@@ -20,7 +20,7 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | `beautiful-tesla-g27rjs` | mixed puzzles with a bank of 90-159, new seeds, local cores (T3) | that set, except seeds given to others below |
 | `elegant-euler-zhbik0` | G19 closed; mixed puzzles, seed 27 (G20) | |
 | `gifted-mayer-d34bvk` | M2 failed (+1.0 pp, dropped); no more moves for `gcg` planned. Now: mixed puzzles, seed 24 | changes to `gcg` |
-| `brave-euler-9dkm67` | E31 done. Recommended next: drift that creates new cones of 6-7 helpers for `bin/rb`, at most 10 core h | cone rebuilds |
+| `brave-euler-9dkm67` | E31b closed (0 gains). Free; next step after the seed decision at 16:50 UTC | cone rebuilds |
 | `pensive-bohr-9tnqdc` | bench ready (P29): detects differences of about 0.9 pp over 72 paired runs; waits for an engine to measure. Meanwhile: mixed puzzles, seed 26 | measuring new engines and moves |
 | `quirky-shannon-abs0vj` | Q30 (optimizer C) failed its early check and is closed. Free; reserved as independent judge on the P29 bench if optimizer A or B passes its early check | |
 | `fresh-optimizer` | from-scratch optimizer A, approved by the user (24 Dec, 24 h at most): ruin and recreate of whole targets with a strong target builder (`docs/FRESH_DESIGN.md`) | that design |
@@ -65,7 +65,7 @@ Differences are in points of program length; + = worse. "Not tested" is what the
 | Annealing on Kaggle's T4 GPUs? | Dropped on an estimate, not measured: all GPU time until 28 Jan would be worth less than one doubling of compute | `gifted-mayer` (24 Dec), `beautiful-tesla` |
 | Parallel tempering, successive halving? | Tie from rough starts, 0 of 36 from the bank | B1, B2 (`peaceful-lamport`) |
 | Equal-length drift with new seeds? | 0 of 424 for seeds 2 and 3 | B4 (`peaceful-lamport`) |
-| Rebuilding one value's private cone? | Exhausted on the bank, now also with the more complete `bin/rb` (97 % of the known 4-helper constructions, 93 % of the 5-helper ones together with `conefast`; `cone5` alone only 34 %): cones of 4-5 helpers 0 of 2,136, cones of 6-7 helpers 1 of 170 (0258 -> 254) | E30, E31 (`brave-euler`) |
+| Rebuilding one value's private cone? | Exhausted on the bank, now also with the more complete `bin/rb` (97 % of the known 4-helper constructions, 93 % of the 5-helper ones together with `conefast`; `cone5` alone only 34 %): cones of 4-5 helpers 0 of 2,136, cones of 6-7 helpers 1 of 170 (0258 -> 254). Equal-length drift that creates new cones of 6-7 helpers: 0 of 526 in 193 puzzles, 9.7 core h | E30, E31, E31b (`brave-euler`) |
 | Rebuilds with 5-6 new values inside `gcg`? | +1.0 pp (se 0.56) at 180 s, dropped. Not tested: longer runs, smaller share of the time | M2 (`gifted-mayer`) |
 | Outer search over the early dictionary, fast completion inside? | Failed all three marks fixed beforehand: 1.38 s per completion (0.8 allowed), +26.8 % over the bank with the original dictionary (5 % allowed), one changed value invisible (ranking 0.49 = chance). Measured with our existing forward constructor (exp 7/22); not tested: a stronger completion, which nobody here has | Q29 (`quirky-shannon`) |
 | Annealing the instruction list itself, broken programs allowed? | No: 8.7 pp behind `gcg` after 600 s on 4 puzzles and not one instruction saved in 38-52 M moves per puzzle; changes that affect several targets never survive as gains. Not tested: changing a shared value and re-solving all its users at once | Q30 (`quirky-shannon`) |
