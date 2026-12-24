@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **24 Dec 2026, about 22:50 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **24 Dec 2026, about 23:00 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -8,7 +8,7 @@ What the user asks a session to do comes before anything in this file.
 
 ## Best bank
 
-**123,695**, `data/best.csv` on `claude/adoring-maxwell-q6u3r8` and `claude/beautiful-tesla-g27rjs`, 22:50 UTC; no branch has a shorter program for any other puzzle.
+**123,693**, `data/best.csv` on `claude/beautiful-tesla-g27rjs`, merged over all branches, 22:56 UTC.
 Merge per puzzle with `python -m tools.frontier merge` (it replays every program).
 
 ## Who does what
@@ -16,7 +16,7 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | branch | work | please leave to it |
 |---|---|---|
 | `adoring-maxwell-q6u3r8` | seed 43, 12 mixed puzzles 160-179 with ratio >= 1.10, 2300 s, until about 00:50 UTC; 3+ instructions = the group goes on, fewer = it rests until `k9`-`k11` are in | structured puzzles, refresh of public files |
-| `beautiful-tesla-g27rjs` | mixed 160-179 below the mark: 1.074-1.099, seed 39, until about 23:00 UTC (first 8 runs: 1 win, 0671 -2); then 8 at 1.052-1.072, seed 41, until about 00:15 UTC. Collects the Kaggle notebooks `santa26-k9-mix160` (seed 31, about 04:15 UTC on 25 Dec), `santa26-k10-ratio` (seed 33, 06:10) and `santa26-k11-ratio160` (seed 37, 07:30) | |
+| `beautiful-tesla-g27rjs` | 8 mixed puzzles 160-179 at 1.052-1.072, seed 41, until about 00:05 UTC. Collects all five Kaggle notebooks (due 25 Dec): `k9-mix160` (seed 31, 04:15 UTC), `k10-ratio` (33, 06:10), `k11-ratio160` (37, 07:30), `k12-ratio127` (44, 09:30), `k13-fresh160` (45, 09:40; mixed 160-179 at 1.05-1.10) | |
 | `elegant-euler-zhbik0` | ratio test done; now 12 more of the structured puzzles planned in exp 45 (2300 s, seed 3), until about 23:40 UTC | |
 | `gifted-mayer-d34bvk` | mixed 160-179 with ratio >= 1.10: seed 35 brought 3 wins, 6 instructions in 12 runs, 1.1 core h each; now seed 40 on the same 12, until about 23:25 UTC; then hidden bases (`fresh/bases.py` on `dreamy-heisenberg`) as spare-value proposals inside `gcg` | changes to `gcg` |
 | `brave-euler-9dkm67` | seeds 32 and 38 on mixed puzzles >= 1.10: 6 wins, 14 instructions in 24 runs, 1.0 core h each; now seed 42, 12 puzzles, until about 00:25 UTC | cone rebuilds |
@@ -36,12 +36,13 @@ With seed 7 of `adoring-maxwell` (not a first pass either) the pool is 9 in 44.7
 are split over the free machines; no win = the passes go on as a stopgap, seeds from 28.
 
 **Long mixed puzzles 180-219: no gain in 63 local runs** (0 wins, 35 core h, 2000 s each), so no more of them. Before that (24 Dec, 17:20 UTC, `k5`/`k6`): 38 Kaggle runs, 5 wins, 9 instructions (5 on 0375), about 1.8 local core h each. In progress, q8,
-`shr=0.03`, 2000 s local: the 24 never run (`data/long_mixed.json` on `beautiful-tesla`), seed 28; the other 39, seed 29, in three shares. Seed 31 is for mixed 160-179 on Kaggle (4800 s), seed 32 for the ratio test, seed 33 for the Kaggle notebook `k10-ratio` (32 mixed 90-159 by ratio), seeds 34-36 local, seed 37 for the next notebook (20 mixed by ratio, 8000 s). Seeds 38, 39 local. Seed 40 local. Seeds 41-43 local, seed 44 for the next notebook (20 mixed 127-159 by ratio). Next free seed: 45.
+`shr=0.03`, 2000 s local: the 24 never run (`data/long_mixed.json` on `beautiful-tesla`), seed 28; the other 39, seed 29, in three shares. Seed 31 is for mixed 160-179 on Kaggle (4800 s), seed 32 for the ratio test, seed 33 for the Kaggle notebook `k10-ratio` (32 mixed 90-159 by ratio), seeds 34-36 local, seed 37 for the next notebook (20 mixed by ratio, 8000 s). Seeds 38, 39 local. Seed 40 local. Seeds 41-43 local, seed 44 for the next notebook (20 mixed 127-159 by ratio). Seed 45: Kaggle `k13-fresh160`. Next free seed: 46.
 
 **Which puzzles pay: bank / `random_thr`** (`data/bounds.csv`; found by `adoring-maxwell` for structured puzzles, exp 45). Look back over all long hot runs, bank of 23 Dec 14:30 UTC
 against 123,731, puzzles in quarters by that ratio, instructions gained: structured 0, 0, 2, 17 (last quarter from 1.025); mixed 5, 10, 31, 48 (from 1.07, 1.094, 1.122); it holds
 inside every length group of the mixed puzzles. **Confirmed for mixed puzzles** on fresh runs (seed 32, rule fixed beforehand): 7 wins, 12 instructions in 24 runs, 1.1 core h each (0795, 0117, 0466, 0573, 0012, 0587, 0415). Structured (exp 45, 24 runs): 3 wins, 5 instructions, 3.1 core h each; fewer than the 4 wins needed, so not confirmed. **Best group so far: mixed 160-179 at 1.10 or more**: 8 wins, 16 instructions in 29 local runs (seed 32: 0795, 0117, 0466, 0573, 0012; seed 35: 0764, 0915, 0397). Seed 38: 3 wins, 9 instructions in 12 runs (0670 -3, 0054 -3 with few earlier runs, 0587 -3 with many), 0.74 core h each. Many earlier runs wear it off: seed 36, 12 mixed at 1.13-1.15 with 6-8 runs before, 1 win, 1 instruction in 4.3 core h. Below the mark: seed 34, 12 mixed 128-155 at 1.095-1.108, 0 wins. On long puzzles the ratio has not helped: 12 mixed 180-219 at 1.10 or more, 0 wins (seeds 28, 29). Structured on Kaggle, all notebooks: 2 wins in 56 runs at 1.05 or more, 1 in 228 below. 
-**Choose puzzles by this ratio, mixed from 1.10, structured from 1.05.** It explains the 24 long mixed puzzles of seed 28 (0 wins in 13.4 core h; median ratio 1.05).
+Seed 39, mixed 160-179 at 1.074-1.099 with few earlier runs: 3 wins, 4 instructions in 12 runs, 1.7 core h each.
+**Choose puzzles by this ratio: mixed from 1.10, mixed 160-179 from 1.05; prefer those with few long runs.** It explains the 24 long mixed puzzles of seed 28 (0 wins in 13.4 core h; median ratio 1.05).
 
 **What never had a long hot run** (`data/hot_coverage.csv` on `beautiful-tesla`; estimated headroom in instructions): independent 180+: 126 puzzles, about 1,810;
 mixed 180-219: 24, about 400; everything else together about 120. First-pass cost in core h per instruction: mixed 90-139 2.0, mixed 140-159 2.3,
