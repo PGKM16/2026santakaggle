@@ -1,18 +1,32 @@
 #!/usr/bin/env python3
 """dev.py SECS "NAME:args" ... : every arm on every development puzzle (4 at once), paired % over the bank.
 Env: SEEDS=1,2  BIN per arm with bin=PATH as first token."""
-import sys, json, subprocess, os, statistics as st
+import sys, json, subprocess, os, csv, shutil, tempfile, statistics as st
 from concurrent.futures import ThreadPoolExecutor
 W = os.environ.get('W', '/tmp/claude-0/s/086037040741/scratchpad/w'); H = os.path.dirname(os.path.abspath(__file__))
-ids = open(W + '/' + os.environ.get('LIST', 'dev.txt')).read().split(); secs = sys.argv[1]; seeds = os.environ.get('SEEDS', '1').split(',')
+ids = open(W + '/' + os.environ.get('LIST', 'dev2.txt')).read().split(); secs = sys.argv[1]; seeds = os.environ.get('SEEDS', '1').split(',')
 arms = [a.split(':', 1) for a in sys.argv[2:]]
+csv.field_size_limit(1 << 30); PZ = {r['id']: (json.loads(r['starting_values']), json.loads(r['targets']), int(r['value_limit'])) for r in csv.DictReader(open(W + '/puzzles.csv'))}
+TMP = tempfile.mkdtemp(dir=W); shutil.copy(H + '/triad', TMP + '/triad')  # snapshot: rebuilding during a run is safe
+def valid(i, g):  # independent referee
+    s, t, L = PZ[i]; r = dict(enumerate(s)); seen = set(s)
+    for o, a, b, d in g:
+        x, y = r[a], r[b]
+        if o == '/' and x % y: return False
+        v = {'+': x + y, '-': x - y, '*': x * y, '/': x // y}[o]
+        if not 0 < v <= L or not 0 <= d < 48: return False
+        r[d] = v; seen.add(v)
+    return set(t) <= seen
 bank = {i: len(json.load(open(f'{W}/bank_{i}.json'))) for i in ids}
 def run(j):
-    n, a, i, s = j; a = a.split(); b = H + '/triad'
+    n, a, i, s = j; a = a.split(); b = TMP + '/triad'; out = f'{TMP}/{n}_{i}_{s}.json'
     if a and a[0].startswith('bin='): b = a.pop(0)[4:]
-    p = subprocess.run([b, '--puzzles', W + '/puzzles.csv', '--id', i, '--start', f'{W}/ds_{i}.json', '--secs', secs, '--seed', s, *a], capture_output=True, text=True)
+    p = subprocess.run([b, '--puzzles', W + '/puzzles.csv', '--id', i, '--start', f'{W}/ds_{i}.json', '--secs', secs, '--seed', s, '--out', out, *a], capture_output=True, text=True)
     try: d = json.loads(p.stdout.strip().split('\n')[-1])
     except Exception: print('FAIL', n, i, p.stderr[-200:]); return None
+    if d['len']:
+        g = json.load(open(out))
+        if len(g) != d['len'] or not valid(i, g): print('INVALID PROGRAM', n, i); return None
     return n, i, s, d['len'], d['set'], d['start']
 jobs = [(n, a, i, s) for s in seeds for i in ids for n, a in arms]
 with ThreadPoolExecutor(4) as ex: R = [r for r in ex.map(run, jobs) if r]
@@ -26,3 +40,4 @@ for n, a in arms:
     print(f"{n:14s} set {st.mean(pc(x[4],x[1]) for x in r):+6.2f}%  prog {st.mean(L) if L else 0:+6.2f}% (none {sum(not x[3] for x in r)})  diff {st.mean(both) if both else 0:+.2f} se {se:.2f} | {a}", flush=True)
 if os.environ.get('V'):
     for i in ids: print(i, bank[i], *(f"{n}:{T[n,i,seeds[0]][4]}" for n, _ in arms if (n, i, seeds[0]) in T), 'start', T[base, i, seeds[0]][5])
+shutil.rmtree(TMP)
