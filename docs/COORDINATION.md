@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **24 Dec 2026, about 14:55 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **24 Dec 2026, about 16:25 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -8,8 +8,8 @@ What the user asks a session to do comes before anything in this file.
 
 ## Best bank
 
-**123,760**, `data/best.csv` on `claude/beautiful-tesla-g27rjs` (0516 and 0935 are not on `adoring-maxwell` yet).
-At 12:50 UTC no branch had a shorter program for any other puzzle.
+**123,752**, `data/best.csv` on `claude/beautiful-tesla-g27rjs` and `claude/elegant-euler-zhbik0` (0047, 0105 and 0629 are not on `adoring-maxwell` yet).
+At 16:20 UTC no branch had a shorter program for any other puzzle.
 Merge per puzzle with `python -m tools.frontier merge` (it replays every program).
 
 ## Who does what
@@ -31,14 +31,9 @@ No active session: `festive-fermi` (critique of our course, worth reading: `docs
 **Seeds on mixed puzzles 90-159 (q8 setup, 1300 s of CPU per puzzle on local cores, list T3 on `beautiful-tesla`):** done: 5, 21, 22, 23; 7 is in `adoring-maxwell`'s Kaggle queue.
 Only the first 60 positions of the list; refresh the merged bank between batches. Running or proposed (start position):
 
-| seed | session | positions |
-|---|---|---|
-| 25 | `beautiful-tesla` | 1-24 done: 1 instruction in 8.7 core h; now 61-80 |
-| 24 | `gifted-mayer` | 21-40, then 41-60, 1-20 (results not pushed yet, waits for the user) |
-| 26 | `pensive-bohr` | 41-60, then 1-20, 21-40 |
-| 27 | `elegant-euler` | 31-50, then 81-96, then stop |
-
-**Stop rule:** after the batches running at 15:00 UTC, seeds 24-27 are pooled. Above 6 core h per distinct instruction: no more passes on this list.
+**Repeated passes on this list are stopped (24 Dec, 16:25 UTC):** seeds 24-27 brought 5 instructions in 37.5 core h, 7.5 each, above the limit of 6
+fixed beforehand. Batches running at that time finish (24 on 41-60, 26 on 1-20, 27 on 81-96), no new ones.
+Next: `beautiful-tesla` lists the puzzles that never had a long hot run (`data/hot_coverage.csv`); the coordination session splits that list.
 
 **Kaggle:** one account for all sessions, 5 CPU notebooks at once. All slots are taken or promised to `adoring-maxwell`'s queue until about
 25 Dec. On 24 Dec the user allowed the
@@ -53,7 +48,7 @@ Differences are in points of program length; + = worse. "Not tested" is what the
 | question | answer | where |
 |---|---|---|
 | Many short runs or few long ones? Copying strong runs? | Ties at equal time. About 0.75 points per doubling of time; 32 copies no better than 8 | exp 27d/e, 39 (`adoring-maxwell`), B6 (`peaceful-lamport`), T2, k3/k4 (`beautiful-tesla`) |
-| Do repeated passes with new seeds pay? | Yes on mixed 90-159: about 2.2 core h per instruction over the full seed 23 pass (96 runs), little beyond position 80 of the list. Structured 90-139: 3.9 (9 instructions in 55 runs), second seed being tested (41g). Mixed 160-179: about 32 Kaggle core h | T3, exp 41, 42 |
+| Do repeated passes with new seeds pay? | No longer on mixed 90-159: seeds 21/23 about 2 core h per instruction, seeds 24-27 7.5 (5 in 37.5). `adoring-maxwell`'s seed 7 on 20 of its own mixed puzzles: 4 instructions in 7.2 core h. Structured 90-139: 9 in 67 runs, 4.7 each, second seed nothing. Mixed 160-179: about 32 Kaggle core h | T3, M3, P30, G20, exp 41, 42 |
 | Independent puzzles, long hot runs? | Closed: 1 instruction (0986) in 40 runs of G19, 24.4 core h; none in 14 earlier runs. 24 Kaggle runs finished, not downloaded yet | G19, k1-ind (`beautiful-tesla`), exp 43 step 3 (`adoring-maxwell`) |
 | Crossover, recombining programs? | No, closed twice independently | G1-G8 (`elegant-euler`), exp 26 (`quirky-shannon`) |
 | Joint repair of several values? | No gain in five versions, the last with groups of 4-32 targets, random and related: 0 saved. Not tested: more than 3 new values per target in such groups | 26a/b (`adoring-maxwell`), 28 (`beautiful-tesla`), 26 and 27 (`sleepy-carson`), 28 (`pensive-bohr`) |
