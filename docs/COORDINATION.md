@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **24 Dec 2026, about 21:45 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **24 Dec 2026, about 22:25 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -8,7 +8,7 @@ What the user asks a session to do comes before anything in this file.
 
 ## Best bank
 
-**123,707**, `data/best.csv` on `claude/elegant-euler-zhbik0`, merged over all branches, 21:41 UTC.
+**123,699**, `data/best.csv` on `claude/beautiful-tesla-g27rjs`, merged over all branches, 22:22 UTC.
 Merge per puzzle with `python -m tools.frontier merge` (it replays every program).
 
 ## Who does what
@@ -16,7 +16,7 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | branch | work | please leave to it |
 |---|---|---|
 | `adoring-maxwell-q6u3r8` | exp 45, second 12 structured puzzles with ratio >= 1.05, until about 22:45 UTC; 4+ wins of 24 = the other 30 too, fewer = stop. Then 14 mixed puzzles with ratio >= 1.08, seed 7. Collects `bs-3`, `bs-4` (until about 22:15 UTC) | structured puzzles, refresh of public files |
-| `beautiful-tesla-g27rjs` | assigned: 12 mixed puzzles 160-179 with ratio 1.074-1.099 and few runs, seed 39, until about 23:00 UTC. Collects the Kaggle notebooks `santa26-k9-mix160` (seed 31, about 04:15 UTC on 25 Dec), `santa26-k10-ratio` (seed 33, 06:10) and `santa26-k11-ratio160` (seed 37, 07:30) | |
+| `beautiful-tesla-g27rjs` | mixed 160-179 below the mark: 1.074-1.099, seed 39, until about 23:00 UTC (first 8 runs: 1 win, 0671 -2); then 8 at 1.052-1.072, seed 41, until about 00:15 UTC. Collects the Kaggle notebooks `santa26-k9-mix160` (seed 31, about 04:15 UTC on 25 Dec), `santa26-k10-ratio` (seed 33, 06:10) and `santa26-k11-ratio160` (seed 37, 07:30) | |
 | `elegant-euler-zhbik0` | ratio test done; now 12 more of the structured puzzles planned in exp 45 (2300 s, seed 3), until about 23:40 UTC | |
 | `gifted-mayer-d34bvk` | mixed 160-179 with ratio >= 1.10: seed 35 brought 3 wins, 6 instructions in 12 runs, 1.1 core h each; now seed 40 on the same 12, until about 23:25 UTC | changes to `gcg` |
 | `brave-euler-9dkm67` | ratio test, first half done: 3 wins, 5 instructions in 12 runs, 1.3 core h each. Next: 12 mixed puzzles >= 1.10, seed 38, until about 22:50 UTC | cone rebuilds |
@@ -36,7 +36,7 @@ With seed 7 of `adoring-maxwell` (not a first pass either) the pool is 9 in 44.7
 are split over the free machines; no win = the passes go on as a stopgap, seeds from 28.
 
 **Long mixed puzzles 180-219: no gain in 63 local runs** (0 wins, 35 core h, 2000 s each), so no more of them. Before that (24 Dec, 17:20 UTC, `k5`/`k6`): 38 Kaggle runs, 5 wins, 9 instructions (5 on 0375), about 1.8 local core h each. In progress, q8,
-`shr=0.03`, 2000 s local: the 24 never run (`data/long_mixed.json` on `beautiful-tesla`), seed 28; the other 39, seed 29, in three shares. Seed 31 is for mixed 160-179 on Kaggle (4800 s), seed 32 for the ratio test, seed 33 for the Kaggle notebook `k10-ratio` (32 mixed 90-159 by ratio), seeds 34-36 local, seed 37 for the next notebook (20 mixed by ratio, 8000 s). Seeds 38, 39 local. Seed 40 local. Next free seed: 41.
+`shr=0.03`, 2000 s local: the 24 never run (`data/long_mixed.json` on `beautiful-tesla`), seed 28; the other 39, seed 29, in three shares. Seed 31 is for mixed 160-179 on Kaggle (4800 s), seed 32 for the ratio test, seed 33 for the Kaggle notebook `k10-ratio` (32 mixed 90-159 by ratio), seeds 34-36 local, seed 37 for the next notebook (20 mixed by ratio, 8000 s). Seeds 38, 39 local. Seed 40 local. Seed 41 local. Next free seed: 42.
 
 **Which puzzles pay: bank / `random_thr`** (`data/bounds.csv`; found by `adoring-maxwell` for structured puzzles, exp 45). Look back over all long hot runs, bank of 23 Dec 14:30 UTC
 against 123,731, puzzles in quarters by that ratio, instructions gained: structured 0, 0, 2, 17 (last quarter from 1.025); mixed 5, 10, 31, 48 (from 1.07, 1.094, 1.122); it holds
