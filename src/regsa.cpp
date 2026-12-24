@@ -79,6 +79,11 @@ struct Eng {
             for (auto& [t, k] : tix) if (hit[k] < 0) miss += dist(t); }
         cost = liveN + lambda * miss;
     }
+    int deps(int q) {          // targets whose first-hit cone contains instruction q (0 if q is not live)
+        if (!live[q]) return 0; vector<char> D(L, 0); D[q] = 1; int n = 0;
+        for (int z = q; z < L; z++) { if (z > q && live[z] && ((prod[z][0] >= 0 && D[prod[z][0]]) || (prod[z][1] >= 0 && D[prod[z][1]]))) D[z] = 1;
+            if (D[z] && tgAt[z] >= 0 && hit[tgAt[z]] == z) n++; }
+        return n; }
     vector<Ins> output() { vector<Ins> o; for (int q = 0; q < L; q++) if (live[q]) o.push_back(I[q]); return o; }
     int defReg(int q) { for (int t = 0; t < 64; t++) { int r = rng() % R; if (S[q][r]) return r; } return 0; }
     int pos() { double u = uniform_real_distribution<double>(0, 1)(rng); return rng() % 3 ? (int)(L * u) : L - 1 - (int)(L * u * u); }
@@ -113,7 +118,7 @@ int main(int argc, char** argv) {
     while (readP(cin, p)) {
         Eng E(p, slack, lam, seed * 0x9E3779B97F4A7C15ULL ^ hash<string>{}(p.id));
         vector<Ins> best; if (!E.missN) best = E.output();
-        long moves = 0, acc = 0; auto t0 = chrono::steady_clock::now(); double el = 0, T = T0;
+        long moves = 0, acc = 0; bool diag = getenv("DIAG"); long prop[5] = {0}, ac[5] = {0}, imp[5] = {0}; auto t0 = chrono::steady_clock::now(); double el = 0, T = T0;
         uniform_real_distribution<double> U(0, 1);
         while (true) {
             if ((moves & 255) == 0) { el = chrono::duration<double>(chrono::steady_clock::now() - t0).count(); if (el > secs) break; T = T0 * pow(T1 / T0, el / secs); }
@@ -128,10 +133,12 @@ int main(int argc, char** argv) {
                 else if (m < 82) { if (q + 1 >= E.L) continue; q2 = q + 1; o2 = E.I[q2]; swap(E.I[q], E.I[q2]); }
                 else { if (E.live[q]) continue; x = {"+-*/"[E.rng() % 4], (int8_t)E.defReg(q), (int8_t)E.defReg(q), (int8_t)(E.rng() % E.R)}; }
             }
+            int bk = 4; if (diag && !(m < 8)) { int d = E.deps(q); if (q2 >= 0) d = max(d, E.deps(q2)); bk = d == 0 ? 0 : d == 1 ? 1 : d <= 4 ? 2 : 3; }
+            prop[bk]++;
             double c0 = E.cost; E.replay(q); E.evaluate();
             double dc = E.cost - c0;
             if (dc <= 0 || U(E.rng) < exp(-dc / T)) {
-                acc++;
+                acc++; ac[bk]++; if (dc < 0) imp[bk]++;
                 if (!E.missN && (best.empty() || E.liveN < (int)best.size())) best = E.output();
             } else {
                 E.I[q] = o1; if (q2 >= 0) E.I[q2] = o2; E.replay(q); E.evaluate();
@@ -140,6 +147,7 @@ int main(int argc, char** argv) {
         printf("R %s %zu %zu\n", p.id.c_str(), p.prog.size(), best.size());
         for (auto& x : best) printf("%c %d %d %d\n", x.op, x.i, x.j, x.d);
         fflush(stdout);
+        if (diag) { const char* nm[5] = {"0", "1", "2-4", "5+", "aim"}; for (int b = 0; b < 5; b++) fprintf(stderr, "  deps %s: proposed %ld accepted %ld (%.4f) improving %ld\n", nm[b], prop[b], ac[b], prop[b] ? (double)ac[b] / prop[b] : 0, imp[b]); }
         fprintf(stderr, "# %s moves %ld (%.0f/s) acc %.3f final live %d miss %d best %zu\n", p.id.c_str(), moves, moves / max(el, 1e-9), (double)acc / moves, E.liveN, E.missN, best.size());
     }
 }
