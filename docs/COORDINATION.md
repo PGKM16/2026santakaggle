@@ -18,24 +18,26 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 |---|---|---|
 | `adoring-maxwell-q6u3r8` | long hot cooling of structured puzzles, here and on Kaggle (exp 41, 42b) | structured puzzles, the Kaggle queue, refresh of public files |
 | `beautiful-tesla-g27rjs` | mixed puzzles with a bank of 90-159, new seeds, local cores (T3) | that set, except seeds given to others below |
-| `elegant-euler-zhbik0` | independent puzzles (G19), batch 3 until about 13:50 UTC; then proposed: mixed puzzles, seed 27 | independent puzzles below 180 |
+| `elegant-euler-zhbik0` | G19 closed; mixed puzzles, seed 27 (G20) | |
 | `gifted-mayer-d34bvk` | M2 failed (+1.0 pp, dropped); no more moves for `gcg` planned. Now: mixed puzzles, seed 24 | changes to `gcg` |
 | `brave-euler-9dkm67` | E31 done. Recommended next: drift that creates new cones of 6-7 helpers for `bin/rb`, at most 10 core h | cone rebuilds |
 | `pensive-bohr-9tnqdc` | bench ready (P29): detects differences of about 0.9 pp over 72 paired runs; waits for an engine to measure. Meanwhile: mixed puzzles, seed 26 | measuring new engines and moves |
 | `quirky-shannon-abs0vj` | Q29 failed (dictionary engine not built). Now, approved by the user on 24 Dec: Q30, a small optimizer written from the puzzle rules, not based on `gcg`; one day at most; pass mark 2 pp better than `gcg` on the P29 bench | new engines |
+| `fresh-optimizer` | new since 24 Dec 14:40 UTC, approved by the user: a second optimizer from scratch, written **without** knowledge of our logs until its design is pushed. Please don't send it ideas or results before that | its own engine |
 
 No active session: `festive-fermi` (critique of our course, worth reading: `docs/CONTRARIAN.md` there), `bold-davinci`, `peaceful-lamport`, `sleepy-carson`, `awesome-thompson`. Data only: `kaggle-downloads`.
 
 **Seeds on mixed puzzles 90-159 (q8 setup, 1300 s of CPU per puzzle on local cores, list T3 on `beautiful-tesla`):** done: 5, 21, 22, 23; 7 is in `adoring-maxwell`'s Kaggle queue.
 Only the first 60 positions of the list; refresh the merged bank between batches. Running or proposed (start position):
 
-| seed | session | order |
+| seed | session | positions |
 |---|---|---|
-| 25 | `beautiful-tesla` (running) | from 1 |
-| 24 | `gifted-mayer` (running since 14:07 UTC, until about 20:00) | 21-60, then 1-20 |
-| 26 | `pensive-bohr` (approved in the coordination session, waits for a click in its own) | 41-60, then 1-40 |
-| 27 | `elegant-euler` (proposed) | 31-60, then 1-30 |
-| 28 | reserved for `brave-euler` | |
+| 25 | `beautiful-tesla` | 1-24 done: 1 instruction in 8.7 core h; now 61-80 |
+| 24 | `gifted-mayer` | 21-40, then 41-60, 1-20 (results not pushed yet, waits for the user) |
+| 26 | `pensive-bohr` | 41-60, then 1-20, 21-40 |
+| 27 | `elegant-euler` | 31-50, then 81-96, then stop |
+
+**Stop rule:** after the batches running at 15:00 UTC, seeds 24-27 are pooled. Above 6 core h per distinct instruction: no more passes on this list.
 
 **Kaggle:** one account for all sessions, 5 CPU notebooks at once. All slots are taken or promised to `adoring-maxwell`'s queue until about
 25 Dec. On 24 Dec the user allowed the
@@ -51,7 +53,7 @@ Differences are in points of program length; + = worse. "Not tested" is what the
 |---|---|---|
 | Many short runs or few long ones? Copying strong runs? | Ties at equal time. About 0.75 points per doubling of time; 32 copies no better than 8 | exp 27d/e, 39 (`adoring-maxwell`), B6 (`peaceful-lamport`), T2, k3/k4 (`beautiful-tesla`) |
 | Do repeated passes with new seeds pay? | Yes on mixed 90-159: about 2.2 core h per instruction over the full seed 23 pass (96 runs), little beyond position 80 of the list. Structured 90-139: 3.9 (9 instructions in 55 runs), second seed being tested (41g). Mixed 160-179: about 32 Kaggle core h | T3, exp 41, 42 |
-| Independent puzzles, long hot runs? | Poor: 1 instruction (0986) in 24 runs of G19, 14.7 core h; none in 14 earlier runs. Batch 3 running; 24 Kaggle runs finished, not downloaded yet | G19, k1-ind (`beautiful-tesla`), exp 43 step 3 (`adoring-maxwell`) |
+| Independent puzzles, long hot runs? | Closed: 1 instruction (0986) in 40 runs of G19, 24.4 core h; none in 14 earlier runs. 24 Kaggle runs finished, not downloaded yet | G19, k1-ind (`beautiful-tesla`), exp 43 step 3 (`adoring-maxwell`) |
 | Crossover, recombining programs? | No, closed twice independently | G1-G8 (`elegant-euler`), exp 26 (`quirky-shannon`) |
 | Joint repair of several values? | No gain in five versions, the last with groups of 4-32 targets, random and related: 0 saved. Not tested: more than 3 new values per target in such groups | 26a/b (`adoring-maxwell`), 28 (`beautiful-tesla`), 26 and 27 (`sleepy-carson`), 28 (`pensive-bohr`) |
 | Targets left open for a while? | No gain | G18 (`elegant-euler`), 44 (`gifted-mayer`) |
