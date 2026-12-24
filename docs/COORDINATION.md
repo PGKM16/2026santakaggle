@@ -8,7 +8,7 @@ What the user asks a session to do comes before anything in this file.
 
 ## Best bank
 
-**123,697** as the per-puzzle minimum over all branches, 22:45 UTC: 123,699 on `claude/beautiful-tesla-g27rjs`, plus 0587 (134) on `claude/brave-euler-9dkm67`.
+**123,695**, `data/best.csv` on `claude/adoring-maxwell-q6u3r8` and `claude/beautiful-tesla-g27rjs`, 22:50 UTC; no branch has a shorter program for any other puzzle.
 Merge per puzzle with `python -m tools.frontier merge` (it replays every program).
 
 ## Who does what
@@ -23,7 +23,7 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | `pensive-bohr-9tnqdc` | 12 of the structured puzzles planned in exp 45 (ratio >= 1.05, 2300 s, seed 3), until about 23:25 UTC; then bench jobs (P29) if needed | measuring new engines and moves |
 | `quirky-shannon-abs0vj` | seed 28 on long mixed: 0 wins in 12. Free, waits for the user's approval; later judge for optimizer B | |
 | `fresh-optimizer` | optimizer A closed: 7.0 pp behind `gcg` on the P29 bench | |
-| `dreamy-heisenberg-soyyhj` | optimizer B (`triad`): first P29 bench +9.9 % over the bank against +5.8 % for `gcg`, paired 5.0 pp worse on 20 puzzles (se 0.8; one seed, machine speed not controlled); works on faster decorrelation, stop/continue check at 20:30 UTC | |
+| `dreamy-heisenberg-soyyhj` | optimizer B (`triad`): v2 is 1.3 pp behind `gcg` on P29 (se 0.5, 20 pairs, one seed; v1 was 5.0). The gain came from hidden bases: many mixed targets are k*x +- r for a few hidden x, found by a scan. Asked for: held-out check, runs from bank programs, the detector as a tool | hidden bases |
 
 No active session: `festive-fermi` (critique of our course, worth reading: `docs/CONTRARIAN.md` there), `bold-davinci`, `peaceful-lamport`, `sleepy-carson`, `awesome-thompson`. Data only: `kaggle-downloads`.
 
