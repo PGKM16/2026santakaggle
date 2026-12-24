@@ -140,6 +140,16 @@ test alone (n = 4 to 13 puzzles) can only see ~1.5-2.5 pp. A move must therefore
 **Cheap first filter** (agreed with `gifted-mayer`): the G4/G7 task on `elegant-euler` (a known improvement with one needed value
 missing, 3 of 26 solved). Only the 600 s bench decides.
 
+## P30: bank runs, seed 26, on beautiful-tesla's mixed list T3 (prepared 24 Dec, waits for the user's go-ahead here)
+
+Proposed by the coordination session (seeds: beautiful-tesla 25, gifted-mayer 24, elegant-euler 27). List `data/mixed_t3.json`
+(96 mixed puzzles with bank 90-159, from `claude/beautiful-tesla-g27rjs`), positions 41-60 first, then 1-40, stop at 60.
+Engine `bin/gcpop` = fleongg's slow-cooling engine (Apache 2.0, Kaggle dataset fleongg/santa-2026-slow-cooling-engine-and-programs)
+patched by `tools/build_drift.py` (from beautiful-tesla): `python3 tools/build_drift.py data/raw/slow-cooling/engine gcpop`.
+Queue `runs/kjobs/seed26.json`; one batch = `python3 experiments/popscreen.py jobs runs/kjobs/seed26.json 20` (4 processes,
+1300 s each, q8 = shi 20 slo 0.08 plan 7 seg 24 n 8 k 2, hot start from the bank, wins replayed into data/best.csv), ~1 h 50 min.
+Refresh the bank (merge the other branches) between batches. Bench jobs take priority. Smoke test (20 s, 0621): runs.
+
 ## Survey of public methods (22 Dec) — what exists, what is missing
 
 Read: READMEs, headers and result tables of the public datasets; only `gcg.cpp` was run here afterwards (exp 24a).
