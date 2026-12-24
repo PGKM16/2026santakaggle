@@ -6,7 +6,7 @@ from pathlib import Path
 csv.field_size_limit(1 << 30)
 QUEUED = set(); RUNNING = set(); REST = Path('runs/bm1_rest.txt').read_text().strip().split(',')
 R = []
-R45 = Path('runs/ratio.txt').read_text().strip().split(',')   # exp 45, 2300 s seed 3; the first 12 are running
+R45 = Path('runs/ratio.txt').read_text().strip().split(',')   # exp 45, 2300 s seed 3; the first 24 are done or running
 rough = {r['id'] for r in csv.DictReader(open('data/raw/slow-cooling/starts.csv'))}
 def add(k, secs, seed, where, status, exp, arm, res='', ends=''):
     R.append([k, secs, seed, where, status, exp, arm, 'rough' if k in rough else 'bank', '' if res is None else res, min(ends) if ends else ''])
@@ -25,7 +25,7 @@ have = {r[0] for r in R if r[5] == '41h'}
 for i in (Path('runs/bm2.txt').read_text().strip() + ',' + Path('runs/bm1.txt').read_text().strip()).split(','):
     if 'scored_' + i not in have: add('scored_' + i, 1300, 7, 'local', 'running' if i in RUNNING else 'queued' if i in REST else 'dropped', '41h', 'q8')
 for j, i in enumerate(R45):
-    if not any(r[0] == 'scored_' + i and r[5] == '45' for r in R): add('scored_' + i, 2300, 3, 'local', 'running' if j < 12 else 'planned', '45', 'q8')
+    if not any(r[0] == 'scored_' + i and r[5] == '45' for r in R): add('scored_' + i, 2300, 3, 'local', 'running' if j < 24 else 'planned', '45', 'q8')
 for l in open('runs/grow_full.jsonl'):
     d = json.loads(l); add(d['k'], d['secs'], d['seed'], 'local', 'done', '43', d['arm'], d['len'], [d['set']] if d['set'] else '')
     R[-1][7] = 'chain'   # grow_full.py starts from a plain chain of the targets, not from a program
