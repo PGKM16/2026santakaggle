@@ -21,6 +21,8 @@ static const int CAP = 512;
 static const u64 MUL = 0x9E3779B97F4A7C15ull;
 struct Rng { u64 s; u64 next(){ s^=s<<13; s^=s>>7; s^=s<<17; return s*0x2545F4914F6CDD1Dull; }
   u32 below(u32 n){ return (u32)(((next()>>32)*(u64)n)>>32); } double u(){ return (next()>>11)*0x1p-53; } } rng;
+struct Clk { u64 t=0,n=0; }; enum { C_SWAP,C_ADD,C_CONE,C_CLUST,C_HUB,C_PEEL2,C_TWO,C_CH3,C_CH4,C_N }; static Clk clk[C_N]; static const char*cname[]={"swap","add","cone","cluster","hub","peel2","two","chain3","chain4"};
+struct Tick { int i; u64 a; Tick(int k):i(k),a(__rdtsc()){ clk[k].n++; } ~Tick(){ clk[i].t+=__rdtsc()-a; } };
 static double now(){ return chrono::duration<double>(chrono::steady_clock::now().time_since_epoch()).count(); }
 static map<string,double> prm;
 static double P(const char*k,double d){ auto i=prm.find(k); return i==prm.end()?d:i->second; }
@@ -32,31 +34,24 @@ struct Adj { vector<Entry> e; };
 // ---------- one-step result table: 32-bit tags, 16 per cache line, counted
 alignas(64) static u8 mf[(1<<16)+8]; // how many values with count>=2 hash here (small, lives in L1/L2)
 // presence bitmap over all table values (128 KB) with a byte counter behind each bit
-static const int BB=20; alignas(64) static u64 bm[1<<(BB-6)]; static u8 bc[1<<BB];
+static const int BB=19; alignas(64) static u64 bm[1<<(BB-6)]; static u8 bc[1<<BB];
 static inline void bset(u64 h){ u32 i=h>>(64-BB); if(bc[i]==0) bm[i>>6]|=1ull<<(i&63); if(bc[i]<255) bc[i]++; }
 static inline bool btest(u64 v){ u32 i=(v*MUL)>>(64-BB); return bm[i>>6]>>(i&63)&1; }
 static inline void bclr(u64 h){ u32 i=h>>(64-BB); if(bc[i]<255&&--bc[i]==0) bm[i>>6]&=~(1ull<<(i&63)); }
-struct Table {
-  int lb=0; u32 mask; long used=0; bool full()const{ return used>(9l<<lb); } bool sparse()const{ return lb>8&&used<(2l<<lb); }
-  void clear(int l){ if(lb){ free(tag); free(cnt); free(ovf); } used=0; memset(mf,0,sizeof mf); memset(bm,0,sizeof bm); memset(bc,0,sizeof bc); init(l); }
-  u32* tag; u32* cnt; u16* ovf;
-  void init(int l){ lb=l; mask=(1u<<l)-1; tag=(u32*)aligned_alloc(64,(size_t)64<<l); cnt=(u32*)aligned_alloc(64,(size_t)64<<l);
-    ovf=(u16*)aligned_alloc(64,max<size_t>(64,(size_t)2<<l)); memset(tag,0,(size_t)64<<l); memset(cnt,0,(size_t)64<<l); memset(ovf,0,(size_t)2<<l); }
+struct Table { // buckets of 8 entries in one cache line; entry = tag (low 32 bits) | info<<32, info = xor of pair ids <<14 | count
+  int lb=0; u32 mask; long used=0; u64* a=nullptr; u16* ovf=nullptr;
+  bool full()const{ return used>(9l<<(lb-1)); } bool sparse()const{ return lb>9&&used<(2l<<(lb-1)); }
+  void clear(int l){ if(a){ free(a); free(ovf); } used=0; memset(mf,0,sizeof mf); memset(bm,0,sizeof bm); memset(bc,0,sizeof bc); init(l); }
+  void init(int l){ lb=l; mask=(1u<<l)-1; a=(u64*)aligned_alloc(64,(size_t)64<<l); ovf=(u16*)aligned_alloc(64,max<size_t>(64,(size_t)2<<l)); memset(a,0,(size_t)64<<l); memset(ovf,0,(size_t)2<<l); }
   inline u32 bk(u64 h)const{ return h>>(64-lb); }
   static inline u32 tg(u64 h){ return (u32)(h>>8)|1u; }
+  inline u64* find_(u32&b,__m512i t)const{ for(;;){ u32 m=_mm512_mask_cmpeq_epi32_mask(0x5555,_mm512_load_si512(a+8*(size_t)b),t); if(m) return a+8*(size_t)b+(__builtin_ctz(m)>>1); if(!ovf[b]) return nullptr; b=(b+1)&mask; } }
   inline u32 count(u64 v)const{ return get(v)&16383; }
-  inline u32 get(u64 v)const{ u64 h=v*MUL; u32 b=bk(h); __m512i t=_mm512_set1_epi32(tg(h));
-    for(;;){ u32 m=_mm512_cmpeq_epi32_mask(_mm512_load_si512(tag+16*(size_t)b),t); if(m) return cnt[16*(size_t)b+__builtin_ctz(m)];
-      if(!ovf[b]) return 0; b=(b+1)&mask; } }
-  inline void inc(u64 v,u32 p){ u64 h=v*MUL; u32 b=bk(h),b0=b,g=tg(h); __m512i t=_mm512_set1_epi32(g);
-    for(;;){ u32 m=_mm512_cmpeq_epi32_mask(_mm512_load_si512(tag+16*(size_t)b),t); if(m){ u32&c=cnt[16*(size_t)b+__builtin_ctz(m)]; c=(c^(p<<14))+1; if((c&16383)==2) mf[h>>48]++; return; }
-      if(!ovf[b]) break; b=(b+1)&mask; }
-    b=b0; for(;;){ u32 m=_mm512_cmpeq_epi32_mask(_mm512_load_si512(tag+16*(size_t)b),_mm512_setzero_si512());
-      if(m){ size_t i=16*(size_t)b+__builtin_ctz(m); tag[i]=g; cnt[i]=(p<<14)|1; used++; bset(h); return; } ovf[b]++; b=(b+1)&mask; } }
-  inline void dec(u64 v,u32 p){ u64 h=v*MUL; u32 b=bk(h),b0=b; __m512i t=_mm512_set1_epi32(tg(h));
-    for(;;){ u32 m=_mm512_cmpeq_epi32_mask(_mm512_load_si512(tag+16*(size_t)b),t);
-      if(m){ size_t i=16*(size_t)b+__builtin_ctz(m); cnt[i]=(cnt[i]^(p<<14))-1; if((cnt[i]&16383)==1) mf[h>>48]--; if((cnt[i]&16383)==0){ tag[i]=0; used--; bclr(h); for(u32 c=b0;c!=b;c=(c+1)&mask) ovf[c]--; } return; }
-      if(!ovf[b]){ fprintf(stderr,"table corrupt\n"); abort(); } b=(b+1)&mask; } }
+  inline u32 get(u64 v)const{ u64 h=v*MUL; u32 b=bk(h); u64*p=find_(b,_mm512_set1_epi32(tg(h))); return p?*p>>32:0; }
+  inline void inc(u64 v,u32 p){ u64 h=v*MUL; u32 b=bk(h),b0=b,g=tg(h); if(u64*q=find_(b,_mm512_set1_epi32(g))){ u32 c=*q>>32; c=(c^(p<<14))+1; *q=(u64)c<<32|g; if((c&16383)==2) mf[h>>48]++; return; }
+    b=b0; for(;;){ u32 m=_mm512_testn_epi64_mask(_mm512_load_si512(a+8*(size_t)b),_mm512_set1_epi64(-1)); if(m){ a[8*(size_t)b+__builtin_ctz(m)]=(u64)((p<<14)|1)<<32|g; used++; bset(h); return; } ovf[b]++; b=(b+1)&mask; } }
+  inline void dec(u64 v,u32 p){ u64 h=v*MUL; u32 b=bk(h),b0=b,g=tg(h); u64*q=find_(b,_mm512_set1_epi32(g)); if(!q){ fprintf(stderr,"table corrupt\n"); abort(); }
+    u32 c=*q>>32; c=(c^(p<<14))-1; if((c&16383)==1) mf[h>>48]--; if((c&16383)==0){ *q=0; used--; bclr(h); for(u32 k=b0;k!=b;k=(k+1)&mask) ovf[k]--; } else *q=(u64)c<<32|g; }
 } T1;
 
 // ---------- the value set
@@ -106,7 +101,7 @@ static inline u32 pid(u32 a,u32 b){ return a<b?a<<9|b:b<<9|a; }
 static u64 gbuf[CAP*5+16]; static u16 gsrc[CAP*5+16];
 static void tab_add(u64 v,int sl,bool plus){ // pairs of v with all current members (v itself not in val), plus v with v
   int n=gen<true>(v,false,gbuf,gsrc); if(2*v<=LIM){ gsrc[n]=sl; gbuf[n++]=2*v; } if(v>1&&v<=LIM/v){ gsrc[n]=sl; gbuf[n++]=v*v; }
-  nadd++; for(int i=0;i<n;i++){ u32 b=T1.bk(gbuf[i]*MUL); _mm_prefetch((char*)&bc[(gbuf[i]*MUL)>>(64-BB)],_MM_HINT_T0); _mm_prefetch((char*)(T1.tag+16*(size_t)b),_MM_HINT_T0); _mm_prefetch((char*)(T1.cnt+16*(size_t)b),_MM_HINT_T0); } if(plus) for(int i=0;i<n;i++) T1.inc(gbuf[i],pid(sl,gsrc[i])); else for(int i=0;i<n;i++) T1.dec(gbuf[i],pid(sl,gsrc[i])); }
+  nadd++; for(int i=0;i<n;i++){ u32 b=T1.bk(gbuf[i]*MUL); _mm_prefetch((char*)&bc[(gbuf[i]*MUL)>>(64-BB)],_MM_HINT_T0); _mm_prefetch((char*)(T1.a+8*(size_t)b),_MM_HINT_T0); } if(plus) for(int i=0;i<n;i++) T1.inc(gbuf[i],pid(sl,gsrc[i])); else for(int i=0;i<n;i++) T1.dec(gbuf[i],pid(sl,gsrc[i])); }
 
 static void tab_resize(int l){ // rebuild from the members
   static u64 keep[CAP]; int h0=hi; memcpy(keep,val,sizeof keep); memset(val,0,sizeof val); T1.clear(l); T1.inc(1,0);
@@ -128,7 +123,7 @@ static int selftri(u64 h,int* y){ int m=0; if(2*h<=LIM){ int s=sfind(2*h); if(s>
 static int freeslot(){ for(int i=0;i<hi;i++) if(!val[i]) return i; if(hi>=CAP-8) return -1; return hi++; }
 static int insert_(u64 v,int kd){ // physical insert, starts unreachable
   static Tri t[CAP*5]; int m=triads(v,t), ys[2], q=selftri(v,ys);
-  if(T1.used+5l*nval>(11l<<T1.lb)) tab_resize(T1.lb+1); int s=freeslot(); if(s<0){ fprintf(stderr,"capacity\n"); abort(); }
+  if(T1.used+5l*nval>(11l<<(T1.lb-1))) tab_resize(T1.lb+1); int s=freeslot(); if(s<0){ fprintf(stderr,"capacity\n"); abort(); }
   tab_add(v,s,true); val[s]=v; int z=__builtin_ctzll(v); tz_[s]=z; u64 o=v>>z; inv_[s]=inv64(o); qmax[s]=~0ull/o; aff[s]=1; kind[s]=kd; nval++; sput(v,s);
   auto&a=adj[s].e; a.clear(); for(int i=0;i<m;i++){ u16 x=t[i].x,y=t[i].y; a.push_back({x,y}); adj[x].e.push_back({(u16)s,y}); if(y!=x) adj[y].e.push_back({(u16)s,x}); }
   for(int i=0;i<q;i++){ adj[ys[i]].e.push_back({(u16)s,(u16)s}); a.push_back({(u16)s,(u16)ys[i]}); }
@@ -148,6 +143,7 @@ static bool rederive(){ // tries to reach members of U; appends to ord_. true if
 static void detach(){ // slots with aff already set to 1 (removed) -> push all dependents to U, compact ord_
   size_t j=0; for(size_t i=0;i<ord_.size();i++){ int s=ord_[i]; if(aff[s]) continue; if(aff[wa[s]]|aff[wb[s]]){ aff[s]=1; U.push_back(s); } else ord_[j++]=s; } ord_.resize(j); }
 
+struct Snap; static void undo_order(const Snap&z);
 struct Snap { vector<int> ord; vector<u16> a,b; };
 static void save(Snap&z){ z.ord=ord_; z.a.resize(ord_.size()); z.b.resize(ord_.size()); for(size_t i=0;i<ord_.size();i++){ z.a[i]=wa[ord_[i]]; z.b[i]=wb[ord_[i]]; } }
 
@@ -179,7 +175,7 @@ static int maybe(const u64*b,int n,u16*o){ // indices whose value may be in the 
   for(int i=0;i<n;i+=8,idx=_mm_add_epi16(idx,st)){ __m512i h=_mm512_srli_epi64(_mm512_mullo_epi64(_mm512_loadu_si512(b+i),MU),64-BB);
     __m512i g=_mm512_i64gather_epi64(_mm512_srli_epi64(h,6),bm,8); __mmask8 k=_mm512_test_epi64_mask(_mm512_srlv_epi64(g,_mm512_and_si512(h,m63)),one); if(n-i<8) k&=(1u<<(n-i))-1;
     if(k){ _mm_storeu_si128((__m128i*)(o+c),_mm_maskz_compress_epi16(k,idx)); c+=__builtin_popcount(k); } } return c; }
-static u64 ban[16]; static int nban=0; static bool banned(u64 h){ for(int i=0;i<nban;i++) if(ban[i]==h) return true; return false; }
+static double Kt[8]; static u64 Kn[8][5]; static u64 ban[16]; static int nban=0; static bool banned(u64 h){ for(int i=0;i<nban;i++) if(ban[i]==h) return true; return false; }
 static int MAXHIT=24,MAXSEEN=1;
 // one new number that closes everything; random among found
 static u64 close1(){
@@ -193,47 +189,72 @@ static inline bool reachE(u32 e,u64 y){ u32 c=e&16383; if(c==1){ u32 p=e>>14; if
     return y==1||a+b==y||a-b==y||a*b==y||(b&&a%b==0&&a/b==y); } return c>1&&reach1(y); }
 static bool reach1(u64 h){ static Tri t[CAP*5]; int m=triads(h,t); for(int i=0;i<m;i++) if(!aff[t[i].x]&&!aff[t[i].y]) return true; return false; }
 
-static double cprobe=60000;
+static double cprobe=60000,nsol[8],ntry[8]; static int FWD=8; static double PCL=0.05;
 // two new numbers for a single root d
 static bool two(u64 d,u64&h1,u64&h2){
   static u64 a[CAP*5+16],b[CAP*5+16]; int n=partners(d,a); double left=cprobe; 
   // forward/forward: d = x?y, both one-step results
-  { int tries=P("fwd",8); vector<int>&o=ord_; for(int k=0;k<tries&&!o.empty();k++){ int s=o[rng.below(o.size())]; int m=partners(val[s],b); left-=4*m; nprobe+=4*m; int c0=rng.below(m);
-      for(int q=0;q<m;q++){ u64 x=b[(q+c0)%m]; if(x==d) continue; u64 g[5]; int c=0; if(x<d){ g[c++]=d-x; } if(d+x<=LIM) g[c++]=d+x; if(x>d) g[c++]=x-d; if(x>1&&x<d){ double qd=(double)d/(double)x; u64 z=(u64)llround(qd); if(z*x==d) g[c++]=z; } if(d<=LIM/x) g[c++]=d*x;
-        for(int i=0;i<c;i++) if(!btest(g[i])) continue; else if(u32 e=T1.get(g[i])){ u64 y=g[i]; if((e&16383)==1&&!reachE(e,y)) continue; if(y==x||banned(x)||banned(y)||sfind(x)>=0||sfind(y)>=0) continue; if(reach1(x)&&reach1(y)){ h1=x; h2=y; return true; } } } } }
+  { static u64 g[CAP*10+32]; static u16 gx[CAP*10+32],cd[CAP*10+32]; const vector<int>&o=ord_; const __m512i D=_mm512_set1_epi64(d),Lm=_mm512_set1_epi64(LIM);
+    for(int k=0;k<FWD&&!o.empty();k++){ int m=gen<false>(val[o[rng.below(o.size())]],true,b,nullptr),c=0; left-=2*m; nprobe+=2*m; __m128i idx=_mm_setr_epi16(0,1,2,3,4,5,6,7);
+      for(int q=0;q<m;q+=8,idx=_mm_add_epi16(idx,_mm_set1_epi16(8))){ __m512i x=_mm512_loadu_si512(b+q); __mmask8 all=m-q<8?(1u<<(m-q))-1:255; __m512i e=_mm512_abs_epi64(_mm512_sub_epi64(D,x)),f=_mm512_add_epi64(D,x);
+        __mmask8 k1=_mm512_mask_test_epi64_mask(all,e,e),k2=_mm512_mask_cmple_epu64_mask(all,f,Lm);
+        _mm512_storeu_si512(g+c,_mm512_maskz_compress_epi64(k1,e)); _mm_storeu_si128((__m128i*)(gx+c),_mm_maskz_compress_epi16(k1,idx)); c+=__builtin_popcount(k1);
+        _mm512_storeu_si512(g+c,_mm512_maskz_compress_epi64(k2,f)); _mm_storeu_si128((__m128i*)(gx+c),_mm_maskz_compress_epi16(k2,idx)); c+=__builtin_popcount(k2); }
+      int mc=maybe(g,c,cd); for(int w=0;w<mc;w++){ u64 y=g[cd[w]],x=b[gx[cd[w]]]; u32 e=T1.get(y); if(!e||x==y||x==d||y==d||!reachE(e,y)||banned(x)||banned(y)||sfind(x)>=0||sfind(y)>=0||!reach1(x)) continue; h1=x; h2=y; nsol[6]++; return true; } } }
   while(n>0&&left>0){ int j=rng.below(n); u64 h=a[j]; a[j]=a[--n]; if(banned(h)||sfind(h)>=0) continue; int m=gen<false>(h,true,b,nullptr); left-=m; nprobe+=m;
     static u16 cd[CAP*5+16]; int mc=maybe(b,m,cd); for(int w=0;w<mc;w++) if(int i=cd[w]; u32 e=T1.get(b[i])){ u64 y=b[i]; if((e&16383)==1&&!reachE(e,y)) continue; if(y==h||y==d||banned(y)||sfind(y)>=0) continue; if(reach1(y)){ h1=h; h2=y; return true; } } }
   return false; }
 
 // ---- peel: d = p +- r with p = product of two members close to d, r small
 struct Peel { u64 p,r; };
-static int NP=250; static vector<Peel> peels; static vector<u64> sortedS;
+static int NP=0,TPROBE=60000; static vector<Peel> peels; static vector<u64> sortedS;
 static void sort_reach(){ sortedS.clear(); for(int i=0;i<hi;i++) if(val[i]&&!aff[i]&&val[i]>1) sortedS.push_back(val[i]); sort(sortedS.begin(),sortedS.end()); }
 static void find_peels(u64 d,int each){ // products near d, `each` on both sides per member; smallest remainders first
   peels.clear(); int n=sortedS.size(); int j=n; for(int i=0;i<n;i++){ u64 s=sortedS[i],q=d/s; while(j>0&&sortedS[j-1]>q) j--;
     if(j+each<=i) break;
     for(int k=max(i,j-each);k<min(n,j+each);k++){ if(sortedS[k]>LIM/s) break; u64 p=s*sortedS[k]; if(p==d) continue; peels.push_back({p,p>d?p-d:d-p}); } }
-  auto lt=[](const Peel&a,const Peel&b){ return a.r<b.r; }; if((int)peels.size()>NP) nth_element(peels.begin(),peels.begin()+NP,peels.end(),lt); }
+  auto lt=[](const Peel&a,const Peel&b){ return a.r<b.r; }; if(NP>0&&(int)peels.size()>NP) nth_element(peels.begin(),peels.begin()+NP,peels.end(),lt); }
 // a non-member h, reachable, with r = h?s
 static bool closeV(u64 r,u64&h){ static u64 b[CAP*5+16]; int n=partners(r,b); nprobe+=n; static u16 cd[CAP*5+16]; n=maybe(b,n,cd); if(!n) return false; int c0=rng.below(n);
   for(int q=0;q<n;q++){ int i=cd[q+c0<n?q+c0:q+c0-n]; if(u32 e=T1.get(b[i])){ if(b[i]==r||banned(b[i])||!reachE(e,b[i])||sfind(b[i])>=0) continue; h=b[i]; return true; } } return false; }
-static int PE=2,N4=3; static double nsol[8],ntry[8];
+static int PE=2,N4=3; static u64 Tn[5];
 static inline bool fresh(u64 v){ return !banned(v)&&sfind(v)<0; }
+// ---- grid: all one-step results sorted by magnitude (rebuilt now and then; entries may be stale, users verify)
+static const int GB=8; static u32 gst[(60<<GB)+2]; static vector<u64> gv; static u64 gridAge=1<<30; static int GRIDEV=40;
+static inline u32 gb(u64 v){ int l=63-__builtin_clzll(v); return l>=GB?((l-GB+1)<<GB)+((v>>(l-GB))&((1<<GB)-1)):v; }
+static void grid_build(){ static u64 b[CAP*5+16]; static vector<u64> tmp; tmp.clear(); static u64 keep[CAP]; memcpy(keep,val,sizeof keep); int h0=hi;
+  for(int i=0;i<h0;i++) if(keep[i]){ int n=0; val[i]=0; /* pairs with later members only */ n=gen<false>(keep[i],false,b,nullptr); if(2*keep[i]<=LIM) b[n++]=2*keep[i]; if(keep[i]>1&&keep[i]<=LIM/keep[i]) b[n++]=keep[i]*keep[i]; tmp.insert(tmp.end(),b,b+n); }
+  memcpy(val,keep,sizeof keep); memset(gst,0,sizeof gst); for(u64 v:tmp) gst[gb(v)+1]++; const int NB=60<<GB; for(int i=0;i<NB;i++) gst[i+1]+=gst[i]; static vector<u32> at; at.assign(gst,gst+NB+1); gv.resize(tmp.size()); for(u64 v:tmp) gv[at[gb(v)]++]=v; gridAge=0; }
+// d = p1 +- (p2 +- r2), all three one-step results or members. At most b new numbers.
+static int triple(u64 d,int b,u64*o){
+  if(++gridAge>(u64)GRIDEV) grid_build();
+  u32 lo=gst[gb(d/2+1)],hi2=gst[min<u32>(gb(min<u64>(LIM,d<LIM/2?2*d:LIM))+1,60<<GB)]; if(lo>=hi2) return 0; u32 n=hi2-lo,c0=rng.below(n);
+  auto isnew=[&](u64 v){ int k=sfind(v); return k<0?1:aff[k]?9:0; };
+  int left=TPROBE;
+  for(u32 q=0;q<n&&left>0;q++){ u64 p1=gv[lo+(q+c0<n?q+c0:q+c0-n)]; if(p1==d) continue; u64 r1=p1>d?p1-d:d-p1; u32 g=gb(r1); int c1=-1;
+    left-=gst[g+1]-gst[g]+1;
+    for(u32 k=gst[g];k<gst[g+1];k++){ u64 p2=gv[k]; if(p2==r1) continue; u64 r2=p2>r1?p2-r1:r1-p2; nprobe++; if(!btest(r2)) continue;
+      if(c1<0) c1=1+isnew(p1); int c=c1+isnew(p2); if(c>b) continue; c+=isnew(r2); if(c>b) continue; u32 e=T1.get(r2); if(!e) continue;
+      if(banned(p1)||banned(p2)||banned(r1)||banned(r2)||isnew(r1)!=1) continue;
+      if(isnew(r2)&&!reachE(e,r2)) continue; if(isnew(p1)){ u32 e1=T1.get(p1); if(!e1||!reachE(e1,p1)){ c1=99; break; } } if(isnew(p2)){ u32 e2=T1.get(p2); if(!e2||!reachE(e2,p2)) continue; }
+      int m=0; for(u64 v:{p1,p2,r2,r1}) if(isnew(v)&&find(o,o+m,v)==o+m) o[m++]=v; return m; } }
+  return 0; }
 // new numbers (dependency order) that make root d reachable; at most b of them. 0 = none
 static int chain(u64 d,int b,u64*o){
   if(b<2) return 0;
-  ntry[2]++; sort_reach(); find_peels(d,PE);
-  for(auto&q:peels) if(!btest(q.r)) continue; else if(u32 e=T1.get(q.r)) if(reachE(e,q.r)&&fresh(q.r)&&fresh(q.p)&&q.r!=q.p){ o[0]=q.p; o[1]=q.r; nsol[2]++; return 2; }
-  u64 x,y; if(two(d,x,y)){ o[0]=y; o[1]=x; nsol[3]++; return 2; }
+  ntry[2]++; { Tick tk(C_PEEL2); sort_reach(); find_peels(d,PE);
+  for(auto&q:peels) if(!btest(q.r)) continue; else if(u32 e=T1.get(q.r)) if(reachE(e,q.r)&&fresh(q.r)&&fresh(q.p)&&q.r!=q.p){ o[0]=q.p; o[1]=q.r; nsol[2]++; return 2; } }
+  u64 x,y; bool w2; { Tick tk(C_TWO); w2=two(d,x,y); } if(w2){ o[0]=y; o[1]=x; nsol[3]++; return 2; }
   if(b<3) return 0;
-  ntry[4]++; int lim=min<int>(peels.size(),NP), c0=rng.below(8);
-  for(int i=0;i<lim;i++){ auto q=peels[min<int>(lim-1,i^c0)]; if(!fresh(q.r)||!fresh(q.p)) continue; u64 h; if(closeV(q.r,h)&&h!=q.p){ o[0]=q.p; o[1]=h; o[2]=q.r; nsol[4]++; return 3; } }
-  if(b<4||!lim) return 0;
-  ntry[5]++; vector<Peel> z(peels.begin(),peels.begin()+lim);
+  { Tick tk(C_CH3); ntry[7]++; int c=triple(d,b,o); if(c){ nsol[7]++; Tn[min(c,4)]++; return c; } }
+  if(NP>0){ ntry[4]++; int lim=min<int>(peels.size(),NP), c0=rng.below(8);
+  for(int i=0;i<lim;i++){ auto q=peels[min<int>(lim-1,i^c0)]; if(!fresh(q.r)||!fresh(q.p)) continue; u64 h; if(closeV(q.r,h)&&h!=q.p){ o[0]=q.p; o[1]=h; o[2]=q.r; nsol[4]++; return 3; } } }
+  int lim=min<int>(peels.size(),NP); if(b<4||!lim) return 0;
+  Tick tk(C_CH4); ntry[5]++; vector<Peel> z(peels.begin(),peels.begin()+lim);
   for(int k=0;k<N4;k++){ auto q=z[rng.below(lim)]; if(!fresh(q.r)||!fresh(q.p)) continue; u64 w[12]; int c=chain(q.r,b-2,w); if(!c) continue;
     bool dup=false; for(int i=0;i<c;i++) dup|=w[i]==q.p||w[i]==d; if(dup) continue; o[0]=q.p; for(int i=0;i<c;i++) o[i+1]=w[i]; o[c+1]=q.r; nsol[5]++; return c+2; }
   return 0; }
-static vector<int> newslots;
+static vector<int> newslots; static double PSEQ=0.7;
 static void put(u64 h){ int s=insert_(h,3); newslots.push_back(s); U.push_back(s); rederive(); }
 static bool solve(int b){
   if(U.empty()) return true; if(b<=0||U.size()>40) return false;
@@ -243,7 +264,8 @@ static bool solve(int b){
   if(!roots.empty()){ int d=roots[rng.below(roots.size())];
     { u64 o[12]; int c=chain(val[d],b,o); for(int i=0;i<c;i++) if(sfind(o[i])<0) put(o[i]); return U.empty(); }
   }
-  // several roots: merge two, or close one
+  // several roots: rebuild them one after the other, or merge two, or close one
+  if(rng.u()<PSEQ){ int need=0; int d=U[rng.below(U.size())]; for(int k=0;k<3;k++){ int e=U[rng.below(U.size())]; if(val[e]<val[d]) d=e; } u64 o[12]; int c=0; u64 h1; if(closeV(val[d],h1)){ o[0]=h1; c=1; } else c=chain(val[d],b-need,o); if(!c) return false; for(int i=0;i<c;i++) if(sfind(o[i])<0) put(o[i]); return solve(b-c); }
   if(rng.below(2)){ static u64 p[2][CAP*5+16]; int i=rng.below(U.size()),j=rng.below(U.size()-1); if(j>=i) j++; int n0=partners(val[U[i]],p[0]),n1=partners(val[U[j]],p[1]);
     static u16 stamp[1<<14]; static u16 st=0; if(++st==0){ memset(stamp,0,sizeof stamp); st=1; } for(int k=0;k<n0;k++) stamp[(p[0][k]*MUL)>>50]=st; int m=0; for(int k=0;k<n1;k++) if(stamp[(p[1][k]*MUL)>>50]==st) p[1][m++]=p[1][k];
     if(m){ sort(p[0],p[0]+n0); int w=0; for(int k=0;k<m;k++) if(binary_search(p[0],p[0]+n0,p[1][k])&&!banned(p[1][k])&&sfind(p[1][k])<0) p[1][w++]=p[1][k]; if(w){ put(p[1][rng.below(w)]); return solve(b-1); } } }
@@ -252,6 +274,36 @@ static bool solve(int b){
     if(best&&bl<(int)U.size()){ put(best); return solve(b-1); } }
   return false; }
 
+// ---- hub moves: one new number h that shortens the private chains of several members at once
+static int cs[CAP]; // helpers private to a member (subtree size in the dominator tree of the use graph)
+static int dom[CAP],dep[CAP];
+static inline bool inside(int t,int p){ while(dep[p]>dep[t]) p=dom[p]; return p==t; } // is p equal to t or private to t
+static void cones(){  for(int i=0;i<hi;i++){ dom[i]=-2; cs[i]=0; dep[i]=0; } // -2 unused, -1 root
+  for(int k=(int)ord_.size()-1;k>=0;k--){ int s=ord_[k]; int d=dom[s]; if(kind[s]==2||d==-2) d=dom[s]=-1; dep[s]=d<0?1:dep[d]+1;
+    for(int w:{(int)wa[s],(int)wb[s]}){ if(kind[w]!=3) continue; if(dom[w]==-2) dom[w]=s; else { int a=dom[w],b=s; while(a!=b){ if(a<0||b<0){ a=b=-1; break; } if(dep[a]>=dep[b]) a=dom[a]; else b=dom[b]; } dom[w]=a; } } }
+  for(int s:ord_) if(dom[s]>=0) cs[dom[s]]+=cs[s]+1; }
+struct Snap2 { vector<u64> v,a,b; vector<u8> k; };
+static void save2(Snap2&z){ z.v.clear(); z.a.clear(); z.b.clear(); z.k.clear(); for(int s:ord_){ z.v.push_back(val[s]); z.a.push_back(val[wa[s]]); z.b.push_back(val[wb[s]]); z.k.push_back(kind[s]); } }
+static void restore2(const Snap2&z){ static vector<u64> s; s=z.v; sort(s.begin(),s.end()); static vector<int> del; del.clear(); for(int h:helpers) if(!binary_search(s.begin(),s.end(),val[h])) del.push_back(h); for(int h:del) erase_(h);
+  for(size_t i=0;i<z.v.size();i++) if(sfind(z.v[i])<0) insert_(z.v[i],z.k[i]); ord_.clear(); U.clear(); for(size_t i=0;i<z.v.size();i++){ int q=sfind(z.v[i]); aff[q]=0; wa[q]=sfind(z.a[i]); wb[q]=sfind(z.b[i]); ord_.push_back(q); } }
+struct Use { int t,g; };
+static vector<Use> huse;
+static int hub_score(u64 h,u32 eh){ int hp=-1,hq=-1; if((eh&16383)==1){ hp=eh>>23; hq=(eh>>14)&511; } // expected change in size if h (reachable, new) is added; fills huse
+  static Tri tr[CAP*5]; huse.clear(); int m=triads(h,tr),g=0; static int best[CAP]; static vector<int> tch; tch.clear();
+  bool first=true; for(int i=0;i<m;i++){ int x=tr[i].x,y=tr[i].y; (void)first; if((x==hp&&y==hq)||(x==hq&&y==hp)) continue; if(cs[y]>cs[x]) swap(x,y); int t=x,o=y; if(cs[t]<1) continue; if(inside(t,o)||(hp>=0&&(inside(t,hp)||inside(t,hq)))){ t=y; o=x; if(cs[t]<1||inside(t,o)||(hp>=0&&(inside(t,hp)||inside(t,hq)))) continue; } if(!best[t]) tch.push_back(t); best[t]=max(best[t],cs[t]); }
+  static u64 y[CAP*5+16]; static u16 sr[CAP*5+16],cd[CAP*5+16]; int n=gen<true>(h,true,y,sr),c=0; for(int i=0;i<n;i++){ y[c]=y[i]; sr[c]=sr[i]; c+=cs[sr[i]]>=2; } nprobe+=c; int k=maybe(y,c,cd);
+  for(int w=0;w<k;w++){ int i=cd[w],t=sr[i]; if(best[t]>=cs[t]-1&&best[t]) continue; u32 e=T1.get(y[i]); if(!e||y[i]==val[t]||y[i]==h||!reachE(e,y[i])||sfind(y[i])>=0) continue; if(hp>=0&&(inside(t,hp)||inside(t,hq))) continue; if((e&16383)==1&&(inside(t,e>>23)||inside(t,(e>>14)&511))) continue; if(!best[t]) tch.push_back(t); best[t]=cs[t]-1; }
+  for(int t:tch){ g+=best[t]; huse.push_back({t,best[t]}); best[t]=0; } return 1-g; }
+// logical removal of t's private chain; true if t can be reached again with h (and maybe one more number)
+static int rebuild_with(int t,u64 h){ // returns change in size, 0 if nothing done
+  int cur[64],nr=0; static int us[CAP]; memset(us,0,sizeof(int)*hi); for(int s:ord_){ us[wa[s]]++; if(wb[s]!=wa[s]) us[wb[s]]++; }
+  static int q[80]; int qn=0; q[qn++]=t; for(int i=0;i<qn&&nr<60;i++){ int s=q[i]; for(int c=0;c<2;c++){ int w=c?wb[s]:wa[s]; if(c&&w==wa[s]) break; if(kind[w]==3&&val[w]!=h&&--us[w]==0){ cur[nr++]=w; q[qn++]=w; } } }
+  if(nr==0) return 0; static Snap z; save(z); for(int i=0;i<nr;i++) aff[cur[i]]=1; U.clear(); detach(); rederive();
+  { size_t j=0; for(size_t i=0;i<U.size();i++){ bool d=false; for(int k=0;k<nr;k++) d|=U[i]==cur[k]; if(!d) U[j++]=U[i]; } U.resize(j); }
+  if(U.empty()){ for(int i=0;i<nr;i++) erase_(cur[i]); return -nr; }
+  if(nr>=2&&aff[t]==1){ u64 v=val[t]; u64 c[5]; int m=0; if(v+h<=LIM) c[m++]=v+h; if(v!=h) c[m++]=v>h?v-h:h-v; if(v<=LIM/h) c[m++]=v*h; if(v%h==0) c[m++]=v/h; if(h%v==0) c[m++]=h/v;
+    for(int i=0;i<nr;i++) aff[cur[i]]=2; for(int i=0;i<m;i++){ u32 e=T1.get(c[i]); if(!e||c[i]==v||c[i]==h||!reachE(e,c[i])||sfind(c[i])>=0) continue; if(!cover(c[i])) continue; for(int k=0;k<nr;k++) erase_(cur[k]); put(c[i]); return 1-nr; } }
+  for(int i=0;i<nr;i++) aff[cur[i]]=0; undo_order(z); return 0; }
 // ---------- registers
 struct Ins { char op; u64 a,b,c; };
 static bool opof(u64 a,u64 b,u64 c,Ins&r){ if(a<b) swap(a,b); if(a+b==c){ r={'+',a,b,c}; return true; } if(a-b==c){ r={'-',a,b,c}; return true; } if((unsigned __int128)a*b==c){ r={'*',a,b,c}; return true; } if(b&&a%b==0&&a/b==c){ r={'/',a,b,c}; return true; } return false; }
@@ -318,7 +370,7 @@ int main(int ac,char**av){
   double t0=now(); memset(aff,1,sizeof aff); nstart=st.size(); for(int i=0;i<nstart;i++) startv[i]=st[i];
   vector<u64> init; // start program
   if(!start.empty()){ ifstream f(start); string s((istreambuf_iterator<char>(f)),{}); u64 r[48]={}; for(int i=0;i<nstart;i++) r[i]=st[i]; size_t p=0; while((p=s.find('"',p))!=string::npos){ char op=s[p+1]; size_t e=s.find(']',p); auto z=nums(s.substr(p+3,e-p-3)); u64 a=r[z[0]],b=r[z[1]],c=op=='+'?a+b:op=='-'?a-b:op=='*'?a*b:a/b; r[z[2]]=c; init.push_back(c); p=e; } }
-  size_t est=max<size_t>(init.size()+st.size(),tg.size()*6); T1.init(est>150?12:est>60?11:9);
+  size_t est=max<size_t>(init.size()+st.size(),tg.size()*6); T1.init(est>150?13:est>60?12:10);
   T1.inc(1,0); for(u64 v:st) if(sfind(v)<0){ int s=insert_(v,1); aff[s]=0; }
   set<u64> TS(tg.begin(),tg.end());
   auto addR=[&](u64 v){ int k=sfind(v); if(k>=0) return; int s=insert_(v,TS.count(v)?2:3); U.clear(); U.push_back(s); rederive(); };
@@ -328,18 +380,19 @@ int main(int ac,char**av){
   // ---- search
   int nst=0; for(int i=0;i<hi;i++) nst+=kind[i]==1; auto size=[&]{ return nval-nst; };
   int startn=size(), bset=1<<20, bprog=1<<20; vector<array<int,4>> bout; vector<u64> bestS; u64 it=0; double T0=P("mu0",15),T1_=P("mu1",0.3),pk=P("pk",0.02),pa=P("pa",0.2); MAXHIT=P("hit",24); cprobe=P("cprobe",60000);
-  int k3=P("k3",30); double pcone=P("pcone",0.8); PE=P("pe",2); NP=P("np",250); N4=P("n4",3); u64 stat[16]={}; double up0=P("up0",0.3),up1=P("up1",0.001),upp=up0; u64 ktry[8]={},kok[8]={}; double lastp=t0,T=T0; auto acc=[&]{ return T*(1-pk-pa)/(pa*max<size_t>(1,helpers.size())); }; double pacc1=acc(); static Tri tt[CAP*5]; u64 fitfail=0; int fitn=1<<20; double tfit=0;
+  PCL=P("pcl",0.05); set<u64> S0; for(int h:helpers) S0.insert(val[h]); auto kept=[&]{ int k=0; for(int h:helpers) k+=S0.count(val[h]); return k; }; PSEQ=P("pseq",.7); int k3=P("k3",30); double pcone=P("pcone",0.8); PE=P("pe",2); FWD=P("fwd",8); NP=P("np",0); TPROBE=P("tprobe",60000); GRIDEV=P("gridev",40); N4=P("n4",3); u64 stat[16]={}; const double phub=P("phub",.3),huf=P("huf",10); u64 hubn[5]={}; double deep[5]={0,P("d1",.02),P("d2",.05),P("d3",.3),P("d3",.3)}; double up0=P("up0",0.3),up1=P("up1",0.001),upp=up0; u64 ktry[8]={},kok[8]={}; double lastp=t0,T=T0; const double phs=P("phs",.1),uph0=P("uph0",.02),uph1=P("uph1",.001); double uph=uph0; u64 hs[8]={}; u64 conesIt=~0ull; auto chg=[&]{ return nadd; }; auto acc=[&]{ return T*(1-pk-pa-phs)/(pa*max<size_t>(1,helpers.size())); }; double pacc1=acc(); const double pmul=P("pmul",.5),mm0=P("mm0",10),mm1=P("mm1",.05); double mm=mm0,paccm=0; static Tri tt[CAP*5]; u64 fitfail=0; int fitn=1<<20; double tfit=0;
   int lastfit=1<<20; u64 lastfitit=0;
   double melt=P("melt",0); const int meltn=melt*startn;
   auto record=[&]{ if(melt>0) return; int n=size(); if(n<bset) bset=n; if(n<bprog&&(n<lastfit||it-lastfitit>P("fitgap",3000))){ lastfit=n; lastfitit=it; double a=now(); vector<array<int,4>> o; int p=fit(o,P("fit",20)); tfit+=now()-a; if(p<=48){ bprog=n; bout=o; bestS.clear(); for(int s:ord_) bestS.push_back(val[s]); lastfit=1<<20; } else { fitfail++; fitn=p; } } };
   if(melt==0) record();
   for(;;it++){
-    if((it&255)==0){ if(T1.sparse()) tab_resize(T1.lb-1); double t=now(); double f=(t-t0)/secs; if(f>=1) break; if(melt>0){ if(size()>=meltn){ melt=0; t0=t; f=0; secs=P("qsecs",secs); } else { T=5; upp=0.7; pacc1=acc(); continue; } } T=T0*pow(T1_/T0,f); pacc1=acc(); upp=up0*pow(up1/up0,f); if(verbose&&t-lastp>secs/20){ lastp=t; size_t tr=0; for(int i=0;i<hi;i++) tr+=adj[i].e.size(); fprintf(stderr,"%6.1fs mu%.2f it %llu set %d best %d prog %d | rem %llu swap %llu add %llu K %llu/%llu k-1 %llu k+ %llu probes %.0fM adds %.2fM lb %d hit/cl %.1f cov/cl %.2f ok %.3f tK %.1f tri %zu ff %llu(%d) tfit %.1f\n",t-t0,T,(unsigned long long)it,size(),bset,bprog,(unsigned long long)stat[0],(unsigned long long)stat[1],(unsigned long long)stat[2],(unsigned long long)stat[4],(unsigned long long)stat[3],(unsigned long long)stat[5],(unsigned long long)stat[6],nprobe/1e6,nadd/1e6,T1.lb,(double)nhit/ncl,(double)ncov/ncl,(double)ncs/ncl,tK,tr/3,(unsigned long long)fitfail,fitn,tfit); } }
+    if((it&255)==0){ if(T1.sparse()) tab_resize(T1.lb-1); double t=now(); double f=(t-t0)/secs; if(f>=1) break; if(melt>0){ if(size()>=meltn){ melt=0; t0=t; f=0; secs=P("qsecs",secs); } else { T=5; upp=0.7; pacc1=acc(); continue; } } T=T0*pow(T1_/T0,f); pacc1=acc()/(1-pmul+1e-9); mm=mm0*pow(mm1/mm0,f); paccm=mm*(1-pk-pa-phs)/(pa*pmul*max<size_t>(1,helpers.size())+1e-9); upp=up0*pow(up1/up0,f); uph=uph0*pow(uph1/uph0,f); if(verbose&&t-lastp>secs/20){ lastp=t; size_t tr=0; for(int i=0;i<hi;i++) tr+=adj[i].e.size(); fprintf(stderr,"%6.1fs mu%.2f up%.3f kept %d it %llu set %d best %d prog %d | mul %llu rem %llu swap %llu add %llu K %llu/%llu k-1 %llu k+ %llu probes %.0fM adds %.2fM lb %d hit/cl %.1f cov/cl %.2f ok %.3f tK %.1f tri %zu ff %llu(%d) tfit %.1f\n",t-t0,T,upp,kept(),(unsigned long long)it,size(),bset,bprog,(unsigned long long)stat[7],(unsigned long long)stat[0],(unsigned long long)stat[1],(unsigned long long)stat[2],(unsigned long long)stat[4],(unsigned long long)stat[3],(unsigned long long)stat[5],(unsigned long long)stat[6],nprobe/1e6,nadd/1e6,T1.lb,(double)nhit/ncl,(double)ncov/ncl,(double)ncs/ncl,tK,tr/3,(unsigned long long)fitfail,fitn,tfit); } }
     if(helpers.empty()) break; double r=rng.u();
     if(r<pk){ struct Tm{ double a=now(); ~Tm(){ tK+=now()-a; } } tm; // K move
-      int R=2+(rng.below(100)<(u32)k3); bool cone=rng.u()<pcone; static Snap z; save(z); u64 rem[8]; int nr=0; int v=helpers[rng.below(helpers.size())]; int cur[8]; if(!cone) cur[nr++]=v; else { // private chain of one member
+      int R=2+(rng.below(100)<(u32)k3); bool cone=rng.u()<pcone, hub=false; Tick tk(cone?C_CONE:C_CLUST); static Snap z; save(z); u64 rem[8]; int nr=0; int v=helpers[rng.below(helpers.size())]; int cur[8]; if(!cone) cur[nr++]=v; else { // private chain of one member
         int t=ord_[rng.below(ord_.size())]; static int us[CAP]; memset(us,0,sizeof us); for(int s:ord_){ us[wa[s]]++; if(wb[s]!=wa[s]) us[wb[s]]++; }
-        if(kind[t]==3&&us[t]!=1) cur[nr++]=t;
+        if(kind[t]==3&&us[t]!=1){ cur[nr++]=t; hub=us[t]>1; }
+        if(!hub&&rng.u()<phub){ for(int k=0;k<20&&!hub;k++){ int h=helpers[rng.below(helpers.size())]; if(us[h]>1){ t=h; nr=0; cur[nr++]=t; hub=true; } } }
         int q[16],qn=0; q[qn++]=t; for(int i=0;i<qn&&nr<6;i++){ int s=q[i]; for(int c=0;c<2;c++){ int w=c?wb[s]:wa[s]; if(c&&w==wa[s]) break; if(kind[w]==3&&--us[w]==0&&nr<6&&qn<15){ cur[nr++]=w; q[qn++]=w; } } }
         if(nr==0) continue; }
       for(int g=0;!cone&&g<12&&nr<R;g++){ auto&a=adj[cur[rng.below(nr)]].e; if(a.empty()) break; auto e=a[rng.below(a.size())]; int w=rng.below(2)?e.x:e.y; if(kind[w]!=3) continue; bool dup=false; for(int i=0;i<nr;i++) dup|=cur[i]==w; if(!dup) cur[nr++]=w; }
@@ -347,20 +400,29 @@ int main(int ac,char**av){
       { size_t j=0; for(size_t i=0;i<U.size();i++){ bool d=false; for(int k=0;k<nr;k++) d|=U[i]==cur[k]; if(!d) U[j++]=U[i]; } U.resize(j); }
       // cur members may have been re-derived by rederive? they are not in U, so no.
       if((int)U.size()>12){ undo_order(z); continue; }
-      for(int i=0;i<nr;i++){ rem[i]=val[cur[i]]; ban[i]=rem[i]; } nban=nr; int bud=nr; while(bud<nr+3&&rng.u()<upp) bud++; ktry[min(nr,7)]++;
+      for(int i=0;i<nr;i++){ rem[i]=val[cur[i]]; ban[i]=rem[i]; } nban=nr; const double uu=hub?upp*huf:upp; int bud=nr; while(bud<nr+3&&rng.u()<uu) bud++; if(hub) hubn[0]++; ktry[min(nr,7)]++;
       if(U.empty()){ for(int i=0;i<nr;i++) erase_(cur[i]); nban=0; stat[4]++; stat[5]++; record(); continue; }
       { int rt=-1,seen=0; for(int s:U) if(covers_all(s)&&rng.below(++seen)==0) rt=s;
-        if(rt>=0){ for(int i=0;i<nr;i++) aff[cur[i]]=2; u64 o[12]; int c=0; u64 h=close1(); if(h){ o[0]=h; c=1; } else c=chain(val[rt],bud,o);
+        if(rt>=0){ struct KT{ int n; u64 a=__rdtsc(); ~KT(){ Kt[n]+=(__rdtsc()-a)/2.1e9; } } kt{nr}; for(int i=0;i<nr;i++) aff[cur[i]]=2; u64 o[12]; int c=0; u64 h=close1(); if(h){ o[0]=h; c=1; } else if(rng.u()<deep[min(nr,4)]) c=chain(val[rt],bud,o);
           nban=0; if(!c){ for(int i=0;i<nr;i++) aff[cur[i]]=0; undo_order(z); continue; }
           for(int i=0;i<nr;i++) erase_(cur[i]); newslots.clear(); for(int i=0;i<c;i++) if(sfind(o[i])<0) put(o[i]); if(!U.empty()){ fprintf(stderr,"chain inconsistent\n"); abort(); }
-          kok[min(nr,7)]++; stat[4]++; int d=(int)newslots.size()-nr; if(d<0) stat[5]++; else if(d>0) stat[6]++; record(); continue; } nban=0; } for(int i=0;i<nr;i++) erase_(cur[i]); newslots.clear();
-      if(solve(bud)){ kok[min(nr,7)]++; stat[4]++; { int z=(int)newslots.size()-nr; if(z<0) stat[5]++; else if(z>0) stat[6]++; } nban=0; record(); }
+          kok[min(nr,7)]++; stat[4]++; int d=(int)newslots.size()-nr; Kn[nr][max(0,min(4,d+2))]++; if(d<0) stat[5]++; else if(d>0) stat[6]++; record(); continue; } nban=0; } for(int i=0;i<nr;i++) erase_(cur[i]); newslots.clear();
+      if(solve(bud)){ kok[min(nr,7)]++; stat[4]++; { int z=(int)newslots.size()-nr; if(hub) hubn[1+max(0,min(3,z+1))]++; if(z<0) stat[5]++; else if(z>0) stat[6]++; } nban=0; record(); }
       else { nban=0; for(int s:newslots) erase_(s); // slots of re-inserted values may differ: remap
         int mp[CAP]; for(int i=0;i<CAP;i++) mp[i]=i; for(int i=nr-1;i>=0;i--){ int s=insert_(rem[i],3); mp[cur[i]]=s; }
         ord_.clear(); for(size_t i=0;i<z.ord.size();i++){ int s=mp[z.ord[i]]; ord_.push_back(s); wa[s]=mp[z.a[i]]; wb[s]=mp[z.b[i]]; aff[s]=0; } U.clear(); }
       continue; }
-    if(r<pk+pa){ if(rng.u()<pacc1&&nval<CAP-20){ int a=ord_[rng.below(ord_.size())]; static u64 b[CAP*5+16]; int n=partners(val[a],b); u64 h=b[rng.below(n)]; if(sfind(h)<0){ int s=insert_(h,3); U.clear(); U.push_back(s); rederive(); if(!U.empty()) { erase_(s); U.clear(); } else stat[2]++; } } continue; }
+    if(r<pk+phs){ Tick tk(C_HUB); if(++gridAge>(u64)GRIDEV*20) grid_build(); if(conesIt!=chg()){ cones(); conesIt=chg(); }
+      u64 h=0; u32 eh=0; for(int t=0;t<4&&!h;t++){ u64 x=gv[rng.below(gv.size())]; if(sfind(x)>=0) continue; u32 e=T1.get(x); if(e&&reachE(e,x)){ h=x; eh=e; } } if(!h) continue; hs[0]++;
+      int sc=hub_score(h,eh); int lim=rng.u()<uph?1:0; if(sc>=1||sc>lim) continue; hs[1]++; static Snap2 z2; save2(z2); static vector<Use> hu; hu=huse; for(auto&u:hu) u.t=u.t; static vector<u64> tv; tv.clear(); sort(hu.begin(),hu.end(),[](const Use&a,const Use&b){ return a.g>b.g; }); for(auto&u:hu) tv.push_back(val[u.t]);
+      int n0=size(); newslots.clear(); put(h); for(u64 v:tv){ int t=sfind(v); if(t>=0&&!aff[t]) rebuild_with(t,h); } int d=size()-n0; if(d>lim){ restore2(z2); hs[2]++; } else { hs[4+max(-1,min(1,d))]++; if(d<0) record(); } continue; }
+    if(r<pk+phs+pa){ Tick tk(C_ADD); if(rng.u()<pmul){ // useful spare: a second derivation for a random member
+        if(rng.u()<paccm&&nval<CAP-20){ int a=ord_[rng.below(ord_.size())]; static u64 b[CAP*5+16]; static u16 cd[CAP*5+16]; int n=partners(val[a],b); nprobe+=n; int c=multi(b,NG,cd); for(int i=NG;i<n;i++) cd[c++]=i;
+          for(int t=0;t<12&&c>0;t++){ int j=rng.below(c),i=cd[j]; cd[j]=cd[--c]; u32 e=T1.get(b[i]); if(!e) continue; if(i<NG) e=(e^(pid(a,psrc[i])<<14))-1; if((e&16383)==0||sfind(b[i])>=0) continue; if((e&16383)==1&&!reachE(e,b[i])) continue;
+            int s=insert_(b[i],3); U.clear(); U.push_back(s); if(!rederive()){ erase_(s); U.clear(); } else stat[7]++; break; } } continue; }
+      if(rng.u()<pacc1&&nval<CAP-20){ int a=ord_[rng.below(ord_.size())]; static u64 b[CAP*5+16]; int n=partners(val[a],b); u64 h=b[rng.below(n)]; if(sfind(h)<0){ int s=insert_(h,3); U.clear(); U.push_back(s); rederive(); if(!U.empty()) { erase_(s); U.clear(); } else stat[2]++; } } continue; }
     // remove one helper, close with at most one
+    Tick tk(C_SWAP);
     int v=helpers[rng.below(helpers.size())]; aff[v]=2; static vector<int> old; static vector<u16> oa,ob; old=ord_; oa.resize(old.size()); ob.resize(old.size());
     U.clear(); // cheap dependents pass
     size_t j=0,no=old.size(); int first=-1; for(size_t i=0;i<no;i++){ int s=old[i]; if(s==v){ if(first<0) first=i; continue; } if(aff[wa[s]]|aff[wb[s]]){ aff[s]=1; oa[U.size()]=wa[s]; ob[U.size()]=wb[s]; U.push_back(s); } else ord_[j++]=s; } ord_.resize(j);
@@ -369,7 +431,7 @@ int main(int ac,char**av){
     else if(h){ erase_(v); put(h); if(!U.empty()){ fprintf(stderr,"close1 inconsistent\n"); abort(); } stat[1]++; if(size()<bprog) record(); }
     else { ord_=old; aff[v]=0; for(size_t i=0;i<dep.size();i++){ int s=dep[i]; aff[s]=0; wa[s]=oa[i]; wb[s]=ob[i]; } U.clear(); }
   }
-  if(verbose){ fprintf(stderr,"cone size try/ok:"); for(int i=1;i<8;i++) fprintf(stderr," %d:%llu/%llu",i,(unsigned long long)ktry[i],(unsigned long long)kok[i]); fprintf(stderr,"\nchain2 %.0f peel %.0f two %.0f | chain3 %.0f ok %.0f | chain4+ %.0f ok %.0f\n",ntry[2],nsol[2],nsol[3],ntry[4],nsol[4],ntry[5],nsol[5]); }
+  if(verbose){ fprintf(stderr,"cone size try/ok:"); for(int i=1;i<8;i++) fprintf(stderr," %d:%llu/%llu",i,(unsigned long long)ktry[i],(unsigned long long)kok[i]); fprintf(stderr,"\n"); double tot=0; for(int i=0;i<5;i++) tot+=clk[i].t; for(int i=0;i<C_N;i++) fprintf(stderr,"cone-time %-8s %5.1f%% n %9llu  %7.2f us\n",cname[i],100*clk[i].t/tot,(unsigned long long)clk[i].n,clk[i].t/2100.0/max<u64>(1,clk[i].n)); for(int i=1;i<8;i++) if(Kt[i]>0) fprintf(stderr,"cone n=%d time %6.2fs  -2:%llu -1:%llu 0:%llu +1:%llu +2:%llu\n",i,Kt[i],(unsigned long long)Kn[i][0],(unsigned long long)Kn[i][1],(unsigned long long)Kn[i][2],(unsigned long long)Kn[i][3],(unsigned long long)Kn[i][4]); fprintf(stderr,"cHUB score %llu promising %llu failed %llu | -1:%llu 0:%llu +1:%llu\n",(unsigned long long)hs[0],(unsigned long long)hs[1],(unsigned long long)hs[2],(unsigned long long)hs[3],(unsigned long long)hs[4],(unsigned long long)hs[5]); fprintf(stderr,"cHUB multi-root tries %llu  <0:%llu 0:%llu +1:%llu +2:%llu\n",(unsigned long long)hubn[0],(unsigned long long)hubn[1],(unsigned long long)hubn[2],(unsigned long long)hubn[3],(unsigned long long)hubn[4]); fprintf(stderr,"chain2 %.0f peel %.0f two %.0f(fwd %.0f) | triple %.0f ok %.0f (n1 %llu n2 %llu n3 %llu n4 %llu) | chain3 %.0f ok %.0f | chain4+ %.0f ok %.0f\n",ntry[2],nsol[2],nsol[3],nsol[6],ntry[7],nsol[7],(unsigned long long)Tn[1],(unsigned long long)Tn[2],(unsigned long long)Tn[3],(unsigned long long)Tn[4],ntry[4],nsol[4],ntry[5],nsol[5]); }
   if(prm.count("dump")){ FILE*f=fopen((outf+".set").c_str(),"w"); for(int s:ord_) fprintf(f,"%d %llu %llu %llu\n",kind[s],(unsigned long long)val[s],(unsigned long long)val[wa[s]],(unsigned long long)val[wb[s]]); fclose(f); }
   if(bout.empty()){ printf("{\"id\":\"%s\",\"len\":null,\"set\":%d,\"start\":%d,\"adds\":%llu}\n",id.c_str(),bset,startn,(unsigned long long)nadd); if(!outf.empty()){ ofstream f(outf); f<<"null"; } return 0; }
   ostringstream os; os<<"["; for(size_t i=0;i<bout.size();i++){ auto&a=bout[i]; if(i) os<<","; os<<"[\""<<(char)a[0]<<"\","<<a[1]<<","<<a[2]<<","<<a[3]<<"]"; } os<<"]"; if(!outf.empty()){ ofstream f(outf); f<<os.str(); }
