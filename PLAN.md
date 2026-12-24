@@ -154,6 +154,8 @@ Batch 1 (positions 41-60, 14:27-16:15 UTC, 7.2 core-h): 1 win, 1 instruction: 06
 Batch 2 (positions 1-20, 16:16-18:05 UTC, 7.2 core-h): 1 win, 3 instructions: 0413 139 -> 136. Batch 3 cancelled by the coordination session
 (pooled seeds 24-27: 7.5 core-h per instruction, above the limit of 6). Seed 26 total: 4 instructions in 14.4 core-h (3.6 each).
 P31 (from 18:05 UTC): seed 29, 2000 s, q8, on 13 mixed puzzles 180-219 with one Kaggle run (coordination share): `runs/seed29.sh`.
+P31 result (18:05-20:18 UTC, 13 x 2000 s = 7.2 core-h): **no win**. 6 ties (0345 0692 0826 0119 0932 0725), 6 longer by 1-5
+(0876 +2, 0793 +5, 0403 +2, 0208 +1, 0373 +2, 0993 +1, 0251 +2). Machine free for the bench.
 Driver `runs/seed26.sh` (3 batches, bank merged from all branches before each: 123,760 at start), log `runs/seed26.log`. Smoke test (20 s, 0621): runs.
 
 ## Survey of public methods (22 Dec) — what exists, what is missing
