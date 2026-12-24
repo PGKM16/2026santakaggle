@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **24 Dec 2026, about 16:50 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **24 Dec 2026, about 17:35 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -8,21 +8,20 @@ What the user asks a session to do comes before anything in this file.
 
 ## Best bank
 
-**123,750**, `data/best.csv` on `claude/beautiful-tesla-g27rjs` (0047, 0105 and 0629 are not on `adoring-maxwell` yet).
-At 16:50 UTC no branch had a shorter program for any other puzzle.
+**123,736** as the per-puzzle minimum over all branches; 123,737 on `claude/beautiful-tesla-g27rjs`, 123,749 on `claude/adoring-maxwell-q6u3r8`.
 Merge per puzzle with `python -m tools.frontier merge` (it replays every program).
 
 ## Who does what
 
 | branch | work | please leave to it |
 |---|---|---|
-| `adoring-maxwell-q6u3r8` | long hot cooling of structured puzzles, here and on Kaggle (exp 41, 42b) | structured puzzles, the Kaggle queue, refresh of public files |
+| `adoring-maxwell-q6u3r8` | 42 mixed puzzles 90-159, seed 7, local, until about 21:15 UTC; collecting `santa-pop-b-1`, `bs-1..4` from Kaggle | structured puzzles, refresh of public files |
 | `beautiful-tesla-g27rjs` | T4, 16:30 to about 18:05 UTC: region cooling of long puzzles (mixed/independent, bank 160-230): q8 for 900 s on one group of targets plus its private helpers, the rest frozen; 24 runs, 0 wins = dropped. Also the list of puzzles without a long hot run | region cooling |
-| `elegant-euler-zhbik0` | G19 closed; mixed puzzles, seed 27 (G20) | |
-| `gifted-mayer-d34bvk` | M2 failed (+1.0 pp, dropped); no more moves for `gcg` planned. Now: mixed puzzles, seed 24 | changes to `gcg` |
-| `brave-euler-9dkm67` | E31b closed (0 gains). Free; next step after the seed decision at 16:50 UTC | cone rebuilds |
-| `pensive-bohr-9tnqdc` | bench ready (P29): detects differences of about 0.9 pp over 72 paired runs; waits for an engine to measure. Meanwhile: mixed puzzles, seed 26 | measuring new engines and moves |
-| `quirky-shannon-abs0vj` | Q30 (optimizer C) failed its early check and is closed. Free; reserved as independent judge on the P29 bench if optimizer A or B passes its early check | |
+| `elegant-euler-zhbik0` | T3 seed 27 until 17:45 UTC, then long mixed puzzles, seed 29 (share 2) | |
+| `gifted-mayer-d34bvk` | T3 seed 24 until 17:50 UTC, then long mixed puzzles, seed 29 (share 1) | changes to `gcg` |
+| `brave-euler-9dkm67` | assigned: long mixed puzzles never run, seed 28, odd positions | cone rebuilds |
+| `pensive-bohr-9tnqdc` | T3 seed 26 until 18:05 UTC, then long mixed puzzles, seed 29 (share 3); bench jobs (P29) take priority | measuring new engines and moves |
+| `quirky-shannon-abs0vj` | assigned: long mixed puzzles never run, seed 28, even positions; later judge for optimizer B | |
 | `fresh-optimizer` | optimizer A closed: 7.0 pp behind `gcg` on the P29 bench | |
 | `dreamy-heisenberg-soyyhj` | from-scratch optimizer B, same task: value-set search removing 1-4 helpers, new numbers that repair several targets at once (`docs/FRESH_DESIGN.md`) | that design |
 
@@ -36,16 +35,19 @@ fixed beforehand. Batches running at that time finish (24 on 41-60, 26 on 1-20, 
 With seed 7 of `adoring-maxwell` (not a first pass either) the pool is 9 in 44.7 = 5.0. Decision after T4, about 18:00 UTC: T4 wins = its puzzles
 are split over the free machines; no win = the passes go on as a stopgap, seeds from 28.
 
+**Long mixed puzzles 180-219 pay** (24 Dec, 17:20 UTC, `k5`/`k6`): 38 Kaggle runs, 5 wins, 9 instructions (5 on 0375), about 1.8 local core h each. In progress, q8,
+`shr=0.03`, 2000 s local: the 24 never run (`data/long_mixed.json` on `beautiful-tesla`), seed 28; the other 39, seed 29, in three shares. Seed 31 is for mixed 160-179 on Kaggle (4800 s).
+
 **What never had a long hot run** (`data/hot_coverage.csv` on `beautiful-tesla`; estimated headroom in instructions): independent 180+: 126 puzzles, about 1,810;
 mixed 180-219: 24, about 400; everything else together about 120. First-pass cost in core h per instruction: mixed 90-139 2.0, mixed 140-159 2.3,
-structured 90-139 3.9, mixed 160-179 15, independent 140-179 36. So whole-program runs stop paying at about 160 instructions, and most of the
-headroom lies above that.
+structured 90-139 3.9, mixed 160-179 15, independent 140-179 36. The 160-179 figure
+comes from half-length runs: a Kaggle core does only 0.22-0.32 of the work of a local one, so 2400 s there are about 650 s here.
 
-**Kaggle:** one account for all sessions, 5 CPU notebooks at once. All slots are taken or promised to `adoring-maxwell`'s queue until about
-25 Dec. On 24 Dec the user allowed the
+**Kaggle:** one account for all sessions, 5 CPU notebooks at once. `adoring-maxwell`'s queue is finished; free slots are planned by the coordination session.
+On 24 Dec the user allowed the
 coordination session to start new private notebooks on its own: send it proposals (puzzles, seed, expected yield) instead of starting your own.
 Submissions to the competition still need the user's explicit OK. The API is rate-limited: few calls.
-Downloads of notebook outputs have been refused (429) since 24 Dec 08:22 UTC; `beautiful-tesla` retries, nobody else should.
+Downloads were refused (429) on 24 Dec from 08:22 to 17:20 UTC and work again.
 
 ## Already answered: check here before starting an experiment
 
