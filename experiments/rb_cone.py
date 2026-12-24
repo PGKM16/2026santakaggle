@@ -16,6 +16,8 @@ q = argparse.ArgumentParser(); q.add_argument('bank'); q.add_argument('ids'); q.
 q.add_argument('--jobs', type=int, default=4); q.add_argument('--fmin', type=int, default=4); q.add_argument('--fmax', type=int, default=6)
 q.add_argument('--peel', type=int, default=2); q.add_argument('--K', type=int, default=20); q.add_argument('--rounds', type=int, default=3)
 q.add_argument('--tag', default='rbc'); q.add_argument('--store', type=int, default=1)
+q.add_argument('--drift', type=float, default=0, help='>0: also rebuild the new cones of N equal-length variants (bin/gcp drift of this many seconds each)')
+q.add_argument('--ndrift', type=int, default=4); q.add_argument('--seed', type=int, default=1); q.add_argument('--limit', type=float, default=1e9, help='stop starting puzzles after this many wall seconds')
 a = q.parse_args()
 P = load_puzzles('data/puzzles.csv'); B = read_submission(a.bank); ids = Path(a.ids).read_text().replace('\n', ',').strip(',').split(',')
 T = Path('runs/rb_tmp'); T.mkdir(parents=True, exist_ok=True); LOCK = threading.Lock()
@@ -36,7 +38,7 @@ def place(p, prog, rec):
         if g is not None and is_valid(p, g): return g
     g = schedule(p, rec, tries=200, seed=1)
     return g if g is not None and is_valid(p, g) else None
-def one_round(k, prog, rnd, st):
+def one_round(k, prog, rnd, st, seen=None, skip=False):
     p = P[k]; S = set(p.starts); R = needed_recipes(p, recipes_of(p, prog)); _, C = cones(p, None, R)
     us = collections.defaultdict(set)
     for v, x in R.items():
@@ -50,6 +52,11 @@ def one_round(k, prog, rnd, st):
     base = set(R) | S; jobs = []; info = {}
     for X, c in C.items():
         if not a.fmin <= len(c) <= a.fmax or X in S: continue
+        if seen is not None:                                # drift: only cones not searched before
+            sig = (X, frozenset(c))
+            if sig in seen: continue
+            seen.add(sig)
+            if skip: continue
         dX = desc(X); keep = base - c - {X} - dX; F = dX | c; tg = f'j{len(info)}'; info[tg] = (X, c)
         jobs.append(f"J {tg} {X} {len(c)} {p.limit} {len(keep)} {len(F)}\n{' '.join(map(str, sorted(keep)))}\n{' '.join(map(str, sorted(F)))}\n")
     st['jobs'] = st.get('jobs', 0) + len(jobs)
@@ -73,7 +80,29 @@ def store(k, g):
     with LOCK:
         M = read_submission('data/best.csv')
         if len(g) < len(M[k]) and is_valid(P[k], g): old = len(M[k]); M[k] = g; write_submission('data/best.csv', P, M); print('** NEW BEST', k, old, '->', len(g), 'bank', sum(map(len, M.values())), flush=True)
+def drift(k, prog, sd):                                    # as in pool_cone.py: another program of the same length (or shorter), or prog itself
+    t = T / f'{a.tag}_{k}_{sd}_d'; Path(f'{t}.cfg').write_text('c deep=1 h=1 M=200 shi=40 slo=0.01 plan=5 rhs=0.2 bt=0.0004 shr=0 warm=2 to=1\n')
+    Path(f'{t}.jobs').write_text(f'J {k} {a.drift} {sd} {len(prog)}\n' + ''.join('%s %d %d %d\n' % tuple(x) for x in prog)); o = Path(f'{t}.out'); o.unlink(missing_ok=True)
+    subprocess.run(['bin/gcp', '--puzzles', 'data/puzzles.csv', '--best', 'data/best.csv', '--jobs', f'{t}.jobs', '--threads', '1', '--secs', str(a.drift), '--cyc', str(a.drift), '--repair', '1', '--rb', '0.5', '--cfg', f'{t}.cfg', '--out', str(o)], capture_output=True)
+    L = o.read_text().split('\n') if o.exists() else []; g = [[x[0], *map(int, x[1:])] for x in map(str.split, L[1:1 + int(L[0].split()[3])])] if L and L[0].startswith('R ') else None
+    return g if g is not None and is_valid(P[k], g) and len(g) <= len(prog) else prog
+T00 = time.time()
+def work_drift(k):                                         # E31b: new 6-7 cones of drifted programs
+    cur = B[k]; t0 = time.time(); st = {}; seen = set()
+    if time.time() - T00 > a.limit: return k, cur
+    one_round(k, cur, 'b', st, seen, skip=True)            # the bank program's own cones were searched in E31
+    for r in range(a.ndrift):
+        d = drift(k, cur, a.seed * 1000 + r); st['moved'] = st.get('moved', 0) + len(set(map(tuple, d)) ^ set(map(tuple, cur)))
+        if len(d) < len(cur): cur = d; store(k, cur); st['drift_win'] = st.get('drift_win', 0) + 1
+        g = one_round(k, d, f'd{r}', st, seen)
+        if g is not None and len(g) < len(cur): cur = g; store(k, cur); print(k, 'drift', r, len(B[k]), '->', len(cur), st, flush=True)
+    rec = dict(k=k, tag=a.tag, old=len(B[k]), new=len(cur), secs=round(time.time() - t0), st=st, p=cur if len(cur) < len(B[k]) else None)
+    with LOCK:
+        with open(a.out, 'a') as f: f.write(json.dumps(rec, separators=(',', ':')) + '\n')
+    print(k, len(B[k]), '->', len(cur), f'{rec["secs"]} s', st, flush=True)
+    return k, cur
 def work(k):
+    if a.drift: return work_drift(k)
     cur = B[k]; t0 = time.time(); st = {}
     for r in range(a.rounds):
         g = one_round(k, cur, r, st)
