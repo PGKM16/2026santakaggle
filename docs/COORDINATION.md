@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **24 Dec 2026, about 10:55 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **24 Dec 2026, about 11:20 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -8,8 +8,8 @@ What the user asks a session to do comes before anything in this file.
 
 ## Best bank
 
-**123,764** as the per-puzzle minimum over all branches: 123,768 on `claude/adoring-maxwell-q6u3r8` (the reference bank), plus 0080 at 131
-(`beautiful-tesla`) and 0986 at 158 (`elegant-euler`), not merged there yet at 10:50 UTC.
+**123,762**, `data/best.csv` on `claude/beautiful-tesla-g27rjs` (0258 at 254 from `brave-euler` and 0588 at 122 are not on `adoring-maxwell` yet).
+At 11:19 UTC no branch had a shorter program for any other puzzle.
 Merge per puzzle with `python -m tools.frontier merge` (it replays every program).
 
 ## Who does what
@@ -20,7 +20,7 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | `beautiful-tesla-g27rjs` | mixed puzzles with a bank of 90-159, new seeds, local cores (T3) | that set, except seeds given to others below |
 | `elegant-euler-zhbik0` | long hot cooling of independent puzzles (G19) | independent puzzles below 180 |
 | `gifted-mayer-d34bvk` | M2 failed (+1.0 pp, dropped); no more moves for `gcg` planned. Proposed: seed 24 on mixed puzzles 90-159 while its cores are idle | seed 24; changes to `gcg` |
-| `brave-euler-9dkm67` | E31: new rebuild engine `bin/rb`, running over the private cones of 4-5 helpers in all 1000 bank programs | cone rebuilds |
+| `brave-euler-9dkm67` | E31 done; checking the 56 puzzles that changed in the merge. Next step open (user's choice): drift that creates cones of 6+ helpers for `bin/rb` | cone rebuilds |
 | `pensive-bohr-9tnqdc` | test bench for the engine work of `gifted-mayer` (P29): fixed puzzles, starts and seeds, paired comparison with plain `gcg` | measuring new engine moves |
 | `quirky-shannon-abs0vj` | Q28 done (tie). Next, waiting for the user: feasibility test for the clean-room engine with an outer search over the dictionary (`docs/CONTRARIAN.md` on `festive-fermi-6lvreq`) | that engine; `gifted-mayer` also offered to build it, the feasibility test comes first |
 
@@ -53,7 +53,7 @@ Differences are in points of program length; + = worse. "Not tested" is what the
 | Annealing on Kaggle's T4 GPUs? | Dropped on an estimate, not measured: all GPU time until 28 Jan would be worth less than one doubling of compute | `gifted-mayer` (24 Dec), `beautiful-tesla` |
 | Parallel tempering, successive halving? | Tie from rough starts, 0 of 36 from the bank | B1, B2 (`peaceful-lamport`) |
 | Equal-length drift with new seeds? | 0 of 424 for seeds 2 and 3 | B4 (`peaceful-lamport`) |
-| Cone rebuilds up to 5 helpers? | 0 of 192 on the current bank, **but reopened:** `cone5` finds only 34 % of the 4-helper constructions the bank itself uses, `bin/rb` 97 %; 5 helpers: `conefast` 73 %, both together 93 % | E30, E31 (`brave-euler`) |
+| Rebuilding one value's private cone? | Exhausted on the bank, now also with the more complete `bin/rb` (97 % of the known 4-helper constructions, 93 % of the 5-helper ones together with `conefast`; `cone5` alone only 34 %): cones of 4-5 helpers 0 of 2,136, cones of 6-7 helpers 1 of 170 (0258 -> 254) | E30, E31 (`brave-euler`) |
 | Rebuilds with 5-6 new values inside `gcg`? | +1.0 pp (se 0.56) at 180 s, dropped. Not tested: longer runs, smaller share of the time | M2 (`gifted-mayer`) |
 | Short structured puzzles (bank 60-89)? | 1 instruction in the first 20 runs, 5 core h; 28 more running | exp 41f (`adoring-maxwell`) |
 | Generated value sets, star joins, +2 walk? | Planted cases found, real ones 0 of 164 each; +2 walk 0 of 850 on the bank | G9-G16 (`elegant-euler`) |
