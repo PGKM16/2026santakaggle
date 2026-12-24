@@ -52,12 +52,18 @@ sub('gc_inc.h', '    void runGC(double secs) {\n        if (plan) {', '''    dou
     }
     // plan=7, population cooling: n=<replicas> cool side by side in seg=<steps> equal log steps from shi to slo and share the time; after each step with
     // s <= rs0 every replica is measured (pruned length of a copy) and the k=<k> longest are replaced by copies of the k shortest (k=0: independent runs)
-    int ppSeg = 24, ppK = 2; double ppS0 = 12;
+    // GCR_HOT=<dir> with plan=7 (T4, region cooling): only the values in <dir>/<id>.txt are melted; every other value of the start program is frozen
+    // (not removable, no rebuilds) while cooling and may be pruned again when a state is measured
+    int ppSeg = 24, ppK = 2; double ppS0 = 12; unordered_set<u64> ppFrz;
+    void ppFreeze() { if (ppFrz.empty()) return; ppHot = true; for (int i = 0; i < nal; i++) frz[al[i]] = !isS[al[i]] && ppFrz.count(av[i]); }
+    void ppThaw() { if (!ppFrz.empty()) memset(frz, 0, sizeof frz); }
     void runPop(double secs) {
-        best = cost(); bestSet = curSetOrdered(); startLen = best; int n = ptN; vector<vector<u64>> S(n, bestSet); vector<int> c(n, best), anc(n); iota(anc.begin(), anc.end(), 0);
+        best = cost(); bestSet = curSetOrdered(); startLen = best; if (drWarm && !drR) drInit();
+        if (const char* h = getenv("GCR_HOT")) { ifstream f(string(h) + "/" + P.id + ".txt"); u64 v; unordered_set<u64> H; while (f >> v) H.insert(v); if (!H.empty()) for (u64 x : bestSet) if (!H.count(x)) ppFrz.insert(x); printf("  REGION hot %zu frozen %zu\\n", H.size(), ppFrz.size()); }
+        int n = ptN; vector<vector<u64>> S(n, bestSet); vector<int> c(n, best), anc(n); iota(anc.begin(), anc.end(), 0);
         double r = pow(slo / shi, 1.0 / ppSeg), t0 = clk();
         for (int g = 0; g < ppSeg; g++) { double hi = shi * pow(r, g), lo = hi * r;
-            for (int i = 0; i < n; i++) { double left = secs - (clk() - t0), T = left / ((ppSeg - g) * n - i); loadSet(S[i]); coolLoop(clk(), T, hi, lo); gcMode = false; S[i] = curSetOrdered(); if (g + 1 == ppSeg) { endCycle(); c[i] = ends.back(); } else { pruneAll(-1); c[i] = cost(); } }
+            for (int i = 0; i < n; i++) { double left = secs - (clk() - t0), T = left / ((ppSeg - g) * n - i); loadSet(S[i]); ppFreeze(); coolLoop(clk(), T, hi, lo); ppThaw(); gcMode = false; S[i] = curSetOrdered(); if (g + 1 == ppSeg) { endCycle(); c[i] = ends.back(); } else { pruneAll(-1); c[i] = cost(); } }
             printf("  POP s %.3f len", lo); for (int i = 0; i < n; i++) printf(" %d/%d", c[i], anc[i]); printf("\\n"); fflush(stdout);
             if (g + 1 < ppSeg && lo <= ppS0 && ppK > 0) { vector<int> o(n); iota(o.begin(), o.end(), 0); shuffle(o.begin(), o.end(), mt19937((unsigned)rng(1u << 30))); stable_sort(o.begin(), o.end(), [&](int a, int b) { return c[a] < c[b]; });
                 for (int j = 0; j < ppK && j < n / 2; j++) { int a = o[j], b = o[n - 1 - j]; if (c[a] < c[b]) { S[b] = S[a]; c[b] = c[a]; anc[b] = anc[a]; } } } }
@@ -73,7 +79,8 @@ sub('gcg.cpp', 'vector<Ins> endProg = w->bestProg; if (', 'vector<Ins> endProg =
 sub('gcg.cpp', 'w->best = w->cost(); w->cap = 3;', 'w->drStart = J.prog; w->best = w->cost(); w->cap = 3;')
 sub('engine.h', '    double posv[MV];\n', '    double posv[MV]; bool frz[MV] = {};   // frz: value may not be removed (regional melting)\n')
 sub('engine.h', 'sup[s] = -1; isS[s] = false; isT[s] = false;', 'sup[s] = -1; isS[s] = false; isT[s] = false; frz[s] = false;')
-sub('gcg.cpp', '        int u = pickM(); nTry++;', '        int u = pickM(); for (int g = 0; g < 8 && frz[u]; g++) u = pickM(); if (frz[u]) return; nTry++;')
+sub('engine.h', '    double posv[MV]; bool frz[MV] = {};', '    bool ppHot = false; double posv[MV]; bool frz[MV] = {};')
+sub('gcg.cpp', '        int u = pickM(); nTry++;', '        int u = pickM(); for (int g = 0; g < 8 && frz[u] && !ppHot; g++) u = pickM(); if (frz[u]) return; nTry++;')
 sub('walk.h', 'do { x = al[rng(nal)]; } while (fre(x) && ++guard < 100);', 'do { x = al[rng(nal)]; } while ((fre(x) || frz[x]) && ++guard < 100); if (frz[x]) return false;')
 sub('gc_inc.h', 'if (place(out, 1.0, 1 << 30)) { best = (int)out.size();', 'if ((drWarm && warmPlace(out)) || place(out, 1.0, 1 << 30)) { best = (int)out.size();')
 sub('gc_inc.h', 'double t0 = clk(); best = cost(); bestSet = curSetOrdered(); startLen = best; vector<GC*> r;', 'if (drWarm && !drR) drInit(); double t0 = clk(); best = cost(); bestSet = curSetOrdered(); startLen = best; vector<GC*> r;')
