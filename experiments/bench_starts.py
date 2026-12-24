@@ -1,11 +1,13 @@
 """P29: fixed starts of the bench -> data/bench_starts.csv (id, source, program).
 fleongg puzzles: the first referee-valid program of ENGINE_DIR/starts.csv (fleongg, Apache 2.0).
 horner puzzles: rough start without the bank, as bounds/hidden_share.py rough() on branch beautiful-tesla (base-16 Horner chains
-for 4 targets at a time, each chunk polished by 8 s of bin/gcg, shi=12, seed 1). usage: python experiments/bench_starts.py ENGINE_DIR"""
+for 4 targets at a time, each chunk polished by 8 s of bin/gcg, shi=12, seed 1), then the whole start once more for 60 s (seed 1;
+`polish` step, run separately: python experiments/bench_starts.py polish). usage: python experiments/bench_starts.py ENGINE_DIR"""
 import csv, json, re, os, sys, dataclasses, tempfile, subprocess
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from santa.core import load_puzzles, is_valid, apply_op
+from santa.schedule import reschedule
 csv.field_size_limit(1 << 30)
 P = load_puzzles('data/puzzles.csv')
 
@@ -21,6 +23,7 @@ def tail(p, prog, T):
     return prog + out
 
 def polish(q, g, secs, seed=1, shi=12):
+    g = reschedule(q, g) or g                          # the engine rejects repeated values (each Horner chunk rebuilds 1..16)
     d = tempfile.mkdtemp(dir='runs'); t = f'{d}/x'
     with open(f'{d}/p.csv', 'w', newline='') as f:
         w = csv.writer(f); w.writerow(['id', 'starting_values', 'targets', 'value_limit', 'registers'])
@@ -44,6 +47,19 @@ def rough(p, secs=8, chunk=4):
         if o and len(o) <= len(prog): prog = o
     return prog
 
+if __name__ == '__main__' and sys.argv[1] == 'polish':
+    from concurrent.futures import ThreadPoolExecutor
+    rows = list(csv.DictReader(open('data/bench_starts.csv')))
+    def one(r):
+        if r['source'] != 'horner': return r
+        g = json.loads(r['program']); o = polish(P[r['id']], g, 60)
+        print(r['id'], len(g), '->', len(o) if o else None, flush=True)
+        if o and len(o) < len(g): r['program'] = json.dumps(o, separators=(',', ':'))
+        return r
+    with ThreadPoolExecutor(4) as ex: rows = list(ex.map(one, rows))
+    with open('data/bench_starts.csv', 'w', newline='') as f:
+        w = csv.DictWriter(f, ['id', 'source', 'program']); w.writeheader(); w.writerows(rows)
+    sys.exit()
 if __name__ == '__main__':
     E = sys.argv[1]; bench = list(csv.DictReader(open('data/bench.csv'))); F = {}
     for r in csv.DictReader(open(E + '/starts.csv')):
