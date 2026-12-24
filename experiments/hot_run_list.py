@@ -4,7 +4,7 @@ usage: python experiments/hot_run_list.py"""
 import csv, json, re
 from pathlib import Path
 csv.field_size_limit(1 << 30)
-QUEUED = {'bm-1'}
+QUEUED = set(); RUNNING = {'0991', *Path('runs/bm1.txt').read_text().strip().split(',')[:19]}
 R = []
 rough = {r['id'] for r in csv.DictReader(open('data/raw/slow-cooling/starts.csv'))}
 def add(k, secs, seed, where, status, exp, arm, res='', ends=''):
@@ -20,12 +20,12 @@ for l in open('runs/pop.jsonl'):
     if e is None: n += 1; e = '40' if n <= 16 else '41'
     add(d['k'], d['secs'], d['seed'], 'local', 'done', e, d['arm'], d['len'], d['ends'])
 have = {r[0] for r in R if r[5] == '41h'}
-for i in Path('runs/bm2.txt').read_text().strip().split(','):
-    if 'scored_' + i not in have: add('scored_' + i, 1300, 7, 'local', 'running', '41h', 'q8')
+for i in (Path('runs/bm2.txt').read_text().strip() + ',' + Path('runs/bm1.txt').read_text().strip()).split(','):
+    if 'scored_' + i not in have: add('scored_' + i, 1300, 7, 'local', 'running' if i in RUNNING else 'queued', '41h', 'q8')
 for l in open('runs/grow_full.jsonl'):
     d = json.loads(l); add(d['k'], d['secs'], d['seed'], 'local', 'done', '43', d['arm'], d['len'], [d['set']] if d['set'] else '')
     R[-1][7] = 'chain'   # grow_full.py starts from a plain chain of the targets, not from a program
-for nb in ['a-1', 'a-2', 'a-3', 'b-1', 'bs-1', 'bs-2', 'bs-3', 'bs-4', 'bm-1']:
+for nb in ['a-1', 'a-2', 'a-3', 'b-1', 'bs-1', 'bs-2', 'bs-3', 'bs-4']:
     c = json.loads(re.search(r'json\.loads\("""(.*?)"""\)', Path(f'runs/kaggle/santa-pop-{nb}/run.py').read_text(), re.S)[1].replace('\\\\', '\\'))
     f = Path(f'runs/kaggle/pop-{nb}.jsonl'); D = {d['k']: d for d in map(json.loads, f.open())} if f.exists() else {}
     for k in c['starts']:
