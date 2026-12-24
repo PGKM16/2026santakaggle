@@ -1,0 +1,88 @@
+"""E31: rebuild private cones with bin/rb (recursive search with products of composite values and sums of table values).
+For every value X of a program whose private cone c has >= FMIN helpers: ask bin/rb for a rebuild of X with <= |c| - 1 new helpers from the
+rest of the program (c and X's descendants forbidden); each hit is replayed into a recipe set and placed in 48 registers. Wins go to
+data/best.csv at once (re-read under a lock) and to OUT. Optional --drift: start from an equal-length program first (as pool_cone).
+usage: python experiments/rb_cone.py BANK IDS_FILE OUT [--jobs 4] [--fmin 4] [--fmax 6] [--peel 2] [--K 20] [--rounds 1]"""
+import argparse, collections, json, subprocess, sys, threading, time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1])); sys.path.insert(0, str(Path(__file__).resolve().parent))
+from santa.core import load_puzzles, read_submission, write_submission, recipes_of, needed_recipes, is_valid
+from santa.warm import warm_schedule
+from santa.schedule import schedule
+from santa.place import place as anneal_place
+from private_cones import cones
+q = argparse.ArgumentParser(); q.add_argument('bank'); q.add_argument('ids'); q.add_argument('out')
+q.add_argument('--jobs', type=int, default=4); q.add_argument('--fmin', type=int, default=4); q.add_argument('--fmax', type=int, default=6)
+q.add_argument('--peel', type=int, default=2); q.add_argument('--K', type=int, default=20); q.add_argument('--rounds', type=int, default=3)
+q.add_argument('--tag', default='rbc'); q.add_argument('--store', type=int, default=1)
+a = q.parse_args()
+P = load_puzzles('data/puzzles.csv'); B = read_submission(a.bank); ids = Path(a.ids).read_text().replace('\n', ',').strip(',').split(',')
+T = Path('runs/rb_tmp'); T.mkdir(parents=True, exist_ok=True); LOCK = threading.Lock()
+def parse(path):
+    res, cur = [], None
+    for l in (path.read_text().split('\n') if path.exists() else []):
+        w = l.split()
+        if not w: continue
+        if w[0] == 'H': cur = (w[1], int(w[2]), int(w[3]), int(w[4]), []); res.append(cur)
+        elif w[0][0].isdigit() and cur: cur[4].append((int(w[0]), w[1], int(w[2]), int(w[3])))
+    return res
+def place(p, prog, rec):
+    for sd in range(8):
+        g = warm_schedule(p, prog, rec, noise=0.3 * sd, seed=sd)
+        if g is not None and is_valid(p, g): return g
+    for sd in range(3):
+        g = anneal_place(p, prog, rec, iters=60000, seed=sd)
+        if g is not None and is_valid(p, g): return g
+    g = schedule(p, rec, tries=200, seed=1)
+    return g if g is not None and is_valid(p, g) else None
+def one_round(k, prog, rnd, st):
+    p = P[k]; S = set(p.starts); R = needed_recipes(p, recipes_of(p, prog)); _, C = cones(p, None, R)
+    us = collections.defaultdict(set)
+    for v, x in R.items():
+        for o in x[1:]: us[o].add(v)
+    def desc(v):
+        out, stk = set(), [v]
+        while stk:
+            for u in us[stk.pop()]:
+                if u not in out: out.add(u); stk.append(u)
+        return out
+    base = set(R) | S; jobs = []; info = {}
+    for X, c in C.items():
+        if not a.fmin <= len(c) <= a.fmax or X in S: continue
+        dX = desc(X); keep = base - c - {X} - dX; F = dX | c; tg = f'j{len(info)}'; info[tg] = (X, c)
+        jobs.append(f"J {tg} {X} {len(c)} {p.limit} {len(keep)} {len(F)}\n{' '.join(map(str, sorted(keep)))}\n{' '.join(map(str, sorted(F)))}\n")
+    st['jobs'] = st.get('jobs', 0) + len(jobs)
+    if not jobs: return None
+    fj, fo = T / f'{a.tag}_{k}_{rnd}.jobs', T / f'{a.tag}_{k}_{rnd}.out'; fj.write_text(''.join(jobs)); fo.unlink(missing_ok=True)
+    subprocess.run(['bin/rb', str(fj), str(fo), str(a.peel), str(a.K)], capture_output=True)
+    for tg, X, f, h, steps in parse(fo):
+        st['hits'] = st.get('hits', 0) + 1; X, c = info[tg]
+        rec = dict(R)
+        for v in c: rec.pop(v, None)
+        for v, op, x, y in steps: rec[v] = (op, x, y)
+        try: rec = needed_recipes(p, rec)
+        except KeyError: continue
+        if len(rec) >= len(R): continue
+        g = place(p, prog, rec)
+        if g is None: st['unfit'] = st.get('unfit', 0) + 1; continue
+        if len(g) < len(prog): st['applied'] = st.get('applied', 0) + 1; return g
+    return None
+def store(k, g):
+    if not a.store: return
+    with LOCK:
+        M = read_submission('data/best.csv')
+        if len(g) < len(M[k]) and is_valid(P[k], g): old = len(M[k]); M[k] = g; write_submission('data/best.csv', P, M); print('** NEW BEST', k, old, '->', len(g), 'bank', sum(map(len, M.values())), flush=True)
+def work(k):
+    cur = B[k]; t0 = time.time(); st = {}
+    for r in range(a.rounds):
+        g = one_round(k, cur, r, st)
+        if g is None: break
+        cur = g; store(k, cur); print(k, 'round', r, len(B[k]), '->', len(cur), st, flush=True)
+    rec = dict(k=k, tag=a.tag, old=len(B[k]), new=len(cur), secs=round(time.time() - t0), st=st, p=cur if len(cur) < len(B[k]) else None)
+    with LOCK:
+        with open(a.out, 'a') as f: f.write(json.dumps(rec, separators=(',', ':')) + '\n')
+    print(k, len(B[k]), '->', len(cur), f'{rec["secs"]} s', st, flush=True)
+    return k, cur
+with ThreadPoolExecutor(a.jobs) as ex: res = dict(ex.map(work, ids))
+print('improved', sum(len(res[k]) < len(B[k]) for k in res), 'of', len(res), 'saved', sum(len(B[k]) - len(res[k]) for k in res))
