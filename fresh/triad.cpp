@@ -415,7 +415,7 @@ int main(int ac,char**av){
   double melt=P("melt",0); const int meltn=melt*startn;
   auto record=[&]{ if(melt>0) return; int n=size(); if(n<bset) bset=n; if(n<bprog&&(n<lastfit||it-lastfitit>P("fitgap",3000))){ lastfit=n; lastfitit=it; double a=now(); vector<array<int,4>> o; int p=fit(o,P("fit",20)); tfit+=now()-a; if(p<=48){ bprog=n; bout=o; bestS.clear(); for(int s:ord_) bestS.push_back(val[s]); lastfit=1<<20; } else { fitfail++; fitn=p; } } };
   if(melt==0) record();
-  const double pexp=P("pexp",1); u64 ex[4]={}; static u32 seenAt[1<<16]; const u32 age=P("age",500);
+  const double pexp=P("pexp",1), pdiv=P("pdiv",.5); vector<int> tslot; for(int i=0;i<hi;i++) if(kind[i]==2) tslot.push_back(i); u64 ex[4]={}; static u32 seenAt[1<<16]; const u32 age=P("age",500);
   auto exploit=[&](u64 h){ u32&w=seenAt[(h*MUL)>>48]; if(w&&(u32)nadd-w<age) return; w=(u32)nadd|1; Tick tk(C_EXP); int s=sfind(h); if(s<0) return; cones(); hub_score(h,0,s); ex[0]++; if(huse.empty()) return; static vector<pair<int,u64>> c; c.clear(); for(auto&u:huse) c.push_back({-u.g,val[u.t]}); sort(c.begin(),c.end());
     for(auto&u:c){ int t=sfind(u.second); if(t<0||aff[t]) continue; ex[1]++; int d=rebuild_with(t,h); if(d<0){ ex[2]++; ex[3]-=d; } } };
   for(;;it++){
@@ -446,7 +446,7 @@ int main(int ac,char**av){
         ord_.clear(); for(size_t i=0;i<z.ord.size();i++){ int s=mp[z.ord[i]]; ord_.push_back(s); wa[s]=mp[z.a[i]]; wb[s]=mp[z.b[i]]; aff[s]=0; } U.clear(); }
       continue; }
     if(r<pk+phs){ Tick tk(C_HUB); if(++gridAge>(u64)GRIDEV*20) grid_build(); if(conesIt!=chg()){ cones(); conesIt=chg(); }
-      u64 h=0; u32 eh=0; for(int t=0;t<4&&!h;t++){ u64 x=gv[rng.below(gv.size())]; if(sfind(x)>=0) continue; u32 e=T1.get(x); if(e&&reachE(e,x)){ h=x; eh=e; } } if(!h) continue; hs[0]++;
+      u64 h=0; u32 eh=0; const bool dv=rng.u()<pdiv; for(int t=0;t<4&&!h;t++){ u64 x; if(dv){ u64 m=val[rng.below(3)?tslot[rng.below(tslot.size())]:ord_[rng.below(ord_.size())]]; if(rng.below(3)==0&&!ord_.empty()){ u64 q=val[ord_[rng.below(ord_.size())]]; m=rng.below(2)?m+q:m>q?m-q:q-m; if(m<4||m>LIM) continue; } const auto&D=divs(m); if(D.empty()) continue; x=D[rng.below(D.size())]; if(rng.below(2)) x=m/x; } else x=gv[rng.below(gv.size())]; if(sfind(x)>=0) continue; u32 e=T1.get(x); if(e&&reachE(e,x)){ h=x; eh=e; } } if(!h) continue; hs[0]++;
       int sc=hub_score(h,eh); int lim=rng.u()<uph?1:0; if(sc>=1||sc>lim) continue; hs[1]++; static Snap2 z2; save2(z2); static vector<Use> hu; hu=huse; for(auto&u:hu) u.t=u.t; static vector<u64> tv; tv.clear(); sort(hu.begin(),hu.end(),[](const Use&a,const Use&b){ return a.g>b.g; }); for(auto&u:hu) tv.push_back(val[u.t]);
       int n0=size(); newslots.clear(); put(h); for(u64 v:tv){ int t=sfind(v); if(t>=0&&!aff[t]) rebuild_with(t,h); } int d=size()-n0; if(d>lim){ restore2(z2); hs[2]++; } else { hs[4+max(-1,min(1,d))]++; if(d<0) record(); } continue; }
     if(r<pk+phs+pa){ Tick tk(C_ADD); if(rng.u()<pmul){ // useful spare: a second derivation for a random member
