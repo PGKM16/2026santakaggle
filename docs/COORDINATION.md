@@ -8,7 +8,7 @@ What the user asks a session to do comes before anything in this file.
 
 ## Best bank
 
-**123,687**, `data/best.csv` on `claude/elegant-euler-zhbik0`, merged over all branches, 23:37 UTC.
+**123,685** as the per-puzzle minimum over all branches, 23:38 UTC: 123,687 on `claude/elegant-euler-zhbik0`, plus 2 from the running batch of `claude/adoring-maxwell-q6u3r8`.
 Merge per puzzle with `python -m tools.frontier merge` (it replays every program).
 
 ## Who does what
