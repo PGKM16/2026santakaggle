@@ -1,0 +1,377 @@
+// triad: local search on value sets for "The Elf Calculator". See docs/FRESH_DESIGN.md.
+// State: set S of numbers. Triads a+b=c, a*b=c inside S give implicit derivations.
+#include <immintrin.h>
+#include <algorithm>
+#include <chrono>
+#include <cmath>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <fstream>
+#include <iostream>
+#include <map>
+#include <set>
+#include <sstream>
+#include <string>
+#include <vector>
+using namespace std;
+typedef uint64_t u64; typedef uint32_t u32; typedef uint16_t u16; typedef uint8_t u8;
+static const int CAP = 512;
+static const u64 MUL = 0x9E3779B97F4A7C15ull;
+struct Rng { u64 s; u64 next(){ s^=s<<13; s^=s>>7; s^=s<<17; return s*0x2545F4914F6CDD1Dull; }
+  u32 below(u32 n){ return (u32)(((next()>>32)*(u64)n)>>32); } double u(){ return (next()>>11)*0x1p-53; } } rng;
+static double now(){ return chrono::duration<double>(chrono::steady_clock::now().time_since_epoch()).count(); }
+static map<string,double> prm;
+static double P(const char*k,double d){ auto i=prm.find(k); return i==prm.end()?d:i->second; }
+
+static u64 LIM;
+struct Entry { u16 x,y; };
+struct Adj { vector<Entry> e; };
+
+// ---------- one-step result table: 32-bit tags, 16 per cache line, counted
+alignas(64) static u8 mf[(1<<16)+8]; // how many values with count>=2 hash here (small, lives in L1/L2)
+// presence bitmap over all table values (128 KB) with a byte counter behind each bit
+static const int BB=20; alignas(64) static u64 bm[1<<(BB-6)]; static u8 bc[1<<BB];
+static inline void bset(u64 h){ u32 i=h>>(64-BB); if(bc[i]==0) bm[i>>6]|=1ull<<(i&63); if(bc[i]<255) bc[i]++; }
+static inline bool btest(u64 v){ u32 i=(v*MUL)>>(64-BB); return bm[i>>6]>>(i&63)&1; }
+static inline void bclr(u64 h){ u32 i=h>>(64-BB); if(bc[i]<255&&--bc[i]==0) bm[i>>6]&=~(1ull<<(i&63)); }
+struct Table {
+  int lb=0; u32 mask; long used=0; bool full()const{ return used>(9l<<lb); } bool sparse()const{ return lb>8&&used<(2l<<lb); }
+  void clear(int l){ if(lb){ free(tag); free(cnt); free(ovf); } used=0; memset(mf,0,sizeof mf); memset(bm,0,sizeof bm); memset(bc,0,sizeof bc); init(l); }
+  u32* tag; u32* cnt; u16* ovf;
+  void init(int l){ lb=l; mask=(1u<<l)-1; tag=(u32*)aligned_alloc(64,(size_t)64<<l); cnt=(u32*)aligned_alloc(64,(size_t)64<<l);
+    ovf=(u16*)aligned_alloc(64,max<size_t>(64,(size_t)2<<l)); memset(tag,0,(size_t)64<<l); memset(cnt,0,(size_t)64<<l); memset(ovf,0,(size_t)2<<l); }
+  inline u32 bk(u64 h)const{ return h>>(64-lb); }
+  static inline u32 tg(u64 h){ return (u32)(h>>8)|1u; }
+  inline u32 count(u64 v)const{ return get(v)&16383; }
+  inline u32 get(u64 v)const{ u64 h=v*MUL; u32 b=bk(h); __m512i t=_mm512_set1_epi32(tg(h));
+    for(;;){ u32 m=_mm512_cmpeq_epi32_mask(_mm512_load_si512(tag+16*(size_t)b),t); if(m) return cnt[16*(size_t)b+__builtin_ctz(m)];
+      if(!ovf[b]) return 0; b=(b+1)&mask; } }
+  inline void inc(u64 v,u32 p){ u64 h=v*MUL; u32 b=bk(h),b0=b,g=tg(h); __m512i t=_mm512_set1_epi32(g);
+    for(;;){ u32 m=_mm512_cmpeq_epi32_mask(_mm512_load_si512(tag+16*(size_t)b),t); if(m){ u32&c=cnt[16*(size_t)b+__builtin_ctz(m)]; c=(c^(p<<14))+1; if((c&16383)==2) mf[h>>48]++; return; }
+      if(!ovf[b]) break; b=(b+1)&mask; }
+    b=b0; for(;;){ u32 m=_mm512_cmpeq_epi32_mask(_mm512_load_si512(tag+16*(size_t)b),_mm512_setzero_si512());
+      if(m){ size_t i=16*(size_t)b+__builtin_ctz(m); tag[i]=g; cnt[i]=(p<<14)|1; used++; bset(h); return; } ovf[b]++; b=(b+1)&mask; } }
+  inline void dec(u64 v,u32 p){ u64 h=v*MUL; u32 b=bk(h),b0=b; __m512i t=_mm512_set1_epi32(tg(h));
+    for(;;){ u32 m=_mm512_cmpeq_epi32_mask(_mm512_load_si512(tag+16*(size_t)b),t);
+      if(m){ size_t i=16*(size_t)b+__builtin_ctz(m); cnt[i]=(cnt[i]^(p<<14))-1; if((cnt[i]&16383)==1) mf[h>>48]--; if((cnt[i]&16383)==0){ tag[i]=0; used--; bclr(h); for(u32 c=b0;c!=b;c=(c+1)&mask) ovf[c]--; } return; }
+      if(!ovf[b]){ fprintf(stderr,"table corrupt\n"); abort(); } b=(b+1)&mask; } }
+} T1;
+
+// ---------- the value set
+alignas(64) static u64 val[CAP], inv_[CAP], tz_[CAP], qmax[CAP];
+static u8 aff[CAP];            // 1 = not reachable (or empty slot)
+static u8 kind[CAP];           // 0 empty 1 start 2 target 3 helper
+static u16 wa[CAP], wb[CAP];   // witness
+static Adj adj[CAP];
+static int hi=0, nval=0, nstart=0;
+static vector<int> ord_;       // reachable non-start slots in derivation order
+static vector<int> helpers; static int hpos[CAP];
+static const int SB=11; static u64 skey[1<<SB]; static short sslot[1<<SB];
+alignas(64) static u8 filt[(1<<15)+8];
+static inline int sfind(u64 v){ u32 i=(v*MUL)>>(64-SB); while(skey[i]){ if(skey[i]==v) return sslot[i]; i=(i+1)&((1<<SB)-1);} return -1; }
+static void sput(u64 v,int s){ u32 i=(v*MUL)>>(64-SB); while(skey[i]) i=(i+1)&((1<<SB)-1); skey[i]=v; sslot[i]=s; filt[(v*MUL)>>49]++; }
+static void sdel(u64 v){ const u32 M=(1<<SB)-1; u32 i=(v*MUL)>>(64-SB); while(skey[i]!=v) i=(i+1)&M; filt[(v*MUL)>>49]--;
+  u32 j=i; for(;;){ j=(j+1)&M; if(!skey[j]) break; u32 k=(skey[j]*MUL)>>(64-SB); if(((j-k)&M)>=((j-i)&M)){ skey[i]=skey[j]; sslot[i]=sslot[j]; i=j; } } skey[i]=0; }
+static inline u64 inv64(u64 o){ u64 x=o*3^2; for(int i=0;i<5;i++) x*=2-o*x; return x; }
+
+static u64 nprobe=0,nadd=0,nhit=0,ncov=0,ncl=0,ncs=0; static double tK=0;
+// All one-step partners/results of v with slots whose val!=0 (and reachable only, if ro). Returns count.
+// If src given, stores the partner slot of each result.
+template<bool SRC> static inline int gen(u64 v,bool ro,u64* out,u16* src){
+  int n=0; const __m512i V=_mm512_set1_epi64(v), Lm=_mm512_set1_epi64(LIM), one=_mm512_set1_epi64(1), Z=_mm512_setzero_si512();
+  int tv=__builtin_ctzll(v); u64 ov=v>>tv; const __m512i VI=_mm512_set1_epi64(inv64(ov)), VQ=_mm512_set1_epi64(~0ull/ov), TV=_mm512_set1_epi64(tv), PL=_mm512_set1_epi64(LIM/v);
+  const bool v1=v==1; const __m128i step=_mm_set1_epi16(8); __m128i idx=_mm_setr_epi16(0,1,2,3,4,5,6,7);
+  for(int i=0;i<hi;i+=8, idx=_mm_add_epi16(idx,step)){
+    __m512i s=_mm512_load_si512(val+i); __mmask8 k=_mm512_test_epi64_mask(s,s);
+    if(ro) k&=_mm_cmpeq_epi8_mask(_mm_loadl_epi64((__m128i*)(aff+i)),_mm_setzero_si128());
+    #define EM(m,r) { __mmask8 mm=(m); if(mm){ _mm512_storeu_si512(out+n,_mm512_maskz_compress_epi64(mm,r)); if(SRC) _mm_storeu_si128((__m128i*)(src+n),_mm_maskz_compress_epi16(mm,idx)); n+=__builtin_popcount(mm); } }
+    __m512i a=_mm512_add_epi64(s,V); EM(_mm512_mask_cmple_epu64_mask(k,a,Lm),a);
+    __mmask8 lt=_mm512_mask_cmplt_epu64_mask(k,s,V), gt=_mm512_mask_cmpgt_epu64_mask(k,s,V);
+    __m512i d=_mm512_abs_epi64(_mm512_sub_epi64(s,V)); EM(lt|gt,d);
+    if(!v1){
+      __mmask8 n1=_mm512_mask_cmpneq_epu64_mask(k,s,one);
+      __mmask8 mp=_mm512_mask_cmple_epu64_mask(n1,s,PL); if(mp){ __m512i p=_mm512_mullo_epi64(s,V); EM(mp,p); }
+      __m512i ts=_mm512_load_si512(tz_+i);
+      __mmask8 m1=_mm512_mask_cmple_epu64_mask(lt&n1,ts,TV);
+      if(m1){ __m512i q=_mm512_mullo_epi64(_mm512_srlv_epi64(V,ts),_mm512_load_si512(inv_+i)); EM(_mm512_mask_cmple_epu64_mask(m1,q,_mm512_load_si512(qmax+i)),q); }
+      __mmask8 m2=_mm512_mask_cmpge_epu64_mask(gt,ts,TV);
+      if(m2){ __m512i q=_mm512_mullo_epi64(_mm512_srlv_epi64(s,TV),VI); EM(_mm512_mask_cmple_epu64_mask(m2,q,VQ),q); }
+    }
+    (void)Z;
+  }
+  return n; }
+static inline u32 pid(u32 a,u32 b){ return a<b?a<<9|b:b<<9|a; }
+static u64 gbuf[CAP*5+16]; static u16 gsrc[CAP*5+16];
+static void tab_add(u64 v,int sl,bool plus){ // pairs of v with all current members (v itself not in val), plus v with v
+  int n=gen<true>(v,false,gbuf,gsrc); if(2*v<=LIM){ gsrc[n]=sl; gbuf[n++]=2*v; } if(v>1&&v<=LIM/v){ gsrc[n]=sl; gbuf[n++]=v*v; }
+  nadd++; for(int i=0;i<n;i++){ u32 b=T1.bk(gbuf[i]*MUL); _mm_prefetch((char*)&bc[(gbuf[i]*MUL)>>(64-BB)],_MM_HINT_T0); _mm_prefetch((char*)(T1.tag+16*(size_t)b),_MM_HINT_T0); _mm_prefetch((char*)(T1.cnt+16*(size_t)b),_MM_HINT_T0); } if(plus) for(int i=0;i<n;i++) T1.inc(gbuf[i],pid(sl,gsrc[i])); else for(int i=0;i<n;i++) T1.dec(gbuf[i],pid(sl,gsrc[i])); }
+
+static void tab_resize(int l){ // rebuild from the members
+  static u64 keep[CAP]; int h0=hi; memcpy(keep,val,sizeof keep); memset(val,0,sizeof val); T1.clear(l); T1.inc(1,0);
+  for(int i=0;i<h0;i++) if(keep[i]){ if(T1.full()){ memcpy(val,keep,sizeof keep); tab_resize(l+1); return; } tab_add(keep[i],i,true); val[i]=keep[i]; } }
+// triads of value h with members; each once. (x,y): h derivable from x,y  ; rel 0: h=x?y  1: y = h?x
+struct Tri { u16 x,y; };
+static int triads(u64 h,Tri* t){
+  static u64 b[CAP*5+16]; static u16 sr[CAP*5+16]; int n=gen<true>(h,false,b,sr), m=0;
+  const __m512i MU=_mm512_set1_epi64(MUL); int i=0;
+  for(;i<n;i+=8){ __m512i x=_mm512_loadu_si512(b+i); __m512i hh=_mm512_srli_epi64(_mm512_mullo_epi64(x,MU),49);
+    __m512i g=_mm512_i64gather_epi64(hh,filt,1); u32 k=_mm512_test_epi64_mask(g,_mm512_set1_epi64(255)); if(n-i<8) k&=(1u<<(n-i))-1;
+    while(k){ int j=i+__builtin_ctz(k); k&=k-1; int y=sfind(b[j]); if(y<0) continue; int s=sr[j]; if(b[j]==h) continue;
+      // unordered pair {s,y}: appears twice when s!=y; keep s<=y
+      if(s<=y) t[m++]={(u16)s,(u16)y}; } }
+  // h+h, h*h members: y needs h only
+  return m; }
+static int selftri(u64 h,int* y){ int m=0; if(2*h<=LIM){ int s=sfind(2*h); if(s>=0) y[m++]=s; } if(h>2&&h<=LIM/h){ int s=sfind(h*h); if(s>=0) y[m++]=s; } return m; }
+
+static int freeslot(){ for(int i=0;i<hi;i++) if(!val[i]) return i; if(hi>=CAP-8) return -1; return hi++; }
+static int insert_(u64 v,int kd){ // physical insert, starts unreachable
+  static Tri t[CAP*5]; int m=triads(v,t), ys[2], q=selftri(v,ys);
+  if(T1.used+5l*nval>(11l<<T1.lb)) tab_resize(T1.lb+1); int s=freeslot(); if(s<0){ fprintf(stderr,"capacity\n"); abort(); }
+  tab_add(v,s,true); val[s]=v; int z=__builtin_ctzll(v); tz_[s]=z; u64 o=v>>z; inv_[s]=inv64(o); qmax[s]=~0ull/o; aff[s]=1; kind[s]=kd; nval++; sput(v,s);
+  auto&a=adj[s].e; a.clear(); for(int i=0;i<m;i++){ u16 x=t[i].x,y=t[i].y; a.push_back({x,y}); adj[x].e.push_back({(u16)s,y}); if(y!=x) adj[y].e.push_back({(u16)s,x}); }
+  for(int i=0;i<q;i++){ adj[ys[i]].e.push_back({(u16)s,(u16)s}); a.push_back({(u16)s,(u16)ys[i]}); }
+  if(v==1) a.push_back({0,0});
+  if(kd==3){ hpos[s]=helpers.size(); helpers.push_back(s); }
+  return s; }
+static void erase_(int s){ // physical removal; caller handles ord_/reachability
+  for(auto&e:adj[s].e) for(int w:{(int)e.x,(int)e.y}) if(w!=s){ auto&b=adj[w].e; for(size_t i=0;i<b.size();) if(b[i].x==s||b[i].y==s){ b[i]=b.back(); b.pop_back(); } else i++; }
+  adj[s].e.clear(); u64 v=val[s]; sdel(v); val[s]=0; aff[s]=1; if(kind[s]==3){ int p=hpos[s]; helpers[p]=helpers.back(); hpos[helpers[p]]=p; helpers.pop_back(); } kind[s]=0; nval--; 
+  tab_add(v,s,false); while(hi>0&&!val[hi-1]) hi--; }
+
+// ---- reachability
+static vector<int> U; // unreachable members
+static bool rederive(){ // tries to reach members of U; appends to ord_. true if U empty
+  bool ch=true; while(ch&&!U.empty()){ ch=false; for(size_t i=0;i<U.size();){ int s=U[i]; bool ok=false; auto&a=adj[s].e; for(auto&e:a) if(!aff[e.x]&&!aff[e.y]){ wa[s]=e.x; wb[s]=e.y; ok=true; break; }
+      if(ok){ aff[s]=0; ord_.push_back(s); U[i]=U.back(); U.pop_back(); ch=true; } else i++; } } return U.empty(); }
+static void detach(){ // slots with aff already set to 1 (removed) -> push all dependents to U, compact ord_
+  size_t j=0; for(size_t i=0;i<ord_.size();i++){ int s=ord_[i]; if(aff[s]) continue; if(aff[wa[s]]|aff[wb[s]]){ aff[s]=1; U.push_back(s); } else ord_[j++]=s; } ord_.resize(j); }
+
+struct Snap { vector<int> ord; vector<u16> a,b; };
+static void save(Snap&z){ z.ord=ord_; z.a.resize(ord_.size()); z.b.resize(ord_.size()); for(size_t i=0;i<ord_.size();i++){ z.a[i]=wa[ord_[i]]; z.b[i]=wb[ord_[i]]; } }
+
+// does adding h (not in S) make everything in U reachable? simulated, no change of state
+static bool cover(u64 h,int*left=nullptr){
+  static Tri t[CAP*5]; int m=triads(h,t); bool hr=false; for(int i=0;i<m&&!hr;i++) hr=!aff[t[i].x]&&!aff[t[i].y];
+  if(!hr&&h!=1){ return false; }
+  int got[CAP+8],g=0; int ys[2],q=selftri(h,ys);
+  for(int i=0;i<m;i++){ int x=t[i].x,y=t[i].y; if(!aff[x]&&aff[y]==1){ aff[y]=0; got[g++]=y; } else if(aff[x]==1&&!aff[y]){ aff[x]=0; got[g++]=x; } }
+  for(int i=0;i<q;i++) if(aff[ys[i]]==1){ aff[ys[i]]=0; got[g++]=ys[i]; }
+  if(g){ bool ch=true; while(ch&&g<(int)U.size()){ ch=false; for(int s:U) if(aff[s]){ bool ok=false; for(auto&e:adj[s].e) if(!aff[e.x]&&!aff[e.y]){ ok=true; break; }
+        if(!ok) for(int i=0;i<m;i++) if((t[i].x==s&&!aff[t[i].y])||(t[i].y==s&&!aff[t[i].x])){ ok=true; break; }
+        if(ok){ aff[s]=0; got[g++]=s; ch=true; } } } }
+  bool all=g==(int)U.size(); if(left) *left=(int)U.size()-g; for(int i=0;i<g;i++) aff[got[i]]=1; return all; }
+static bool covers_all(int d){ // if d were reachable, would all of U be?
+  if(U.size()==1) return true; int got[CAP+8],g=0; got[g++]=d; aff[d]=0; bool ch=true; while(ch&&g<(int)U.size()){ ch=false; for(int s:U) if(aff[s]) for(auto&e:adj[s].e) if(!aff[e.x]&&!aff[e.y]){ aff[s]=0; got[g++]=s; ch=true; break; } }
+  bool all=g==(int)U.size(); for(int i=0;i<g;i++) aff[got[i]]=1; return all; }
+
+static int NG; // results at index<NG come from a member pair (d,s); d/2 and sqrt(d) follow
+static u16 psrc[CAP*5+16]; // partner slots of the last partners() call
+static int partners(u64 d,u64*out){ int n=gen<true>(d,true,out,psrc); NG=n; if(!(d&1)) out[n++]=d/2; u64 r=(u64)llround(sqrt((double)d)); if(r>1&&r*r==d) out[n++]=r; return n; }
+
+static int multi(const u64*b,int n,u16*o){ // indices whose value may have count>=2
+  int c=0; const __m512i MU=_mm512_set1_epi64(MUL),FF=_mm512_set1_epi64(255); __m128i idx=_mm_setr_epi16(0,1,2,3,4,5,6,7); const __m128i st=_mm_set1_epi16(8);
+  for(int i=0;i<n;i+=8,idx=_mm_add_epi16(idx,st)){ __m512i g=_mm512_i64gather_epi64(_mm512_srli_epi64(_mm512_mullo_epi64(_mm512_loadu_si512(b+i),MU),48),mf,1);
+    __mmask8 k=_mm512_test_epi64_mask(g,FF); if(n-i<8) k&=(1u<<(n-i))-1; if(k){ _mm_storeu_si128((__m128i*)(o+c),_mm_maskz_compress_epi16(k,idx)); c+=__builtin_popcount(k); } } return c; }
+static int maybe(const u64*b,int n,u16*o){ // indices whose value may be in the table
+  int c=0; const __m512i MU=_mm512_set1_epi64(MUL),one=_mm512_set1_epi64(1),m63=_mm512_set1_epi64(63); __m128i idx=_mm_setr_epi16(0,1,2,3,4,5,6,7); const __m128i st=_mm_set1_epi16(8);
+  for(int i=0;i<n;i+=8,idx=_mm_add_epi16(idx,st)){ __m512i h=_mm512_srli_epi64(_mm512_mullo_epi64(_mm512_loadu_si512(b+i),MU),64-BB);
+    __m512i g=_mm512_i64gather_epi64(_mm512_srli_epi64(h,6),bm,8); __mmask8 k=_mm512_test_epi64_mask(_mm512_srlv_epi64(g,_mm512_and_si512(h,m63)),one); if(n-i<8) k&=(1u<<(n-i))-1;
+    if(k){ _mm_storeu_si128((__m128i*)(o+c),_mm_maskz_compress_epi16(k,idx)); c+=__builtin_popcount(k); } } return c; }
+static u64 ban[16]; static int nban=0; static bool banned(u64 h){ for(int i=0;i<nban;i++) if(ban[i]==h) return true; return false; }
+static int MAXHIT=24,MAXSEEN=1;
+// one new number that closes everything; random among found
+static u64 close1(){
+  static u64 b[CAP*5+16]; static u64 hit[CAP*5*4]; int nh=0; int tried=0;
+  int off=rng.below(U.size()); for(size_t q=0;q<U.size()&&tried<4;q++){ int d=U[(q+off)%U.size()]; tried++; int n=partners(val[d],b); nprobe+=n; static u16 cd[CAP*5+16]; int nc=multi(b,NG,cd); for(int i=NG;i<n;i++) cd[nc++]=i; for(int q=0;q<nc;q++) { int i=cd[q]; u32 e=T1.get(b[i]); if(!e) continue; if(i<NG) e=(e^(pid(d,psrc[i])<<14))-1; u32 c=e&16383; if(c==0) continue; if(c==1){ u32 p=e>>14; if(aff[p>>9]|aff[p&511]) continue; } hit[nh++]=b[i]; } if(nh>6000) break; }
+  nhit+=nh; ncl++; u64 pick=0; int seen=0; for(int k=0;k<MAXHIT&&nh>0;k++){ int j=rng.below(nh); u64 h=hit[j]; hit[j]=hit[--nh]; if(h==pick||banned(h)||sfind(h)>=0) continue; ncov++; if(cover(h)){ ncs++; seen++; if(rng.below(seen)==0) pick=h; if(seen>=MAXSEEN) break; } }
+  return pick; }
+// is y derivable from two reachable members, given its table entry (with `own` pair removed)?
+static bool reach1(u64 h);
+static inline bool reachE(u32 e,u64 y){ u32 c=e&16383; if(c==1){ u32 p=e>>14; if(aff[p>>9]|aff[p&511]) return false; u64 a=val[p>>9],b=val[p&511]; if(a<b) swap(a,b); // tags can collide: check the numbers
+    return y==1||a+b==y||a-b==y||a*b==y||(b&&a%b==0&&a/b==y); } return c>1&&reach1(y); }
+static bool reach1(u64 h){ static Tri t[CAP*5]; int m=triads(h,t); for(int i=0;i<m;i++) if(!aff[t[i].x]&&!aff[t[i].y]) return true; return false; }
+
+static double cprobe=60000;
+// two new numbers for a single root d
+static bool two(u64 d,u64&h1,u64&h2){
+  static u64 a[CAP*5+16],b[CAP*5+16]; int n=partners(d,a); double left=cprobe; 
+  // forward/forward: d = x?y, both one-step results
+  { int tries=P("fwd",8); vector<int>&o=ord_; for(int k=0;k<tries&&!o.empty();k++){ int s=o[rng.below(o.size())]; int m=partners(val[s],b); left-=4*m; nprobe+=4*m; int c0=rng.below(m);
+      for(int q=0;q<m;q++){ u64 x=b[(q+c0)%m]; if(x==d) continue; u64 g[5]; int c=0; if(x<d){ g[c++]=d-x; } if(d+x<=LIM) g[c++]=d+x; if(x>d) g[c++]=x-d; if(x>1&&x<d){ double qd=(double)d/(double)x; u64 z=(u64)llround(qd); if(z*x==d) g[c++]=z; } if(d<=LIM/x) g[c++]=d*x;
+        for(int i=0;i<c;i++) if(!btest(g[i])) continue; else if(u32 e=T1.get(g[i])){ u64 y=g[i]; if((e&16383)==1&&!reachE(e,y)) continue; if(y==x||banned(x)||banned(y)||sfind(x)>=0||sfind(y)>=0) continue; if(reach1(x)&&reach1(y)){ h1=x; h2=y; return true; } } } } }
+  while(n>0&&left>0){ int j=rng.below(n); u64 h=a[j]; a[j]=a[--n]; if(banned(h)||sfind(h)>=0) continue; int m=gen<false>(h,true,b,nullptr); left-=m; nprobe+=m;
+    static u16 cd[CAP*5+16]; int mc=maybe(b,m,cd); for(int w=0;w<mc;w++) if(int i=cd[w]; u32 e=T1.get(b[i])){ u64 y=b[i]; if((e&16383)==1&&!reachE(e,y)) continue; if(y==h||y==d||banned(y)||sfind(y)>=0) continue; if(reach1(y)){ h1=h; h2=y; return true; } } }
+  return false; }
+
+// ---- peel: d = p +- r with p = product of two members close to d, r small
+struct Peel { u64 p,r; };
+static int NP=250; static vector<Peel> peels; static vector<u64> sortedS;
+static void sort_reach(){ sortedS.clear(); for(int i=0;i<hi;i++) if(val[i]&&!aff[i]&&val[i]>1) sortedS.push_back(val[i]); sort(sortedS.begin(),sortedS.end()); }
+static void find_peels(u64 d,int each){ // products near d, `each` on both sides per member; smallest remainders first
+  peels.clear(); int n=sortedS.size(); int j=n; for(int i=0;i<n;i++){ u64 s=sortedS[i],q=d/s; while(j>0&&sortedS[j-1]>q) j--;
+    if(j+each<=i) break;
+    for(int k=max(i,j-each);k<min(n,j+each);k++){ if(sortedS[k]>LIM/s) break; u64 p=s*sortedS[k]; if(p==d) continue; peels.push_back({p,p>d?p-d:d-p}); } }
+  auto lt=[](const Peel&a,const Peel&b){ return a.r<b.r; }; if((int)peels.size()>NP) nth_element(peels.begin(),peels.begin()+NP,peels.end(),lt); }
+// a non-member h, reachable, with r = h?s
+static bool closeV(u64 r,u64&h){ static u64 b[CAP*5+16]; int n=partners(r,b); nprobe+=n; static u16 cd[CAP*5+16]; n=maybe(b,n,cd); if(!n) return false; int c0=rng.below(n);
+  for(int q=0;q<n;q++){ int i=cd[q+c0<n?q+c0:q+c0-n]; if(u32 e=T1.get(b[i])){ if(b[i]==r||banned(b[i])||!reachE(e,b[i])||sfind(b[i])>=0) continue; h=b[i]; return true; } } return false; }
+static int PE=2,N4=3; static double nsol[8],ntry[8];
+static inline bool fresh(u64 v){ return !banned(v)&&sfind(v)<0; }
+// new numbers (dependency order) that make root d reachable; at most b of them. 0 = none
+static int chain(u64 d,int b,u64*o){
+  if(b<2) return 0;
+  ntry[2]++; sort_reach(); find_peels(d,PE);
+  for(auto&q:peels) if(!btest(q.r)) continue; else if(u32 e=T1.get(q.r)) if(reachE(e,q.r)&&fresh(q.r)&&fresh(q.p)&&q.r!=q.p){ o[0]=q.p; o[1]=q.r; nsol[2]++; return 2; }
+  u64 x,y; if(two(d,x,y)){ o[0]=y; o[1]=x; nsol[3]++; return 2; }
+  if(b<3) return 0;
+  ntry[4]++; int lim=min<int>(peels.size(),NP), c0=rng.below(8);
+  for(int i=0;i<lim;i++){ auto q=peels[min<int>(lim-1,i^c0)]; if(!fresh(q.r)||!fresh(q.p)) continue; u64 h; if(closeV(q.r,h)&&h!=q.p){ o[0]=q.p; o[1]=h; o[2]=q.r; nsol[4]++; return 3; } }
+  if(b<4||!lim) return 0;
+  ntry[5]++; vector<Peel> z(peels.begin(),peels.begin()+lim);
+  for(int k=0;k<N4;k++){ auto q=z[rng.below(lim)]; if(!fresh(q.r)||!fresh(q.p)) continue; u64 w[12]; int c=chain(q.r,b-2,w); if(!c) continue;
+    bool dup=false; for(int i=0;i<c;i++) dup|=w[i]==q.p||w[i]==d; if(dup) continue; o[0]=q.p; for(int i=0;i<c;i++) o[i+1]=w[i]; o[c+1]=q.r; nsol[5]++; return c+2; }
+  return 0; }
+static vector<int> newslots;
+static void put(u64 h){ int s=insert_(h,3); newslots.push_back(s); U.push_back(s); rederive(); }
+static bool solve(int b){
+  if(U.empty()) return true; if(b<=0||U.size()>40) return false;
+  u64 h=close1(); if(h){ put(h); return U.empty(); }
+  if(b==1) return false;
+  vector<int> roots; for(int s:U) if(covers_all(s)) roots.push_back(s);
+  if(!roots.empty()){ int d=roots[rng.below(roots.size())];
+    { u64 o[12]; int c=chain(val[d],b,o); for(int i=0;i<c;i++) if(sfind(o[i])<0) put(o[i]); return U.empty(); }
+  }
+  // several roots: merge two, or close one
+  if(rng.below(2)){ static u64 p[2][CAP*5+16]; int i=rng.below(U.size()),j=rng.below(U.size()-1); if(j>=i) j++; int n0=partners(val[U[i]],p[0]),n1=partners(val[U[j]],p[1]);
+    static u16 stamp[1<<14]; static u16 st=0; if(++st==0){ memset(stamp,0,sizeof stamp); st=1; } for(int k=0;k<n0;k++) stamp[(p[0][k]*MUL)>>50]=st; int m=0; for(int k=0;k<n1;k++) if(stamp[(p[1][k]*MUL)>>50]==st) p[1][m++]=p[1][k];
+    if(m){ sort(p[0],p[0]+n0); int w=0; for(int k=0;k<m;k++) if(binary_search(p[0],p[0]+n0,p[1][k])&&!banned(p[1][k])&&sfind(p[1][k])<0) p[1][w++]=p[1][k]; if(w){ put(p[1][rng.below(w)]); return solve(b-1); } } }
+  // close one root with a hit that shrinks U most
+  { static u64 q[CAP*5+16]; int d=U[rng.below(U.size())]; int n=partners(val[d],q),m=0; for(int i=0;i<n;i++) if(T1.count(q[i])>(i<NG)&&reach1(q[i])) q[m++]=q[i]; u64 best=0; int bl=1<<20; for(int k=0;k<8&&m;k++){ int j=rng.below(m); u64 z=q[j]; q[j]=q[--m]; if(banned(z)||sfind(z)>=0) continue; int l=1<<20; cover(z,&l); if(l<bl){ bl=l; best=z; } }
+    if(best&&bl<(int)U.size()){ put(best); return solve(b-1); } }
+  return false; }
+
+// ---------- registers
+struct Ins { char op; u64 a,b,c; };
+static bool opof(u64 a,u64 b,u64 c,Ins&r){ if(a<b) swap(a,b); if(a+b==c){ r={'+',a,b,c}; return true; } if(a-b==c){ r={'-',a,b,c}; return true; } if((unsigned __int128)a*b==c){ r={'*',a,b,c}; return true; } if(b&&a%b==0&&a/b==c){ r={'/',a,b,c}; return true; } return false; }
+static int schedule(vector<int>&best,double noise,Rng&g){ // backward greedy on witnesses: returns peak
+  int n=ord_.size(); static int uses[CAP]; static u8 live[CAP]; memset(uses,0,sizeof uses); memset(live,0,sizeof live);
+  for(int s:ord_){ uses[wa[s]]++; if(wb[s]!=wa[s]) uses[wb[s]]++; }
+  vector<int> rdy; for(int s:ord_) if(!uses[s]) rdy.push_back(s); static int age[CAP]; memset(age,0,sizeof age); int cur=0,peak=nstart; best.clear();
+  for(int k=0;k<n;k++){ int bi=0; double bs=1e9; for(size_t i=0;i<rdy.size();i++){ int s=rdy[i]; int nw=!live[wa[s]]+(wb[s]!=wa[s]&&!live[wb[s]]); double sc=nw-(live[s]?1:0)-0.002*(age[wa[s]]+age[wb[s]])*0-0.0005*age[s]*(live[s]?1:0)+noise*g.u(); if(sc<bs){ bs=sc; bi=i; } }
+    int s=rdy[bi]; rdy[bi]=rdy.back(); rdy.pop_back(); // after computing s, live set = cur (incl. s even if unused)
+    int occ=cur+(live[s]?0:1); peak=max(peak,occ); if(live[s]){ live[s]=0; cur--; }
+    for(int w:{(int)wa[s],(int)wb[s]}){ if(!live[w]){ live[w]=1; cur++; age[w]=k; } if(w==wb[s]&&wa[s]==wb[s]) break; }
+    peak=max(peak,cur); uses[wa[s]]--; if(!uses[wa[s]]&&kind[wa[s]]!=1) rdy.push_back(wa[s]); if(wb[s]!=wa[s]){ uses[wb[s]]--; if(!uses[wb[s]]&&kind[wb[s]]!=1) rdy.push_back(wb[s]); }
+    best.push_back(s); }
+  reverse(best.begin(),best.end()); return peak; }
+static u64 startv[64];
+static bool emit(const vector<int>&o,vector<array<int,4>>&out){ // assign registers; checks everything
+  int n=o.size(); map<int,int> last; for(int i=0;i<n;i++){ last[wa[o[i]]]=i; last[wb[o[i]]]=i; } map<int,int> reg; vector<int> fr; out.clear();
+  for(int r=47;r>=nstart;r--) fr.push_back(r); for(int i=0;i<nstart;i++){ int s=sfind(startv[i]); if(reg.count(s)||!last.count(s)) fr.push_back(i); else reg[s]=i; }
+  for(int i=0;i<n;i++){ int s=o[i],a=wa[s],b=wb[s]; if(!reg.count(a)||!reg.count(b)) return false; Ins I; int ra=reg[a],rb=reg[b];
+    if(val[s]==1&&a==b) I={'/',val[a],val[b],1}; else if(!opof(val[a],val[b],val[s],I)) return false; if(I.a!=val[a]) swap(ra,rb);
+    if(last[a]==i){ fr.push_back(reg[a]); reg.erase(a); } if(b!=a&&last[b]==i){ fr.push_back(reg[b]); reg.erase(b); }
+    if(fr.empty()) return false; int d=fr.back(); fr.pop_back(); out.push_back({I.op,ra,rb,d}); if(last.count(s)) reg[s]=d; else fr.push_back(d); }
+  return true; }
+// local search on the order: cost = total number of live values above 48, moves = shift one instruction
+static int relax(vector<int>&o,int iters){
+  int n=o.size(); static int id[CAP]; static short A[CAP],B[CAP],pos[CAP],lst[CAP],line[CAP]; static vector<short> us[CAP];
+  for(int i=0;i<nstart;i++) id[sfind(startv[i])]=i; for(int i=0;i<n;i++) id[o[i]]=nstart+i; int N=nstart+n; vector<int> sl(o); for(int i=0;i<N;i++) us[i].clear();
+  for(int i=0;i<n;i++){ int s=sl[i]; A[nstart+i]=id[wa[s]]; B[nstart+i]=id[wb[s]]; us[A[nstart+i]].push_back(nstart+i); if(A[nstart+i]!=B[nstart+i]) us[B[nstart+i]].push_back(nstart+i); line[i]=nstart+i; pos[nstart+i]=i; }
+  for(int i=0;i<nstart;i++) pos[i]=-1;
+  auto cost=[&]{ static int d[CAP+2]; memset(d,0,sizeof(int)*(n+2)); for(int i=0;i<n;i++){ int v=line[i]; lst[v]=-1; } for(int i=0;i<nstart;i++) lst[i]=-1;
+    for(int i=0;i<n;i++){ int v=line[i]; lst[A[v]]=i; lst[B[v]]=i; } int c=0; for(int i=0;i<nstart;i++) if(lst[i]>0){ d[0]++; d[lst[i]]--; }
+    int e=0,cur=0; for(int i=0;i<n;i++){ int v=line[i]; if(lst[v]>i){ d[i]++; d[lst[v]]--; } }
+    for(int i=0;i<n;i++){ cur+=d[i]; int occ=cur+(lst[line[i]]<0); if(occ>48) e+=occ-48; } (void)c; return e; };
+  int c=cost(); double Tq=0.6;
+  for(int it=0;it<iters&&c>0;it++){ int p=rng.below(n),v=line[p]; int lo=max(pos[A[v]],pos[B[v]])+1,h=n-1; for(int u:us[v]) h=min(h,pos[u]-1); if(lo>=h) continue; int q=lo+rng.below(h-lo+1); if(rng.below(3)==0) q=rng.below(2)?lo:h; if(q==p) continue;
+    auto shift=[&](int a,int b){ short x=line[a]; if(a<b) for(int i=a;i<b;i++){ line[i]=line[i+1]; pos[line[i]]=i; } else for(int i=a;i>b;i--){ line[i]=line[i-1]; pos[line[i]]=i; } line[b]=x; pos[x]=b; };
+    shift(p,q); int nc=cost(); if(nc<=c||rng.u()<exp((c-nc)/(Tq*(1-(double)it/iters)+0.05))) c=nc; else shift(q,p); }
+  for(int i=0;i<n;i++) o[i]=sl[line[i]-nstart]; return c; }
+static int fit(vector<array<int,4>>&out,int tries){ // returns 48 if placed, else 48+smallest overflow found
+  int bp=999; vector<int> o,bo; vector<array<int,4>> pr; for(int k=0;k<tries;k++){ int p=schedule(o,k==0?0:0.2+1.0*rng.u(),rng); if(p<bp){ bp=p; bo=o; } if(p<=48&&emit(o,pr)){ out=pr; return 48; } }
+  int c=relax(bo,P("relax",6000)); if(c==0&&emit(bo,pr)){ out=pr; return 48; } return 48+max(c,1); }
+
+static bool erase_reach(int s){ aff[s]=1; U.clear(); detach(); return rederive(); }
+static void undo_order(const Snap&z){ ord_=z.ord; for(size_t i=0;i<ord_.size();i++){ int s=ord_[i]; aff[s]=0; wa[s]=z.a[i]; wb[s]=z.b[i]; } U.clear(); }
+
+static vector<string> csvrow(const string&l){ vector<string> r; string c; bool q=false; for(size_t i=0;i<l.size();i++){ char x=l[i]; if(q){ if(x=='"'){ if(i+1<l.size()&&l[i+1]=='"'){ c+='"'; i++; } else q=false; } else c+=x; } else if(x=='"') q=true; else if(x==','){ r.push_back(c); c.clear(); } else if(x!='\r') c+=x; } r.push_back(c); return r; }
+static vector<u64> nums(const string&s){ vector<u64> r; u64 x=0; bool in=false; for(char c:s){ if(isdigit(c)){ x=x*10+(c-'0'); in=true; } else if(in){ r.push_back(x); x=0; in=false; } } if(in) r.push_back(x); return r; }
+
+// constructor: make v reachable, only ever adding reachable values
+static void addreach(u64 v,const set<u64>&TS){ if(sfind(v)>=0) return; int s=insert_(v,TS.count(v)?2:3); U.clear(); U.push_back(s); if(!rederive()){ fprintf(stderr,"addreach %llu\n",(unsigned long long)v); abort(); } }
+static void build(u64 v,const set<u64>&TS){
+  if(sfind(v)>=0) return; if(v==1||reach1(v)){ addreach(v,TS); return; }
+  { static u64 q[CAP*5+16]; int n=partners(v,q); for(int i=0;i<n;i++) if(T1.count(q[i])&&reach1(q[i])){ u64 h=q[i]; addreach(h,TS); addreach(v,TS); return; } }
+  u64 x,y; if(two(v,x,y)){ addreach(y,TS); if(reach1(x)) addreach(x,TS); addreach(v,TS); return; }
+  u64 bp=0,br=~0ull; for(int i=0;i<hi;i++) if(val[i]) for(int j=0;j<=i;j++) if(val[j]&&val[i]<=LIM/val[j]){ u64 p=val[i]*val[j],r=p>v?p-v:v-p; if(r&&r<br){ br=r; bp=p; } }
+  if(bp&&br<v/4){ build(br,TS); addreach(bp,TS); addreach(v,TS); return; }
+  build(v/2,TS); if(v&1){ addreach(1,TS); addreach(v-1,TS); } addreach(v,TS); }
+
+int main(int ac,char**av){
+  string puz,id,start,outf; double secs=60; u64 seed=1; bool verbose=false;
+  for(int i=1;i<ac;i++){ string k=av[i]; if(k=="-v"){ verbose=true; continue; } if(i+1>=ac) break; string v=av[++i]; if(k=="--puzzles") puz=v; else if(k=="--id") id=v; else if(k=="--start") start=v; else if(k=="--secs") secs=stod(v); else if(k=="--seed") seed=stoull(v); else if(k=="--out") outf=v; else prm[k.substr(2)]=stod(v); }
+  rng.s=seed*0x9E3779B97F4A7C15ull+77; for(int i=0;i<5;i++) rng.next();
+  vector<u64> st,tg; { ifstream f(puz); string l; while(getline(f,l)){ auto r=csvrow(l); if(r[0]==id){ st=nums(r[1]); tg=nums(r[2]); LIM=stoull(r[3]); break; } } } if(st.empty()){ fprintf(stderr,"no puzzle\n"); return 1; }
+  double t0=now(); memset(aff,1,sizeof aff); nstart=st.size(); for(int i=0;i<nstart;i++) startv[i]=st[i];
+  vector<u64> init; // start program
+  if(!start.empty()){ ifstream f(start); string s((istreambuf_iterator<char>(f)),{}); u64 r[48]={}; for(int i=0;i<nstart;i++) r[i]=st[i]; size_t p=0; while((p=s.find('"',p))!=string::npos){ char op=s[p+1]; size_t e=s.find(']',p); auto z=nums(s.substr(p+3,e-p-3)); u64 a=r[z[0]],b=r[z[1]],c=op=='+'?a+b:op=='-'?a-b:op=='*'?a*b:a/b; r[z[2]]=c; init.push_back(c); p=e; } }
+  size_t est=max<size_t>(init.size()+st.size(),tg.size()*6); T1.init(est>150?12:est>60?11:9);
+  T1.inc(1,0); for(u64 v:st) if(sfind(v)<0){ int s=insert_(v,1); aff[s]=0; }
+  set<u64> TS(tg.begin(),tg.end());
+  auto addR=[&](u64 v){ int k=sfind(v); if(k>=0) return; int s=insert_(v,TS.count(v)?2:3); U.clear(); U.push_back(s); rederive(); };
+  if(!init.empty()) for(u64 v:init) addR(v);
+  else { double c0=cprobe; cprobe=2e5; for(u64 t:tg) build(t,TS); cprobe=c0; }
+  for(u64 t:tg){ int s=sfind(t); if(s<0||aff[s]){ fprintf(stderr,"start invalid: target missing\n"); return 1; } }
+  // ---- search
+  int nst=0; for(int i=0;i<hi;i++) nst+=kind[i]==1; auto size=[&]{ return nval-nst; };
+  int startn=size(), bset=1<<20, bprog=1<<20; vector<array<int,4>> bout; vector<u64> bestS; u64 it=0; double T0=P("mu0",15),T1_=P("mu1",0.3),pk=P("pk",0.02),pa=P("pa",0.2); MAXHIT=P("hit",24); cprobe=P("cprobe",60000);
+  int k3=P("k3",30); double pcone=P("pcone",0.8); PE=P("pe",2); NP=P("np",250); N4=P("n4",3); u64 stat[16]={}; double up0=P("up0",0.3),up1=P("up1",0.001),upp=up0; u64 ktry[8]={},kok[8]={}; double lastp=t0,T=T0; auto acc=[&]{ return T*(1-pk-pa)/(pa*max<size_t>(1,helpers.size())); }; double pacc1=acc(); static Tri tt[CAP*5]; u64 fitfail=0; int fitn=1<<20; double tfit=0;
+  int lastfit=1<<20; u64 lastfitit=0;
+  double melt=P("melt",0); const int meltn=melt*startn;
+  auto record=[&]{ if(melt>0) return; int n=size(); if(n<bset) bset=n; if(n<bprog&&(n<lastfit||it-lastfitit>P("fitgap",3000))){ lastfit=n; lastfitit=it; double a=now(); vector<array<int,4>> o; int p=fit(o,P("fit",20)); tfit+=now()-a; if(p<=48){ bprog=n; bout=o; bestS.clear(); for(int s:ord_) bestS.push_back(val[s]); lastfit=1<<20; } else { fitfail++; fitn=p; } } };
+  if(melt==0) record();
+  for(;;it++){
+    if((it&255)==0){ if(T1.sparse()) tab_resize(T1.lb-1); double t=now(); double f=(t-t0)/secs; if(f>=1) break; if(melt>0){ if(size()>=meltn){ melt=0; t0=t; f=0; secs=P("qsecs",secs); } else { T=5; upp=0.7; pacc1=acc(); continue; } } T=T0*pow(T1_/T0,f); pacc1=acc(); upp=up0*pow(up1/up0,f); if(verbose&&t-lastp>secs/20){ lastp=t; size_t tr=0; for(int i=0;i<hi;i++) tr+=adj[i].e.size(); fprintf(stderr,"%6.1fs mu%.2f it %llu set %d best %d prog %d | rem %llu swap %llu add %llu K %llu/%llu k-1 %llu k+ %llu probes %.0fM adds %.2fM lb %d hit/cl %.1f cov/cl %.2f ok %.3f tK %.1f tri %zu ff %llu(%d) tfit %.1f\n",t-t0,T,(unsigned long long)it,size(),bset,bprog,(unsigned long long)stat[0],(unsigned long long)stat[1],(unsigned long long)stat[2],(unsigned long long)stat[4],(unsigned long long)stat[3],(unsigned long long)stat[5],(unsigned long long)stat[6],nprobe/1e6,nadd/1e6,T1.lb,(double)nhit/ncl,(double)ncov/ncl,(double)ncs/ncl,tK,tr/3,(unsigned long long)fitfail,fitn,tfit); } }
+    if(helpers.empty()) break; double r=rng.u();
+    if(r<pk){ struct Tm{ double a=now(); ~Tm(){ tK+=now()-a; } } tm; // K move
+      int R=2+(rng.below(100)<(u32)k3); bool cone=rng.u()<pcone; static Snap z; save(z); u64 rem[8]; int nr=0; int v=helpers[rng.below(helpers.size())]; int cur[8]; if(!cone) cur[nr++]=v; else { // private chain of one member
+        int t=ord_[rng.below(ord_.size())]; static int us[CAP]; memset(us,0,sizeof us); for(int s:ord_){ us[wa[s]]++; if(wb[s]!=wa[s]) us[wb[s]]++; }
+        if(kind[t]==3&&us[t]!=1) cur[nr++]=t;
+        int q[16],qn=0; q[qn++]=t; for(int i=0;i<qn&&nr<6;i++){ int s=q[i]; for(int c=0;c<2;c++){ int w=c?wb[s]:wa[s]; if(c&&w==wa[s]) break; if(kind[w]==3&&--us[w]==0&&nr<6&&qn<15){ cur[nr++]=w; q[qn++]=w; } } }
+        if(nr==0) continue; }
+      for(int g=0;!cone&&g<12&&nr<R;g++){ auto&a=adj[cur[rng.below(nr)]].e; if(a.empty()) break; auto e=a[rng.below(a.size())]; int w=rng.below(2)?e.x:e.y; if(kind[w]!=3) continue; bool dup=false; for(int i=0;i<nr;i++) dup|=cur[i]==w; if(!dup) cur[nr++]=w; }
+      for(int i=0;i<nr;i++) aff[cur[i]]=1; U.clear(); detach(); rederive(); stat[3]++;
+      { size_t j=0; for(size_t i=0;i<U.size();i++){ bool d=false; for(int k=0;k<nr;k++) d|=U[i]==cur[k]; if(!d) U[j++]=U[i]; } U.resize(j); }
+      // cur members may have been re-derived by rederive? they are not in U, so no.
+      if((int)U.size()>12){ undo_order(z); continue; }
+      for(int i=0;i<nr;i++){ rem[i]=val[cur[i]]; ban[i]=rem[i]; } nban=nr; int bud=nr; while(bud<nr+3&&rng.u()<upp) bud++; ktry[min(nr,7)]++;
+      if(U.empty()){ for(int i=0;i<nr;i++) erase_(cur[i]); nban=0; stat[4]++; stat[5]++; record(); continue; }
+      { int rt=-1,seen=0; for(int s:U) if(covers_all(s)&&rng.below(++seen)==0) rt=s;
+        if(rt>=0){ for(int i=0;i<nr;i++) aff[cur[i]]=2; u64 o[12]; int c=0; u64 h=close1(); if(h){ o[0]=h; c=1; } else c=chain(val[rt],bud,o);
+          nban=0; if(!c){ for(int i=0;i<nr;i++) aff[cur[i]]=0; undo_order(z); continue; }
+          for(int i=0;i<nr;i++) erase_(cur[i]); newslots.clear(); for(int i=0;i<c;i++) if(sfind(o[i])<0) put(o[i]); if(!U.empty()){ fprintf(stderr,"chain inconsistent\n"); abort(); }
+          kok[min(nr,7)]++; stat[4]++; int d=(int)newslots.size()-nr; if(d<0) stat[5]++; else if(d>0) stat[6]++; record(); continue; } nban=0; } for(int i=0;i<nr;i++) erase_(cur[i]); newslots.clear();
+      if(solve(bud)){ kok[min(nr,7)]++; stat[4]++; { int z=(int)newslots.size()-nr; if(z<0) stat[5]++; else if(z>0) stat[6]++; } nban=0; record(); }
+      else { nban=0; for(int s:newslots) erase_(s); // slots of re-inserted values may differ: remap
+        int mp[CAP]; for(int i=0;i<CAP;i++) mp[i]=i; for(int i=nr-1;i>=0;i--){ int s=insert_(rem[i],3); mp[cur[i]]=s; }
+        ord_.clear(); for(size_t i=0;i<z.ord.size();i++){ int s=mp[z.ord[i]]; ord_.push_back(s); wa[s]=mp[z.a[i]]; wb[s]=mp[z.b[i]]; aff[s]=0; } U.clear(); }
+      continue; }
+    if(r<pk+pa){ if(rng.u()<pacc1&&nval<CAP-20){ int a=ord_[rng.below(ord_.size())]; static u64 b[CAP*5+16]; int n=partners(val[a],b); u64 h=b[rng.below(n)]; if(sfind(h)<0){ int s=insert_(h,3); U.clear(); U.push_back(s); rederive(); if(!U.empty()) { erase_(s); U.clear(); } else stat[2]++; } } continue; }
+    // remove one helper, close with at most one
+    int v=helpers[rng.below(helpers.size())]; aff[v]=2; static vector<int> old; static vector<u16> oa,ob; old=ord_; oa.resize(old.size()); ob.resize(old.size());
+    U.clear(); // cheap dependents pass
+    size_t j=0,no=old.size(); int first=-1; for(size_t i=0;i<no;i++){ int s=old[i]; if(s==v){ if(first<0) first=i; continue; } if(aff[wa[s]]|aff[wb[s]]){ aff[s]=1; oa[U.size()]=wa[s]; ob[U.size()]=wb[s]; U.push_back(s); } else ord_[j++]=s; } ord_.resize(j);
+    static vector<int> dep; dep=U; bool ok=rederive(); u64 h=0; if(!ok&&U.size()<=12){ ban[0]=val[v]; nban=1; h=close1(); nban=0; }
+    if(ok){ erase_(v); stat[0]++; record(); }
+    else if(h){ erase_(v); put(h); if(!U.empty()){ fprintf(stderr,"close1 inconsistent\n"); abort(); } stat[1]++; if(size()<bprog) record(); }
+    else { ord_=old; aff[v]=0; for(size_t i=0;i<dep.size();i++){ int s=dep[i]; aff[s]=0; wa[s]=oa[i]; wb[s]=ob[i]; } U.clear(); }
+  }
+  if(verbose){ fprintf(stderr,"cone size try/ok:"); for(int i=1;i<8;i++) fprintf(stderr," %d:%llu/%llu",i,(unsigned long long)ktry[i],(unsigned long long)kok[i]); fprintf(stderr,"\nchain2 %.0f peel %.0f two %.0f | chain3 %.0f ok %.0f | chain4+ %.0f ok %.0f\n",ntry[2],nsol[2],nsol[3],ntry[4],nsol[4],ntry[5],nsol[5]); }
+  if(prm.count("dump")){ FILE*f=fopen((outf+".set").c_str(),"w"); for(int s:ord_) fprintf(f,"%d %llu %llu %llu\n",kind[s],(unsigned long long)val[s],(unsigned long long)val[wa[s]],(unsigned long long)val[wb[s]]); fclose(f); }
+  if(bout.empty()){ printf("{\"id\":\"%s\",\"len\":null,\"set\":%d,\"start\":%d,\"adds\":%llu}\n",id.c_str(),bset,startn,(unsigned long long)nadd); if(!outf.empty()){ ofstream f(outf); f<<"null"; } return 0; }
+  ostringstream os; os<<"["; for(size_t i=0;i<bout.size();i++){ auto&a=bout[i]; if(i) os<<","; os<<"[\""<<(char)a[0]<<"\","<<a[1]<<","<<a[2]<<","<<a[3]<<"]"; } os<<"]"; if(!outf.empty()){ ofstream f(outf); f<<os.str(); }
+  printf("{\"id\":\"%s\",\"len\":%d,\"set\":%d,\"start\":%d,\"it\":%llu,\"adds\":%llu,\"probes\":%.0f,\"T\":%.1f}\n",id.c_str(),bprog,bset,startn,(unsigned long long)it,(unsigned long long)nadd,(double)nprobe,now()-t0);
+}
