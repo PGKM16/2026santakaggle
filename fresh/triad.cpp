@@ -33,9 +33,15 @@ struct Entry { u16 x,y; };
 struct Adj { vector<Entry> e; };
 
 // ---------- one-step result table: 32-bit tags, 16 per cache line, counted
-alignas(64) static u8 mf[(1<<16)+8]; // how many values with count>=2 hash here (small, lives in L1/L2)
+#ifndef MFB
+#define MFB 16
+#endif
+#ifndef BBITS
+#define BBITS 19
+#endif
+alignas(64) static u8 mf[(1<<MFB)+8]; // how many values with count>=2 hash here (small, lives in L1/L2)
 // presence bitmap over all table values (128 KB) with a byte counter behind each bit
-static const int BB=19; alignas(64) static u64 bm[1<<(BB-6)]; static u8 bc[1<<BB];
+static const int BB=BBITS; alignas(64) static u64 bm[1<<(BB-6)]; static u8 bc[1<<BB];
 static inline void bset(u64 h){ u32 i=h>>(64-BB); if(bc[i]==0) bm[i>>6]|=1ull<<(i&63); if(bc[i]<255) bc[i]++; }
 static inline bool btest(u64 v){ u32 i=(v*MUL)>>(64-BB); return bm[i>>6]>>(i&63)&1; }
 static inline void bclr(u64 h){ u32 i=h>>(64-BB); if(bc[i]<255&&--bc[i]==0) bm[i>>6]&=~(1ull<<(i&63)); }
@@ -49,10 +55,10 @@ struct Table { // buckets of 8 entries in one cache line; entry = tag (low 32 bi
   inline u64* find_(u32&b,__m512i t)const{ for(;;){ u32 m=_mm512_mask_cmpeq_epi32_mask(0x5555,_mm512_load_si512(a+8*(size_t)b),t); if(m) return a+8*(size_t)b+(__builtin_ctz(m)>>1); if(!ovf[b]) return nullptr; b=(b+1)&mask; } }
   inline u32 count(u64 v)const{ return get(v)&16383; }
   inline u32 get(u64 v)const{ u64 h=v*MUL; u32 b=bk(h); u64*p=find_(b,_mm512_set1_epi32(tg(h))); return p?*p>>32:0; }
-  inline void inc(u64 v,u32 p){ u64 h=v*MUL; u32 b=bk(h),b0=b,g=tg(h); if(u64*q=find_(b,_mm512_set1_epi32(g))){ u32 c=*q>>32; c=(c^(p<<14))+1; *q=(u64)c<<32|g; if((c&16383)==2) mf[h>>48]++; return; }
+  inline void inc(u64 v,u32 p){ u64 h=v*MUL; u32 b=bk(h),b0=b,g=tg(h); if(u64*q=find_(b,_mm512_set1_epi32(g))){ u32 c=*q>>32; c=(c^(p<<14))+1; *q=(u64)c<<32|g; if((c&16383)==2) mf[h>>(64-MFB)]++; return; }
     b=b0; for(;;){ u32 m=_mm512_testn_epi64_mask(_mm512_load_si512(a+8*(size_t)b),_mm512_set1_epi64(-1)); if(m){ a[8*(size_t)b+__builtin_ctz(m)]=(u64)((p<<14)|1)<<32|g; used++; bset(h); return; } ovf[b]++; b=(b+1)&mask; } }
   inline void dec(u64 v,u32 p){ u64 h=v*MUL; u32 b=bk(h),b0=b,g=tg(h); u64*q=find_(b,_mm512_set1_epi32(g)); if(!q){ fprintf(stderr,"table corrupt\n"); abort(); }
-    u32 c=*q>>32; c=(c^(p<<14))-1; if((c&16383)==1) mf[h>>48]--; if((c&16383)==0){ *q=0; used--; bclr(h); for(u32 k=b0;k!=b;k=(k+1)&mask) ovf[k]--; } else *q=(u64)c<<32|g; }
+    u32 c=*q>>32; c=(c^(p<<14))-1; if((c&16383)==1) mf[h>>(64-MFB)]--; if((c&16383)==0){ *q=0; used--; bclr(h); for(u32 k=b0;k!=b;k=(k+1)&mask) ovf[k]--; } else *q=(u64)c<<32|g; }
 } T1;
 
 // ---------- the value set
@@ -174,7 +180,7 @@ static int partners(u64 d,u64*out){ int n=gen<true>(d,true,out,psrc); NG=n; if(!
 
 static int multi(const u64*b,int n,u16*o){ // indices whose value may have count>=2
   int c=0; const __m512i MU=_mm512_set1_epi64(MUL),FF=_mm512_set1_epi64(255); __m128i idx=_mm_setr_epi16(0,1,2,3,4,5,6,7); const __m128i st=_mm_set1_epi16(8);
-  for(int i=0;i<n;i+=8,idx=_mm_add_epi16(idx,st)){ __m512i g=_mm512_i64gather_epi64(_mm512_srli_epi64(_mm512_mullo_epi64(_mm512_loadu_si512(b+i),MU),48),mf,1);
+  for(int i=0;i<n;i+=8,idx=_mm_add_epi16(idx,st)){ __m512i g=_mm512_i64gather_epi64(_mm512_srli_epi64(_mm512_mullo_epi64(_mm512_loadu_si512(b+i),MU),64-MFB),mf,1);
     __mmask8 k=_mm512_test_epi64_mask(g,FF); if(n-i<8) k&=(1u<<(n-i))-1; if(k){ _mm_storeu_si128((__m128i*)(o+c),_mm_maskz_compress_epi16(k,idx)); c+=__builtin_popcount(k); } } return c; }
 static int maybe(const u64*b,int n,u16*o){ // indices whose value may be in the table
   int c=0; const __m512i MU=_mm512_set1_epi64(MUL),one=_mm512_set1_epi64(1),m63=_mm512_set1_epi64(63); __m128i idx=_mm_setr_epi16(0,1,2,3,4,5,6,7); const __m128i st=_mm_set1_epi16(8);
