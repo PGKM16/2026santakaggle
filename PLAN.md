@@ -114,6 +114,13 @@ both arms have a 48-register program. Per family and start source. Adds per run.
 and program length not worse by more than 1 se. Otherwise drop. A move that wins only on one family is reported as such and
 re-tested on 24 more puzzles of that family before it counts.
 
+**Screened puzzles.** A move screened on bench puzzles (`gifted-mayer`'s M2 screen used 0003 0129 0207 0381 0438) starts with an
+advantage there: the decision uses `bench_report.py NAME --exclude <screened ids>`; the full report is given for reference.
+
+**Other engines** (e.g. the clean-room engine of `festive-fermi`, docs/CONTRARIAN.md 4.1): arm `x=cmd=PATH k=v`, called as
+`PATH --puzzles data/puzzles.csv --id ID --start START.json --secs S --seed N --out OUT.json [--k v]`, one thread, output = best program
+(JSON list). No set size for those: judge by program length. Its pass mark (coordination): at least 2 pp below plain gcg at equal CPU time.
+
 **Cheap first filter** (agreed with `gifted-mayer`): the G4/G7 task on `elegant-euler` (a known improvement with one needed value
 missing, 3 of 26 solved). Only the 600 s bench decides.
 

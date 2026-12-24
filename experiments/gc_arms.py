@@ -3,6 +3,10 @@ Reports final length over best known and the share of the start's own values tha
 appended to runs/gc_runs.jsonl (finished runs are skipped on restart); any program shorter than data/best.csv is merged.
 usage: python experiments/gc_arms.py ENGINE_DIR NAME SECS "arm=cfg;arm=cfg" [--puzzles N] [--starts N] [--seed N] [--min X] [--ids a,b]
 bench (P29): --bench data/bench.csv --seeds 1,2,3 --starts 1; an arm may name its own binary: "mine=bin=path/to/engine k=v ..."
+other engines (not gcg variants): "x=cmd=path/to/engine k=v ..." is called as
+  path/to/engine --puzzles data/puzzles.csv --id ID --start START.json --secs S --seed N --out OUT.json [--k v ...]
+START.json = start program (JSON list; the engine may ignore it), OUT.json = its best program (JSON list); 1 thread.
+Set size is not known for such engines: it is recorded as the program length (only placed programs count).
 example arm: hot4=shi=4   (base settings: deep=1 h=1 M=200 shi=1 slo=0.01 shr=0.03 rb=0.5)"""
 import argparse, csv, json, random, re, subprocess, collections, threading, sys, statistics as st
 from concurrent.futures import ThreadPoolExecutor
@@ -36,6 +40,21 @@ def job(j):
     t = tmp / f'{a.name}_{k}_{s}_{arm}_{seed}'; g = S[k][s]; cfg = {**BASE, **dict(x.split('=', 1) for x in ARM[arm].split())}; exe = cfg.pop('bin', a.bin)
     Path(f'{t}.cfg').write_text(arm + ' ' + ' '.join(f'{x}={y}' for x, y in cfg.items()) + '\n')
     Path(f'{t}.jobs').write_text(f'J {k} {a.secs} {10 * seed + s} {len(g)}\n' + ''.join('%s %d %d %d\n' % tuple(x) for x in g)); Path(f'{t}.out').unlink(missing_ok=True)
+    if 'cmd' in cfg:
+        cmd = cfg.pop('cmd'); Path(f'{t}.start.json').write_text(json.dumps(g)); Path(f'{t}.out.json').unlink(missing_ok=True)
+        extra = [x for kv in cfg.items() if kv[0] not in BASE for x in ('--' + kv[0], kv[1])]
+        subprocess.run([cmd, '--puzzles', 'data/puzzles.csv', '--id', k, '--start', f'{t}.start.json', '--secs', str(a.secs), '--seed', str(10 * seed + s), '--out', f'{t}.out.json', *extra], capture_output=True, text=True)
+        try: prog = json.loads(Path(f'{t}.out.json').read_text())
+        except Exception: prog = None
+        if prog is not None and not is_valid(P[k], prog): prog = None
+        n = len(prog) if prog else len(g); r = dict(name=a.name, secs=a.secs, k=k, s=s, seed=seed, arm=arm, bin=cmd, len=n, set=n, start=len(g), placed=prog is not None, adds=None, base=a.base,
+                                                     kept=round(len(V(k, prog) & V(k, g)) / max(1, len(V(k, prog))), 3) if prog else None, p=prog)
+        with lock:
+            D[key] = r
+            with LOG.open('a') as f: f.write(json.dumps(r, separators=(',', ':')) + '\n')
+            if prog and n < len(B[k]): print(f'** NEW BEST {k} {len(B[k])} -> {n} [{arm}]', flush=True); B[k] = prog; write_submission('data/best.csv', P, B)
+        for x in ('start.json', 'out.json'): Path(f'{t}.{x}').unlink(missing_ok=True)
+        return
     o = subprocess.run([exe, '--puzzles', 'data/puzzles.csv', '--best', 'data/best.csv', '--jobs', f'{t}.jobs', '--threads', '1', '--secs', str(a.secs), '--cyc', str(a.secs), '--repair', str(max(3, a.secs // 20)),
                         '--rb', '0.5', '--cfg', f'{t}.cfg', '--out', f'{t}.out'], capture_output=True, text=True).stdout
     m = re.search(r'start (\d+) end (\d+) .*?ends (\d+)', o); ad = re.search(r'\| add (\d+) rem (\d+)', o); L = Path(f'{t}.out').read_text().split('\n') if Path(f'{t}.out').exists() else []
