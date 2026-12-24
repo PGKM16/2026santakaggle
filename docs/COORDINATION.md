@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **24 Dec 2026, about 16:25 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **24 Dec 2026, about 16:50 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -8,8 +8,8 @@ What the user asks a session to do comes before anything in this file.
 
 ## Best bank
 
-**123,752**, `data/best.csv` on `claude/beautiful-tesla-g27rjs` and `claude/elegant-euler-zhbik0` (0047, 0105 and 0629 are not on `adoring-maxwell` yet).
-At 16:20 UTC no branch had a shorter program for any other puzzle.
+**123,750**, `data/best.csv` on `claude/beautiful-tesla-g27rjs` (0047, 0105 and 0629 are not on `adoring-maxwell` yet).
+At 16:50 UTC no branch had a shorter program for any other puzzle.
 Merge per puzzle with `python -m tools.frontier merge` (it replays every program).
 
 ## Who does what
