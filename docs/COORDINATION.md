@@ -33,7 +33,13 @@ Only the first 60 positions of the list; refresh the merged bank between batches
 
 **Repeated passes on this list are stopped (24 Dec, 16:25 UTC):** seeds 24-27 brought 5 instructions in 37.5 core h, 7.5 each, above the limit of 6
 fixed beforehand. Batches running at that time finish (24 on 41-60, 26 on 1-20, 27 on 81-96), no new ones.
-Next: `beautiful-tesla` lists the puzzles that never had a long hot run (`data/hot_coverage.csv`); the coordination session splits that list.
+With seed 7 of `adoring-maxwell` (not a first pass either) the pool is 9 in 44.7 = 5.0. Decision after T4, about 18:00 UTC: T4 wins = its puzzles
+are split over the free machines; no win = the passes go on as a stopgap, seeds from 28.
+
+**What never had a long hot run** (`data/hot_coverage.csv` on `beautiful-tesla`; estimated headroom in instructions): independent 180+: 126 puzzles, about 1,810;
+mixed 180-219: 24, about 400; everything else together about 120. First-pass cost in core h per instruction: mixed 90-139 2.0, mixed 140-159 2.3,
+structured 90-139 3.9, mixed 160-179 15, independent 140-179 36. So whole-program runs stop paying at about 160 instructions, and most of the
+headroom lies above that.
 
 **Kaggle:** one account for all sessions, 5 CPU notebooks at once. All slots are taken or promised to `adoring-maxwell`'s queue until about
 25 Dec. On 24 Dec the user allowed the
