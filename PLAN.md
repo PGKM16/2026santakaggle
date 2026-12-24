@@ -150,6 +150,7 @@ Queue `runs/kjobs/seed26.json`; one batch = `python3 experiments/popscreen.py jo
 1300 s each, q8 = shi 20 slo 0.08 plan 7 seg 24 n 8 k 2, hot start from the bank, wins replayed into data/best.csv), ~1 h 50 min.
 Refresh the bank (merge the other branches) between batches. Bench jobs take priority.
 Go-ahead: the user delegated approval to the coordination session (their own message there, 14:26 UTC, checked in its transcript).
+Batch 1 (positions 41-60, 14:27-16:15 UTC, 7.2 core-h): 1 win, 1 instruction: 0629 139 -> 138. Bank after merge 123,753.
 Driver `runs/seed26.sh` (3 batches, bank merged from all branches before each: 123,760 at start), log `runs/seed26.log`. Smoke test (20 s, 0621): runs.
 
 ## Survey of public methods (22 Dec) — what exists, what is missing
