@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **24 Dec 2026, about 08:55 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **24 Dec 2026, about 10:55 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -8,8 +8,8 @@ What the user asks a session to do comes before anything in this file.
 
 ## Best bank
 
-**123,770**, `data/best.csv` on `claude/beautiful-tesla-g27rjs` (0546 and 0739 are newer than on `adoring-maxwell`, which normally keeps the reference bank).
-At 08:50 UTC no branch had a shorter program for any other puzzle.
+**123,764** as the per-puzzle minimum over all branches: 123,768 on `claude/adoring-maxwell-q6u3r8` (the reference bank), plus 0080 at 131
+(`beautiful-tesla`) and 0986 at 158 (`elegant-euler`), not merged there yet at 10:50 UTC.
 Merge per puzzle with `python -m tools.frontier merge` (it replays every program).
 
 ## Who does what
@@ -19,15 +19,15 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | `adoring-maxwell-q6u3r8` | long hot cooling of structured puzzles, here and on Kaggle (exp 41, 42b) | structured puzzles, the Kaggle queue, refresh of public files |
 | `beautiful-tesla-g27rjs` | mixed puzzles with a bank of 90-159, new seeds, local cores (T3) | that set, except seeds given to others below |
 | `elegant-euler-zhbik0` | long hot cooling of independent puzzles (G19) | independent puzzles below 180 |
-| `gifted-mayer-d34bvk` | stronger whole-program engine; running M2: rebuilds with 5-6 new values inside `gcg` | changes to the annealing engine |
-| `brave-euler-9dkm67` | cone rebuilds with 6 helpers | cone rebuilds |
+| `gifted-mayer-d34bvk` | M2 failed (+1.0 pp, dropped); no more moves for `gcg` planned. Proposed: seed 24 on mixed puzzles 90-159 while its cores are idle | seed 24; changes to `gcg` |
+| `brave-euler-9dkm67` | E31: new rebuild engine `bin/rb`, running over the private cones of 4-5 helpers in all 1000 bank programs | cone rebuilds |
 | `pensive-bohr-9tnqdc` | test bench for the engine work of `gifted-mayer` (P29): fixed puzzles, starts and seeds, paired comparison with plain `gcg` | measuring new engine moves |
-| `quirky-shannon-abs0vj` | replica scaling test (its exp 28); then proposed, waiting for the user: clean-room engine with an outer search over the dictionary (`docs/CONTRARIAN.md` on `festive-fermi-6lvreq`), feasibility test first | that engine |
+| `quirky-shannon-abs0vj` | Q28 done (tie). Next, waiting for the user: feasibility test for the clean-room engine with an outer search over the dictionary (`docs/CONTRARIAN.md` on `festive-fermi-6lvreq`) | that engine; `gifted-mayer` also offered to build it, the feasibility test comes first |
 
 No active session: `festive-fermi` (critique of our course, worth reading: `docs/CONTRARIAN.md` there), `bold-davinci`, `peaceful-lamport`, `sleepy-carson`, `awesome-thompson`. Data only: `kaggle-downloads`.
 
-**Seeds used on mixed puzzles 90-159 (q8 setup):** 5, 7 (`adoring-maxwell`), 21, 22, 23 (`beautiful-tesla`). 24 is free
-again; `beautiful-tesla` was asked to continue with 25.
+**Seeds used on mixed puzzles 90-159 (q8 setup):** 5, 7 (`adoring-maxwell`), 21, 22, 23 (`beautiful-tesla`). 24 is proposed to
+`gifted-mayer`; `beautiful-tesla` was asked to continue with 25.
 
 **Kaggle:** one account for all sessions, 5 CPU notebooks at once. All slots are taken or promised to `adoring-maxwell`'s queue until about
 25 Dec. On 24 Dec the user allowed the
@@ -42,7 +42,7 @@ Differences are in points of program length; + = worse. "Not tested" is what the
 |---|---|---|
 | Many short runs or few long ones? Copying strong runs? | Ties at equal time. About 0.75 points per doubling of time; 32 copies no better than 8 | exp 27d/e, 39 (`adoring-maxwell`), B6 (`peaceful-lamport`), T2, k3/k4 (`beautiful-tesla`) |
 | Do repeated passes with new seeds pay? | Yes on mixed 90-159: about 1.8 core h per instruction here, no drop over seeds 21 and 23. Structured 90-139: 3.9 (9 instructions in 55 runs). Mixed 160-179: about 32 Kaggle core h | T3, exp 41, 42 |
-| Independent puzzles, long hot runs? | No win so far: 8 runs of 3300 s and 6 of 2300 s. 24 more on Kaggle, G19 running on 45 puzzles nobody else has run | k1-ind (`beautiful-tesla`), exp 43 step 3 (`adoring-maxwell`) |
+| Independent puzzles, long hot runs? | First win: 1 instruction (0986) in the first 12 runs of G19, 7.3 core h; none in 14 earlier runs. G19 continues through all 45 puzzles; 24 Kaggle runs finished, not downloaded yet | k1-ind (`beautiful-tesla`), exp 43 step 3 (`adoring-maxwell`) |
 | Crossover, recombining programs? | No, closed twice independently | G1-G8 (`elegant-euler`), exp 26 (`quirky-shannon`) |
 | Joint repair of several values? | No gain in five versions, the last with groups of 4-32 targets, random and related: 0 saved. Not tested: more than 3 new values per target in such groups | 26a/b (`adoring-maxwell`), 28 (`beautiful-tesla`), 26 and 27 (`sleepy-carson`), 28 (`pensive-bohr`) |
 | Targets left open for a while? | No gain | G18 (`elegant-euler`), 44 (`gifted-mayer`) |
@@ -53,7 +53,9 @@ Differences are in points of program length; + = worse. "Not tested" is what the
 | Annealing on Kaggle's T4 GPUs? | Dropped on an estimate, not measured: all GPU time until 28 Jan would be worth less than one doubling of compute | `gifted-mayer` (24 Dec), `beautiful-tesla` |
 | Parallel tempering, successive halving? | Tie from rough starts, 0 of 36 from the bank | B1, B2 (`peaceful-lamport`) |
 | Equal-length drift with new seeds? | 0 of 424 for seeds 2 and 3 | B4 (`peaceful-lamport`) |
-| Cone rebuilds up to 5 helpers? | 0 of 192 on the current bank | E30 (`brave-euler`) |
+| Cone rebuilds up to 5 helpers? | 0 of 192 on the current bank, **but reopened:** `cone5` finds only 34 % of the 4-helper constructions the bank itself uses, `bin/rb` 97 %; 5 helpers: `conefast` 73 %, both together 93 % | E30, E31 (`brave-euler`) |
+| Rebuilds with 5-6 new values inside `gcg`? | +1.0 pp (se 0.56) at 180 s, dropped. Not tested: longer runs, smaller share of the time | M2 (`gifted-mayer`) |
+| Short structured puzzles (bank 60-89)? | 1 instruction in the first 20 runs, 5 core h; 28 more running | exp 41f (`adoring-maxwell`) |
 | Generated value sets, star joins, +2 walk? | Planted cases found, real ones 0 of 164 each; +2 walk 0 of 850 on the bank | G9-G16 (`elegant-euler`) |
 | Is the 48-register limit the bottleneck? | Not at this search strength | exp 26 (`pensive-bohr`) |
 | Backward splitting, hub seeding? | No | 27 (`pensive-bohr`), 28 (`sleepy-carson`) |
@@ -68,8 +70,8 @@ Differences are in points of program length; + = worse. "Not tested" is what the
   polish beat more polishing (topic 760822, a team far down the list).
 * No gain reported by others: small-cone rebuilds with 1-4 helpers, 0 on 30 puzzles, 27 of them at the 48-register limit (topic 771753);
   public engines on 874 puzzles; CP-SAT over all public values, proven optimal on 34 of 40 (topic 770774). Agrees with our own results.
-* Silver line about 123,814 this morning, falling by roughly 25 a day (topic 768876). That thread also links public per-puzzle length tables with
-  totals of 123,823 and 123,833: any puzzle shorter there than in our bank can certainly be improved.
+* Silver line about 123,814 this morning, falling by roughly 25 a day (topic 768876). The public length tables linked there
+  (totals 123,823 and 123,833) are shorter than our bank on no puzzle (checked by `adoring-maxwell`).
 * Plain HTTP requests return only the page title; a real browser (Playwright) shows the threads. Few page loads, please.
 
 ## Conventions
