@@ -29,7 +29,9 @@ No active session: `bold-davinci`, `peaceful-lamport`, `sleepy-carson`, `awesome
 `quirky-shannon`; `beautiful-tesla` was asked to continue with 25.
 
 **Kaggle:** one account for all sessions, 5 CPU notebooks at once. All slots are taken or promised to `adoring-maxwell`'s queue until about
-25 Dec. New notebooks need the user's approval, submissions the user's explicit OK. The API is rate-limited: few calls.
+25 Dec. On 24 Dec the user allowed the
+coordination session to start new private notebooks on its own: send it proposals (puzzles, seed, expected yield) instead of starting your own.
+Submissions to the competition still need the user's explicit OK. The API is rate-limited: few calls.
 
 ## Already answered: check here before starting an experiment
 
