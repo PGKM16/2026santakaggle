@@ -23,7 +23,7 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | `brave-euler-9dkm67` | E31b closed (0 gains). Free; next step after the seed decision at 16:50 UTC | cone rebuilds |
 | `pensive-bohr-9tnqdc` | bench ready (P29): detects differences of about 0.9 pp over 72 paired runs; waits for an engine to measure. Meanwhile: mixed puzzles, seed 26 | measuring new engines and moves |
 | `quirky-shannon-abs0vj` | Q30 (optimizer C) failed its early check and is closed. Free; reserved as independent judge on the P29 bench if optimizer A or B passes its early check | |
-| `fresh-optimizer` | from-scratch optimizer A, approved by the user (24 Dec, 24 h at most): ruin and recreate of whole targets with a strong target builder (`docs/FRESH_DESIGN.md`) | that design |
+| `fresh-optimizer` | optimizer A closed: 7.0 pp behind `gcg` on the P29 bench | |
 | `dreamy-heisenberg-soyyhj` | from-scratch optimizer B, same task: value-set search removing 1-4 helpers, new numbers that repair several targets at once (`docs/FRESH_DESIGN.md`) | that design |
 
 No active session: `festive-fermi` (critique of our course, worth reading: `docs/CONTRARIAN.md` there), `bold-davinci`, `peaceful-lamport`, `sleepy-carson`, `awesome-thompson`. Data only: `kaggle-downloads`.
@@ -64,6 +64,7 @@ Differences are in points of program length; + = worse. "Not tested" is what the
 | Rebuilds with 5-6 new values inside `gcg`? | +1.0 pp (se 0.56) at 180 s, dropped. Not tested: longer runs, smaller share of the time | M2 (`gifted-mayer`) |
 | Outer search over the early dictionary, fast completion inside? | Failed all three marks fixed beforehand: 1.38 s per completion (0.8 allowed), +26.8 % over the bank with the original dictionary (5 % allowed), one changed value invisible (ranking 0.49 = chance). Measured with our existing forward constructor (exp 7/22); not tested: a stronger completion, which nobody here has | Q29 (`quirky-shannon`) |
 | Annealing the instruction list itself, broken programs allowed? | No: 8.7 pp behind `gcg` after 600 s on 4 puzzles and not one instruction saved in 38-52 M moves per puzzle; changes that affect several targets never survive as gains. Not tested: changing a shared value and re-solving all its users at once | Q30 (`quirky-shannon`) |
+| Ruin and recreate of whole targets with a strong target builder? | No: +11.5 % over the bank against +5.2 % for `gcg` on the P29 bench, paired 7.0 pp worse (se 0.9, 20 puzzles); almost all accepted moves have equal cost. Construction alone from nothing: +32 % over the bank, +25 % after 30 s | optimizer A (`fresh-optimizer`, `docs/FRESH_DESIGN.md`) |
 | Second seed on structured puzzles 90-139? | No gain in 12 runs | exp 41g (`adoring-maxwell`) |
 | Short structured puzzles (bank 60-89)? | Dropped: 1 instruction in 48 runs, 12 core h | exp 41f (`adoring-maxwell`) |
 | Generated value sets, star joins, +2 walk? | Planted cases found, real ones 0 of 164 each; +2 walk 0 of 850 on the bank | G9-G16 (`elegant-euler`) |
