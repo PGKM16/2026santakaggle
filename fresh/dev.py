@@ -40,4 +40,5 @@ for n, a in arms:
     print(f"{n:14s} set {st.mean(pc(x[4],x[1]) for x in r):+6.2f}%  prog {st.mean(L) if L else 0:+6.2f}% (none {sum(not x[3] for x in r)})  diff {st.mean(both) if both else 0:+.2f} se {se:.2f} | {a}", flush=True)
 if os.environ.get('V'):
     for i in ids: print(i, bank[i], *(f"{n}:{T[n,i,seeds[0]][4]}" for n, _ in arms if (n, i, seeds[0]) in T), 'start', T[base, i, seeds[0]][5])
+if os.environ.get('KEEP'): os.makedirs(os.environ['KEEP'], exist_ok=True); [shutil.copy(f'{TMP}/{f}', os.environ['KEEP']) for f in os.listdir(TMP) if f.endswith('.json')]
 shutil.rmtree(TMP)
