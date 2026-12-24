@@ -11,7 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent)); sys.path.insert(0, str(Path(__file__).resolve().parent))
 from popscreen import progs
 from santa.core import load_puzzles, read_submission, recipes_of, replay, values_of, write_submission
-CFG = "a deep=1 h=1 M=200 shr=0 shi=20 slo=0.08 plan=7 seg=24 n=8 k=2 warm=4\n"
+CFG = "a deep=1 h=1 M=200 shr=0.03 shi=20 slo=0.08 plan=7 seg=24 n=8 k=2 warm=4\n"
 def region(p, prog, m, rng):
     """values to melt: grow a target group greedily by the number of helpers that become exclusive to it, until about m helpers are free"""
     rec = recipes_of(p, prog); S = set(p.starts); T = [t for t in p.targets if t not in S]; users = {}
