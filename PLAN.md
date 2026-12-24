@@ -161,6 +161,7 @@ P32 result (20:19-21:24 UTC, 12 x 1300 s = 4.3 core-h): 1 win, 1 instruction (08
 9 longer by 1-6 (0062 +6). Bank 123,723.
 P33 (from 21:26 UTC): 12 of adoring-maxwell's exp 45 (structured, bank/random_thr >= 1.05, no full-length local run), same flags: q8, 2300 s, seed 3, from the bank:
 0884 0220 0337 0743 0967 0549 0463 0462 0081 0429 0642 0758. `runs/s45.sh`. Bank at start 123,720.
+P33 result (21:26-23:21 UTC, 12 x 2300 s = 7.7 core-h): **no win**. 4 ties (0743 0884 0337 0549), 8 longer by 1-2. Bank 123,720.
 Driver `runs/seed26.sh` (3 batches, bank merged from all branches before each: 123,760 at start), log `runs/seed26.log`. Smoke test (20 s, 0621): runs.
 
 ## Survey of public methods (22 Dec) — what exists, what is missing
