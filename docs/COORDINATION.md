@@ -8,14 +8,14 @@ What the user asks a session to do comes before anything in this file.
 
 ## Best bank
 
-**123,732**, `data/best.csv` on `claude/pensive-bohr-9tnqdc`; at 18:50 UTC no branch had a shorter program for any other puzzle.
+**123,731**, `data/best.csv` on `claude/adoring-maxwell-q6u3r8`; at 18:55 UTC no branch had a shorter program for any other puzzle.
 Merge per puzzle with `python -m tools.frontier merge` (it replays every program).
 
 ## Who does what
 
 | branch | work | please leave to it |
 |---|---|---|
-| `adoring-maxwell-q6u3r8` | 42 mixed puzzles 90-159, seed 7, local, until about 21:15 UTC; then full-length local runs of the structured puzzles that came closest on Kaggle. Collects `bs-1` (done), `bs-2..4` (until about 22:15 UTC). `santa-pop-b-1`: 1 win in 55 runs (0903), 0 of 42 structured, but at only about 650 s of local time each | structured puzzles, refresh of public files |
+| `adoring-maxwell-q6u3r8` | exp 45, 19:00 to about 21:00 UTC: 12 structured puzzles whose bank is at least 1.05 x the length expected for random targets, 2300 s local, seed 3; 3+ wins = all 54 such puzzles, 0-1 = not confirmed. Then the last 23 mixed puzzles of exp 41h. Collects `bs-2..4` (until about 22:15 UTC) | structured puzzles, refresh of public files |
 | `beautiful-tesla-g27rjs` | T4b, 18:00 to about 19:35 UTC: region cooling of 24 long puzzles (180-260) with a repaired freeze; 2+ wins = continue, 1 = 24 more runs on a second machine, 0 = dropped. Collects the Kaggle notebook `santa26-k9-mix160` (mixed 160-179, seed 31, about 04:15 UTC on 25 Dec) | region cooling |
 | `elegant-euler-zhbik0` | T3 seed 27 until 17:45 UTC, then long mixed puzzles, seed 29 (share 2) | |
 | `gifted-mayer-d34bvk` | T3 seed 24 until 17:50 UTC, then long mixed puzzles, seed 29 (share 1) | changes to `gcg` |
@@ -37,6 +37,9 @@ are split over the free machines; no win = the passes go on as a stopgap, seeds 
 
 **Long mixed puzzles 180-219 pay** (24 Dec, 17:20 UTC, `k5`/`k6`): 38 Kaggle runs, 5 wins, 9 instructions (5 on 0375), about 1.8 local core h each. In progress, q8,
 `shr=0.03`, 2000 s local: the 24 never run (`data/long_mixed.json` on `beautiful-tesla`), seed 28; the other 39, seed 29, in three shares. Seed 31 is for mixed 160-179 on Kaggle (4800 s).
+
+**Where structured puzzles pay** (exp 45, not confirmed yet): all 6 wins of exp 41-41e came from the 9 of 55 puzzles at 1.05 x the random-target length or more, 0 of the 46 below;
+the mark was chosen after seeing the data. Kaggle notebooks `b-1` and `bs-1`: 0 of 42 and 1 instruction in 61 structured runs, at about 650 s of local time each.
 
 **Open again: melting one region of a program.** E19 and the T4 pilot (1 win in 24) both used a freeze that leaked: rebuild moves could still remove frozen values, so the
 whole program melted. Fixed in the current `tools/build_drift.py` on `beautiful-tesla`; rebuild `gcreg` from it before any use. T4b is the valid test.
