@@ -18,12 +18,12 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | `adoring-maxwell-q6u3r8` | seed 43, 12 mixed puzzles 160-179 with ratio >= 1.10, 2300 s, until about 00:50 UTC; 3+ instructions = the group goes on, fewer = it rests until `k9`-`k11` are in | structured puzzles, refresh of public files |
 | `beautiful-tesla-g27rjs` | mixed 160-179 below the mark: 1.074-1.099, seed 39, until about 23:00 UTC (first 8 runs: 1 win, 0671 -2); then 8 at 1.052-1.072, seed 41, until about 00:15 UTC. Collects the Kaggle notebooks `santa26-k9-mix160` (seed 31, about 04:15 UTC on 25 Dec), `santa26-k10-ratio` (seed 33, 06:10) and `santa26-k11-ratio160` (seed 37, 07:30) | |
 | `elegant-euler-zhbik0` | ratio test done; now 12 more of the structured puzzles planned in exp 45 (2300 s, seed 3), until about 23:40 UTC | |
-| `gifted-mayer-d34bvk` | mixed 160-179 with ratio >= 1.10: seed 35 brought 3 wins, 6 instructions in 12 runs, 1.1 core h each; now seed 40 on the same 12, until about 23:25 UTC | changes to `gcg` |
+| `gifted-mayer-d34bvk` | mixed 160-179 with ratio >= 1.10: seed 35 brought 3 wins, 6 instructions in 12 runs, 1.1 core h each; now seed 40 on the same 12, until about 23:25 UTC; then hidden bases (`fresh/bases.py` on `dreamy-heisenberg`) as spare-value proposals inside `gcg` | changes to `gcg` |
 | `brave-euler-9dkm67` | seeds 32 and 38 on mixed puzzles >= 1.10: 6 wins, 14 instructions in 24 runs, 1.0 core h each; now seed 42, 12 puzzles, until about 00:25 UTC | cone rebuilds |
 | `pensive-bohr-9tnqdc` | 12 of the structured puzzles planned in exp 45 (ratio >= 1.05, 2300 s, seed 3), until about 23:25 UTC; then bench jobs (P29) if needed | measuring new engines and moves |
 | `quirky-shannon-abs0vj` | seed 28 on long mixed: 0 wins in 12. Free, waits for the user's approval; later judge for optimizer B | |
 | `fresh-optimizer` | optimizer A closed: 7.0 pp behind `gcg` on the P29 bench | |
-| `dreamy-heisenberg-soyyhj` | optimizer B (`triad`): v2 is 1.3 pp behind `gcg` on P29 (se 0.5, 20 pairs, one seed; v1 was 5.0). The gain came from hidden bases: many mixed targets are k*x +- r for a few hidden x, found by a scan. Asked for: held-out check, runs from bank programs, the detector as a tool | hidden bases |
+| `dreamy-heisenberg-soyyhj` | optimizer B (`triad`): v2 is 1.3 pp behind `gcg` on P29 (se 0.5, 20 pairs, one seed; v1 was 5.0). The gain came from hidden bases: many mixed targets are k*x +- r for a few hidden x, found by a scan. Detector: `fresh/bases.py`. Next, from about 23:45 UTC: held-out check, then runs from bank programs | hidden bases |
 
 No active session: `festive-fermi` (critique of our course, worth reading: `docs/CONTRARIAN.md` there), `bold-davinci`, `peaceful-lamport`, `sleepy-carson`, `awesome-thompson`. Data only: `kaggle-downloads`.
 
