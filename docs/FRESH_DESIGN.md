@@ -53,3 +53,35 @@ per puzzle, 4 in parallel. Target: >= 20 moves/s on a 30-target 1e18 puzzle.
 directly optimises the marginal cost of each target given all others, and the exact levels 0-3 find
 the 1-3 instruction completions that make up most exclusive cones. The weak part is the builder's
 approximate splits for the first targets (empty pool); LNS is expected to fix those over time.
+
+## Results (24 Dec, written after the measurements; honest, mostly negative)
+
+Engine: `fresh/fo.cpp` (C++17, one thread). Tools: `fresh/mkin.py` (puzzle text files), `fresh/dumpstart.py` (start
+programs -> DAG), `fresh/bench.py` (P29 bench from the fleongg starts, referee-checked), `fresh/check.py`.
+What was added to the design after measuring: order-based 48-register model with SA over the order; moves that
+re-route a node through an existing or new one-step value (several nodes at once), add-a-value-then-delete, and
+delete/replace a helper with re-derivation of its users. Plus a "ban a shared value, rebuild all targets below it" ruin.
+
+**P29 bench, same fleongg starts (+13.19 % over ref), 600 s, 1 thread, seed 1:** 24/24 valid 48-register programs,
+**+11.49 % over ref** vs plain gcg +5.23 % (program). Paired on the 20 puzzles where gcg has a program:
+**fresh is 7.04 pp worse (se 0.89)**; independent 4.4 (n=3), mixed 7.7 (n=13), structured 6.8 (n=4).
+gcg has no 48-register program on 0381 0207 0129 0982; fresh keeps the start length there (202, 223, 272, 287).
+Pass mark (2 pp better than gcg) missed by about 9 pp.
+
+**Construction alone (no search), 41 big puzzles outside the bench incl. scored_0174:** +32.1 % over bank (median
++29.1 %), ~0.3-1.5 s per puzzle; 30 s of search after it: +24.7 % (5 of 41 without a 48-register program).
+scored_0174: construction 165, 155 after 30 s (bank 115; E3 got 159 in 35 s).
+
+**Builder coverage** (remove one target from a bank program, rebuild it from the rest): scored_0067, 26 targets with a
+private cone: same length 19, worse 7 (cones of 4-7 rebuilt with +1..+3), better 0; 20 ms per target.
+
+**Why it fails (measured):**
+* The search is flat. From the starts, 600 s changes 0-5 instructions on most puzzles (thousands of moves accepted,
+  nearly all of equal cost). Rebuilding 1-3 targets against the same pool almost always reproduces the same cost.
+* Bank programs share almost no helpers with the start programs (0-29 shared non-target values of ~100-180), so
+  improvement needs global restructuring, i.e. long hot walks with very many cheap moves; ruin & recreate at
+  20-1000 moves/s cannot do that, and more speed would not help a move whose outcome is "same cost" 99 % of the time.
+* Register pressure: my constructions need 50-60 registers; order search alone reaches 49-52 from a shuffled bank
+  DAG that fits 48 in its original order.
+
+Stopped early (before 6 h) because the gap is 7 pp with se 0.9 and no run showed descent beyond a few instructions.
