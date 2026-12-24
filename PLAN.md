@@ -86,16 +86,16 @@ Asked by the coordination session (approved by the user). Experiment numbers on 
 paired against the plain engine, with a known noise level.
 
 **Puzzles** (`data/bench.csv`, frozen reference length `ref` = bank 123,773 of 24 Dec): 24 big puzzles, none of the hard 8
-(0012 0054 0076 0148 0154 0275 0294 0332). Families from `data/bounds.csv` (`beautiful-tesla`).
-* independent, fleongg start (7): 0576 0829 0098 0381 0207 0129 0982
-* independent, Horner start (5, bank 196–253, chosen at the 10/30/50/70/90 % length quantiles): 0285 0015 0104 0163 0168
-* mixed (10): 0059 0608 0080 0161 0802 0671 0438 0335 0965 0003
-* structured (2): 0039 0757
+(0012 0054 0076 0148 0154 0275 0294 0332), all with a rough start in fleongg's `starts.csv`. Families from `data/bounds.csv` (`beautiful-tesla`).
+* independent (7, all that have a fleongg start): 0576 0829 0098 0381 0207 0129 0982
+* mixed (13): 0059 0382 0608 0080 0105 0161 0629 0802 0671 0438 0335 0965 0003
+* structured (4): 0116 0769 0039 0757
 
-**Starts** (`data/bench_starts.csv`, one per puzzle, built by `experiments/bench_starts.py`): the first valid program of fleongg's
-`starts.csv` (Apache 2.0), or, where fleongg has none, a rough start without the bank (base-16 Horner chains, 4 targets at a time, each
-chunk polished 8 s; `rough()` of `bounds/hidden_share.py`, `beautiful-tesla`). Horner starts are much rougher (about +75 % vs
-+16 %); report them separately.
+**Starts** (`data/bench_starts.csv`, built by `experiments/bench_starts.py`): the first valid program of fleongg's `starts.csv`
+(Apache 2.0), +7 to +20 % over `ref`. *Tried and dropped:* 5 more independent puzzles (bank 196–253) with bank-free Horner starts
+(`rough()` of `bounds/hidden_share.py`). The engine refuses sets beyond its limits (512 values, 65,536 derivation triples; the many
+small Horner digits make the triple count explode): chunks of 4 targets were never polished (starts +77 to +166 %), chunks of 2
+stop polishing near 240 instructions (0285: 370 vs ref 196). A usable bank-free constructor for big independent puzzles does not exist here.
 
 **Protocol.** `experiments/gc_arms.py` (from `gifted-mayer`, extended: `--bench`, `--startfile`, `--seeds`, `--base`, a binary per arm with
 `bin=`, adds per run). Base settings `deep=1 h=1 M=200 shi=10 slo=0.1 shr=0.03`, rb 0.5, 600 s, 1 thread per run, 4 runs at once,

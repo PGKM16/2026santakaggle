@@ -1,7 +1,7 @@
 """P29: fixed starts of the bench -> data/bench_starts.csv (id, source, program).
 fleongg puzzles: the first referee-valid program of ENGINE_DIR/starts.csv (fleongg, Apache 2.0).
 horner puzzles: rough start without the bank, as bounds/hidden_share.py rough() on branch beautiful-tesla (base-16 Horner chains
-for 4 targets at a time, each chunk polished by 8 s of bin/gcg, shi=12, seed 1), then the whole start once more for 60 s (seed 1;
+for 2 targets at a time (4 overflow the engine's 512-value / 65,536-triple limits), each chunk polished by 8 s of bin/gcg, shi=12, seed 1), then the whole start once more for 60 s (seed 1;
 `polish` step, run separately: python experiments/bench_starts.py polish). usage: python experiments/bench_starts.py ENGINE_DIR"""
 import csv, json, re, os, sys, dataclasses, tempfile, subprocess
 from pathlib import Path
@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from santa.core import load_puzzles, is_valid, apply_op
 from santa.schedule import reschedule
 csv.field_size_limit(1 << 30)
-P = load_puzzles('data/puzzles.csv')
+P = load_puzzles('data/puzzles.csv'); VERBOSE = True
 
 def tail(p, prog, T):
     regs = list(p.starts) + [None] * (48 - len(p.starts))
@@ -38,13 +38,14 @@ def polish(q, g, secs, seed=1, shi=12):
     prog = [[x[0], *map(int, x[1:])] for x in map(str.split, L[1:1 + int(L[0].split()[3])])]
     return prog if is_valid(q, prog) else None
 
-def rough(p, secs=8, chunk=4):
+def rough(p, secs=8, chunk=2):
     prog = []; T = sorted(p.targets)
     for i in range(0, len(T), chunk):
         q = dataclasses.replace(p, targets=tuple(T[:i + chunk])); prog = tail(q, prog, [t for t in T[i:i + chunk] if t not in q.starts])
         assert is_valid(q, prog)
         o = polish(q, prog, secs)
         if o and len(o) <= len(prog): prog = o
+        elif VERBOSE: print('   chunk', i, 'not polished, length', len(prog), flush=True)
     return prog
 
 if __name__ == '__main__' and sys.argv[1] == 'polish':
