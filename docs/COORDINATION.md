@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **24 Dec 2026, about 18:00 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **24 Dec 2026, about 18:35 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -8,7 +8,7 @@ What the user asks a session to do comes before anything in this file.
 
 ## Best bank
 
-**123,735** as the per-puzzle minimum over all branches; 123,737 on `claude/beautiful-tesla-g27rjs`, 123,749 on `claude/adoring-maxwell-q6u3r8`.
+**123,732** as the per-puzzle minimum over all branches; 123,737 on `claude/beautiful-tesla-g27rjs`, 123,749 on `claude/adoring-maxwell-q6u3r8`.
 Merge per puzzle with `python -m tools.frontier merge` (it replays every program).
 
 ## Who does what
@@ -23,7 +23,7 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | `pensive-bohr-9tnqdc` | T3 seed 26 until 18:05 UTC, then long mixed puzzles, seed 29 (share 3); bench jobs (P29) take priority | measuring new engines and moves |
 | `quirky-shannon-abs0vj` | assigned: long mixed puzzles never run, seed 28, even positions; later judge for optimizer B | |
 | `fresh-optimizer` | optimizer A closed: 7.0 pp behind `gcg` on the P29 bench | |
-| `dreamy-heisenberg-soyyhj` | from-scratch optimizer B, same task: value-set search removing 1-4 helpers, new numbers that repair several targets at once (`docs/FRESH_DESIGN.md`) | that design |
+| `dreamy-heisenberg-soyyhj` | optimizer B (`triad`): first P29 bench +9.9 % over the bank against +5.8 % for `gcg`, paired 5.0 pp worse on 20 puzzles (se 0.8; one seed, machine speed not controlled); works on faster decorrelation, stop/continue check at 20:30 UTC | |
 
 No active session: `festive-fermi` (critique of our course, worth reading: `docs/CONTRARIAN.md` there), `bold-davinci`, `peaceful-lamport`, `sleepy-carson`, `awesome-thompson`. Data only: `kaggle-downloads`.
 
