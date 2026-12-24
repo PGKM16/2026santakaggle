@@ -11,7 +11,7 @@ Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No 
 | LB #1 (wata), 21 Dec | 119,366 |
 | LB #2 / #3 / #4, 21 Dec | 119,482 / 120,300 / 120,498 |
 | best published lengths (liuzewen123, no programs) | 124,053 |
-| **our bank** = all public programs + our own improvements (`data/best.csv`, 24 Dec 06:40 UTC, best of all branches) | **123,775** |
+| **our bank** = all public programs + our own improvements (`data/best.csv`, 24 Dec 08:15 UTC, best of all branches) | **123,773** |
 
 The public frontier is a local optimum ~4,800 instructions (3.9%) above #1. Public teams polish it at ~1 instr/hour;
 that cannot close the gap. We need a **different basin**, not more polishing.
@@ -55,7 +55,7 @@ cooling usually ends 2-12 % above the bank and nothing has paid yet. The Kaggle 
 
 Three sessions worked in parallel on 21–22 Dec (main: exp 1–21, 22c; research: exp 22, 22b, 23–28 and the survey
 below; engine: E1–E19); their branches were merged here. The Strategy section further down is the original plan and is out of date.
-Bank: `data/best.csv` = **123,775** (24 Dec: -8 on structured puzzles, exp 41b-d, -15 from `beautiful-tesla`, -13 from the public file of 24 Dec morning; 23 Dec evening: -15 from the Kaggle sweep, exp 42, and -28 from the public file of 22:47 UTC on 19 puzzles; all public programs up to 22 Dec evening, plus our own). Six wins on 23 Dec (0594, 0349, 0552, 0725, 0058, 0067) come from equal-length drift and cone rebuilds (E22-E23, E26, exp 38); six more, scored_0608 135 -> 133, scored_0080 135 -> 134, scored_0161 139 -> 137, scored_0012 166 -> 163, scored_0756 138 -> 137 and scored_0382 129 -> 128, from hot population cooling (exp 39, 40). Earlier own wins, all from rough starts with hot (shi=40)
+Bank: `data/best.csv` = **123,773** (24 Dec: -8 on structured puzzles, exp 41b-d, -17 from `beautiful-tesla`, -13 from the public file of 24 Dec morning; 23 Dec evening: -15 from the Kaggle sweep, exp 42, and -28 from the public file of 22:47 UTC on 19 puzzles; all public programs up to 22 Dec evening, plus our own). Six wins on 23 Dec (0594, 0349, 0552, 0725, 0058, 0067) come from equal-length drift and cone rebuilds (E22-E23, E26, exp 38); six more, scored_0608 135 -> 133, scored_0080 135 -> 134, scored_0161 139 -> 137, scored_0012 166 -> 163, scored_0756 138 -> 137 and scored_0382 129 -> 128, from hot population cooling (exp 39, 40). Earlier own wins, all from rough starts with hot (shi=40)
 slow cooling: scored_0275 135 -> 132 (27c), scored_0757 118 -> 117 and scored_0574 92 -> 91 (E10).
 
 **What we know**
