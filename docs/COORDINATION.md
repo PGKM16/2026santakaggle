@@ -1,0 +1,62 @@
+# Coordination: who does what, what is already answered
+
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **24 Dec 2026, about 08:30 UTC**; for anything newer,
+the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
+`git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
+
+What the user asks a session to do comes before anything in this file.
+
+## Best bank
+
+**123,773**, `data/best.csv` on `claude/adoring-maxwell-q6u3r8`. At 08:20 UTC no branch had a shorter program for any puzzle.
+Merge per puzzle with `python -m tools.frontier merge` (it replays every program).
+
+## Who does what
+
+| branch | work | please leave to it |
+|---|---|---|
+| `adoring-maxwell-q6u3r8` | long hot cooling of structured puzzles, here and on Kaggle (exp 41, 42b) | structured puzzles, the Kaggle queue, refresh of public files |
+| `beautiful-tesla-g27rjs` | mixed puzzles with a bank of 90-159, new seeds, local cores (T3) | that set, except seeds given to others below |
+| `elegant-euler-zhbik0` | long hot cooling of independent puzzles (G19) | independent puzzles below 180 |
+| `gifted-mayer-d34bvk` | stronger whole-program engine, GPU speed test first | changes to the annealing engine, GPU |
+| `brave-euler-9dkm67` | cone rebuilds with 6 helpers | cone rebuilds |
+| `pensive-bohr-9tnqdc` | joint repair; suggested: only groups of related targets | joint repair |
+| `quirky-shannon-abs0vj` | replica scaling test (its exp 28), then free | - |
+
+No active session: `bold-davinci`, `peaceful-lamport`, `sleepy-carson`, `awesome-thompson`. Data only: `kaggle-downloads`.
+
+**Seeds used on mixed puzzles 90-159 (q8 setup):** 5, 7 (`adoring-maxwell`), 21, 22, 23 (`beautiful-tesla`). 24 is offered to
+`quirky-shannon`; `beautiful-tesla` was asked to continue with 25.
+
+**Kaggle:** one account for all sessions, 5 CPU notebooks at once. All slots are taken or promised to `adoring-maxwell`'s queue until about
+25 Dec. New notebooks need the user's approval, submissions the user's explicit OK. The API is rate-limited: few calls.
+
+## Already answered: check here before starting an experiment
+
+Differences are in points of program length; + = worse. "Not tested" is what the logs themselves list as open.
+
+| question | answer | where |
+|---|---|---|
+| Many short runs or few long ones? Copying strong runs? | Ties at equal time. About 0.75 points per doubling of time; 32 copies no better than 8 | exp 27d/e, 39 (`adoring-maxwell`), B6 (`peaceful-lamport`), T2, k3/k4 (`beautiful-tesla`) |
+| Do repeated passes with new seeds pay? | Yes on mixed 90-159: about 1.8 core h per instruction here, no drop over seeds 21 and 23. Structured 90-139: about 3. Mixed 160-179: about 32 Kaggle core h | T3, exp 41, 42 |
+| Independent puzzles, long hot runs? | No win so far: 8 runs of 3300 s and 6 of 2300 s. 24 more on Kaggle, G19 running | k1-ind (`beautiful-tesla`), exp 43 step 3 (`adoring-maxwell`) |
+| Crossover, recombining programs? | No, closed twice independently | G1-G8 (`elegant-euler`), exp 26 (`quirky-shannon`) |
+| Joint repair of several values? | No gain in four versions. Not tested: related targets, larger groups, tails above 45, depth 6 | 26a/b (`adoring-maxwell`), 28 (`beautiful-tesla`), 26 and 27 (`sleepy-carson`) |
+| Targets left open for a while? | No gain | G18 (`elegant-euler`), 44 (`gifted-mayer`) |
+| Growing the target set? | Tie on full independent puzzles, +8.3 instructions on mixed | exp 43 (`adoring-maxwell`), 27 (`quirky-shannon`) |
+| Engine settings, bent schedule? | 15 settings screened, defaults stand; bend no gain | T1 (`beautiful-tesla`), O9 (`bold-davinci`) |
+| Micro-optimising `gcg`? | Divisor cache and profile-guided build: no measurable gain | O section (`bold-davinci`) |
+| Parallel tempering, successive halving? | Tie from rough starts, 0 of 36 from the bank | B1, B2 (`peaceful-lamport`) |
+| Equal-length drift with new seeds? | 0 of 424 for seeds 2 and 3 | B4 (`peaceful-lamport`) |
+| Cone rebuilds up to 5 helpers? | 0 of 192 on the current bank | E30 (`brave-euler`) |
+| Generated value sets, star joins, +2 walk? | Planted cases found, real ones 0 of 164 each; +2 walk 0 of 850 on the bank | G9-G16 (`elegant-euler`) |
+| Is the 48-register limit the bottleneck? | Not at this search strength | exp 26 (`pensive-bohr`) |
+| Backward splitting, hub seeding? | No | 27 (`pensive-bohr`), 28 (`sleepy-carson`) |
+
+## Conventions
+
+* **Before starting:** `git fetch`, read this file and the top of `PLAN.md` on `adoring-maxwell` and `beautiful-tesla`.
+* **Names:** "exp 26-28" means different experiments on five branches. Quote old numbers with the branch. New ones get a prefix:
+  E `brave-euler`, G `elegant-euler`, T `beautiful-tesla`, P `pensive-bohr`, Q `quirky-shannon`, M `gifted-mayer`, plain numbers `adoring-maxwell`.
+* **Long runs:** write puzzles, seed and settings into your `PLAN.md` and push before the run starts, so others can see it.
+* **Stop rule:** fix it before the first run and log negative results too.
