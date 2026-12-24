@@ -177,12 +177,13 @@ static int maybe(const u64*b,int n,u16*o){ // indices whose value may be in the 
     __m512i g=_mm512_i64gather_epi64(_mm512_srli_epi64(h,6),bm,8); __mmask8 k=_mm512_test_epi64_mask(_mm512_srlv_epi64(g,_mm512_and_si512(h,m63)),one); if(n-i<8) k&=(1u<<(n-i))-1;
     if(k){ _mm_storeu_si128((__m128i*)(o+c),_mm_maskz_compress_epi16(k,idx)); c+=__builtin_popcount(k); } } return c; }
 static double Kt[8]; static u64 Kn[8][5]; static u64 ban[16]; static int nban=0; static bool banned(u64 h){ for(int i=0;i<nban;i++) if(ban[i]==h) return true; return false; }
-static int MAXHIT=24,MAXSEEN=1;
+static int UM=40,NROOT=40,MAXHIT=24,MAXSEEN=1;
 static u64 nins=0,ndist=0; static u8 vis[1<<20]; static double NOV=0; static inline u8&vz(u64 v){ return vis[(v*MUL)>>44]; }
 // one new number that closes everything; random among found
 static u64 close1(){
   static u64 b[CAP*5+16]; static u64 hit[CAP*5*4]; int nh=0; int tried=0;
-  int off=rng.below(U.size()); for(size_t q=0;q<U.size()&&tried<4;q++){ int d=U[(q+off)%U.size()]; tried++; int n=partners(val[d],b); nprobe+=n; static u16 cd[CAP*5+16]; int nc=multi(b,NG,cd); for(int i=NG;i<n;i++) cd[nc++]=i; for(int q=0;q<nc;q++) { int i=cd[q]; u32 e=T1.get(b[i]); if(!e) continue; if(i<NG) e=(e^(pid(d,psrc[i])<<14))-1; u32 c=e&16383; if(c==0) continue; if(c==1){ u32 p=e>>14; if(aff[p>>9]|aff[p&511]) continue; } hit[nh++]=b[i]; } if(nh>6000) break; }
+  static vector<int> rs; rs.clear(); if(U.size()<=2) rs=U; else { for(int s:U) if(covers_all(s)) rs.push_back(s); if(rs.empty()) for(int s:U){ bool top=true; (void)top; rs.push_back(s); } }
+  int off=rng.below(rs.size()); for(size_t q=0;q<rs.size()&&tried<NROOT;q++){ int d=rs[(q+off)%rs.size()]; tried++; int n=partners(val[d],b); nprobe+=n; static u16 cd[CAP*5+16]; int nc=multi(b,NG,cd); for(int i=NG;i<n;i++) cd[nc++]=i; for(int q=0;q<nc;q++) { int i=cd[q]; u32 e=T1.get(b[i]); if(!e) continue; if(i<NG) e=(e^(pid(d,psrc[i])<<14))-1; u32 c=e&16383; if(c==0) continue; if(c==1){ u32 p=e>>14; if(aff[p>>9]|aff[p&511]) continue; } hit[nh++]=b[i]; } if(nh>6000) break; }
   nhit+=nh; ncl++;  if(NOV>0&&nh>1){ // least visited first: compare a few random hits
     for(int k=0;k<min(nh,8);k++) swap(hit[k],hit[k+rng.below(nh-k)]); int c=min(nh,8); stable_sort(hit,hit+c,[](u64 a,u64 b){ return vz(a)<vz(b); }); }
   u64 pick=0; int seen=0; for(int k=0;k<MAXHIT&&nh>0;k++){ int j=NOV>0?0:rng.below(nh); if(NOV>0){ u64 h=hit[0]; for(int q=1;q<nh&&q<8;q++) hit[q-1]=hit[q]; if(nh>8) hit[7]=hit[nh-1]; nh--; if(banned(h)||sfind(h)>=0) continue; u8 c=vz(h); if(c&&rng.u()>=pow(NOV,min<int>(c,20))) continue; ncov++; if(cover(h)){ ncs++; pick=h; break; } continue; } u64 h=hit[j]; hit[j]=hit[--nh]; if(h==pick||banned(h)||sfind(h)>=0) continue; ncov++; if(cover(h)){ ncs++; seen++; if(rng.below(seen)==0) pick=h; if(seen>=MAXSEEN) break; } }
@@ -194,21 +195,6 @@ static inline bool reachE(u32 e,u64 y){ u32 c=e&16383; if(c==1){ u32 p=e>>14; if
 static bool reach1(u64 h){ static Tri t[CAP*5]; int m=triads(h,t); for(int i=0;i<m;i++) if(!aff[t[i].x]&&!aff[t[i].y]) return true; return false; }
 
 static double cprobe=60000,nsol[8],ntry[8]; static int FWD=8; static double PCL=0.05;
-// two new numbers for a single root d
-static bool two(u64 d,u64&h1,u64&h2){
-  static u64 a[CAP*5+16],b[CAP*5+16]; int n=partners(d,a); double left=cprobe; 
-  // forward/forward: d = x?y, both one-step results
-  { static u64 g[CAP*10+32]; static u16 gx[CAP*10+32],cd[CAP*10+32]; const vector<int>&o=ord_; const __m512i D=_mm512_set1_epi64(d),Lm=_mm512_set1_epi64(LIM);
-    for(int k=0;k<FWD&&!o.empty();k++){ int m=gen<false>(val[o[rng.below(o.size())]],true,b,nullptr),c=0; left-=2*m; nprobe+=2*m; __m128i idx=_mm_setr_epi16(0,1,2,3,4,5,6,7);
-      for(int q=0;q<m;q+=8,idx=_mm_add_epi16(idx,_mm_set1_epi16(8))){ __m512i x=_mm512_loadu_si512(b+q); __mmask8 all=m-q<8?(1u<<(m-q))-1:255; __m512i e=_mm512_abs_epi64(_mm512_sub_epi64(D,x)),f=_mm512_add_epi64(D,x);
-        __mmask8 k1=_mm512_mask_test_epi64_mask(all,e,e),k2=_mm512_mask_cmple_epu64_mask(all,f,Lm);
-        _mm512_storeu_si512(g+c,_mm512_maskz_compress_epi64(k1,e)); _mm_storeu_si128((__m128i*)(gx+c),_mm_maskz_compress_epi16(k1,idx)); c+=__builtin_popcount(k1);
-        _mm512_storeu_si512(g+c,_mm512_maskz_compress_epi64(k2,f)); _mm_storeu_si128((__m128i*)(gx+c),_mm_maskz_compress_epi16(k2,idx)); c+=__builtin_popcount(k2); }
-      int mc=maybe(g,c,cd); for(int w=0;w<mc;w++){ u64 y=g[cd[w]],x=b[gx[cd[w]]]; u32 e=T1.get(y); if(!e||x==y||x==d||y==d||!reachE(e,y)||banned(x)||banned(y)||sfind(x)>=0||sfind(y)>=0||!reach1(x)) continue; h1=x; h2=y; nsol[6]++; return true; } } }
-  while(n>0&&left>0){ int j=rng.below(n); u64 h=a[j]; a[j]=a[--n]; if(banned(h)||sfind(h)>=0) continue; int m=gen<false>(h,true,b,nullptr); left-=m; nprobe+=m;
-    static u16 cd[CAP*5+16]; int mc=maybe(b,m,cd); for(int w=0;w<mc;w++) if(int i=cd[w]; u32 e=T1.get(b[i])){ u64 y=b[i]; if((e&16383)==1&&!reachE(e,y)) continue; if(y==h||y==d||banned(y)||sfind(y)>=0) continue; if(reach1(y)){ h1=h; h2=y; return true; } } }
-  return false; }
-
 // ---- peel: d = p +- r with p = product of two members close to d, r small
 struct Peel { u64 p,r; };
 static int NP=0,TPROBE=60000; static vector<Peel> peels; static vector<u64> sortedS;
@@ -221,7 +207,7 @@ static void find_peels(u64 d,int each){ // products near d, `each` on both sides
 // a non-member h, reachable, with r = h?s
 static bool closeV(u64 r,u64&h){ static u64 b[CAP*5+16]; int n=partners(r,b); nprobe+=n; static u16 cd[CAP*5+16]; n=maybe(b,n,cd); if(!n) return false; int c0=rng.below(n);
   for(int q=0;q<n;q++){ int i=cd[q+c0<n?q+c0:q+c0-n]; if(u32 e=T1.get(b[i])){ if(b[i]==r||banned(b[i])||!reachE(e,b[i])||sfind(b[i])>=0) continue; h=b[i]; return true; } } return false; }
-static int PE=2,N4=3; static u64 Tn[5];
+static int PE=2,N4=3,D3B=0,D3P=3000; static u64 Tn[5];
 static inline bool fresh(u64 v){ return !banned(v)&&sfind(v)<0; }
 // ---- grid: all one-step results sorted by magnitude (rebuilt now and then; entries may be stale, users verify)
 static const int GB=8; static u32 gst[(60<<GB)+2]; static vector<u64> gv; static u64 gridAge=1<<30; static int GRIDEV=40;
@@ -229,6 +215,21 @@ static inline u32 gb(u64 v){ int l=63-__builtin_clzll(v); return l>=GB?((l-GB+1)
 static void grid_build(){ static u64 b[CAP*5+16]; static vector<u64> tmp; tmp.clear(); static u64 keep[CAP]; memcpy(keep,val,sizeof keep); int h0=hi;
   for(int i=0;i<h0;i++) if(keep[i]){ int n=0; val[i]=0; /* pairs with later members only */ n=gen<false>(keep[i],false,b,nullptr); if(2*keep[i]<=LIM) b[n++]=2*keep[i]; if(keep[i]>1&&keep[i]<=LIM/keep[i]) b[n++]=keep[i]*keep[i]; tmp.insert(tmp.end(),b,b+n); }
   memcpy(val,keep,sizeof keep); memset(gst,0,sizeof gst); for(u64 v:tmp) gst[gb(v)+1]++; const int NB=60<<GB; for(int i=0;i<NB;i++) gst[i+1]+=gst[i]; static vector<u32> at; at.assign(gst,gst+NB+1); gv.resize(tmp.size()); for(u64 v:tmp) gv[at[gb(v)]++]=v; gridAge=0; }
+// two new numbers for a single root d
+static bool two(u64 d,u64&h1,u64&h2){
+  static u64 a[CAP*5+16],b[CAP*5+16]; int n=partners(d,a); double left=cprobe; 
+  // forward/forward: d = x?y, both one-step results: a random stretch of the list of all one-step results
+  if(FWD>0){ if(++gridAge>(u64)GRIDEV) grid_build(); static u64 g[4100]; static u16 gx[4100],cd[4100]; const __m512i D=_mm512_set1_epi64(d),Lm=_mm512_set1_epi64(LIM); size_t N=gv.size(),pos=N?rng.below(N):0,todo=min<size_t>(N,(size_t)FWD);
+    while(todo>0){ size_t m=min<size_t>({todo,N-pos,(size_t)2000}); const u64*b=gv.data()+pos; int c=0; todo-=m; pos+=m; if(pos>=N) pos=0; nprobe+=2*m; __m128i idx=_mm_setr_epi16(0,1,2,3,4,5,6,7);
+      for(size_t q=0;q<m;q+=8,idx=_mm_add_epi16(idx,_mm_set1_epi16(8))){ __mmask8 all=m-q<8?(1u<<(m-q))-1:255; __m512i x=_mm512_maskz_loadu_epi64(all,b+q),e=_mm512_abs_epi64(_mm512_sub_epi64(D,x)),f=_mm512_add_epi64(D,x);
+        __mmask8 k1=_mm512_mask_test_epi64_mask(all,e,e),k2=_mm512_mask_cmple_epu64_mask(all,f,Lm);
+        _mm512_storeu_si512(g+c,_mm512_maskz_compress_epi64(k1,e)); _mm_storeu_si128((__m128i*)(gx+c),_mm_maskz_compress_epi16(k1,idx)); c+=__builtin_popcount(k1);
+        _mm512_storeu_si512(g+c,_mm512_maskz_compress_epi64(k2,f)); _mm_storeu_si128((__m128i*)(gx+c),_mm_maskz_compress_epi16(k2,idx)); c+=__builtin_popcount(k2); }
+      int mc=maybe(g,c,cd); for(int w=0;w<mc;w++){ u64 y=g[cd[w]],x=b[gx[cd[w]]]; u32 e=T1.get(y); if(!e||x==y||x==d||y==d||!reachE(e,y)||banned(x)||banned(y)||sfind(x)>=0||sfind(y)>=0||!reach1(x)) continue; h1=x; h2=y; nsol[6]++; return true; } } }
+  while(n>0&&left>0){ int j=rng.below(n); u64 h=a[j]; a[j]=a[--n]; if(banned(h)||sfind(h)>=0) continue; int m=gen<false>(h,true,b,nullptr); left-=m; nprobe+=m;
+    static u16 cd[CAP*5+16]; int mc=maybe(b,m,cd); for(int w=0;w<mc;w++) if(int i=cd[w]; u32 e=T1.get(b[i])){ u64 y=b[i]; if((e&16383)==1&&!reachE(e,y)) continue; if(y==h||y==d||banned(y)||sfind(y)>=0) continue; if(reach1(y)){ h1=h; h2=y; return true; } } }
+  return false; }
+
 // d = p1 +- (p2 +- r2), all three one-step results or members. At most b new numbers.
 static int triple(u64 d,int b,u64*o){
   if(++gridAge>(u64)GRIDEV) grid_build();
@@ -277,6 +278,7 @@ static int chain(u64 d,int b,u64*o){
   if(b<3) return 0;
   if(PNEAR>0){ Tick tk(C_NEAR); int c=nearprod(d,b,o); if(c) return c; }
   { Tick tk(C_CH3); ntry[7]++; int c=triple(d,b,o); if(c){ nsol[7]++; Tn[min(c,4)]++; return c; } }
+  if(D3B>0){ static u64 q[CAP*5+16]; int n=partners(d,q); double c0=cprobe; int f0=FWD; cprobe=D3P; FWD=D3P; bool ok=false; u64 h=0,x,y; for(int k=0;k<D3B&&n>0&&!ok;k++){ int j=rng.below(n); h=q[j]; q[j]=q[--n]; if(!fresh(h)) continue; ok=two(h,x,y)&&x!=d&&y!=d; } cprobe=c0; FWD=f0; if(ok){ o[0]=y; o[1]=x; o[2]=h; nsol[4]++; return 3; } }
   if(NP>0){ ntry[4]++; int lim=min<int>(peels.size(),NP), c0=rng.below(8);
   for(int i=0;i<lim;i++){ auto q=peels[min<int>(lim-1,i^c0)]; if(!fresh(q.r)||!fresh(q.p)) continue; u64 h; if(closeV(q.r,h)&&h!=q.p){ o[0]=q.p; o[1]=h; o[2]=q.r; nsol[4]++; return 3; } } }
   int lim=min<int>(peels.size(),NP); if(b<4||!lim) return 0;
@@ -287,7 +289,7 @@ static int chain(u64 d,int b,u64*o){
 static vector<int> newslots; static double PSEQ=0.7;
 static void put(u64 h){ { u8&c=vz(h); nins++; if(!c) ndist++; if(c<255) c++; } int s=insert_(h,3); newslots.push_back(s); U.push_back(s); rederive(); }
 static bool solve(int b){
-  if(U.empty()) return true; if(b<=0||U.size()>40) return false;
+  if(U.empty()) return true; if(b<=0||U.size()>60) return false;
   u64 h=close1(); if(h){ put(h); return U.empty(); }
   if(b==1) return false;
   vector<int> roots; for(int s:U) if(covers_all(s)) roots.push_back(s);
@@ -339,13 +341,13 @@ static int rebuild_with(int t,u64 h){ // returns change in size, 0 if nothing do
 static u64 ejn[8]={}; static int EJS=8; struct Mv{ u64 t=0,n=0,d=0,c=0,up=0,dn=0; }; static Mv mv[16]; static int mvk=0; static u64 nins0=0;
 static u64 best_hit(int&bl){ // reachable non-member that serves most of U
   static u64 b[CAP*5+16]; static u16 cd[CAP*5+16]; static u64 hit[CAP*20]; int nh=0; bl=1<<20; int off=rng.below(U.size());
-  for(size_t q=0;q<U.size()&&q<3;q++){ int d=U[(q+off)%U.size()]; int n=partners(val[d],b); nprobe+=n; int nc=multi(b,NG,cd); for(int i=NG;i<n;i++) cd[nc++]=i;
+  static vector<int> rs; rs.clear(); for(int s:U) if(covers_all(s)) rs.push_back(s); if(rs.empty()) rs=U; off%=rs.size(); for(size_t q=0;q<rs.size()&&(int)q<NROOT;q++){ int d=rs[(q+off)%rs.size()]; if(nh>CAP*14) break; int n=partners(val[d],b); nprobe+=n; int nc=multi(b,NG,cd); for(int i=NG;i<n;i++) cd[nc++]=i;
     for(int w=0;w<nc;w++){ int i=cd[w]; u32 e=T1.get(b[i]); if(!e) continue; if(i<NG) e=(e^(pid(d,psrc[i])<<14))-1; u32 c=e&16383; if(c==0) continue; if(c==1){ u32 p=e>>14; if(aff[p>>9]|aff[p&511]) continue; } hit[nh++]=b[i]; } }
   u64 best=0; int seen=0; for(int k=0;k<EJS&&nh>0;k++){ int j=rng.below(nh); u64 h=hit[j]; hit[j]=hit[--nh]; if(banned(h)||sfind(h)>=0) continue; int l=1<<20; cover(h,&l); if(l<bl){ bl=l; best=h; seen=1; if(l==0) break; } else if(l==bl&&l<(1<<20)&&rng.below(++seen)==0) best=h; } return best; }
 static void drop(int v){ ban[nban++]=val[v]; if(aff[v]==0){ aff[v]=1; detach(); rederive(); } else { for(size_t i=0;i<U.size();i++) if(U[i]==v){ U[i]=U.back(); U.pop_back(); break; } } erase_(v); }
 static bool eject(int v,int depth,int extra){ // true if everything is reachable again
   U.clear(); nban=0; drop(v); int lv=0;
-  for(;;){ if(U.empty()){ nban=0; ejn[min(lv,7)]++; return true; } if(U.size()>14||lv>=depth) break; int l; u64 x=best_hit(l); if(!x) break; put(x); lv++; if(U.empty()) continue;
+  for(;;){ if(U.empty()){ nban=0; ejn[min(lv,7)]++; return true; } if((int)U.size()>UM||lv>=depth) break; int l; u64 x=best_hit(l); if(!x) break; put(x); lv++; if(U.empty()) continue;
     int u=-1,seen=0; for(int s:U) if(kind[s]==3&&covers_all(s)&&rng.below(++seen)==0) u=s; if(u<0) for(int s:U) if(kind[s]==3&&rng.below(++seen)==0) u=s;
     if(u>=0&&nban<14) drop(u); else if(extra>0) extra--; else break; }
   nban=0; return false; }
@@ -423,11 +425,21 @@ int main(int ac,char**av){
   for(u64 t:tg){ int s=sfind(t); if(s<0||aff[s]){ fprintf(stderr,"start invalid: target missing\n"); return 1; } }
   // ---- search
   int nst=0; for(int i=0;i<hi;i++) nst+=kind[i]==1; auto size=[&]{ return nval-nst; };
-  int startn=size(), bset=1<<20, bprog=1<<20; vector<array<int,4>> bout; vector<u64> bestS; u64 it=0; double T0=P("mu0",15),T1_=P("mu1",0.3),pk=P("pk",0.02),pa=P("pa",0.2); MAXHIT=P("hit",24); cprobe=P("cprobe",60000);
-  PCL=P("pcl",0.05); set<u64> S0; for(int h:helpers) S0.insert(val[h]); auto kept=[&]{ int k=0; for(int h:helpers) k+=S0.count(val[h]); return k; }; PSEQ=P("pseq",.7); int k3=P("k3",30); double pcone=P("pcone",0.8); PE=P("pe",2); FWD=P("fwd",8); NP=P("np",0); TPROBE=P("tprobe",60000); GRIDEV=P("gridev",40); NOV=P("nov",0); N4=P("n4",3); PPR=P("ppr",1); PNEAR=P("pnear",16); PDEEP=P("pdeep",8); u64 stat[16]={}; const double phub=P("phub",.3),huf=P("huf",10); u64 hubn[5]={}; double deep[5]={0,P("d1",.02),P("d2",.05),P("d3",.3),P("d3",.3)}; double up0=P("up0",0.3),up1=P("up1",0.001),upp=up0; u64 ktry[8]={},kok[8]={}; double lastp=t0,T=T0; const double pej=P("pej",.05), phs=P("phs",.1),uph0=P("uph0",.02),uph1=P("uph1",.001); double uph=uph0; u64 hs[8]={}; u64 conesIt=~0ull; auto chg=[&]{ return nadd; }; auto acc=[&]{ return T*(1-pk-pa-phs-pej)/(pa*max<size_t>(1,helpers.size())); }; double pacc1=acc(); const double pmul=P("pmul",.5),mm0=P("mm0",10),mm1=P("mm1",.05); double mm=mm0,paccm=0; static Tri tt[CAP*5]; u64 fitfail=0; int fitn=1<<20; double tfit=0;
+  int startn=size(), bset=1<<20, bprog=1<<20; vector<array<int,4>> bout; vector<u64> bestS; u64 it=0; double T0=P("mu0",15),T1_=P("mu1",0.3),pk=P("pk",0.02),pa=P("pa",0.2); MAXHIT=P("hit",24); UM=P("um",40); NROOT=P("nroot",40); cprobe=P("cprobe",60000);
+  PCL=P("pcl",0.05); set<u64> S0; for(int h:helpers) S0.insert(val[h]); auto kept=[&]{ int k=0; for(int h:helpers) k+=S0.count(val[h]); return k; }; PSEQ=P("pseq",.7); int k3=P("k3",30); double pcone=P("pcone",0.8); PE=P("pe",2); FWD=P("fwd",8000); NP=P("np",0); TPROBE=P("tprobe",60000); GRIDEV=P("gridev",40); NOV=P("nov",0); N4=P("n4",3); PPR=P("ppr",1); PNEAR=P("pnear",16); D3B=P("d3b",0); D3P=P("d3p",3000); PDEEP=P("pdeep",8); u64 stat[16]={}; const double phub=P("phub",.3),huf=P("huf",10); u64 hubn[5]={}; double deep[5]={0,P("d1",.02),P("d2",.05),P("d3",.3),P("d3",.3)}; double up0=P("up0",0.3),up1=P("up1",0.001),upp=up0; u64 ktry[8]={},kok[8]={}; double lastp=t0,T=T0; const double pej=P("pej",.05), phs=P("phs",.1),uph0=P("uph0",.02),uph1=P("uph1",.001); double uph=uph0; u64 hs[8]={}; u64 conesIt=~0ull; auto chg=[&]{ return nadd; }; auto acc=[&]{ return T*(1-pk-pa-phs-pej)/(pa*max<size_t>(1,helpers.size())); }; double pacc1=acc(); const double pmul=P("pmul",.5),mm0=P("mm0",10),mm1=P("mm1",.05); double mm=mm0,paccm=0; static Tri tt[CAP*5]; u64 fitfail=0; int fitn=1<<20; double tfit=0;
   int lastfit=1<<20; u64 lastfitit=0;
   double melt=P("melt",0); const int meltn=melt*startn;
   auto record=[&]{ if(melt>0) return; int n=size(); if(n<bset) bset=n; if(n<bprog&&(n<lastfit||it-lastfitit>P("fitgap",3000))){ lastfit=n; lastfitit=it; double a=now(); vector<array<int,4>> o; int p=fit(o,P("fit",20)); tfit+=now()-a; if(p<=48){ bprog=n; bout=o; bestS.clear(); for(int s:ord_) bestS.push_back(val[s]); lastfit=1<<20; } else { fitfail++; fitn=p; } } };
+  if(prm.count("selftest")){ // recall: remove a private chain, no value banned, so the removed one is a valid repair
+    map<int,array<int,6>> R; int reps=P("selftest",5); for(int rep=0;rep<reps;rep++) for(size_t q=0;q<ord_.size();q++){ int t=ord_[q]; static int us[CAP]; memset(us,0,sizeof us); for(int s:ord_){ us[wa[s]]++; if(wb[s]!=wa[s]) us[wb[s]]++; }
+      if(kind[t]==3&&us[t]!=1) continue; int cur[16],nr=0,k=0; int qq[20],qn=0; qq[qn++]=t; bool big=false; for(int i=0;i<qn;i++){ int s=qq[i]; for(int c=0;c<2;c++){ int w=c?wb[s]:wa[s]; if(c&&w==wa[s]) break; if(kind[w]==3&&--us[w]==0){ if(nr>=8){ big=true; break; } cur[nr++]=w; qq[qn++]=w; } } } if(big||!nr) continue; (void)k;
+      static Snap z; save(z); for(int i=0;i<nr;i++) aff[cur[i]]=1; U.clear(); detach(); rederive(); { size_t j=0; for(size_t i=0;i<U.size();i++){ bool d=false; for(int k=0;k<nr;k++) d|=U[i]==cur[k]; if(!d) U[j++]=U[i]; } U.resize(j); }
+      auto&a=R[nr]; a[0]++; if(U.empty()){ a[1]++; undo_order(z); for(int i=0;i<nr;i++) aff[cur[i]]=0; continue; }
+      // really take the chain out, so that nothing of it is left in the tables
+      static Snap2 z2; for(int i=0;i<nr;i++) aff[cur[i]]=0; undo_order(z); save2(z2); for(int i=0;i<nr;i++) aff[cur[i]]=1; U.clear(); detach(); rederive(); { size_t j=0; for(size_t i=0;i<U.size();i++){ bool d=false; for(int k=0;k<nr;k++) d|=U[i]==cur[k]; if(!d) U[j++]=U[i]; } U.resize(j); } for(int i=0;i<nr;i++) erase_(cur[i]);
+      u64 o[12]; gridAge=1<<30; if(close1()) a[2]++; else { int rt=-1,c=0; vector<int> rs; for(int s:U) if(covers_all(s)) rs.push_back(s); for(int s:rs) if(!c){ c=chain(val[s],nr,o); rt=s; } if(rt<0) a[4]++; else if(c) a[c<nr?2:3]++; else if(nr==2&&rep==0){ fprintf(stderr,"missed 2-chain: %llu with",(unsigned long long)val[rt]); for(size_t i=0;i<z2.v.size();i++) if(sfind(z2.v[i])<0) fprintf(stderr," %llu=(%llu,%llu)",(unsigned long long)z2.v[i],(unsigned long long)z2.a[i],(unsigned long long)z2.b[i]); fprintf(stderr,"\n"); } }
+      U.clear(); restore2(z2); }
+    for(auto&k:R) printf("chain %d: tried %d redundant %d shorter %d same %d noroot %d missed %d\n",k.first,k.second[0],k.second[1],k.second[2],k.second[3],k.second[4],k.second[0]-k.second[1]-k.second[2]-k.second[3]-k.second[4]); return 0; }
   if(melt==0) record();
   const double pexp=P("pexp",1), pdiv=P("pdiv",.5), pn1=P("pn1",.1), eju=P("eju",1), tb0=P("tb",0); auto ntri=[&](u64 h){ static Tri t[CAP*5]; return triads(h,t); }; const double phk=P("phk",1); vector<int> tslot; const int EJD=P("ejd",4); EJS=P("ejs",8); u64 ej[8]={}; for(int i=0;i<hi;i++) if(kind[i]==2) tslot.push_back(i); u64 ex[4]={}; static u32 seenAt[1<<16]; const u32 age=P("age",500);
   auto exploit=[&](u64 h){ u32&w=seenAt[(h*MUL)>>48]; if(w&&(u32)nadd-w<age) return; w=(u32)nadd|1; Tick tk(C_EXP); int s=sfind(h); if(s<0) return; cones(); hub_score(h,0,s); ex[0]++; if(huse.empty()) return; static vector<pair<int,u64>> c; c.clear(); for(auto&u:huse) c.push_back({-u.g,val[u.t]}); sort(c.begin(),c.end());
@@ -447,7 +459,7 @@ int main(int ac,char**av){
       for(int i=0;i<nr;i++) aff[cur[i]]=1; U.clear(); detach(); rederive(); stat[3]++;
       { size_t j=0; for(size_t i=0;i<U.size();i++){ bool d=false; for(int k=0;k<nr;k++) d|=U[i]==cur[k]; if(!d) U[j++]=U[i]; } U.resize(j); }
       // cur members may have been re-derived by rederive? they are not in U, so no.
-      if((int)U.size()>12){ undo_order(z); continue; }
+      if((int)U.size()>UM){ undo_order(z); continue; }
       for(int i=0;i<nr;i++){ rem[i]=val[cur[i]]; ban[i]=rem[i]; } nban=nr; const double uu=hub?upp*huf:upp; int bud=nr; while(bud<nr+3&&rng.u()<uu) bud++; if(hub) hubn[0]++; ktry[min(nr,7)]++; mvk=hub?8:min(nr,6);
       if(U.empty()){ for(int i=0;i<nr;i++) erase_(cur[i]); nban=0; stat[4]++; stat[5]++; record(); continue; }
       { int rt=-1,seen=0; for(int s:U) if(covers_all(s)&&rng.below(++seen)==0) rt=s;
@@ -476,7 +488,7 @@ int main(int ac,char**av){
     int v=helpers[rng.below(helpers.size())]; aff[v]=2; static vector<int> old; static vector<u16> oa,ob; old=ord_; oa.resize(old.size()); ob.resize(old.size());
     U.clear(); // cheap dependents pass
     size_t j=0,no=old.size(); int first=-1; for(size_t i=0;i<no;i++){ int s=old[i]; if(s==v){ if(first<0) first=i; continue; } if(aff[wa[s]]|aff[wb[s]]){ aff[s]=1; oa[U.size()]=wa[s]; ob[U.size()]=wb[s]; U.push_back(s); } else ord_[j++]=s; } ord_.resize(j);
-    static vector<int> dep; dep=U; bool ok=rederive(); u64 h=0; if(!ok&&U.size()<=12){ ban[0]=val[v]; nban=1; h=close1(); nban=0; if(h&&tb0>0){ int d=ntri(h)-(int)adj[v].e.size(); if(d<0&&rng.u()>=exp(tb0*d)) h=0; } }
+    static vector<int> dep; dep=U; bool ok=rederive(); u64 h=0; if(!ok&&(int)U.size()<=UM){ ban[0]=val[v]; nban=1; h=close1(); nban=0; if(h&&tb0>0){ int d=ntri(h)-(int)adj[v].e.size(); if(d<0&&rng.u()>=exp(tb0*d)) h=0; } }
     if(ok){ erase_(v); stat[0]++; record(); }
     else if(h){ erase_(v); put(h); if(!U.empty()){ fprintf(stderr,"close1 inconsistent\n"); abort(); } stat[1]++; if(rng.u()<pexp) exploit(h); if(size()<bprog) record(); }
     else { ord_=old; aff[v]=0; for(size_t i=0;i<dep.size();i++){ int s=dep[i]; aff[s]=0; wa[s]=oa[i]; wb[s]=ob[i]; } U.clear(); }
