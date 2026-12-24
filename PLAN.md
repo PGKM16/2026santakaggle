@@ -77,6 +77,46 @@ WB`), `bin/rank` (exp 21 score), `bin/hidden` (Pollard-rho divisor census), `bin
 Data (not committed, download from Kaggle): `data/puzzles.csv`, families in
 `data/raw/santa-2026-dag-lns-programs/families.csv`. Run logs go to `runs/` (not committed).
 
+## P29: test bench for engine moves (24 Dec, branch pensive-bohr, for `gifted-mayer`)
+
+Asked by the coordination session (approved by the user). Experiment numbers on this branch: 26–28 stay as they are
+(quoted elsewhere); new ones are P29, P30, ...
+
+**Purpose.** Decide whether a new engine move (from `gifted-mayer`) is a real gain: same puzzles, starts, seeds, time and thread count every time,
+paired against the plain engine, with a known noise level.
+
+**Puzzles** (`data/bench.csv`, frozen reference length `ref` = bank 123,773 of 24 Dec): 24 big puzzles, none of the hard 8
+(0012 0054 0076 0148 0154 0275 0294 0332). Families from `data/bounds.csv` (`beautiful-tesla`).
+* independent, fleongg start (7): 0576 0829 0098 0381 0207 0129 0982
+* independent, Horner start (5, bank 196–253, chosen at the 10/30/50/70/90 % length quantiles): 0285 0015 0104 0163 0168
+* mixed (10): 0059 0608 0080 0161 0802 0671 0438 0335 0965 0003
+* structured (2): 0039 0757
+
+**Starts** (`data/bench_starts.csv`, one per puzzle, built by `experiments/bench_starts.py`): the first valid program of fleongg's
+`starts.csv` (Apache 2.0), or, where fleongg has none, a rough start without the bank (base-16 Horner chains, 4 targets at a time, each
+chunk polished 8 s; `rough()` of `bounds/hidden_share.py`, `beautiful-tesla`). Horner starts are much rougher (about +75 % vs
++16 %); report them separately.
+
+**Protocol.** `experiments/gc_arms.py` (from `gifted-mayer`, extended: `--bench`, `--startfile`, `--seeds`, `--base`, a binary per arm with
+`bin=`, adds per run). Base settings `deep=1 h=1 M=200 shi=10 slo=0.1 shr=0.03`, rb 0.5, 600 s, 1 thread per run, 4 runs at once,
+seeds 1 2 3. Run name `bench600`; the plain-engine arm is `base` and is stored once:
+
+    python experiments/gc_arms.py data/raw/fleongg bench600 600 "base=" --bench data/bench.csv --startfile data/bench_starts.csv --starts 1 --seeds 1,2,3 --base "deep=1 h=1 M=200 shi=10 slo=0.1 shr=0.03"
+    python experiments/bench_report.py bench600
+
+A new arm: same command with `"base=;base2=;NAME=bin=PATH key=value"` (base is skipped, already stored; base2 = plain engine again,
+checks the machine speed via adds). The engine is not deterministic (it is time-driven): the same seed gives different results.
+
+**Measures.** Main: final value-set size (every run, ignores registers), as % of `ref`, paired with base. Program length only where
+both arms have a 48-register program. Per family and start source. Adds per run.
+
+**Stop rule for a move (set before any move is measured).** Gain = mean paired set difference < 0 by more than 2 se over the 72 pairs,
+and program length not worse by more than 1 se. Otherwise drop. A move that wins only on one family is reported as such and
+re-tested on 24 more puzzles of that family before it counts.
+
+**Cheap first filter** (agreed with `gifted-mayer`): the G4/G7 task on `elegant-euler` (a known improvement with one needed value
+missing, 3 of 26 solved). Only the 600 s bench decides.
+
 ## Survey of public methods (22 Dec) — what exists, what is missing
 
 Read: READMEs, headers and result tables of the public datasets; only `gcg.cpp` was run here afterwards (exp 24a).

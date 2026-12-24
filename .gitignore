@@ -7,3 +7,5 @@ __pycache__/
 /bin/
 !/data/best.csv
 !/data/gaps.csv
+!/data/bench.csv
+!/data/bench_starts.csv
