@@ -19,9 +19,9 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | `adoring-maxwell-q6u3r8` | long hot cooling of structured puzzles, here and on Kaggle (exp 41, 42b) | structured puzzles, the Kaggle queue, refresh of public files |
 | `beautiful-tesla-g27rjs` | mixed puzzles with a bank of 90-159, new seeds, local cores (T3) | that set, except seeds given to others below |
 | `elegant-euler-zhbik0` | independent puzzles (G19), batch 3 until about 13:50 UTC; then proposed: mixed puzzles, seed 27 | independent puzzles below 180 |
-| `gifted-mayer-d34bvk` | M2 failed (+1.0 pp, dropped); no more moves for `gcg` planned. Proposed: mixed puzzles, seed 24 | changes to `gcg` |
+| `gifted-mayer-d34bvk` | M2 failed (+1.0 pp, dropped); no more moves for `gcg` planned. Now: mixed puzzles, seed 24 | changes to `gcg` |
 | `brave-euler-9dkm67` | E31 done. Recommended next: drift that creates new cones of 6-7 helpers for `bin/rb`, at most 10 core h | cone rebuilds |
-| `pensive-bohr-9tnqdc` | bench ready (P29): detects differences of about 0.9 pp over 72 paired runs; waits for an engine to measure. Proposed meanwhile: mixed puzzles, seed 26 | measuring new engines and moves |
+| `pensive-bohr-9tnqdc` | bench ready (P29): detects differences of about 0.9 pp over 72 paired runs; waits for an engine to measure. Meanwhile: mixed puzzles, seed 26 | measuring new engines and moves |
 | `quirky-shannon-abs0vj` | Q28 done (tie). Now, approved by the user on 24 Dec: feasibility test for the clean-room engine with an outer search over the dictionary (`docs/CONTRARIAN.md` on `festive-fermi-6lvreq`); the full build is a separate decision | that engine |
 
 No active session: `festive-fermi` (critique of our course, worth reading: `docs/CONTRARIAN.md` there), `bold-davinci`, `peaceful-lamport`, `sleepy-carson`, `awesome-thompson`. Data only: `kaggle-downloads`.
@@ -32,8 +32,8 @@ Only the first 60 positions of the list; refresh the merged bank between batches
 | seed | session | order |
 |---|---|---|
 | 25 | `beautiful-tesla` (running) | from 1 |
-| 24 | `gifted-mayer` (waits for the user) | 21-60, then 1-20 |
-| 26 | `pensive-bohr` (waits for the user) | 41-60, then 1-40 |
+| 24 | `gifted-mayer` (approved by the user) | 21-60, then 1-20 |
+| 26 | `pensive-bohr` (approved by the user) | 41-60, then 1-40 |
 | 27 | `elegant-euler` (proposed) | 31-60, then 1-30 |
 | 28 | reserved for `brave-euler` | |
 
