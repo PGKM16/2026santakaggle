@@ -121,6 +121,21 @@ advantage there: the decision uses `bench_report.py NAME --exclude <screened ids
 `PATH --puzzles data/puzzles.csv --id ID --start START.json --secs S --seed N --out OUT.json [--k v]`, one thread, output = best program
 (JSON list). No set size for those: judge by program length. Its pass mark (coordination): at least 2 pp below plain gcg at equal CPU time.
 
+**Baseline result (24 Dec, 72 runs, 600 s each, `bench600` arm `base`).** From starts +7 to +20 % over ref:
+final set +7.66 % over ref, program +5.23 % (where one exists). Noise: within-puzzle SD over seeds 1.94 pp (set),
+1.74 pp (prog) -> smallest detectable paired difference over 72 pairs ~0.9 pp for both (2.8 sd / sqrt n, no shared noise).
+Adds per run 38.7 M. By family:
+
+| family | n | set % over ref | SD over seeds | prog % over ref | runs without 48-reg program |
+|---|---|---|---|---|---|
+| independent | 7 | +9.50 | 1.80 | +5.42 | 12 (0381 0207 0129 0982: all seeds) |
+| mixed | 13 | +7.85 | 2.08 | +6.22 | 0 |
+| structured | 4 | +3.86 | 1.70 | +1.86 | 0 |
+
+No run reached ref (bank is the product of far longer runs). On 0381 and 0207 the set grows past the start (215-220 vs 202,
+234 vs 223): with shi=10 the engine keeps more values than it can place in 48 registers; those two are in the M2 screen anyway. A family
+test alone (n = 4 to 13 puzzles) can only see ~1.5-2.5 pp. A move must therefore gain about 1 pp of a ~6-8 pp gap to pass.
+
 **Cheap first filter** (agreed with `gifted-mayer`): the G4/G7 task on `elegant-euler` (a known improvement with one needed value
 missing, 3 of 26 solved). Only the 600 s bench decides.
 
