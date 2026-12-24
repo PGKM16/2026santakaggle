@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **24 Dec 2026, about 20:00 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **24 Dec 2026, about 20:20 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -20,7 +20,7 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | `elegant-euler-zhbik0` | ratio test, second half: 12 mixed puzzles >= 1.10, seed 32, until about 21:45 UTC | |
 | `gifted-mayer-d34bvk` | 12 mixed puzzles 160-179 with ratio >= 1.10, seed 35, until about 21:45 UTC | changes to `gcg` |
 | `brave-euler-9dkm67` | seed 28 on long mixed: 0 wins in 12. Assigned: 12 mixed puzzles with ratio >= 1.10, seed 32, until about 21:05 UTC | cone rebuilds |
-| `pensive-bohr-9tnqdc` | T3 seed 26 until 18:05 UTC, then long mixed puzzles, seed 29 (share 3); bench jobs (P29) take priority | measuring new engines and moves |
+| `pensive-bohr-9tnqdc` | 12 mixed puzzles 90-159 with ratio 1.13-1.15 that had 6-8 runs before, seed 36, 1300 s, until about 21:25 UTC; then bench jobs (P29) if needed | measuring new engines and moves |
 | `quirky-shannon-abs0vj` | seed 28 on long mixed: 0 wins in 12. Free, waits for the user's approval; later judge for optimizer B | |
 | `fresh-optimizer` | optimizer A closed: 7.0 pp behind `gcg` on the P29 bench | |
 | `dreamy-heisenberg-soyyhj` | optimizer B (`triad`): first P29 bench +9.9 % over the bank against +5.8 % for `gcg`, paired 5.0 pp worse on 20 puzzles (se 0.8; one seed, machine speed not controlled); works on faster decorrelation, stop/continue check at 20:30 UTC | |
@@ -35,7 +35,7 @@ fixed beforehand. Batches running at that time finish (24 on 41-60, 26 on 1-20, 
 With seed 7 of `adoring-maxwell` (not a first pass either) the pool is 9 in 44.7 = 5.0. Decision after T4, about 18:00 UTC: T4 wins = its puzzles
 are split over the free machines; no win = the passes go on as a stopgap, seeds from 28.
 
-**Long mixed puzzles 180-219: no gain in 49 local runs** (0 wins, about 27 core h; the last 14 end at 20:20 UTC), so no more of them. Before that (24 Dec, 17:20 UTC, `k5`/`k6`): 38 Kaggle runs, 5 wins, 9 instructions (5 on 0375), about 1.8 local core h each. In progress, q8,
+**Long mixed puzzles 180-219: no gain in 63 local runs** (0 wins, 35 core h, 2000 s each), so no more of them. Before that (24 Dec, 17:20 UTC, `k5`/`k6`): 38 Kaggle runs, 5 wins, 9 instructions (5 on 0375), about 1.8 local core h each. In progress, q8,
 `shr=0.03`, 2000 s local: the 24 never run (`data/long_mixed.json` on `beautiful-tesla`), seed 28; the other 39, seed 29, in three shares. Seed 31 is for mixed 160-179 on Kaggle (4800 s), seed 32 for the ratio test, seed 33 for the next Kaggle notebook (32 mixed 90-159 by ratio).
 
 **Which puzzles pay: bank / `random_thr`** (`data/bounds.csv`; found by `adoring-maxwell` for structured puzzles, exp 45). Look back over all long hot runs, bank of 23 Dec 14:30 UTC
