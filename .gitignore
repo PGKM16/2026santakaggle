@@ -7,3 +7,4 @@ __pycache__/
 /bin/
 !/data/best.csv
 !/data/gaps.csv
+!/data/hot_runs_adoring.csv

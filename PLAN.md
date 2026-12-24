@@ -26,6 +26,8 @@ that cannot close the gap. We need a **different basin**, not more polishing.
 
 ## Status across all branches (24 Dec, 08:25 UTC) — read this first
 
+**Which puzzles had a long hot run here:** `data/hot_runs_adoring.csv`, one row per run and puzzle (exp 39-43, local and Kaggle, done / running / queued), written by `experiments/hot_run_list.py`.
+
 Who does what, seeds in use and answered questions are kept up to date in `docs/COORDINATION.md` on branch `claude/nifty-feynman-8p5dgv`
 (`git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`). Collected from the branches of all sessions; rows with other prefixes (B, O, G, own 26-28) are in the `PLAN.md` of the branch named.
 **"Exp 26-28" are different experiments on five branches: always quote those numbers with the branch name.**

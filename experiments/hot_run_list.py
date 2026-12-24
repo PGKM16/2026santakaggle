@@ -1,0 +1,35 @@
+"""List of all long hot runs of this branch (exp 39-43) -> data/hot_runs_adoring.csv, for the coverage table of the other sessions.
+Reads the untracked logs in runs/; status of the open Kaggle notebooks and of the local batch is given by hand below.
+usage: python experiments/hot_run_list.py"""
+import csv, json, re
+from pathlib import Path
+csv.field_size_limit(1 << 30)
+QUEUED = {'bm-1'}
+R = []
+rough = {r['id'] for r in csv.DictReader(open('data/raw/slow-cooling/starts.csv'))}
+def add(k, secs, seed, where, status, exp, arm, res='', ends=''):
+    R.append([k, secs, seed, where, status, exp, arm, 'rough' if k in rough else 'bank', '' if res is None else res, min(ends) if ends else ''])
+def exp(d):
+    s, a, x = d['secs'], d['arm'], d['seed']
+    return {900: '41f', 1300: '41h'}.get(s) or ('41g' if s == 2300 and x == 4 else '41b-e' if s == 2300 else '39' if a != 'q8' else None)
+n = 0
+for l in open('runs/pop.jsonl'):
+    d = json.loads(l)
+    if d['secs'] < 900: continue
+    e = exp(d)
+    if e is None: n += 1; e = '40' if n <= 16 else '41'
+    add(d['k'], d['secs'], d['seed'], 'local', 'done', e, d['arm'], d['len'], d['ends'])
+have = {r[0] for r in R if r[5] == '41h'}
+for i in Path('runs/bm2.txt').read_text().strip().split(','):
+    if 'scored_' + i not in have: add('scored_' + i, 1300, 7, 'local', 'running', '41h', 'q8')
+for l in open('runs/grow_full.jsonl'):
+    d = json.loads(l); add(d['k'], d['secs'], d['seed'], 'local', 'done', '43', d['arm'], d['len'], [d['set']] if d['set'] else '')
+    R[-1][7] = 'chain'   # grow_full.py starts from a plain chain of the targets, not from a program
+for nb in ['a-1', 'a-2', 'a-3', 'b-1', 'bs-1', 'bs-2', 'bs-3', 'bs-4', 'bm-1']:
+    c = json.loads(re.search(r'json\.loads\("""(.*?)"""\)', Path(f'runs/kaggle/santa-pop-{nb}/run.py').read_text(), re.S)[1].replace('\\\\', '\\'))
+    f = Path(f'runs/kaggle/pop-{nb}.jsonl'); D = {d['k']: d for d in map(json.loads, f.open())} if f.exists() else {}
+    for k in c['starts']:
+        d = D.get(k); st = 'done' if d else 'missing' if D else 'queued' if nb in QUEUED else 'running'
+        add(k, c['secs'], c['seed'], 'kaggle:santa-pop-' + nb, st, '42' if nb[0] == 'a' else '42b', 'q8', d and d['len'], d and d['ends'])
+with open('data/hot_runs_adoring.csv', 'w', newline='') as g:
+    w = csv.writer(g, lineterminator='\n'); w.writerow('id,secs,seed,where,status,exp,arm,start,program,value_set'.split(',')); w.writerows(R)
