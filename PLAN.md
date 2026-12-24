@@ -26,7 +26,8 @@ that cannot close the gap. We need a **different basin**, not more polishing.
 
 ## Status across all branches (24 Dec, 08:25 UTC) — read this first
 
-Collected from the branches of all sessions; rows with other prefixes (B, O, G, own 26-28) are in the `PLAN.md` of the branch named.
+Who does what, seeds in use and answered questions are kept up to date in `docs/COORDINATION.md` on branch `claude/nifty-feynman-8p5dgv`
+(`git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`). Collected from the branches of all sessions; rows with other prefixes (B, O, G, own 26-28) are in the `PLAN.md` of the branch named.
 **"Exp 26-28" are different experiments on five branches: always quote those numbers with the branch name.**
 
 **Where gains come from**
@@ -56,7 +57,7 @@ puzzles (426 big, 343 of the 402 with a bank of 90-139) have a small estimated r
 * `adoring-maxwell` (this branch): structured puzzles, local and Kaggle (`santa-pop-b-1`, `bs-1..4`, `bm-1..2`, exp 42b); daily refresh of the public files; reference bank `data/best.csv`.
 * `beautiful-tesla`: mixed 90-159 with new seeds, local; its Kaggle runs k1, k5-k8 end by about 13:00 UTC. Seeds taken on mixed 90-159: 5, 7, 21, 22, 23; 24 offered to `quirky-shannon`, 25 next for `beautiful-tesla`.
 * `elegant-euler`: long hot runs on independent puzzles (G19). `gifted-mayer`: stronger whole-program engine, GPU speed test first. `brave-euler`: cone rebuilds with 6 helpers.
-  `pensive-bohr`: joint repair with related targets. `quirky-shannon`: replica scaling (best of k short runs against fewer long ones).
+  `pensive-bohr`: joint repair finished with 0 gains (its exp 28). `quirky-shannon`: replica scaling (best of k short runs against fewer long ones).
 
 **Open:** independent puzzles and mixed ones of 180+, where hot
 cooling usually ends 2-12 % above the bank and nothing has paid yet. The Kaggle API token and its rate limit are shared by all sessions: few calls, please.
