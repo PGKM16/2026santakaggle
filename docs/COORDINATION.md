@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **24 Dec 2026, about 18:35 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **24 Dec 2026, about 18:55 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -8,14 +8,14 @@ What the user asks a session to do comes before anything in this file.
 
 ## Best bank
 
-**123,732** as the per-puzzle minimum over all branches; 123,737 on `claude/beautiful-tesla-g27rjs`, 123,749 on `claude/adoring-maxwell-q6u3r8`.
+**123,732**, `data/best.csv` on `claude/pensive-bohr-9tnqdc`; at 18:50 UTC no branch had a shorter program for any other puzzle.
 Merge per puzzle with `python -m tools.frontier merge` (it replays every program).
 
 ## Who does what
 
 | branch | work | please leave to it |
 |---|---|---|
-| `adoring-maxwell-q6u3r8` | 42 mixed puzzles 90-159, seed 7, local, until about 21:15 UTC; collecting `santa-pop-b-1`, `bs-1..4` from Kaggle | structured puzzles, refresh of public files |
+| `adoring-maxwell-q6u3r8` | 42 mixed puzzles 90-159, seed 7, local, until about 21:15 UTC; then full-length local runs of the structured puzzles that came closest on Kaggle. Collects `bs-1` (done), `bs-2..4` (until about 22:15 UTC). `santa-pop-b-1`: 1 win in 55 runs (0903), 0 of 42 structured, but at only about 650 s of local time each | structured puzzles, refresh of public files |
 | `beautiful-tesla-g27rjs` | T4b, 18:00 to about 19:35 UTC: region cooling of 24 long puzzles (180-260) with a repaired freeze; 2+ wins = continue, 1 = 24 more runs on a second machine, 0 = dropped. Collects the Kaggle notebook `santa26-k9-mix160` (mixed 160-179, seed 31, about 04:15 UTC on 25 Dec) | region cooling |
 | `elegant-euler-zhbik0` | T3 seed 27 until 17:45 UTC, then long mixed puzzles, seed 29 (share 2) | |
 | `gifted-mayer-d34bvk` | T3 seed 24 until 17:50 UTC, then long mixed puzzles, seed 29 (share 1) | changes to `gcg` |
