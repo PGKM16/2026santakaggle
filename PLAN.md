@@ -132,7 +132,8 @@ Adds per run 38.7 M. By family:
 | mixed | 13 | +7.85 | 2.08 | +6.22 | 0 |
 | structured | 4 | +3.86 | 1.70 | +1.86 | 0 |
 
-No run reached ref (bank is the product of far longer runs). On 0381 and 0207 the set grows past the start (215-220 vs 202,
+The 72 base runs are kept in `data/bench600_base.jsonl`: in a fresh checkout run `cat data/bench600_base.jsonl >> runs/gc_runs.jsonl`
+before adding an arm, so base is not rerun. No run reached ref (bank is the product of far longer runs). On 0381 and 0207 the set grows past the start (215-220 vs 202,
 234 vs 223): with shi=10 the engine keeps more values than it can place in 48 registers; those two are in the M2 screen anyway. A family
 test alone (n = 4 to 13 puzzles) can only see ~1.5-2.5 pp. A move must therefore gain about 1 pp of a ~6-8 pp gap to pass.
 

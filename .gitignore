@@ -9,3 +9,4 @@ __pycache__/
 !/data/gaps.csv
 !/data/bench.csv
 !/data/bench_starts.csv
+!/data/bench600_base.jsonl
