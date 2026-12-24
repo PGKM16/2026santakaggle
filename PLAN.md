@@ -55,7 +55,7 @@ Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No 
   * **Seed 23 finished: 12 wins, 16 instructions in 96 runs, 34.7 core-h (2.2 each)**; by position in the list (headroom order) instructions per 20 runs: 6, 2, 3, 4, and 1 in the last 16 (0516 137 -> 136). Seed 25 running since 12:15 UTC; first win 0935 151 -> 150 (third step in three seeds: 153, 152, 151, 150 with seeds 21, 23, 25).
   * **Seed 25, puzzles 1-24: only 1 win, 1 instruction (0935 150) in 8.7 core-h**, 4 ties. Seeds 21 and 23 gave 3 and 5 wins on the first 20 of the same list, so about 5 were expected (P of 1 or fewer about 5 %): **first sign that the top of the list runs dry after four seeds**, not yet proof. The k8 results (seed 22, top 60, still on Kaggle) and the next batches decide. **Puzzles 61-80 running since 14:32 UTC** (24 Dec; `gifted-mayer` runs seed 24 on 21-40, `pensive-bohr` seed 26 on 41-60, `elegant-euler` gets 81-96). Common stop rule of the coordination session: after these batches seeds 24-27 are pooled; above 6 core-h per instruction no more seed passes on this list. Log per batch: core-h and distinct instructions.
   * **Seed 25, puzzles 61-80: no win, 1 tie (0920) in 20 runs, 7.2 core-h.** Seed 25 in all: 1 instruction in 44 runs, 15.9 core-h. **Pooled seeds 24-27 (batches started by 15:00 UTC, positions 81-96 not counted): seed 24 2 / 7.2 core-h, seed 25 1 / 15.9, seed 26 1 / 7.2, seed 27 1 / 7.2 = 5 instructions in 37.5 core-h, 7.5 each: above the limit of 6, so no more seed passes on this list from us.** For comparison only, not part of the rule: seed 7 of `adoring-maxwell` (its own 41 puzzles) had 4 in 7.2. Bank merged over all branches: **123,752**.
-* **Which puzzles never had a long hot run?** (24 Dec 16:25 UTC, asked by the coordination session; `tools/hot_coverage.py` -> `data/hot_coverage.csv`; >= 1300 s here or >= 2300 s on Kaggle, all sessions, running and undownloaded runs included; structured 90-139 is counted from the text of exp 41/42b, its id lists are not in git; headroom is the estimate of `data/bounds.csv` less what has been saved since)
+* **Which puzzles never had a long hot run?** (24 Dec 16:25 UTC, asked by the coordination session; `tools/hot_coverage.py` -> `data/hot_coverage.csv`; >= 1300 s here or >= 2300 s on Kaggle, all sessions, running and undownloaded runs included; adoring-maxwell's runs from its `data/hot_runs_adoring.csv`, growing target sets not counted; headroom is the estimate of `data/bounds.csv` less what has been saved since)
 
   | family | bank | puzzles | est. headroom | never run hot | their headroom |
   |---|---|---|---|---|---|
@@ -63,7 +63,7 @@ Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No 
   | independent | 140-159 | 40 | 229 | **2** | 6 |
   | independent | 160-179 | 41 | 285 | **3** | 8 |
   | independent | 180-219 | 74 | 958 | **74** | 958 |
-  | independent | 220-999 | 60 | 1006 | **52** | 854 |
+  | independent | 220-999 | 60 | 1006 | **51** | 836 |
   | mixed | 60-89 | 1 | 0 | **1** | 0 |
   | mixed | 90-139 | 61 | 388 | **0** | 0 |
   | mixed | 140-159 | 35 | 346 | **0** | 0 |
