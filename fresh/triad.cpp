@@ -121,11 +121,16 @@ static int triads(u64 h,Tri* t){
   return m; }
 static int selftri(u64 h,int* y){ int m=0; if(2*h<=LIM){ int s=sfind(2*h); if(s>=0) y[m++]=s; } if(h>2&&h<=LIM/h){ int s=sfind(h*h); if(s>=0) y[m++]=s; } return m; }
 
+// ---- size bands: attraction between members of similar magnitude (sum over pairs of a triangular kernel in log2)
+static const int BPB=4; static float fld[64*BPB+64]; static double BW=3; // field in quarter bits
+static inline int qb(u64 v){ int l=63-__builtin_clzll(v); int f=l>=2?(v>>(l-2))&3:(v<<(2-l))&3; return l*4+f+16; }
+static void field(u64 v,float sg){ int c=qb(v),w=(int)(BW*BPB); for(int d=-w;d<=w;d++) if(c+d>=0) fld[c+d]+=sg*(1-fabsf((float)d)/(w+1)); }
+static inline double F(u64 v){ return fld[qb(v)]; }
 static int freeslot(){ for(int i=0;i<hi;i++) if(!val[i]) return i; if(hi>=CAP-8) return -1; return hi++; }
 static int insert_(u64 v,int kd){ // physical insert, starts unreachable
   static Tri t[CAP*5]; int m=triads(v,t), ys[2], q=selftri(v,ys);
   if(T1.used+5l*nval>(11l<<(T1.lb-1))) tab_resize(T1.lb+1); int s=freeslot(); if(s<0){ fprintf(stderr,"capacity\n"); abort(); }
-  tab_add(v,s,true); val[s]=v; int z=__builtin_ctzll(v); tz_[s]=z; u64 o=v>>z; inv_[s]=inv64(o); qmax[s]=~0ull/o; aff[s]=1; kind[s]=kd; nval++; sput(v,s);
+  tab_add(v,s,true); val[s]=v; int z=__builtin_ctzll(v); tz_[s]=z; u64 o=v>>z; inv_[s]=inv64(o); qmax[s]=~0ull/o; aff[s]=1; kind[s]=kd; nval++; sput(v,s); field(v,1);
   auto&a=adj[s].e; a.clear(); for(int i=0;i<m;i++){ u16 x=t[i].x,y=t[i].y; a.push_back({x,y}); adj[x].e.push_back({(u16)s,y}); if(y!=x) adj[y].e.push_back({(u16)s,x}); }
   for(int i=0;i<q;i++){ adj[ys[i]].e.push_back({(u16)s,(u16)s}); a.push_back({(u16)s,(u16)ys[i]}); }
   if(v==1) a.push_back({0,0});
@@ -133,7 +138,7 @@ static int insert_(u64 v,int kd){ // physical insert, starts unreachable
   return s; }
 static void erase_(int s){ // physical removal; caller handles ord_/reachability
   for(auto&e:adj[s].e) for(int w:{(int)e.x,(int)e.y}) if(w!=s){ auto&b=adj[w].e; for(size_t i=0;i<b.size();) if(b[i].x==s||b[i].y==s){ b[i]=b.back(); b.pop_back(); } else i++; }
-  adj[s].e.clear(); u64 v=val[s]; sdel(v); val[s]=0; aff[s]=1; if(kind[s]==3){ int p=hpos[s]; helpers[p]=helpers.back(); hpos[helpers[p]]=p; helpers.pop_back(); } kind[s]=0; nval--; 
+  adj[s].e.clear(); u64 v=val[s]; sdel(v); field(v,-1); val[s]=0; aff[s]=1; if(kind[s]==3){ int p=hpos[s]; helpers[p]=helpers.back(); hpos[helpers[p]]=p; helpers.pop_back(); } kind[s]=0; nval--; 
   tab_add(v,s,false); while(hi>0&&!val[hi-1]) hi--; }
 
 // ---- reachability
@@ -433,8 +438,8 @@ static void build(u64 v,const set<u64>&TS){
   build(v/2,TS); if(v&1){ addreach(1,TS); addreach(v-1,TS); } addreach(v,TS); }
 
 int main(int ac,char**av){
-  string puz,id,start,outf; double secs=60; u64 seed=1; bool verbose=false;
-  for(int i=1;i<ac;i++){ string k=av[i]; if(k=="-v"){ verbose=true; continue; } if(i+1>=ac) break; string v=av[++i]; if(k=="--puzzles") puz=v; else if(k=="--id") id=v; else if(k=="--start") start=v; else if(k=="--secs") secs=stod(v); else if(k=="--seed") seed=stoull(v); else if(k=="--out") outf=v; else prm[k.substr(2)]=stod(v); }
+  string puz,id,start,outf,extra; double secs=60; u64 seed=1; bool verbose=false;
+  for(int i=1;i<ac;i++){ string k=av[i]; if(k=="-v"){ verbose=true; continue; } if(i+1>=ac) break; string v=av[++i]; if(k=="--puzzles") puz=v; else if(k=="--id") id=v; else if(k=="--start") start=v; else if(k=="--extra") extra=v; else if(k=="--secs") secs=stod(v); else if(k=="--seed") seed=stoull(v); else if(k=="--out") outf=v; else prm[k.substr(2)]=stod(v); }
   rng.s=seed*0x9E3779B97F4A7C15ull+77; for(int i=0;i<5;i++) rng.next();
   vector<u64> st,tg; { ifstream f(puz); string l; while(getline(f,l)){ auto r=csvrow(l); if(r[0]==id){ st=nums(r[1]); tg=nums(r[2]); LIM=stoull(r[3]); break; } } } if(st.empty()){ fprintf(stderr,"no puzzle\n"); return 1; }
   double t0=now(); memset(aff,1,sizeof aff); nstart=st.size(); for(int i=0;i<nstart;i++) startv[i]=st[i];
@@ -446,11 +451,12 @@ int main(int ac,char**av){
   auto addR=[&](u64 v){ int k=sfind(v); if(k>=0) return; int s=insert_(v,TS.count(v)?2:3); U.clear(); U.push_back(s); rederive(); };
   if(!init.empty()) for(u64 v:init) addR(v);
   else { double c0=cprobe; cprobe=2e5; for(u64 t:tg) build(t,TS); cprobe=c0; }
+  if(!extra.empty()){ ifstream f(extra); int kd; u64 v,x,y; vector<u64> e; while(f>>kd>>v>>x>>y) e.push_back(v); bool ch=true; while(ch){ ch=false; for(u64&v:e) if(v&&(sfind(v)>=0||reach1(v))){ if(sfind(v)<0) addreach(v,TS); v=0; ch=true; } } }
   for(u64 t:tg){ int s=sfind(t); if(s<0||aff[s]){ fprintf(stderr,"start invalid: target missing\n"); return 1; } }
   // ---- search
   int nst=0; for(int i=0;i<hi;i++) nst+=kind[i]==1; auto size=[&]{ return nval-nst; };
   int startn=size(), bset=1<<20, bprog=1<<20; vector<array<int,4>> bout; vector<u64> bestS; u64 it=0; double T0=P("mu0",15),T1_=P("mu1",0.3),pk=P("pk",0.02),pa=P("pa",0.2); MAXHIT=P("hit",24); UM=P("um",40); NROOT=P("nroot",40); cprobe=P("cprobe",60000);
-  PCL=P("pcl",0.05); set<u64> S0; for(int h:helpers) S0.insert(val[h]); auto kept=[&]{ int k=0; for(int h:helpers) k+=S0.count(val[h]); return k; }; PSEQ=P("pseq",.7); int k3=P("k3",30); double pcone=P("pcone",0.8); PE=P("pe",2); FWD=P("fwd",8000); NP=P("np",0); TPROBE=P("tprobe",60000); GRIDEV=P("gridev",40); NOV=P("nov",0); N4=P("n4",3); PPR=P("ppr",1); PNEAR=P("pnear",16); D3B=P("d3b",0); D3P=P("d3p",3000); PDEEP=P("pdeep",8); u64 stat[16]={}; const double phub=P("phub",.3),huf=P("huf",10); u64 hubn[5]={}; double deep[5]={0,P("d1",.02),P("d2",.05),P("d3",.3),P("d3",.3)}; double up0=P("up0",0.3),up1=P("up1",0.001),upp=up0; u64 ktry[8]={},kok[8]={}; double lastp=t0,T=T0; const double qf=P("qf",0)+1e-12, muq=P("muq",.1), pcv=P("pcv",.05), pej=P("pej",.05), phs=P("phs",.1),uph0=P("uph0",.02),uph1=P("uph1",.001); double uph=uph0; u64 hs[8]={}; u64 conesIt=~0ull; auto chg=[&]{ return nadd; }; auto acc=[&]{ return T*(1-pk-pa-phs-pej-pcv)/(pa*max<size_t>(1,helpers.size())); }; double pacc1=acc(); const double pmul=P("pmul",.5),mm0=P("mm0",10),mm1=P("mm1",.05); double mm=mm0,paccm=0; static Tri tt[CAP*5]; u64 fitfail=0; int fitn=1<<20; double tfit=0;
+  PCL=P("pcl",0.05); set<u64> S0; for(int h:helpers) S0.insert(val[h]); auto kept=[&]{ int k=0; for(int h:helpers) k+=S0.count(val[h]); return k; }; PSEQ=P("pseq",.7); int k3=P("k3",30); double pcone=P("pcone",0.8); PE=P("pe",2); FWD=P("fwd",8000); NP=P("np",0); TPROBE=P("tprobe",60000); GRIDEV=P("gridev",40); NOV=P("nov",0); N4=P("n4",3); PPR=P("ppr",1); PNEAR=P("pnear",16); D3B=P("d3b",0); D3P=P("d3p",3000); PDEEP=P("pdeep",8); u64 stat[16]={}; const double phub=P("phub",.3),huf=P("huf",10); u64 hubn[5]={}; double deep[5]={0,P("d1",.02),P("d2",.05),P("d3",.3),P("d3",.3)}; double up0=P("up0",0.3),up1=P("up1",0.001),upp=up0; u64 ktry[8]={},kok[8]={}; double lastp=t0,T=T0,bf=0; const double qf=P("qf",0)+1e-12, muq=P("muq",.1), pcv=P("pcv",.05), pej=P("pej",.05), phs=P("phs",.1),uph0=P("uph0",.02),uph1=P("uph1",.001); double uph=uph0; u64 hs[8]={}; u64 conesIt=~0ull; auto chg=[&]{ return nadd; }; auto acc=[&]{ return T*(1-pk-pa-phs-pej-pcv)/(pa*max<size_t>(1,helpers.size())); }; double pacc1=acc(); const double pmul=P("pmul",.5),mm0=P("mm0",10),mm1=P("mm1",.05); double mm=mm0,paccm=0; static Tri tt[CAP*5]; u64 fitfail=0; int fitn=1<<20; double tfit=0;
   int lastfit=1<<20; u64 lastfitit=0;
   double melt=P("melt",0); const int meltn=melt*startn;
   auto record=[&]{ if(melt>0) return; int n=size(); if(n<bset) bset=n; if(n<bprog&&(n<lastfit||it-lastfitit>P("fitgap",3000))){ lastfit=n; lastfitit=it; double a=now(); vector<array<int,4>> o; int p=fit(o,P("fit",20)); tfit+=now()-a; if(p<=48){ bprog=n; bout=o; bestS.clear(); for(int s:ord_) bestS.push_back(val[s]); lastfit=1<<20; } else { fitfail++; fitn=p; } } };
@@ -465,11 +471,11 @@ int main(int ac,char**av){
       U.clear(); restore2(z2); }
     for(auto&k:R) printf("chain %d: tried %d redundant %d shorter %d same %d noroot %d missed %d\n",k.first,k.second[0],k.second[1],k.second[2],k.second[3],k.second[4],k.second[0]-k.second[1]-k.second[2]-k.second[3]-k.second[4]); return 0; }
   if(melt==0) record();
-  const double pexp=P("pexp",1), pdiv=P("pdiv",.5), pn1=P("pn1",.1), eju=P("eju",1), tb0=P("tb",0); auto ntri=[&](u64 h){ static Tri t[CAP*5]; return triads(h,t); }; const double phk=P("phk",1); vector<int> tslot; const int EJD=P("ejd",4); EJS=P("ejs",8); u64 ej[8]={},cvs[4][8]={}; const double cv3=P("cv3",.4),cv4=P("cv4",.2),cvu=P("cvu",1); CVH=P("cvh",400); for(int i=0;i<hi;i++) if(kind[i]==2) tslot.push_back(i); u64 ex[4]={}; static u32 seenAt[1<<16]; const u32 age=P("age",500);
+  BW=P("bw",3); const double pexp=P("pexp",1), pdiv=P("pdiv",.5), pn1=P("pn1",.1), bf0=P("bf",0), bf1=P("bf1",bf0), eju=P("eju",1), tb0=P("tb",0); auto ntri=[&](u64 h){ static Tri t[CAP*5]; return triads(h,t); }; const double phk=P("phk",1); vector<int> tslot; const int EJD=P("ejd",4); EJS=P("ejs",8); u64 ej[8]={},cvs[4][8]={}; const double cv3=P("cv3",.4),cv4=P("cv4",.2),cvu=P("cvu",1); CVH=P("cvh",400); for(int i=0;i<hi;i++) if(kind[i]==2) tslot.push_back(i); u64 ex[4]={}; static u32 seenAt[1<<16]; const u32 age=P("age",500);
   auto exploit=[&](u64 h){ u32&w=seenAt[(h*MUL)>>48]; if(w&&(u32)nadd-w<age) return; w=(u32)nadd|1; Tick tk(C_EXP); int s=sfind(h); if(s<0) return; cones(); hub_score(h,0,s); ex[0]++; if(huse.empty()) return; static vector<pair<int,u64>> c; c.clear(); for(auto&u:huse) c.push_back({-u.g,val[u.t]}); sort(c.begin(),c.end());
     for(auto&u:c){ int t=sfind(u.second); if(t<0||aff[t]) continue; ex[1]++; int d=rebuild_with(t,h); if(d<0){ ex[2]++; ex[3]-=d; } } };
   for(;;it++){
-    if((it&255)==0){ if(T1.sparse()) tab_resize(T1.lb-1); double t=now(); double f=(t-t0)/secs; if(f>=1) break; if(melt>0){ if(size()>=meltn){ melt=0; t0=t; f=0; secs=P("qsecs",secs); } else { T=5; upp=0.7; pacc1=acc(); continue; } } { const double g=min(1.0,f/(1-qf)); T=T0*pow(T1_/T0,g); mm=mm0*pow(mm1/mm0,g); if(f>1-qf){ double e=(f-1+qf)/qf; T*=pow(muq/T1_,e); mm*=pow(muq/T1_,e); } f=T1_<T0?log(T0/T)/log(T0/min(muq,T1_)):f; } pacc1=acc()/(1-pmul+1e-9); paccm=mm*(1-pk-pa-phs-pej-pcv)/(pa*pmul*max<size_t>(1,helpers.size())+1e-9); upp=up0*pow(up1/up0,f); uph=uph0*pow(uph1/uph0,f); if(verbose&&t-lastp>secs/20){ lastp=t; size_t tr=0; for(int i=0;i<hi;i++) tr+=adj[i].e.size(); fprintf(stderr,"%6.1fs mu%.2f up%.3f kept %d it %llu set %d best %d prog %d | mul %llu rem %llu swap %llu add %llu K %llu/%llu k-1 %llu k+ %llu probes %.0fM adds %.2fM lb %d hit/cl %.1f cov/cl %.2f ok %.3f tK %.1f tri %zu ff %llu(%d) tfit %.1f\n",t-t0,T,upp,kept(),(unsigned long long)it,size(),bset,bprog,(unsigned long long)stat[7],(unsigned long long)stat[0],(unsigned long long)stat[1],(unsigned long long)stat[2],(unsigned long long)stat[4],(unsigned long long)stat[3],(unsigned long long)stat[5],(unsigned long long)stat[6],nprobe/1e6,nadd/1e6,T1.lb,(double)nhit/ncl,(double)ncov/ncl,(double)ncs/ncl,tK,tr/3,(unsigned long long)fitfail,fitn,tfit); } }
+    if((it&255)==0){ if(T1.sparse()) tab_resize(T1.lb-1); double t=now(); double f=(t-t0)/secs; if(f>=1) break; if(melt>0){ if(size()>=meltn){ melt=0; t0=t; f=0; secs=P("qsecs",secs); } else { T=5; upp=0.7; pacc1=acc(); continue; } } { const double g=min(1.0,f/(1-qf)); T=T0*pow(T1_/T0,g); mm=mm0*pow(mm1/mm0,g); if(f>1-qf){ double e=(f-1+qf)/qf; T*=pow(muq/T1_,e); mm*=pow(muq/T1_,e); } f=T1_<T0?log(T0/T)/log(T0/min(muq,T1_)):f; } pacc1=acc()/(1-pmul+1e-9); bf=bf0*pow((bf1+1e-9)/(bf0+1e-9),f); paccm=mm*(1-pk-pa-phs-pej-pcv)/(pa*pmul*max<size_t>(1,helpers.size())+1e-9); upp=up0*pow(up1/up0,f); uph=uph0*pow(uph1/uph0,f); if(verbose&&t-lastp>secs/20){ lastp=t; size_t tr=0; for(int i=0;i<hi;i++) tr+=adj[i].e.size(); fprintf(stderr,"%6.1fs mu%.2f up%.3f kept %d it %llu set %d best %d prog %d | mul %llu rem %llu swap %llu add %llu K %llu/%llu k-1 %llu k+ %llu probes %.0fM adds %.2fM lb %d hit/cl %.1f cov/cl %.2f ok %.3f tK %.1f tri %zu ff %llu(%d) tfit %.1f\n",t-t0,T,upp,kept(),(unsigned long long)it,size(),bset,bprog,(unsigned long long)stat[7],(unsigned long long)stat[0],(unsigned long long)stat[1],(unsigned long long)stat[2],(unsigned long long)stat[4],(unsigned long long)stat[3],(unsigned long long)stat[5],(unsigned long long)stat[6],nprobe/1e6,nadd/1e6,T1.lb,(double)nhit/ncl,(double)ncov/ncl,(double)ncs/ncl,tK,tr/3,(unsigned long long)fitfail,fitn,tfit); } }
     if(verbose){ static u64 l0=0,d0=0; static int s0=0; if(it>0){ u64 a=__rdtsc(); Mv&m=mv[mvk]; m.t+=a-l0; m.n++; m.d+=ndist-d0; int z=size()-s0; if(z<0) m.dn-=z; else m.up+=z; m.c+=nins0!=nins; } l0=__rdtsc(); d0=ndist; s0=size(); nins0=nins; mvk=0; }
     if(helpers.empty()) break; double r=rng.u();
     if(r<pk){ struct Tm{ double a=now(); ~Tm(){ tK+=now()-a; } } tm; // K move
@@ -488,6 +494,7 @@ int main(int ac,char**av){
       if(U.empty()){ for(int i=0;i<nr;i++) erase_(cur[i]); nban=0; stat[4]++; stat[5]++; record(); continue; }
       { int rt=-1,seen=0; for(int s:U) if(covers_all(s)&&rng.below(++seen)==0) rt=s;
         if(rt>=0){ struct KT{ int n; u64 a=__rdtsc(); ~KT(){ Kt[n]+=(__rdtsc()-a)/2.1e9; } } kt{nr}; for(int i=0;i<nr;i++) aff[cur[i]]=2; u64 o[12]; int c=0; u64 h=close1(); if(h){ o[0]=h; c=1; } else if(rng.u()<deep[min(nr,4)]) c=chain(val[rt],bud,o);
+          if(c&&bf>0){ double d=0; for(int i=0;i<nr;i++) d-=F(val[cur[i]])-1; for(int i=0;i<c&&i<nr;i++) d+=F(o[i]); if(d<0&&rng.u()>=exp(bf*d)) c=0; }
           if(c&&tb0>0){ int d=0; for(int i=0;i<c;i++) d+=ntri(o[i]); for(int i=0;i<nr;i++) d-=adj[cur[i]].e.size(); if(c>1) d+=c-1; if(c>=nr&&d<0&&rng.u()>=exp(tb0*d)) c=0; }
           nban=0; if(!c){ for(int i=0;i<nr;i++) aff[cur[i]]=0; undo_order(z); continue; }
           for(int i=0;i<nr;i++) erase_(cur[i]); newslots.clear(); for(int i=0;i<c;i++) if(sfind(o[i])<0) put(o[i]); if(!U.empty()){ fprintf(stderr,"chain inconsistent\n"); abort(); }
@@ -510,7 +517,7 @@ int main(int ac,char**av){
       for(int i=0;i<nr;i++) ban[i]=val[cur[i]]; nban=nr; int b=min(3,nr+(rng.u()<upp*cvu)); u64 o[4]; int c=cover_set(b,o); nban=0;
       if(!c){ for(int i=0;i<nr;i++) aff[cur[i]]=0; undo_order(z); continue; }
       for(int i=0;i<nr;i++) erase_(cur[i]); newslots.clear(); for(int i=0;i<c;i++) put(o[i]); if(!U.empty()){ fprintf(stderr,"cover inconsistent\n"); abort(); } cvs[c<nr?1:c==nr?2:3][nr]++; if(c<nr) record(); continue; }
-    if(r<pk+phs+pa+pcv+pej){ Tick tk(C_EJ); if(r<pk+phs+pa) goto add; mvk=11; ej[0]++; static Snap2 z3; save2(z3); int n0=size(); newslots.clear(); int lim=rng.u()<upp*eju?1:0; int v=helpers[rng.below(helpers.size())]; bool ok=eject(v,EJD,lim); int d=size()-n0; if(!ok||d>lim){ U.clear(); restore2(z3); } else { ej[2+max(-1,min(1,d))]++; if(d<0) record(); } continue; }
+    if(r<pk+phs+pa+pcv+pej){ Tick tk(C_EJ); if(r<pk+phs+pa) goto add; mvk=11; ej[0]++; static Snap2 z3; save2(z3); int n0=size(); newslots.clear(); int lim=rng.u()<upp*eju?1:0; int v=helpers[rng.below(helpers.size())]; auto ef=[&]{ double e=0; if(bf>0) for(int i=0;i<hi;i++) if(val[i]) e+=fld[qb(val[i])]-1; return e/2; }; const double e0=ef(); bool ok=eject(v,EJD,lim); int d=size()-n0; if(ok&&d>=0&&d<=lim&&bf>0){ double q=ef()-e0; if(q<0&&rng.u()>=exp(bf*q)) ok=false; } if(!ok||d>lim){ U.clear(); restore2(z3); } else { ej[2+max(-1,min(1,d))]++; if(d<0) record(); } continue; }
     if(0){ add: Tick tk(C_ADD); mvk=10; if(rng.u()<pmul){ // useful spare: a second derivation for a random member
         if(rng.u()<paccm&&nval<CAP-20){ int a=ord_[rng.below(ord_.size())]; static u64 b[CAP*5+16]; static u16 cd[CAP*5+16]; int n=partners(val[a],b); nprobe+=n; int c=multi(b,NG,cd); for(int i=NG;i<n;i++) cd[c++]=i;
           for(int t=0;t<12&&c>0;t++){ int j=rng.below(c),i=cd[j]; cd[j]=cd[--c]; u32 e=T1.get(b[i]); if(!e) continue; if(i<NG) e=(e^(pid(a,psrc[i])<<14))-1; if((e&16383)==0||sfind(b[i])>=0) continue; if((e&16383)==1&&!reachE(e,b[i])) continue;
@@ -521,7 +528,7 @@ int main(int ac,char**av){
     int v=helpers[rng.below(helpers.size())]; aff[v]=2; static vector<int> old; static vector<u16> oa,ob; old=ord_; oa.resize(old.size()); ob.resize(old.size());
     U.clear(); // cheap dependents pass
     size_t j=0,no=old.size(); int first=-1; for(size_t i=0;i<no;i++){ int s=old[i]; if(s==v){ if(first<0) first=i; continue; } if(aff[wa[s]]|aff[wb[s]]){ aff[s]=1; oa[U.size()]=wa[s]; ob[U.size()]=wb[s]; U.push_back(s); } else ord_[j++]=s; } ord_.resize(j);
-    static vector<int> dep; dep=U; bool ok=rederive(); u64 h=0; if(!ok&&(int)U.size()<=UM){ ban[0]=val[v]; nban=1; h=close1(); nban=0; if(h&&tb0>0){ int d=ntri(h)-(int)adj[v].e.size(); if(d<0&&rng.u()>=exp(tb0*d)) h=0; } }
+    static vector<int> dep; dep=U; bool ok=rederive(); u64 h=0; if(!ok&&(int)U.size()<=UM){ ban[0]=val[v]; nban=1; h=close1(); nban=0; if(h&&bf>0){ double d=F(h)-F(val[v])+1; if(abs(qb(h)-qb(val[v]))<BW*BPB) d-=1-abs(qb(h)-qb(val[v]))/(BW*BPB+1); if(d<0&&rng.u()>=exp(bf*d)) h=0; } if(h&&tb0>0){ int d=ntri(h)-(int)adj[v].e.size(); if(d<0&&rng.u()>=exp(tb0*d)) h=0; } }
     if(ok){ erase_(v); stat[0]++; record(); }
     else if(h){ erase_(v); put(h); if(!U.empty()){ fprintf(stderr,"close1 inconsistent\n"); abort(); } stat[1]++; if(rng.u()<pexp) exploit(h); if(size()<bprog) record(); }
     else { ord_=old; aff[v]=0; for(size_t i=0;i<dep.size();i++){ int s=dep[i]; aff[s]=0; wa[s]=oa[i]; wb[s]=ob[i]; } U.clear(); }
