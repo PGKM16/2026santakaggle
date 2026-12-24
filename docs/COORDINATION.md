@@ -20,7 +20,7 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | `elegant-euler-zhbik0` | long hot cooling of independent puzzles (G19) | independent puzzles below 180 |
 | `gifted-mayer-d34bvk` | stronger whole-program engine, GPU speed test first | changes to the annealing engine, GPU |
 | `brave-euler-9dkm67` | cone rebuilds with 6 helpers | cone rebuilds |
-| `pensive-bohr-9tnqdc` | joint repair; suggested: only groups of related targets | joint repair |
+| `pensive-bohr-9tnqdc` | joint repair finished 08:21 UTC with 0 gains (its exp 28), next step open | - |
 | `quirky-shannon-abs0vj` | replica scaling test (its exp 28), then free | - |
 
 No active session: `bold-davinci`, `peaceful-lamport`, `sleepy-carson`, `awesome-thompson`. Data only: `kaggle-downloads`.
@@ -39,9 +39,9 @@ Differences are in points of program length; + = worse. "Not tested" is what the
 |---|---|---|
 | Many short runs or few long ones? Copying strong runs? | Ties at equal time. About 0.75 points per doubling of time; 32 copies no better than 8 | exp 27d/e, 39 (`adoring-maxwell`), B6 (`peaceful-lamport`), T2, k3/k4 (`beautiful-tesla`) |
 | Do repeated passes with new seeds pay? | Yes on mixed 90-159: about 1.8 core h per instruction here, no drop over seeds 21 and 23. Structured 90-139: about 3. Mixed 160-179: about 32 Kaggle core h | T3, exp 41, 42 |
-| Independent puzzles, long hot runs? | No win so far: 8 runs of 3300 s and 6 of 2300 s. 24 more on Kaggle, G19 running | k1-ind (`beautiful-tesla`), exp 43 step 3 (`adoring-maxwell`) |
+| Independent puzzles, long hot runs? | No win so far: 8 runs of 3300 s and 6 of 2300 s. 24 more on Kaggle, G19 running on 45 puzzles nobody else has run | k1-ind (`beautiful-tesla`), exp 43 step 3 (`adoring-maxwell`) |
 | Crossover, recombining programs? | No, closed twice independently | G1-G8 (`elegant-euler`), exp 26 (`quirky-shannon`) |
-| Joint repair of several values? | No gain in four versions. Not tested: related targets, larger groups, tails above 45, depth 6 | 26a/b (`adoring-maxwell`), 28 (`beautiful-tesla`), 26 and 27 (`sleepy-carson`) |
+| Joint repair of several values? | No gain in five versions, the last with groups of 4-32 targets, random and related: 0 saved. Not tested: more than 3 new values per target in such groups | 26a/b (`adoring-maxwell`), 28 (`beautiful-tesla`), 26 and 27 (`sleepy-carson`), 28 (`pensive-bohr`) |
 | Targets left open for a while? | No gain | G18 (`elegant-euler`), 44 (`gifted-mayer`) |
 | Growing the target set? | Tie on full independent puzzles, +8.3 instructions on mixed | exp 43 (`adoring-maxwell`), 27 (`quirky-shannon`) |
 | Engine settings, bent schedule? | 15 settings screened, defaults stand; bend no gain | T1 (`beautiful-tesla`), O9 (`bold-davinci`) |
