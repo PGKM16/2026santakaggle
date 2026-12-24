@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **24 Dec 2026, about 20:20 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **24 Dec 2026, about 20:50 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -8,7 +8,7 @@ What the user asks a session to do comes before anything in this file.
 
 ## Best bank
 
-**123,728**, `data/best.csv` on `claude/elegant-euler-zhbik0`; at 20:00 UTC no branch had a shorter program for any other puzzle.
+**123,722** as the per-puzzle minimum over all branches at 20:50 UTC: 123,724 on `claude/adoring-maxwell-q6u3r8`, plus 0117 (173) and 0466 (167) on `claude/brave-euler-9dkm67`.
 Merge per puzzle with `python -m tools.frontier merge` (it replays every program).
 
 ## Who does what
@@ -40,7 +40,7 @@ are split over the free machines; no win = the passes go on as a stopgap, seeds 
 
 **Which puzzles pay: bank / `random_thr`** (`data/bounds.csv`; found by `adoring-maxwell` for structured puzzles, exp 45). Look back over all long hot runs, bank of 23 Dec 14:30 UTC
 against 123,731, puzzles in quarters by that ratio, instructions gained: structured 0, 0, 2, 17 (last quarter from 1.025); mixed 5, 10, 31, 48 (from 1.07, 1.094, 1.122); it holds
-inside every length group of the mixed puzzles. Not yet confirmed on fresh runs; tests: exp 45 (structured, 3+ wins of 12) and seed 32 (24 mixed >= 1.10, 4+ wins). Until then:
+inside every length group of the mixed puzzles. Tests on fresh runs, 20:50 UTC: seed 32 (24 mixed >= 1.10, 4+ wins needed) has 3 wins so far (0795, 0117, 0466), exp 45 (structured, 3+ wins of 12) has 1. Until then:
 **choose puzzles by this ratio, mixed from 1.10, structured from 1.05.** It explains the 24 long mixed puzzles of seed 28 (0 wins in 13.4 core h; median ratio 1.05).
 
 **What never had a long hot run** (`data/hot_coverage.csv` on `beautiful-tesla`; estimated headroom in instructions): independent 180+: 126 puzzles, about 1,810;
