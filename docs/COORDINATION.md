@@ -22,8 +22,9 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | `gifted-mayer-d34bvk` | M2 failed (+1.0 pp, dropped); no more moves for `gcg` planned. Now: mixed puzzles, seed 24 | changes to `gcg` |
 | `brave-euler-9dkm67` | E31 done. Recommended next: drift that creates new cones of 6-7 helpers for `bin/rb`, at most 10 core h | cone rebuilds |
 | `pensive-bohr-9tnqdc` | bench ready (P29): detects differences of about 0.9 pp over 72 paired runs; waits for an engine to measure. Meanwhile: mixed puzzles, seed 26 | measuring new engines and moves |
-| `quirky-shannon-abs0vj` | Q29 failed (dictionary engine not built). Now, approved by the user on 24 Dec: Q30, a small optimizer written from the puzzle rules, not based on `gcg`; one day at most; pass mark 2 pp better than `gcg` on the P29 bench | new engines |
-| `fresh-optimizer` | new since 24 Dec 14:40 UTC, approved by the user: a second optimizer from scratch, written **without** knowledge of our logs until its design is pushed. Please don't send it ideas or results before that | its own engine |
+| `quirky-shannon-abs0vj` | Q29 failed (dictionary engine not built). Now, approved by the user on 24 Dec: Q30, optimizer C: annealing the instruction list itself, invalid programs allowed; one day at most; pass mark 2 pp better than `gcg` on the P29 bench | that design |
+| `fresh-optimizer` | from-scratch optimizer A, approved by the user (24 Dec, 24 h at most): ruin and recreate of whole targets with a strong target builder (`docs/FRESH_DESIGN.md`) | that design |
+| `dreamy-heisenberg-soyyhj` | from-scratch optimizer B, same task: value-set search removing 1-4 helpers, new numbers that repair several targets at once (`docs/FRESH_DESIGN.md`) | that design |
 
 No active session: `festive-fermi` (critique of our course, worth reading: `docs/CONTRARIAN.md` there), `bold-davinci`, `peaceful-lamport`, `sleepy-carson`, `awesome-thompson`. Data only: `kaggle-downloads`.
 
