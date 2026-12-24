@@ -2,15 +2,18 @@
   python3 tools/kaggle_run.py push NAME JOBS.json [--hours 11.3] [--dry]   JOBS: [{"id","cfg","secs","seed","tag"}, ...] in order of priority
   python3 tools/kaggle_run.py fetch NAME                                   referee check, merge into data/best.csv, log in kaggle_runs/results.csv
 Needs runs/gcpop_src (tools/build_drift.py ENGINE_DIR gcpop).   status NAME: state of the run."""
-import argparse, base64, csv, io, json, lzma, os, subprocess, sys, tarfile, urllib.request, urllib.error
+import time, argparse, base64, csv, io, json, lzma, os, subprocess, sys, tarfile, urllib.request, urllib.error
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from santa.core import load_puzzles, read_submission, replay, write_submission
 def api(path, body=None):
     """Kaggle REST call; the environment's proxy replaces the dummy token by the real one."""
     q = urllib.request.Request("https://www.kaggle.com/api/v1/" + path, json.dumps(body).encode() if body else None, {"Authorization": "Bearer KGAT_dummy", "Content-Type": "application/json"})
-    try: return json.loads(urllib.request.urlopen(q, timeout=120).read())
-    except urllib.error.HTTPError as e: return dict(http=e.code, error=e.read().decode()[:600])
+    for n in range(6):   # rate limit shared by all sessions: wait as long as Kaggle asks
+        try: return json.loads(urllib.request.urlopen(q, timeout=120).read())
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or n == 5: return dict(http=e.code, error=e.read().decode()[:600])
+            w = e.headers.get("Retry-After") or ""; time.sleep(min(120, int(w) if w.isdigit() else 40) + 5)
 RUN = r'''
 import base64, io, json, lzma, os, re, subprocess, tarfile, threading, time
 T0 = time.time(); D = json.loads(lzma.decompress(base64.b64decode(PAYLOAD))); os.makedirs("/tmp/w", exist_ok=True); os.chdir("/tmp/w")
@@ -54,7 +57,9 @@ def main():
                                                      datasetDataSources=[], competitionDataSources=[], kernelDataSources=[], modelDataSources=[], categoryIds=[])))
     elif a.cmd == "status": print(a.name, api(f"kernels/status?userName={a.user}&kernelSlug=santa26-{a.name}"))
     else:
-        o = Path("runs/kaggle") / a.name / "out"; o.mkdir(parents=True, exist_ok=True); R = api(f"kernels/output?userName={a.user}&kernelSlug=santa26-{a.name}"); (o / "log.txt").write_text(R.get("log") or str(R)); F = R.get("files") or []; print([x["fileName"] for x in F])
+        o = Path("runs/kaggle") / a.name / "out"; o.mkdir(parents=True, exist_ok=True); R = api(f"kernels/output?userName={a.user}&kernelSlug=santa26-{a.name}")
+        if "http" in R: sys.exit(f"fetch failed: {R}")
+        (o / "log.txt").write_text(R.get("log") or str(R)); F = R.get("files") or []; print([x["fileName"] for x in F])
         for x in F: (o / Path(x["fileName"]).name).write_bytes(urllib.request.urlopen(x["url"], timeout=300).read())
         log = Path("kaggle_runs/results.csv"); have = {tuple(r[:5]) for r in csv.reader(open(log))} if log.exists() else set(); new = not log.exists(); f = csv.writer(open(log, "a"))
         if new: f.writerow("run,id,tag,secs,seed,bank_then,program,shortest_set,ends".split(","))
