@@ -26,7 +26,7 @@ have = {r[0] for r in R if r[5] == '41h'}
 for i in (Path('runs/bm2.txt').read_text().strip() + ',' + Path('runs/bm1.txt').read_text().strip()).split(','):
     if 'scored_' + i not in have: add('scored_' + i, 1300, 7, 'local', 'dropped', '41h', 'q8')
 for j, i in enumerate(R45):
-    if not any(r[0] == 'scored_' + i and r[5] == '45' for r in R): add('scored_' + i, 2300, 3, 'local' if i in MINE else 'pensive-bohr' if i in PENSIVE else 'elegant-euler', 'dropped' if i in MINE else 'running', '45', 'q8')
+    if not any(r[0] == 'scored_' + i and r[5] == '45' for r in R): add('scored_' + i, 2300, 3, 'local' if i in MINE else 'pensive-bohr' if i in PENSIVE else 'elegant-euler', 'dropped' if i in MINE else 'done', '45', 'q8')
 for i in Path('runs/s43.txt').read_text().strip().split(','):
     if not any(r[0] == 'scored_' + i and r[2] == 43 for r in R): add('scored_' + i, 2300, 43, 'local', 'running', '46', 'q8')
 for l in open('runs/grow_full.jsonl'):
