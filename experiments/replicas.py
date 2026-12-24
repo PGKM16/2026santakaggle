@@ -67,8 +67,8 @@ if __name__ == '__main__':
     se = lambda v: st.stdev(v) / len(v) ** .5 if len(v) > 1 else float('nan')
     print('mean | | | ' + ' | '.join(f'{st.mean(v):+.2f}' for v in cols.values()) + f' | | {st.mean(dB):+.2f}')
     print(f'A best-of-{N} - B best-of-{N // 4} (equal compute): {st.mean(dAB):+.2f} pp (se {se(dAB):.2f}, n {len(dAB)}); puzzles below bank: {hits}')
-    found = [(k, min([A[f'{k}_a{s}'] for s in range(1, N + 1)] + [Bm[f'{k}_b{s}'] for s in range(1, N // 4 + 1)], key=len))
-             for k in ids if f'{k}_a1' in A]
+    found = [(k, min([g for n, g in list(A.items()) + list(Bm.items()) if n.rsplit('_', 1)[0] == k], key=len))
+             for k in ids if any(n.rsplit('_', 1)[0] == k for n in list(A) + list(Bm))]
     with open('runs/replicas_found.csv', 'a', newline='') as f:
         w = csv.writer(f)
         for k, g in found:
