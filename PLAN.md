@@ -24,21 +24,23 @@ that cannot close the gap. We need a **different basin**, not more polishing.
   mostly 1–3). Targets are made by + (43%), − (39%), × (18%). Packing: 8.3 target-bits / instruction; a counting bound
   (≈ log2(4·48²) per instruction) is ≈ 13, so there is room in principle.
 
-## Status across all branches (23 Dec, 14:45 UTC) — read this first
+## Status across all branches (24 Dec, 08:25 UTC) — read this first
 
 Collected from the branches of all sessions; rows with other prefixes (B, O, G, own 26-28) are in the `PLAN.md` of the branch named.
+**"Exp 26-28" are different experiments on five branches: always quote those numbers with the branch name.**
 
 **Where gains come from**
 1. **New public programs, by far the cheapest source.** Refreshing `ozertuu/santa-2026-sota-portfolio-programs` took one branch from 124,132 to
-   123,877, the 13:34 UTC version of 23 Dec gave 4 more and the 22:47 UTC version 28 more (19 puzzles). Refresh it daily and merge per puzzle (validate first).
-2. **Long hot cooling of mixed puzzles** (exp 39-40, `experiments/pop_cool.py`, 2400 s per run). All 6 wins (10 instructions) are on mixed puzzles, 5 of them with a
-   bank up to 140; about 27 core hours for the 40 runs on mixed puzzles. Whether copying strong runs helps is open: +0.7 and +0.5 pp for it in exp 39, -0.4 pp against it in B6.
+   123,877, the 13:34 UTC version of 23 Dec gave 4 more and the 22:47 UTC version 28 more (19 puzzles), 24 Dec morning 13 more. Refresh it daily and merge per puzzle (validate first).
+2. **Long hot cooling with new seeds, about 40 min per run** (q8: shi 20 -> slo 0.08, `experiments/pop_cool.py`, `experiments/kaggle_pop.py`). Core hours per
+   instruction: structured puzzles with a bank of 90-139: **3.1** (9 instructions in 43 runs, exp 41-41d); mixed up to 159: 4.6 (exp 42), and further seeds still pay (`beautiful-tesla` T3: 8 per
+   40 runs for seed 21 and again for seed 23); mixed 160-179: 32; 5 h runs on hard puzzles: 80 (`beautiful-tesla`). Copying strong runs brings nothing (T2, B6), the tuned settings neither (T1).
 3. **Equal-length drift + cone rebuilds** (E20-E29, exp 38): six wins in the night of 22-23 Dec, now about 1 per 8 core hours or worse; new seeds alone gave 0 of 424 (B4). Joint rebuild of a value together with the one other
-   user of its operand: 0 on 4 puzzles, dropped (E29). `pool_cone --batch 100` (E30) offers two supplied values at once and finds the leader's 0249 move on the old bank (239 -> 238); it is
-   running on the 192 puzzles with a cone of 5 or more.
+   user of its operand: 0 on 4 puzzles, dropped (E29). `pool_cone --batch 100` (E30) offers two supplied values at once and finds the leader's 0249 move on the old bank (239 -> 238);
+   on the current bank 0 of 192 puzzles in 15 core hours (E30).
 
 **Where the room is** (`data/bounds.csv` and `docs/BEYOND_115K.md`, branch `claude/peaceful-lamport-oo1kun`; estimates, not proofs): structured
-puzzles (426 big, 343 of the 402 with a bank of 90-139) are close to finished, but exp 41 still found 1 win and 2 ties in 7 long runs there (0193 111 -> 110); independent (215) and mixed (209) hold nearly all of it. Inside a family a large `headroom` predicts gains (B3).
+puzzles (426 big, 343 of the 402 with a bank of 90-139) have a small estimated room each (~1.6), but they pay best per core hour (exp 41-41d); independent (215) and mixed (209) hold nearly all of it. Inside a family a large `headroom` predicts gains (B3).
 
 **Tested and not worth repeating as they are**
 * Restarting the cooling from the bank at low heat: 0 of 36 (E17), 0 of 36 (B2), 0 of 24 (own 26c, `beautiful-tesla`).
@@ -46,9 +48,17 @@ puzzles (426 big, 343 of the 402 with a bank of 90-139) are close to finished, b
 * Search for linked value sets, star joins, longer walks: planted cases found, real ones 0 of 164 each; the +2 walk 0 of 850 on the current bank (G9-G16).
 * Random deletion + rebuild + recombination (O7), joint repair of annealer end states (own 28), register search (34), knock-out of values (37), joint Bos-Coster move and layered
   re-solving (`sleepy-carson` 26-27), backward splitting as a constructor (`pensive-bohr` 27).
+* Growing the target set while cooling: ties on full independent puzzles, +8.3 instructions on 24 of 24 mixed ones; dropping and re-adding targets from the bank: 0 wins in 433 cycles, the further
+  a program moves from the bank the longer it comes back (exp 43). Curriculum (own 27, `quirky-shannon`): +2.2 %. Soft targets (G18), unbuilt targets (44, `gifted-mayer`), bent schedule (O9): no gain.
 * Picking test puzzles from `starts.csv` and scaling the result to all puzzles: those 68 are mostly mixed. It made us overestimate a sweep three times over (exp 41).
 
-**Running now:** exp 42, Kaggle CPU sweep of the 144 mixed puzzles with a bank of 90-179 (until about 22:45 UTC). **Open:** independent puzzles and mixed ones of 180+, where hot
+**Running now (24 Dec, reported by the sessions through the coordination session):**
+* `adoring-maxwell` (this branch): structured puzzles, local and Kaggle (`santa-pop-b-1`, `bs-1..4`, `bm-1..2`, exp 42b); daily refresh of the public files; reference bank `data/best.csv`.
+* `beautiful-tesla`: mixed 90-159 with new seeds, local; its Kaggle runs k1, k5-k8 end by about 13:00 UTC. Seeds taken on mixed 90-159: 5, 7, 21, 22, 23; 24 offered to `quirky-shannon`, 25 next for `beautiful-tesla`.
+* `elegant-euler`: long hot runs on independent puzzles (G19). `gifted-mayer`: stronger whole-program engine, GPU speed test first. `brave-euler`: cone rebuilds with 6 helpers.
+  `pensive-bohr`: joint repair with related targets. `quirky-shannon`: replica scaling (best of k short runs against fewer long ones).
+
+**Open:** independent puzzles and mixed ones of 180+, where hot
 cooling usually ends 2-12 % above the bank and nothing has paid yet. The Kaggle API token and its rate limit are shared by all sessions: few calls, please.
 
 ## Where the research stood on 22 Dec
