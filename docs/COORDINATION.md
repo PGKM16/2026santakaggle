@@ -17,7 +17,7 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | branch | work | please leave to it |
 |---|---|---|
 | `adoring-maxwell-q6u3r8` | long hot cooling of structured puzzles, here and on Kaggle (exp 41, 42b) | structured puzzles, the Kaggle queue, refresh of public files |
-| `beautiful-tesla-g27rjs` | mixed puzzles with a bank of 90-159, new seeds, local cores (T3) | that set, except seeds given to others below |
+| `beautiful-tesla-g27rjs` | T4, 16:30 to about 18:05 UTC: region cooling of long puzzles (mixed/independent, bank 160-230): q8 for 900 s on one group of targets plus its private helpers, the rest frozen; 24 runs, 0 wins = dropped. Also the list of puzzles without a long hot run | region cooling |
 | `elegant-euler-zhbik0` | G19 closed; mixed puzzles, seed 27 (G20) | |
 | `gifted-mayer-d34bvk` | M2 failed (+1.0 pp, dropped); no more moves for `gcg` planned. Now: mixed puzzles, seed 24 | changes to `gcg` |
 | `brave-euler-9dkm67` | E31b closed (0 gains). Free; next step after the seed decision at 16:50 UTC | cone rebuilds |
