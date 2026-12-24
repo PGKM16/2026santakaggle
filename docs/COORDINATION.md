@@ -18,7 +18,7 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | `adoring-maxwell-q6u3r8` | long hot cooling of structured puzzles, here and on Kaggle (exp 41, 42b) | structured puzzles, the Kaggle queue, refresh of public files |
 | `beautiful-tesla-g27rjs` | mixed puzzles with a bank of 90-159, new seeds, local cores (T3) | that set, except seeds given to others below |
 | `elegant-euler-zhbik0` | long hot cooling of independent puzzles (G19) | independent puzzles below 180 |
-| `gifted-mayer-d34bvk` | stronger whole-program engine, GPU speed test first | changes to the annealing engine, GPU |
+| `gifted-mayer-d34bvk` | stronger whole-program engine; running exp 45a: at which temperature does a run stop changing its structure | changes to the annealing engine |
 | `brave-euler-9dkm67` | cone rebuilds with 6 helpers | cone rebuilds |
 | `pensive-bohr-9tnqdc` | joint repair finished 08:21 UTC with 0 gains (its exp 28), next step open | - |
 | `quirky-shannon-abs0vj` | replica scaling test (its exp 28), then free | - |
@@ -46,6 +46,7 @@ Differences are in points of program length; + = worse. "Not tested" is what the
 | Growing the target set? | Tie on full independent puzzles, +8.3 instructions on mixed | exp 43 (`adoring-maxwell`), 27 (`quirky-shannon`) |
 | Engine settings, bent schedule? | 15 settings screened, defaults stand; bend no gain | T1 (`beautiful-tesla`), O9 (`bold-davinci`) |
 | Micro-optimising `gcg`? | Divisor cache and profile-guided build: no measurable gain | O section (`bold-davinci`) |
+| Annealing on Kaggle's T4 GPUs? | Dropped on an estimate, not measured: all GPU time until 28 Jan would be worth less than one doubling of compute | `gifted-mayer` (24 Dec), `beautiful-tesla` |
 | Parallel tempering, successive halving? | Tie from rough starts, 0 of 36 from the bank | B1, B2 (`peaceful-lamport`) |
 | Equal-length drift with new seeds? | 0 of 424 for seeds 2 and 3 | B4 (`peaceful-lamport`) |
 | Cone rebuilds up to 5 helpers? | 0 of 192 on the current bank | E30 (`brave-euler`) |
