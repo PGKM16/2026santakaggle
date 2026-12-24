@@ -58,6 +58,20 @@ Differences are in points of program length; + = worse. "Not tested" is what the
 | Is the 48-register limit the bottleneck? | Not at this search strength | exp 26 (`pensive-bohr`) |
 | Backward splitting, hub seeding? | No | 27 (`pensive-bohr`), 28 (`sleepy-carson`) |
 
+## From the Kaggle discussions (read 24 Dec, about 09:00 UTC; other people's claims, not checked by us)
+
+* **No thread describes the leaders' method.** Opinions differ on CPU time against algorithm. JonathanSlomka, called 6th and solo at the time (topic 761540): no GPU,
+  rented CPU, "what matters more is the engineering that turns computing power into instructions".
+* A single neighbourhood saturates fast; jumps come from alternating different ways of tearing down and rebuilding subgraphs, keeping
+  many equal-length variants, and restarting at once from a program that has just become shorter (John Taylor, topic 761426).
+* Annealing moves that rewrite a helper value and re-derive the targets using it beat small local swaps; fresh constructions plus a short
+  polish beat more polishing (topic 760822, a team far down the list).
+* No gain reported by others: small-cone rebuilds with 1-4 helpers, 0 on 30 puzzles, 27 of them at the 48-register limit (topic 771753);
+  public engines on 874 puzzles; CP-SAT over all public values, proven optimal on 34 of 40 (topic 770774). Agrees with our own results.
+* Silver line about 123,814 this morning, falling by roughly 25 a day (topic 768876). That thread also links public per-puzzle length tables with
+  totals of 123,823 and 123,833: any puzzle shorter there than in our bank can certainly be improved.
+* Plain HTTP requests return only the page title; a real browser (Playwright) shows the threads. Few page loads, please.
+
 ## Conventions
 
 * **Before starting:** `git fetch`, read this file and the top of `PLAN.md` on `adoring-maxwell` and `beautiful-tesla`.
