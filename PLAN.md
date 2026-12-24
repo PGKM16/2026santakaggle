@@ -151,6 +151,9 @@ Queue `runs/kjobs/seed26.json`; one batch = `python3 experiments/popscreen.py jo
 Refresh the bank (merge the other branches) between batches. Bench jobs take priority.
 Go-ahead: the user delegated approval to the coordination session (their own message there, 14:26 UTC, checked in its transcript).
 Batch 1 (positions 41-60, 14:27-16:15 UTC, 7.2 core-h): 1 win, 1 instruction: 0629 139 -> 138. Bank after merge 123,753.
+Batch 2 (positions 1-20, 16:16-18:05 UTC, 7.2 core-h): 1 win, 3 instructions: 0413 139 -> 136. Batch 3 cancelled by the coordination session
+(pooled seeds 24-27: 7.5 core-h per instruction, above the limit of 6). Seed 26 total: 4 instructions in 14.4 core-h (3.6 each).
+P31 (from 18:05 UTC): seed 29, 2000 s, q8, on 13 mixed puzzles 180-219 with one Kaggle run (coordination share): `runs/seed29.sh`.
 Driver `runs/seed26.sh` (3 batches, bank merged from all branches before each: 123,760 at start), log `runs/seed26.log`. Smoke test (20 s, 0621): runs.
 
 ## Survey of public methods (22 Dec) — what exists, what is missing
