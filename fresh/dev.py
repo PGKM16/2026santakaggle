@@ -21,7 +21,10 @@ bank = {i: len(json.load(open(f'{W}/bank_{i}.json'))) for i in ids}
 def run(j):
     n, a, i, s = j; a = a.split(); b = TMP + '/triad'; out = f'{TMP}/{n}_{i}_{s}.json'
     if a and a[0].startswith('bin='): b = a.pop(0)[4:]
-    p = subprocess.run([b, '--puzzles', W + '/puzzles.csv', '--id', i, '--start', f'{W}/ds_{i}.json', '--secs', secs, '--seed', s, '--out', out, *a], capture_output=True, text=True)
+    f, sec = f'{W}/ds_{i}.json', secs
+    while a and '=' in a[0]:  # per-arm start=PATTERN with {i} {s}, secs=N
+        k, v = a.pop(0).split('=', 1); f, sec = (v.format(i=i, s=s), sec) if k == 'start' else (f, v)
+    p = subprocess.run([b, '--puzzles', W + '/puzzles.csv', '--id', i, '--start', f, '--secs', sec, '--seed', s, '--out', out, *a], capture_output=True, text=True)
     try: d = json.loads(p.stdout.strip().split('\n')[-1])
     except Exception: print('FAIL', n, i, p.stderr[-200:]); return None
     if d['len']:
