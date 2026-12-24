@@ -61,14 +61,18 @@ r or restarts may matter; structured puzzles may need moves that recognise commo
 Benchmark: P29 (24 puzzles, 600 s per run, 1 core, start 1, seed 1). The gcg rows are the stored
 ones, measured on another machine; machine speed has not been controlled. Lower is better.
 
-| version | excess over best | vs gcg, all 24 | vs gcg, 20 pairs both placed | final set vs gcg | no 48-register program |
-|---|---|---|---|---|---|
-| gcg | +5.75 % | | | | 4 |
-| triad v1 | +9.87 % | +4.12 pp (se 0.81) | +5.01 pp (se 0.84) | +2.22 pp (se 0.88) | 2 |
-| triad v2 (hidden bases) | +7.02 % | +1.27 pp (se 0.45) | +1.31 pp (se 0.51) | -0.63 pp (se 0.61) | 3 |
+| version | excess over best | vs gcg, all 24 | vs gcg, 20 pairs both placed | no 48-register program |
+|---|---|---|---|---|
+| gcg | +5.75 % | | | 4 |
+| triad v1 | +9.87 % | +4.12 pp (se 0.81) | +5.01 pp (se 0.84) | 2 |
+| triad v2 (hidden bases) | +7.02 % | +1.27 pp (se 0.45) | +1.31 pp (se 0.51) | 3 |
 
 "All 24" counts a run without a valid program as the start length. The target (2 pp *better* than gcg)
 is not met by either version. Every program produced passes the project's replay check.
+
+Correction: an earlier version of this table compared "final set" sizes. That column is not
+like-for-like (gcg reports its last state, triad its best state) and says nothing about whether the
+register limit causes the gap. It has been removed.
 
 **What moved the score.** v1 lost almost only on mixed puzzles. Their targets are often k*x +- r for a
 few hidden numbers x. A scan of all x < 2^21, scored by how close targets are to multiples of x, ranks
