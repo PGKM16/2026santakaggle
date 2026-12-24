@@ -55,3 +55,37 @@ merges create sharing directly.
 
 **Risks.** Register pressure may bind on long puzzles; small swaps may stay in one basin, so large
 r or restarts may matter; structured puzzles may need moves that recognise common factors.
+
+## Results log
+
+Benchmark: P29 (24 puzzles, 600 s per run, 1 core, start 1, seed 1). The gcg rows are the stored
+ones, measured on another machine; machine speed has not been controlled. Lower is better.
+
+| version | excess over best | vs gcg, all 24 | vs gcg, 20 pairs both placed | final set vs gcg | no 48-register program |
+|---|---|---|---|---|---|
+| gcg | +5.75 % | | | | 4 |
+| triad v1 | +9.87 % | +4.12 pp (se 0.81) | +5.01 pp (se 0.84) | +2.22 pp (se 0.88) | 2 |
+| triad v2 (hidden bases) | +7.02 % | +1.27 pp (se 0.45) | +1.31 pp (se 0.51) | -0.63 pp (se 0.61) | 3 |
+
+"All 24" counts a run without a valid program as the start length. The target (2 pp *better* than gcg)
+is not met by either version. Every program produced passes the project's replay check.
+
+**What moved the score.** v1 lost almost only on mixed puzzles. Their targets are often k*x +- r for a
+few hidden numbers x. A scan of all x < 2^21, scored by how close targets are to multiples of x, ranks
+many helpers that gcg finds repeatedly near the top of their octave. Proposing these as spares gave
+most of the gain from v1 to v2. Hub scoring was also mostly circular (promised savings that needed the
+rebuilt target itself); fixing that raised its hit rate from about 2 % to 13 %.
+
+**What did not help measurably** (8 puzzles, 28-60 s, se about 0.5-1 pp, so small effects would be
+missed): move-share changes, ejection chains, a covering move, union of solutions, quench schedules,
+Euclid-style rebuilds, ranking bases by pairs. Pulling values into common size bands hurt by 2-2.5 pp.
+
+**Limits on these claims.**
+- The hidden-base idea was found, and its detector checked, by comparing gcg's and my programs on the
+  *benchmark* puzzles. Settings were tuned on other puzzles only, but v2's benchmark result is not a
+  clean held-out test. Fresh puzzles are needed for that.
+- One seed per version so far.
+
+**Independence.** No engine source was read. Two exposures: printing P29 for its command also showed
+one survey line describing gcg (balanced spares, near-miss rebuilds), and I later adopted control by the
+mean number of spares; and from the first comparison on I analysed gcg's *output programs* as data.
