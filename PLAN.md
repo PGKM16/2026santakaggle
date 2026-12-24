@@ -102,6 +102,43 @@ large values connect only to their own partners, so recombination and "union + e
    targets attached while it changes the scaffold, which rigidity says is the only kind of move that can work.
 3. Not worth more time: recombination / crossover (exp 15, Q26), curriculum (Q27), number-theory value generators (8, 13, 18–20).
 
+## Q30 design (24 Dec): a register-level program annealer ("STOKE" shape), written from the rules
+
+Approved by the user ("Approve new optimizer", relayed by the coordination session, checked in its transcript). Limit: one day
+from 24 Dec ~14:40 UTC, own cores only. Code: `src/regsa.cpp` (new, no gcg code).
+
+**State.** The program itself: exactly L instructions `[op, i, j, d]` over the 48 real registers, plus the starts. No value set, no DAG,
+no scheduler: the register limit is the representation, never a repair step.
+
+**Cost.** Replay the program; an instruction whose result is invalid (empty register, out of range, inexact division,
+non-positive) is *dead*: it leaves its destination unchanged. A backward liveness pass marks the instructions in the cone of
+the target hits (first hit of each target). Cost = (#live instructions in those cones) + λ · Σ over missing targets of dist(t).
+Dead and unused instructions cost nothing, because they are deleted at output. So L is only a capacity; the effective length moves freely.
+dist(t) for a missing target, checked against the register file at the end and at K checkpoints: 1 if t = a ∘ b for two registers
+(hash lookups, 48 per register), else 1 + min over registers a of bits(|t − a|) / 12 (a graded "how many ops of residual are left").
+
+**Moves** (position k chosen with a bias to the tail): change one operand register; change the operator; change the destination;
+swap two adjacent instructions; *revive* a dead/unused instruction as a random op on live registers; *aim*: pick a missing target t
+and a position k where some pair of the register file gives t in one op, write that instruction into a register that is dead after k.
+Each move replays only from k to the end (values downstream change), then recomputes liveness: O(L) per move, expected
+1e5 moves/s or more on one core (L ≈ 150).
+
+**Infeasible / unfinished states** are normal states, priced by λ·dist. Output: whenever all targets are hit, prune dead and unused
+instructions, check with the referee, keep the shortest. Annealing: temperature from hot to cold over the run, λ fixed (tuned once on
+one puzzle, not on the test puzzles).
+
+**How it differs.** gcg anneals a *value set* and repairs it with near-miss rebuilds of 1-5 values, then schedules registers;
+here the object is the instruction list, values are never chosen directly, a change propagates through everything downstream, and
+invalid / unfinished programs are allowed and priced. Not an outer dictionary search (Q29), not a forward constructor (exp 7), no
+recombination (Q26, G1-G8), the target set is fixed (Q27, exp 43), no joint repair, and open targets are priced continuously
+rather than held open by rule (G18, 44). **Main risk:** rigidity (Q26) predicts that most changes break consumers downstream, so
+acceptance may be tiny; that is what the early check measures.
+
+**Early check, fixed before the code runs.** 4 big puzzles outside pensive-bohr's bench and outside Q26-Q29 (two independent, two
+mixed/shared), same rough start (fleongg starts.csv) for both engines, 600 s, one thread each, plain gcg (`anneal.cfg`) as reference.
+Continue to the bench (pass mark: ≥ 2 pp shorter than gcg at equal CPU, P29) only if regsa ends **within +5 pp of gcg** on average and
+is not still flat at the end of the run; otherwise stop and log.
+
 ## Survey of public methods (22 Dec) — what exists, what is missing
 
 Read: READMEs, headers and result tables of the public datasets; only `gcg.cpp` was run here afterwards (exp 24a).
