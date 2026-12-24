@@ -1,7 +1,7 @@
 CXX ?= g++
 CXXFLAGS ?= -O2 -march=native -std=c++20 -Wall -Wno-sign-compare -Wno-misleading-indentation
 
-all: bin/elf bin/mitm bin/hidden bin/rank bin/swap
+all: bin/elf bin/mitm bin/hidden bin/rank bin/swap bin/jenum
 
 bin/elf: src/elf.cpp
 	mkdir -p bin && $(CXX) $(CXXFLAGS) -o $@ $<
@@ -27,3 +27,6 @@ bin/swap: src/swap.cpp src/elf.cpp
 TRIWALK ?= data/raw/santa-2026-dag-lns-programs/triwalk.cpp
 bin/melt: $(TRIWALK) src/melt.patch
 	mkdir -p bin runs && patch -s -o runs/melt.cpp $(TRIWALK) src/melt.patch && $(CXX) -O3 -march=native -std=c++20 -w -o $@ runs/melt.cpp
+
+bin/jenum: src/jenum.cpp
+	mkdir -p bin \&\& $(CXX) $(CXXFLAGS) -o $@ $<
