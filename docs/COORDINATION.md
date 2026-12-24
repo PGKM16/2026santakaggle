@@ -26,14 +26,14 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 
 No active session: `festive-fermi` (critique of our course, worth reading: `docs/CONTRARIAN.md` there), `bold-davinci`, `peaceful-lamport`, `sleepy-carson`, `awesome-thompson`. Data only: `kaggle-downloads`.
 
-**Seeds on mixed puzzles 90-159 (q8 setup, list T3 on `beautiful-tesla`):** done: 5, 21, 22, 23; 7 is in `adoring-maxwell`'s Kaggle queue.
+**Seeds on mixed puzzles 90-159 (q8 setup, 1300 s of CPU per puzzle on local cores, list T3 on `beautiful-tesla`):** done: 5, 21, 22, 23; 7 is in `adoring-maxwell`'s Kaggle queue.
 Only the first 60 positions of the list; refresh the merged bank between batches. Running or proposed (start position):
 
 | seed | session | order |
 |---|---|---|
 | 25 | `beautiful-tesla` (running) | from 1 |
-| 24 | `gifted-mayer` (approved by the user) | 21-60, then 1-20 |
-| 26 | `pensive-bohr` (approved by the user) | 41-60, then 1-40 |
+| 24 | `gifted-mayer` (running since 14:07 UTC, until about 20:00) | 21-60, then 1-20 |
+| 26 | `pensive-bohr` (approved in the coordination session, waits for a click in its own) | 41-60, then 1-40 |
 | 27 | `elegant-euler` (proposed) | 31-60, then 1-30 |
 | 28 | reserved for `brave-euler` | |
 
