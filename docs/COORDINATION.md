@@ -20,12 +20,12 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | `elegant-euler-zhbik0` | long hot cooling of independent puzzles (G19) | independent puzzles below 180 |
 | `gifted-mayer-d34bvk` | stronger whole-program engine; running exp 45a: at which temperature does a run stop changing its structure | changes to the annealing engine |
 | `brave-euler-9dkm67` | cone rebuilds with 6 helpers | cone rebuilds |
-| `pensive-bohr-9tnqdc` | joint repair finished 08:21 UTC with 0 gains (its exp 28), next step open | - |
-| `quirky-shannon-abs0vj` | replica scaling test (its exp 28), then free | - |
+| `pensive-bohr-9tnqdc` | test bench for the engine work of `gifted-mayer` (P29): fixed puzzles, starts and seeds, paired comparison with plain `gcg` | measuring new engine moves |
+| `quirky-shannon-abs0vj` | replica scaling test (its exp 28), then mixed puzzles 90-159 with seed 24 from the end of the list | seed 24 |
 
 No active session: `bold-davinci`, `peaceful-lamport`, `sleepy-carson`, `awesome-thompson`. Data only: `kaggle-downloads`.
 
-**Seeds used on mixed puzzles 90-159 (q8 setup):** 5, 7 (`adoring-maxwell`), 21, 22, 23 (`beautiful-tesla`). 24 is offered to
+**Seeds used on mixed puzzles 90-159 (q8 setup):** 5, 7 (`adoring-maxwell`), 21, 22, 23 (`beautiful-tesla`). 24 is assigned to
 `quirky-shannon`; `beautiful-tesla` was asked to continue with 25.
 
 **Kaggle:** one account for all sessions, 5 CPU notebooks at once. All slots are taken or promised to `adoring-maxwell`'s queue until about
