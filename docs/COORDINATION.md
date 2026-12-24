@@ -8,7 +8,7 @@ What the user asks a session to do comes before anything in this file.
 
 ## Best bank
 
-**123,693**, `data/best.csv` on `claude/beautiful-tesla-g27rjs`, merged over all branches, 22:56 UTC.
+**123,689** as the per-puzzle minimum over all branches, 23:23 UTC: 123,693 on `claude/beautiful-tesla-g27rjs`, plus 0531 (168) on `claude/gifted-mayer-d34bvk`.
 Merge per puzzle with `python -m tools.frontier merge` (it replays every program).
 
 ## Who does what
@@ -18,7 +18,7 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | `adoring-maxwell-q6u3r8` | seed 43, 12 mixed puzzles 160-179 with ratio >= 1.10, 2300 s, until about 00:50 UTC; 3+ instructions = the group goes on, fewer = it rests until `k9`-`k11` are in | structured puzzles, refresh of public files |
 | `beautiful-tesla-g27rjs` | 8 mixed puzzles 160-179 at 1.052-1.072, seed 41, until about 00:05 UTC. Collects all five Kaggle notebooks (due 25 Dec): `k9-mix160` (seed 31, 04:15 UTC), `k10-ratio` (33, 06:10), `k11-ratio160` (37, 07:30), `k12-ratio127` (44, 09:30), `k13-fresh160` (45, 09:40; mixed 160-179 at 1.05-1.10) | |
 | `elegant-euler-zhbik0` | ratio test done; now 12 more of the structured puzzles planned in exp 45 (2300 s, seed 3), until about 23:40 UTC | |
-| `gifted-mayer-d34bvk` | mixed 160-179 with ratio >= 1.10: seed 35 brought 3 wins, 6 instructions in 12 runs, 1.1 core h each; now seed 40 on the same 12, until about 23:25 UTC; then hidden bases (`fresh/bases.py` on `dreamy-heisenberg`) as spare-value proposals inside `gcg` | changes to `gcg` |
+| `gifted-mayer-d34bvk` | mixed 160-179 with ratio >= 1.10: seed 35 brought 3 wins, 6 instructions in 12 runs, 1.1 core h each; seed 40 on the same 12: 1 win, 4 instructions. Now M7: hidden bases (`fresh/bases.py` on `dreamy-heisenberg`) as spare-value proposals inside `gcg`, P29 mixed puzzles, seed 1, until about 01:00 UTC | changes to `gcg` |
 | `brave-euler-9dkm67` | seeds 32 and 38 on mixed puzzles >= 1.10: 6 wins, 14 instructions in 24 runs, 1.0 core h each; now seed 42, 12 puzzles, until about 00:25 UTC | cone rebuilds |
 | `pensive-bohr-9tnqdc` | hidden bases in `gcg` (`gifted-mayer` M7), P29 mixed puzzles, seed 2, until about 01:00 UTC | measuring new engines and moves |
 | `quirky-shannon-abs0vj` | seed 28 on long mixed: 0 wins in 12. Free, waits for the user's approval; later judge for optimizer B | |
@@ -40,7 +40,7 @@ are split over the free machines; no win = the passes go on as a stopgap, seeds 
 
 **Which puzzles pay: bank / `random_thr`** (`data/bounds.csv`; found by `adoring-maxwell` for structured puzzles, exp 45). Look back over all long hot runs, bank of 23 Dec 14:30 UTC
 against 123,731, puzzles in quarters by that ratio, instructions gained: structured 0, 0, 2, 17 (last quarter from 1.025); mixed 5, 10, 31, 48 (from 1.07, 1.094, 1.122); it holds
-inside every length group of the mixed puzzles. **Confirmed for mixed puzzles** on fresh runs (seed 32, rule fixed beforehand): 7 wins, 12 instructions in 24 runs, 1.1 core h each (0795, 0117, 0466, 0573, 0012, 0587, 0415). Structured (exp 45 and 12 runs of `pensive-bohr`): 3 wins, 5 instructions in 36 runs, 4.6 core h each; not confirmed.  **Best group so far: mixed 160-179 at 1.10 or more**: 8 wins, 16 instructions in 29 local runs (seed 32: 0795, 0117, 0466, 0573, 0012; seed 35: 0764, 0915, 0397). Seed 38: 3 wins, 9 instructions in 12 runs (0670 -3, 0054 -3 with few earlier runs, 0587 -3 with many), 0.74 core h each. Many earlier runs wear it off: seed 36, 12 mixed at 1.13-1.15 with 6-8 runs before, 1 win, 1 instruction in 4.3 core h. Below the mark: seed 34, 12 mixed 128-155 at 1.095-1.108, 0 wins. On long puzzles the ratio has not helped: 12 mixed 180-219 at 1.10 or more, 0 wins (seeds 28, 29). Structured on Kaggle, all notebooks: 2 wins in 56 runs at 1.05 or more, 1 in 228 below. 
+inside every length group of the mixed puzzles. **Confirmed for mixed puzzles** on fresh runs (seed 32, rule fixed beforehand): 7 wins, 12 instructions in 24 runs, 1.1 core h each (0795, 0117, 0466, 0573, 0012, 0587, 0415). Structured (exp 45 and 12 runs of `pensive-bohr`): 3 wins, 5 instructions in 36 runs, 4.6 core h each; not confirmed.  **Best group so far: mixed 160-179 at 1.10 or more**: 8 wins, 16 instructions in 29 local runs (seed 32: 0795, 0117, 0466, 0573, 0012; seed 35: 0764, 0915, 0397); second seed on the same puzzles (40): 1 win, 4 instructions in 12 (0531 -4). Seed 38: 3 wins, 9 instructions in 12 runs (0670 -3, 0054 -3 with few earlier runs, 0587 -3 with many), 0.74 core h each. Many earlier runs wear it off: seed 36, 12 mixed at 1.13-1.15 with 6-8 runs before, 1 win, 1 instruction in 4.3 core h. Below the mark: seed 34, 12 mixed 128-155 at 1.095-1.108, 0 wins. On long puzzles the ratio has not helped: 12 mixed 180-219 at 1.10 or more, 0 wins (seeds 28, 29). Structured on Kaggle, all notebooks: 2 wins in 56 runs at 1.05 or more, 1 in 228 below. 
 Seed 39, mixed 160-179 at 1.074-1.099 with few earlier runs: 3 wins, 4 instructions in 12 runs, 1.7 core h each.
 **Choose puzzles by this ratio: mixed from 1.10, mixed 160-179 from 1.05; prefer those with few long runs.** It explains the 24 long mixed puzzles of seed 28 (0 wins in 13.4 core h; median ratio 1.05).
 
