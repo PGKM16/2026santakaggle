@@ -14,7 +14,7 @@ Engine `bin/gcrelay` (`tools/build_relay.py`) = `gcpop` with the same search tha
 **Checks.** Replay of old and today's program before every batch; start length also read from the engine's own output of every run.
 **Pass marks, per arm.** 3 or more of 12 runs with a replayed 48-register program shorter than the old one = pass; 2 = undecided, one repeat of that arm on the same puzzles with seed 125; 0-1 = dropped. A shorter set that does not fit is reported but is no win.
 Also reported: paired difference of the arms (set size, standard error) and distance to today's bank. If an arm passes: proposal of list and hours to the coordination session, no production without its answer.
-**Run it:** `python3 indep/indep.py check`, `run 124 4` (batches of 4 runs, about 35 min), `report`. Status: waiting for the 12 puzzle rows.
+**Run it:** `python3 indep/indep.py check`, `run 124 4` (batches of 4 runs, about 35 min), `report`. Status: **running since 25 Dec 09:58 UTC, about 3.5 h** (12 rows from the coordination session, md5 and replay of the old and today's programs checked; local only, not committed). Also reported, as asked: how far every final set ends above the old program.
 
 ## State on 23 Dec: read this first (supersedes the recommendations below)
 

@@ -47,7 +47,7 @@ def leg(P, k, prog, shi, seed, cool=COOL):
         try: replay(P[k], c); ok.append(c)
         except (ValueError, TypeError): print('INVALID', tag, len(c), flush=True)
     ok.sort(key=len); end = ok[0] if ok else None; hs = helpers(P[k], values_of(P[k], prog)); kept = lambda S: round(len(hs & helpers(P[k], S)) / len(hs), 4)
-    return dict(k=k, tag=tag, shi=shi, seed=seed, secs=cool, start=n, set=min([len(best)] + raw), setvals=best, ends=[len(s) for s in sets], proglen=len(end) if end else None, kept_set=kept(best),
+    return dict(k=k, tag=tag, shi=shi, seed=seed, secs=cool, start=n, set=min([len(best)] + raw), sethelpers=[v for v in best if v in helpers(P[k], best)], ends=[len(s) for s in sets], proglen=len(end) if end else None, kept_set=kept(best),
                 kept_prog=kept(values_of(P[k], end)) if end else None, core_h=round((time.time() - t0) / 3600, 3), prog=end, startprog=prog)
 def put_best(k, prog):
     """replace one line of data/best.csv; the local puzzles.csv holds only our puzzles. prog was replayed in leg()."""
