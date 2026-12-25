@@ -93,3 +93,23 @@ Euclid-style rebuilds, ranking bases by pairs. Pulling values into common size b
 **Independence.** No engine source was read. Two exposures: printing P29 for its command also showed
 one survey line describing gcg (balanced spares, near-miss rebuilds), and I later adopted control by the
 mean number of spares; and from the first comparison on I analysed gcg's *output programs* as data.
+
+### Held-out comparison (25 Dec): v2 is 2.2 points behind gcg
+
+11 mixed puzzles drawn at random (`mkheld.py`) that were used neither for development nor in the bench; 600 s, seeds 1 and 2,
+both programs on the *same* machine, same start. Percent over the bank of 24 Dec (123,695):
+
+| | gcg | v2 | difference |
+|---|---|---|---|
+| 22 runs | +6.06 % | +8.27 % | **+2.21 pp worse** (se 0.72 over puzzles; seed 1 +2.27, seed 2 +2.15) |
+
+v2 shorter / equal / longer: 4 / 2 / 16. gcg found no program shorter than the start on 0917 (both seeds; counted at the start length);
+on the 20 pairs where both placed the gap is 2.27. Worst: 0573 (184 and 179 against 171 and 170), 0475 and 0491.
+All programs of v2 replay correctly. This is the more reliable number: the bench gap (+1.27, se 0.45) used gcg
+results stored from another machine and one seed. The two estimates differ by about one combined standard error.
+
+### Tests without a measurable gain (dev16, 200 s unless noted)
+
+* Schedule shapes: mid 0.0 ± .52, warm end −0.28 ± .45, cheap +0.82 ± .73.
+* Reheating the result of a first run, 400 s in total against one fresh 400 s run: −0.36 ± .55, +0.33 ± .58, +0.01 ± .54 (mu .5, 1.5, 4).
+* Choosing pairs of hidden bases: −0.11 ± .55.
