@@ -5,8 +5,8 @@ Data: `data/improvements.csv` (every improvement), `improvement_anatomy.csv`, `r
 
 ## The answer in half a page
 
-**Our small steps are not small changes.** A winning run of ours replaces about 85 % of the helper values, even if it saves only one instruction [M, 125 wins of hot runs]. Runs that
-win replace as much as runs that do not. Two seeds on one puzzle end in programs that share 10 % of their helpers. So a run is close to a **fresh draw**, not a step onwards:
+**Our small steps are not small changes.** A winning run of ours replaces about 85 % of the helper values, even if it saves only one instruction [M, 125 wins of hot runs]. Two
+seeds on one puzzle end in programs that share about 10 % of their helpers. So a run is close to a **fresh draw**, not a step onwards:
 on mixed puzzles it ends 2.1 instructions *above* the bank on average, with a spread of 2.4, and we keep the rare draw that lands below.
 
 This explains the three things you asked about:
@@ -79,8 +79,11 @@ since a million core hours would at best draw level.
 |---|---:|---:|---:|
 | own steps of 1 / 2 / 3 / 4+ | 84 / 28 / 18 / 4 | 18 / 13 / 13 / 9 % | 46 / 21 / 12 / 4 |
 | public steps of 1 / 2 / 3 / 4+ | 182 / 51 / 16 / 2 | 77 / 64 / 59 / 27 % | 26 / 10 / 4 / 1 |
-| hot runs that won / did not win (`brave-euler`, 63 runs, all mixed) | 11 / 52 | 13 / 18 % | |
+| hot runs that won / did not win (`brave-euler`, 63 runs, all mixed) | 11 / 52 | 13 / 18 % * | |
 | two seeds, same puzzle | 45 pairs | 10 % | |
+
+\* Corrected 25 Dec 12:30 UTC: without a win the engine stores its *last* copy, not its shortest. That is so in 39 of these 52 runs (1-5 instructions longer than the shortest).
+In the 13 others the median kept is 32 %. So "losers replace as much as winners" is not shown; winners may even replace more. Most pairs in the "two seeds" row also contain a last copy. Wins and all start and end lengths are not affected.
 
 * **Is a large step a repair or a new program?** A new program, but so is our small step. Older public history agrees (1,814 steps, 19 Nov to early Dec, values used fewer than 3 times): steps of 1 keep 79 %, steps of 4-5 keep 8 %, steps of 10+ keep 1 %.
 * **Do small steps in a row stay in one family?** Ours do not. Of the 10 puzzles that gained 6 or more since 21 Dec, 9 have under 20 % of their old helpers left. Public steps often do (0224: 59, 70 and 75 % kept, 4 saved).
@@ -93,17 +96,17 @@ average start 185.6, 184.0, 182.4; average end 184.8, 183.6, 185.9. The start fe
 |---|---|---|
 | a) Rigidity | **holds, but the stated reason is too strong** | Q26 says a foreign value is no better connected than a random number. In our end programs 15 % of the foreign large values can be built in one step (random: 0 %). That is not enough to mix programs. Refuted if combining two programs regularly beat both |
 | b) We never leave the public neighbourhood | **refuted for our hot runs** | 90 of 134 own wins started from a public program, but about 85 % of it was replaced. It fits the *public* steps, and those work on independent puzzles, where our redraw fails |
-| c) Early small values fix the length, we hardly change them | **second half refuted, first half open** | Our wins keep only about 25 % of the helpers under 16 bits. Runs that kept more of them did not end shorter (correlation -0.08, 63 runs) |
+| c) Early small values fix the length, we hardly change them | **second half refuted, first half open** | Our wins keep only about 25 % of the helpers under 16 bits. Runs that kept more of them did not end shorter (correlation -0.08, 63 runs, but see * above) |
 | d) Cooling too hot or too fast | **likely, small sample** | `shi=10` ended 3.8 below the average of three `shi=20` seeds, on 4 of 4 puzzles. It started from slightly shorter programs. 7 of its 8 instructions were new to the bank. Refuted if the follow-up seeds (87-94, running) end level with their pairs |
 | e) Too little compute | **true, but expensive** | For the *average* run to end 5 below the bank: about 30 core h per mixed puzzle, 280 per independent one. Refuted if long runs beat 0.75 % per doubling |
-| f) We learn only from winners | **true** | Only 64 of 1,637 hot runs have a stored end program. The 52 stored losers look like the winners, but all are from mixed puzzles; for independent and structured ones we have no losers to compare |
+| f) We learn only from winners | **true** | Only 64 of 1,637 hot runs have a stored end program. Most of the 52 stored losers are not the best program of their run (see *), and all are from mixed puzzles. So we know little about losers |
 | g) *Own:* record of repeated draws | **best single explanation** | See above. Refuted if ends fell as fast as starts |
 | h) *Own:* nothing works in between | **open** | Our runs replace 85 %, our drift walks 14-30 helpers (0 net wins in 848 runs). The public wins sit in between: median 38 new values for one instruction. Only 13 of 63 stored runs kept 56 % or more: 0 wins, 11 in the other 50 |
 
 ## Part 3: what could make a large step
 
 **Said plainly: no approach is supported by our data as a 5+ step on many puzzles.** I propose two, not three. I dropped locking the bank's small values during a hot run and rewarding values with
-many recipes: existing data show no link to length for either (correlations -0.08 and -0.03).
+many recipes: existing data show no link to length for either (correlations -0.08, see *, and -0.03).
 
 **1. Hot search on a leash, independent puzzles first (recommended).** *Mechanism:* full-length annealing with free moves everywhere, plus a price for every helper lost beyond a budget of 40-80; after a win the reference moves along.
 *Why it avoids the obstacle:* 60-80 % of the program survives, so gains could add up, as in the public chains. *Similar, and why different:* drift (stays within 30 helpers), T4b (a fixed region, frozen border: 0 of 48),
