@@ -417,6 +417,10 @@ scored_0297,2300,3,local,dropped,45,q8,bank,,
 scored_0825,2300,3,local,dropped,45,q8,bank,,
 scored_0205,2300,3,local,dropped,45,q8,bank,,
 scored_0077,2300,3,local,dropped,45,q8,bank,,
+scored_0609,2000,209,local,running,60,q8,bank,,
+scored_0588,2000,209,local,running,60,q8,bank,,
+scored_0353,2000,209,local,running,60,q8,bank,,
+scored_0872,2000,209,local,running,60,q8,bank,,
 scored_0724,2300,1,local,done,43,plain,chain,154,154
 scored_0417,2300,1,local,done,43,plain,chain,162,162
 scored_0417,2300,1,local,done,43,grow,chain,163,164
