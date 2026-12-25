@@ -195,8 +195,12 @@ ratio first). Rule fixed beforehand by the coordination session, against the ban
 0229 +1, 0920 +1, 0860 +2, 0038 +3, 0587 +3, 0489 +3, 0384 +4, 0666 +4. The rule (3 or more) is just met, but by a single puzzle, so the win rate (1 in 12) is
 much weaker evidence than the instruction count. Bank 123,524, replayed with the second checker.
 
-### Second stage (25 Dec): running
+### Second stage (25 Dec): 1 instruction in 10 runs, undecided
 
 Seed 193, shi 5, 2000 s, from the bank of 123,515. Starts are programs unrelated to the present best one: the ends of seed 188 for 0158 0062 (level) and
 0229 0621 0920 (+1), and the former best program where the best has moved elsewhere: 0666 0290 0573 (+1), 0157 0673 (+3). Shared helpers 1-15 %
 (`fresh/s193_starts.json`). Rule fixed beforehand: 3 or more instructions = going back and forth becomes a standard step, 1-2 = undecided, 0 = not worth it.
+
+**Result (5.6 core hours): 1 instruction, 1 win in 10 runs:** 0062 131 -> 130, from an unrelated program of the same length. Level: 0229 (130, a new program
+sharing 3 % with the best) and 0158 (set of 136 only; the shortest program that fits in 48 registers has 142). Set sizes against the best for the others: 0666 0573 0920 +1,
+0621 0290 +2, 0157 0673 +5. All five starts from a former best program gave nothing. By the rule: undecided. Bank 123,514, replayed with the second checker.
