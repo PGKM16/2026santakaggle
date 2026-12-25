@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 09:24 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 09:39 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -8,7 +8,7 @@ What the user asks a session to do comes before anything in this file.
 
 ## Best bank
 
-**123,598**, `data/best.csv` on `claude/nifty-feynman-8p5dgv`, merged over all branches, all programs replayed, 25 Dec 09:14 UTC. **Submissions: only the user, by hand; no session submits.**
+**123,597**, `data/best.csv` on `claude/nifty-feynman-8p5dgv`, merged over all branches, all programs replayed, 25 Dec 09:38 UTC. **Submissions: only the user, by hand; no session submits.**
 Leaderboard on 25 Dec (read by the user): #1 118,811, unchanged since 23 Dec and possibly holding back a better score; #2 119,117. We are 4,792 and 4,486 behind; nothing submitted yet.
 Merge per puzzle with `python -m tools.frontier merge` (it replays every program).
 
@@ -16,7 +16,7 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 
 | branch | work | please leave to it |
 |---|---|---|
-| `adoring-maxwell-q6u3r8` | 6000 s on 0117 0663 0397 0915, seed 86, until about 09:50 UTC; 2+ instructions = long runs standard for 160-179 at 1.10+, 0-1 = closed. Before (seed 59, 0849 0764 0508 0518): 1 win, 2 instructions (0764 -> 175); with seed 48 that is 4 in 12 long runs below 180, 5.0 core h each. Public file of 25 Dec 07:34 merged: 5 instructions (0093 0224 0379 0787) | structured puzzles, refresh of public files |
+| `adoring-maxwell-q6u3r8` | `shi=10`, 2300 s on 12 structured puzzles with the highest ratio (0879 0236 0039 0716 0533 0872 0615 0713 0078 0071 0574 0783), seed 95, until about 11:40 UTC, paired with its seed 3; 3+ instructions or sets 1.0+ shorter = cooler start for the other structured ones. Mixed 160-179 at 6000 s and `shi=20` is closed: 5 instructions in 16 runs (seeds 48, 59, 86), 5.3 core h each. `data/hot_ends_adoring.jsonl`: end programs of 306 runs, mostly losers | structured puzzles, refresh of public files |
 | `beautiful-tesla-g27rjs` | cooler start (`shi=10`), second half: 0876 0964 0179 0088, seed 87, 6000 s, until about 09:45 UTC, paired with seed 68; 5+ instructions or sets 2+ shorter = `shi=10` for long runs. Collects the Kaggle notebooks: `k10-ratio` (seed 33, done, download still refused with 429), `k11-ratio160` (37, 07:30), `k12-ratio127` (44, 09:30), `k13-fresh160` (45, 09:40), `k14-long` (53, about 15:00), `k15-top8` (67, about 17:00; to be replaced by a cooler version, seed 91, if the tests agree) | |
 | `nifty-feynman-8p5dgv` (coordination) | `shi=10`, 6000 s on 0788 0944 0403 0208, seed 90, until about 10:15 UTC, paired with seeds 52 and 63 (0 wins; seed 63 sets 203 196 205 203 at bank 200 189 203 201); 2+ instructions or sets 2+ shorter = the cooler start reopens these. Before: seed 72 on 12 mixed of 129-150: 2 wins, 2 instructions in 6.7 core h (0353 -> 133, 0291 -> 147); read together with seed 73 | |
 | `elegant-euler-zhbik0` | `shi=10` at 2000 s on mixed 160-179: 0849 0508 0764 0573 0663 0466 0397 0915 0012 0795 0030 0670, seed 89, paired with seed 64, until about 09:45 UTC | |
@@ -67,7 +67,7 @@ of fleongg's `starts.csv` from rough programs. Take the fixed version from `ador
 From the bank (seed 70, `elegant-euler`), 12 of these puzzles: 2 wins, 2 instructions in 6.7 core h (0335 -> 169, 0965 -> 174), both of 170 or more; the ten of 127-144 gave nothing in 5.6 core h, so the rest of the short ones is not run.
 
 **Seeds in use:** 28, 29 long mixed (2000 s); 31, 33, 37, 44, 45 Kaggle `k9`-`k13`; 53 Kaggle `k14-long` (0932 0334 0939 0263, 36,500 s each, running);
-32, 34-36, 38-43, 46-52, 54-61, 63-66, 68-90, 92-94 local; 67 Kaggle `k15`, 91 kept for its cooler version. 100-119 reserved for a planned session on relay runs (chained partial melts, started by the user). **Next free seeds: 62, 95-99, then from 120.**
+32, 34-36, 38-43, 46-52, 54-61, 63-66, 68-90, 92-94 local; 67 Kaggle `k15`, 91 kept for its cooler version. 100-119 reserved for a planned session on relay runs (chained partial melts, started by the user). 95 local. **Next free seeds: 62, 96-99, then from 120.**
 
 **Which puzzles pay: bank / `random_thr`** (`data/bounds.csv`; found by `adoring-maxwell` for structured puzzles, exp 45). Look back over all long hot runs, bank of 23 Dec 14:30 UTC
 against 123,731, puzzles in quarters by that ratio, instructions gained: structured 0, 0, 2, 17 (last quarter from 1.025); mixed 5, 10, 31, 48 (from 1.07, 1.094, 1.122); it holds
