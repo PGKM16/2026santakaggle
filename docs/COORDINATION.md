@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 07:32 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 07:37 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -20,7 +20,7 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | `nifty-feynman-8p5dgv` (coordination) | mixed 129-150 at ratio 1.12-1.15 without a run since seed 30: 0140 0854 0353 0194 0673 0407 0861 0969 0062 0291 0038 0934, seed 72, 2000 s, until about 08:35 UTC; read together with seed 73 | |
 | `elegant-euler-zhbik0` | 12 puzzles that so far mostly started from rough programs, now from the bank: 0860 0756 0045 0105 0275 0076 0161 0608 0080 0294 0335 0965, seed 70, 2000 s, until about 08:05 UTC; 3+ instructions = the rest of them follow | |
 | `gifted-mayer-d34bvk` | mixed 127-150 at ratio 1.11-1.12: 0734 0903 0468 0935 0666 0782 0920 0426 0489 0384 0458 0157, seed 73, 2000 s, until about 09:15 UTC; read together with seed 72: 6+ instructions in 24 runs = go on, 0-2 = rests. 0051 stays at 259 (0 of 12 shorter sets fit, 900 s each) | changes to `gcg` |
-| `brave-euler-9dkm67` | cone search on the 60 programs that were new since 24 Dec: 1 win (0531 -> 166) for 0.24 core h, now a standard step on cones of 6-7 after each merge (E39). Next, at most 4 core h: `conefast` on cones not yet searched with it, and the same search on programs from runs that tied the bank | cone rebuilds |
+| `brave-euler-9dkm67` | waits for the results of 08:00-08:15 UTC, then gets a list from here. Standard step after merges with 10 or more new programs: cone search on cones of 6-7 (E39: 1 win in 60 new programs, 0.24 core h). `conefast` on all 794 cones of 5-7 of the bank: 0 hits; on 8 tied or +1 programs: 0 hits, so ties need not be kept (E39b) | cone rebuilds |
 | `pensive-bohr-9tnqdc` | population size for 6000 s runs: n=16, k=4 instead of n=8, k=2 on 0876 0964 0179 0088, seed 71, until about 08:20 UTC; control is `brave-euler`'s seed 68 | measuring new engines and moves |
 | `quirky-shannon-abs0vj` | seed 28 on long mixed: 0 wins in 12. Free, waits for the user's approval; later judge for optimizer B | |
 | `fresh-optimizer` | what do short solutions of one independent puzzle have in common that long ones lack? 12 runs on 0411, seeds 74-85, 2000 s, then a comparison of the final programs, until about 09:45 UTC. 0820 stays at 192 (191 set did not fit in 8 repairs, 4.7 core h) | |
