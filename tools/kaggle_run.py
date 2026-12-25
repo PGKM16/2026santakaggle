@@ -1,5 +1,5 @@
 """Runs a list of annealing jobs in one private Kaggle CPU notebook (engine source, puzzles and start programs are embedded; no data attached, no internet).
-  python3 tools/kaggle_run.py push NAME JOBS.json [--hours 11.3] [--dry]   JOBS: [{"id","cfg","secs","seed","tag"}, ...] in order of priority
+  python3 tools/kaggle_run.py push NAME JOBS.json [--hours 11.3] [--dry] [--rough: the public starting programs instead of the bank]   JOBS: [{"id","cfg","secs","seed","tag"}, ...] in order of priority
   python3 tools/kaggle_run.py fetch NAME                                   referee check, merge into data/best.csv, log in kaggle_runs/results.csv
 Needs runs/gcpop_src (tools/build_drift.py ENGINE_DIR gcpop).   status NAME: state of the run."""
 import time, argparse, base64, csv, io, json, lzma, os, subprocess, sys, tarfile, urllib.request, urllib.error
@@ -39,12 +39,12 @@ def work():
 W = [threading.Thread(target=work) for _ in range(n)]; [w.start() for w in W]; [w.join() for w in W]; print("done, not started:", len(Q))
 '''
 def main():
-    a = argparse.ArgumentParser(); a.add_argument("cmd"); a.add_argument("name"); a.add_argument("jobs", nargs="?"); a.add_argument("--hours", type=float, default=11.3); a.add_argument("--user", default="moritzpaal"); a.add_argument("--dry", action="store_true"); a = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument("cmd"); a.add_argument("name"); a.add_argument("jobs", nargs="?"); a.add_argument("--hours", type=float, default=11.3); a.add_argument("--user", default="moritzpaal"); a.add_argument("--dry", action="store_true"); a.add_argument("--rough", action="store_true"); a = a.parse_args()
     P, B = load_puzzles("data/puzzles.csv"), read_submission("data/best.csv"); d = Path("kaggle_runs") / a.name; ref = f"{a.user}/santa26-{a.name}"
     if a.cmd == "push":
         jobs = json.load(open(a.jobs)); csv.field_size_limit(1 << 30); S = {}
         for r in csv.DictReader(open("data/raw/slow-cooling/starts.csv")): S.setdefault(r["id"], json.loads(r["program"]))
-        for j in jobs: j["prog"] = S.get(j["id"]) or B[j["id"]]
+        for j in jobs: j["prog"] = S.get(j["id"]) if a.rough and j["id"] in S else B[j["id"]]   # the bank, unless the rough public starts are asked for
         L = open("data/puzzles.csv").read().split("\n"); ids = {j["id"] for j in jobs}; b = io.BytesIO()
         with tarfile.open(fileobj=b, mode="w") as t:
             for f in sorted(Path("runs/gcpop_src").iterdir()):
