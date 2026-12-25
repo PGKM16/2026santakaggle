@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 03:50 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 04:20 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -8,14 +8,14 @@ What the user asks a session to do comes before anything in this file.
 
 ## Best bank
 
-**123,650**, `data/best.csv` on `claude/beautiful-tesla-g27rjs`, merged over all branches, 25 Dec 03:24 UTC.
+**123,644**, `data/best.csv` on `claude/adoring-maxwell-q6u3r8`, merged over all branches, 25 Dec 04:20 UTC.
 Merge per puzzle with `python -m tools.frontier merge` (it replays every program).
 
 ## Who does what
 
 | branch | work | please leave to it |
 |---|---|---|
-| `adoring-maxwell-q6u3r8` | share C of the long runs, until about 04:25 UTC; then seed 54: rerun puzzles right after a win (0531 0706 0335 0965 0257 0838 0415 0518 0117). Exp 47: fresh public programs as starts brought 0 instructions in 8 runs; 0518 and 0117 won again, 172 -> 170 each | structured puzzles, refresh of public files |
+| `adoring-maxwell-q6u3r8` | seed 54: rerun puzzles right after a win (0531 0706 0335 0965 0257 0838 0415 0518 0117), until about 06:15 UTC, 3+ wins = standard; then long runs on 0375 0106 0793 0159, seed 59, 6000 s. Exp 47: fresh public programs as starts brought 0 instructions in 8 runs | structured puzzles, refresh of public files |
 | `beautiful-tesla-g27rjs` | share B of the long runs (0580 0640 0493 0826), seed 52, until about 05:05 UTC. Collects all five Kaggle notebooks (due 25 Dec): `k9-mix160` (seed 31, 04:15 UTC), `k10-ratio` (33, 06:10), `k11-ratio160` (37, 07:30), `k12-ratio127` (44, 09:30), `k13-fresh160` (45, 09:40; mixed 160-179 at 1.05-1.10); then starts `k14-long` | |
 | `nifty-feynman-8p5dgv` (coordination) | second seed of the long runs on the four mixed 180-219 with the highest ratio (0037 0345 0692 0917, 1.14-1.16), seed 57, 6000 s, until about 05:10 UTC; 3+ instructions = this top group gets more seeds, 1-2 undecided, 0 = it rests | |
 | `elegant-euler-zhbik0` | can `gcg` reach the new public lengths on independent 0083, 0098, 0242, 0411 with 6000 s from our old programs? Seeds 50, 51, 8 runs, until about 04:50 UTC; 3+ hits = long runs suffice, 0 = another method is needed | |
@@ -39,13 +39,14 @@ are split over the free machines; no win = the passes go on as a stopgap, seeds 
 **Long mixed puzzles 180-219 need long runs.** 6000 s local (seed 47, `beautiful-tesla`, 8 puzzles at 1.12 or more): 5 wins, 13 instructions in 8 runs, 1.0 core h each
 (0876 182 -> 175, 0345 -> 182, 0692 -> 184, 0179 -> 186, 0964 -> 182); without 0876 it is 1.9 core h each. 2000 s brought 0 wins in 63 runs, so don't use that length there.
 Share A (0788 0944 0403 0208, ratio 1.10-1.11, seed 52, coordination): 0 wins in 4 runs, sets 2-3 longer than the bank, 6.7 core h.
-Running, 6000 s, in order of ratio (down to 1.07): B `beautiful-tesla`, C (0698 0106 0375 0594) `adoring-maxwell`,
+Share C (0698 0106 0375 0594, seed 52, `adoring-maxwell`): 2 wins, 4 instructions (0375 -> 180, 0106 -> 201), 6.7 core h. **All 16 runs so far: 7 wins, 17 instructions, 1.6 core h each.**
+Running, 6000 s, in order of ratio (down to 1.07): B `beautiful-tesla`, 
 D (0819 0725 0342 0751) `pensive-bohr`, all seed 52; E (0198 0993 0204 0592, seed 56) `gifted-mayer`.
 Mixed puzzles up to 179 that already had many runs do not gain from 6000 s (seed 48: 2 instructions in 13.3 core h), so stay at 2000 s there.
 Earlier (24 Dec, Kaggle `k5`/`k6`): 38 runs on this length group, 5 wins, 9 instructions (5 on 0375), about 1.8 local core h each.
 
 **Seeds in use:** 28, 29 long mixed (2000 s); 31, 33, 37, 44, 45 Kaggle `k9`-`k13`; 53 Kaggle `k14-long` (0932 0334 0939 0263, 36,500 s each, starts when `k9` is done);
-32, 34-36, 38-43, 46-52, 54-58 local. **Next free seed: 59.**
+32, 34-36, 38-43, 46-52, 54-59 local. **Next free seed: 60.**
 
 **Which puzzles pay: bank / `random_thr`** (`data/bounds.csv`; found by `adoring-maxwell` for structured puzzles, exp 45). Look back over all long hot runs, bank of 23 Dec 14:30 UTC
 against 123,731, puzzles in quarters by that ratio, instructions gained: structured 0, 0, 2, 17 (last quarter from 1.025); mixed 5, 10, 31, 48 (from 1.07, 1.094, 1.122); it holds
