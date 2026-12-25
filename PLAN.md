@@ -2,6 +2,14 @@
 
 Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No fixed milestones: build, measure, keep what wins. Before building something new, check `docs/ideas_280/README.md` (280 ideas another competitor tested, compared with ours).
 
+## Low limit: do mixed puzzles with a low `value_limit` pay at ratio 1.04-1.07? (seed 177), written 25 Dec before any run
+
+**Question** (coordination session): low-limit mixed puzzles brought nearly all hot wins at 180-219 instructions (15 wins in 32 runs against 5 in 123). Does that hold at a lower ratio of bank to `random_thr`?
+**Runs.** Mixed 0622 0582 0148 0257, limit about 1e15-3e15, start = bank of `9c3151b` (123,546): 151 152 154 162, ratio now 1.061 1.061 1.059 1.044. `shi=5` -> 0.08, n=8 k=2 seg=24 shr=0.03, 6000 s, seed 177, one run each, 6.7-6.9 core h. `bin/gcrelay`: same search as `gcpop`, also prints every final copy.
+0257 had three long hot runs before (3 instructions saved), the other three none.
+**Reading, fixed by the coordination session, over these 4 and the 4 of seed 173 (`gifted-mayer`: 0965 0287 0293 0349):** 4+ instructions = the other low-limit mixed puzzles get one `shi=5` run each; 2-3 = undecided; 0-1 = the limit alone is not enough, the ratio still decides.
+Run it: `python3 lowlimit/lowlimit.py check`, `run`, `report`. Status: **waiting for the four puzzle rows.**
+
 ## Oracle test: is it the choice of the region or the search inside it? (seed 125), written 25 Dec before any run that counts
 
 **Question** (from the coordination session): `shi=20/10/4` and the leash (`meta-analysis`, 0 of 12) do not reach the shorter known programs of independent puzzles. If we tell the engine which helpers may stay, does it find a shorter program?
