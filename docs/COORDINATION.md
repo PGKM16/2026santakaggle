@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 07:15 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 07:25 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -8,7 +8,7 @@ What the user asks a session to do comes before anything in this file.
 
 ## Best bank
 
-**123,621**, `data/best.csv` on `claude/nifty-feynman-8p5dgv`, merged over all branches, all programs replayed, 25 Dec 06:50 UTC.
+**123,619**, `data/best.csv` on `claude/nifty-feynman-8p5dgv`, merged over all branches, all programs replayed, 25 Dec 07:23 UTC.
 Merge per puzzle with `python -m tools.frontier merge` (it replays every program).
 
 ## Who does what
@@ -20,7 +20,7 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | `nifty-feynman-8p5dgv` (coordination) | mixed 129-150 at ratio 1.12-1.15 without a run since seed 30: 0140 0854 0353 0194 0673 0407 0861 0969 0062 0291 0038 0934, seed 72, 2000 s, until about 08:35 UTC; 3+ instructions = go on, 0-1 = rests | |
 | `elegant-euler-zhbik0` | 12 puzzles that so far mostly started from rough programs, now from the bank: 0860 0756 0045 0105 0275 0076 0161 0608 0080 0294 0335 0965, seed 70, 2000 s, until about 08:05 UTC; 3+ instructions = the rest of them follow | |
 | `gifted-mayer-d34bvk` | 0051 (bank 259): long repair, 900 s each, of its known 258-value sets that fit no 48 registers yet, until about 07:30 UTC. M7 (hidden bases) dropped for good | changes to `gcg` |
-| `brave-euler-9dkm67` | complete cone search only on programs that are new since its last full pass (bank about 123,763), at most 4 core h, until about 08:30 UTC; 2+ instructions = standard step after merges, 0 = closed | cone rebuilds |
+| `brave-euler-9dkm67` | cone search on the 60 programs that were new since 24 Dec: 1 win (0531 -> 166) for 0.24 core h, now a standard step on cones of 6-7 after each merge (E39). Next, at most 4 core h: `conefast` on cones not yet searched with it, and the same search on programs from runs that tied the bank | cone rebuilds |
 | `pensive-bohr-9tnqdc` | population size for 6000 s runs: n=16, k=4 instead of n=8, k=2 on 0876 0964 0179 0088, seed 71, until about 08:20 UTC; control is `brave-euler`'s seed 68 | measuring new engines and moves |
 | `quirky-shannon-abs0vj` | seed 28 on long mixed: 0 wins in 12. Free, waits for the user's approval; later judge for optimizer B | |
 | `fresh-optimizer` | repair of a 191 value set for 0820 (bank 192) that has no 48-register program yet, until about 07:30 UTC. Optimizer A closed (7.0 pp behind `gcg`) | |
