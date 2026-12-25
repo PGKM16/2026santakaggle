@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 11:31 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 11:35 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -8,7 +8,7 @@ What the user asks a session to do comes before anything in this file.
 
 ## Best bank
 
-**123,572**, `data/best.csv` on `claude/nifty-feynman-8p5dgv`, merged over all branches, all programs replayed, 25 Dec 10:50 UTC. **Submissions: only the user, by hand; no session submits.**
+**123,570**, `data/best.csv` on `claude/nifty-feynman-8p5dgv`, merged over all branches, all programs replayed, 25 Dec 11:34 UTC. **Submissions: only the user, by hand; no session submits.**
 Leaderboard on 25 Dec (read by the user): #1 118,811, unchanged since 23 Dec and possibly holding back a better score; #2 119,117. We are 4,792 and 4,486 behind; nothing submitted yet.
 Merge per puzzle with `python -m tools.frontier merge` (it replays every program).
 
@@ -16,7 +16,7 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 
 | branch | work | please leave to it |
 |---|---|---|
-| `adoring-maxwell-q6u3r8` | `shi=10`, 2300 s on 12 structured puzzles with the highest ratio (0879 0236 0039 0716 0533 0872 0615 0713 0078 0071 0574 0783), seed 95, until about 11:40 UTC, paired with its seed 3; 3+ instructions or sets 1.0+ shorter = cooler start for the other structured ones. Mixed 160-179 at 6000 s and `shi=20` is closed: 5 instructions in 16 runs (seeds 48, 59, 86), 5.3 core h each. `data/hot_ends_adoring.jsonl`: end programs of 306 runs, mostly losers | structured puzzles, refresh of public files |
+| `adoring-maxwell-q6u3r8` | free, gets its next list after seed 136. Seed 95 (`shi=10`, 2300 s, 12 structured puzzles with the highest ratio): 0 wins in 7.7 core h, sets equal to its seed 3 at `shi=20` (0.0, se 0.35): **no cooler start for structured puzzles**. Mixed 160-179 at 6000 s and `shi=20` is closed: 5 instructions in 16 runs (seeds 48, 59, 86). `data/hot_ends_adoring.jsonl`: end programs of 306 runs | structured puzzles, refresh of public files |
 | `beautiful-tesla-g27rjs` | `shi=5`, 6000 s on 0876 0964 0179 0088, seed 141, until about 13:05 UTC, paired with seed 87. Seed 120 (`shi=10`): 0698 204, 0594 196, 0819 195, 0342 192, 0 wins. Collects the Kaggle notebooks, single tries only. In: `k10-ratio` (seed 33: 2 instructions in 27 runs, 127-159), `k11-ratio160` (37: **7 wins, 11 instructions in 16 runs**, 132-179 at 1.10-1.18), `k12-ratio127` (44: 2 in 16, 127-150). Reading: from ratio 1.10 up, 150-179 pays, below 150 hardly. `k13-fresh160` (45, 160-175 at 1.06-1.10, `shi=20`): 1 win, 3 instructions in 15 valid runs (0293 -> 171); it is the control for `k17` on 14 shared puzzles. Running: `k14-long` (53, about 15:00), `k15-top8` (67, about 17:00). Starting: `k16` = list of k11 at `shi=10`, seed 123; `k17` = 160-179 at 1.05-1.10 at `shi=10`, seed 122. `k18` = list of k12 (127-150) at `shi=10`, seed 142; 3+ instructions = that range reopens, 0-1 = rests. All five slots full | |
 | coordination (`nifty-feynman-8p5dgv`) | Are three short cooler runs as good as one long one? `shi=10`, 2000 s, seeds 137, 138, 139 on 0345 0037 0692 0876, until about 12:00 UTC. Best of three on average no longer than the 6000 s sets of seeds 69 and 87 (177, 176, 178, 178) = 2000 s runs only. Seed 90 (`shi=10`, 6000 s): 0403 -> 202, final sets 0788 200, 0944 190, 0403 202, 0208 202 against 203 192 205 203 with seed 52, 2.25 shorter (se 0.5), shorter in 4 of 4, but 1 instruction for 6.7 core h. With seeds 92 and 93: 2.25 shorter in 12 pairs, 2 instructions in 12 runs | |
 | `elegant-euler-zhbik0` | `shi=10`, 2000 s, seed 143 on 12 structured puzzles with 0 or 1 valid run so far (0193 0891 0757 0463 0549 0528 0052 0871 0178 0963 0980 0895), until about 13:15 UTC: 4+ instructions = the uncovered ones first, 0-1 = coverage does not matter. **Coverage audit** (`data/hot_coverage.csv`, `tools/hot_coverage.py`; 1,601 valid runs): mixed 130-219 is covered; open are 21 structured puzzles of 90+ at ratio 1.05+. The very first run of a puzzle won more often than later ones (matched odds 6.7, z 4.4, mostly on the public bank of 22-23 Dec); the first long run after short ones does not (odds 1.1). Before: seed 121 on the 12 mixed puzzles of seed 89: 0 wins, they rest | |
