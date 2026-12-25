@@ -59,7 +59,7 @@ def main():
                                                      datasetDataSources=[], competitionDataSources=[], kernelDataSources=[], modelDataSources=[], categoryIds=[])))
     elif a.cmd == "status": print(a.name, api(f"kernels/status?userName={a.user}&kernelSlug=santa26-{a.name}"))
     else:
-        o = Path("runs/kaggle") / a.name / "out"; o.mkdir(parents=True, exist_ok=True); R = api(f"kernels/output?userName={a.user}&kernelSlug=santa26-{a.name}")
+        o = Path("runs/kaggle") / a.name / "out"; o.mkdir(parents=True, exist_ok=True); J = o.parent / "output.json"; R = json.loads(J.read_bytes()) if J.exists() else api(f"kernels/output?userName={a.user}&kernelSlug=santa26-{a.name}")
         if "http" in R: sys.exit(f"fetch failed: {R}")
         (o / "log.txt").write_text(R.get("log") or str(R)); F = R.get("files") or []; print([x["fileName"] for x in F])
         for x in F: (o / Path(x["fileName"]).name).write_bytes(urllib.request.urlopen(x["url"], timeout=300).read())
