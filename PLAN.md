@@ -2,6 +2,23 @@
 
 Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No fixed milestones: build, measure, keep what wins. Before building something new, check `docs/ideas_280/README.md` (280 ideas another competitor tested, compared with ours).
 
+## Oracle test: is it the choice of the region or the search inside it? (seed 125), written 25 Dec before any run that counts
+
+**Question** (from the coordination session): `shi=20/10/4` and the leash (`meta-analysis`, 0 of 12) do not reach the shorter known programs of independent puzzles. If we tell the engine which helpers may stay, does it find a shorter program?
+**Not done before:** T4b (`beautiful-tesla`, 0 of 48) froze a region chosen as a group of targets plus the helpers only they use, not taken from a known solution. E19 (`brave-euler`) smoke-tested such an oracle on 2 puzzles for 12 s only, with a freeze that leaked.
+**The premise needs a correction:** old and known program share about 80 % only on some puzzles. Share of the old helpers also in today's program: 0799 .84, 0837 .79, 0033 .78, 0447 .78, 0677 .74, 0098 .72, 0576 .71 | 0215 .46, 0628 .43, 0083 .38, 0875 .28, 0411 .03.
+The changed part is not one region: on the first seven 29-47 helpers in 7-19 separate pieces (largest 7-22; still several if pieces are also joined through targets), below 15-32 of the 28-32 targets, used directly by 9-14.
+**Puzzles.** One rule for all: share 50-95 %. So 0083 0215 0411 0628 0875 are replaced by the first five that meet it in the order drawn with seed 125 from the other 30 of the pool (`oracle/oracle.py order`): 0552 0660 0687 0834 0813 0104 0839 0526 0647 0036 ... Fixed in `oracle/puzzles.json` before any run.
+**Runs.** Start = old program (`047866e`), known = today's bank (`b1a61f7`). K = helpers in both. K and the targets are frozen while cooling (cannot be removed; free again in the measuring and the final clean-up), everything else is free, also to add. 2000 s, `shi=20` -> 0.08, seed 125, else as before; 12 runs, 6.7 core h.
+The engine gets the old program and the list of old helpers outside K, nothing from the shorter program; its `--best` file holds the old programs.
+**Engine** `bin/gcoracle` (`tools/build_oracle.py`). In the existing freeze a frozen value was never the root of a rebuild move, all targets included, so no target could be re-derived by a rebuild (only by single additions and removals). T4b ran that way too. Now it may be the root; removal stays blocked.
+Check, 0875 and 0215 (not in the test), 35 s, 2 seeds: no frozen value lost in either version; final sets 152 152 151 154 before, 153 152 153 154 after, so the change shows no effect at this length and gives no reason to doubt T4b's result.
+**Every run asserts:** start length, region set as listed, no frozen value lost.
+**Reading, fixed now** (runs whose replayed 48-register program is shorter than the old one): 6 or more of 12 = the search is able, choosing the region is the problem; 0-2 = even with the right region the engine does not find it, moves or energy are the problem; 3-5 = in between, reported by size of the changed part.
+Shorter sets that do not fit are listed separately. Also reported: how much of the old part comes back, how many of the known new helpers are found.
+**Limits, known beforehand:** only puzzles whose shorter program is near the old one; one seed; 0-2 does not separate weak moves from too little time (2000 s); a list of 30-50 single helpers is more than a rule for choosing regions could give, so 6+ would be an upper bound.
+Wins only rediscover known lengths unless below today's bank. Status: waiting for the replacement rows.
+
 ## Independent puzzles: does a cooler start work? (branch `claude/independent-puzzles`, seeds 124-135), written 25 Dec before any run
 
 **Question.** Hot runs (`shi=20`) replace about 85 % of the helpers and end well above the best program on independent puzzles. Does `shi=10` or `shi=4` do better? E17 (`brave-euler`, 0 of 36) used plain cooling, `shi` 0.3 / 1 / 4, only 600 s, no population.

@@ -9,7 +9,7 @@ from pathlib import Path
 R = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(R)); csv.field_size_limit(10**9)
 from santa.core import load_puzzles, read_submission, replay, values_of
 OLD, NEW = '047866e', 'b1a61f7'; COOL, REP, RPL = 2000, 75, 2   # seconds: cooling, repair of short sets that do not fit (at most), placing per copy
-LOG = R / 'indep/results.jsonl'; TMP = R / 'runs/indep'; PUZ = R / 'data/puzzles.csv'; BRANCH = 'claude/independent-puzzles'; lock = threading.Lock()
+LOG = R / 'indep/results.jsonl'; TMP = R / 'runs/indep'; PUZ = R / 'data/puzzles.csv'; BRANCH = 'claude/independent-puzzles'; BESTF = R / 'data/best.csv'; BIN = R / 'bin/gcrelay'; lock = threading.Lock()
 def git(*a): return subprocess.run(['git', '-C', str(R), *a], check=True, capture_output=True, text=True).stdout
 def bank(rev):
     rd = csv.reader(git('show', f'{rev}:data/best.csv').splitlines()); next(rd); return {k: json.loads(p) for k, p in rd}
@@ -28,7 +28,7 @@ def leg(P, k, prog, shi, seed, cool=COOL):
     TMP.mkdir(parents=True, exist_ok=True); tag = f'{k}_{shi}_{seed}'; t = f'{TMP}/{tag}'; n = replay(P[k], prog)
     Path(t + '.cfg').write_text(f'a deep=1 h=1 M=200 shr=0.03 shi={shi} slo=0.08 plan=7 seg=24 n=8 k=2 rlim=99 rpl={RPL}\n')
     Path(t + '.jobs').write_text(f'J {k} {cool} {seed} {n}\n' + ''.join('%s %d %d %d\n' % tuple(x) for x in prog)); Path(t + '.out').unlink(missing_ok=True); t0 = time.time()
-    o = subprocess.run([str(R / 'bin/gcrelay'), '--puzzles', str(PUZ), '--best', str(R / 'data/best.csv'), '--ref', '1000', '--jobs', t + '.jobs', '--threads', '1', '--secs', str(cool), '--cyc', str(cool),
+    o = subprocess.run([str(BIN), '--puzzles', str(PUZ), '--best', str(BESTF), '--ref', '1000', '--jobs', t + '.jobs', '--threads', '1', '--secs', str(cool), '--cyc', str(cool),
                         '--repair', str(REP), '--cpu', '1', '--rb', '0.5', '--cfg', t + '.cfg', '--out', t + '.out'], capture_output=True, text=True).stdout
     Path(t + '.log').write_text(o); assert re.search(rf'start {n} ', o), (tag, 'engine started from another length', o[-500:])
     sets = [list(map(int, l.split()[2:])) for l in o.splitlines() if l.startswith('FSET')]; assert sets, (tag, o[-500:]); best = min(sets, key=len); cand = []
