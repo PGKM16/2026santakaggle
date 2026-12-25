@@ -1,0 +1,117 @@
+test,puzzle,seed,program,length,placed,start,best_known_24dec
+bench600,scored_0576,1,gcg,161,True,170,150
+bench600,scored_0098,1,gcg,182,True,191,173
+bench600,scored_0829,1,gcg,168,True,179,156
+bench600,scored_0381,1,gcg,202,False,202,188
+bench600,scored_0207,1,gcg,223,False,223,209
+bench600,scored_0059,1,gcg,126,True,138,122
+bench600,scored_0129,1,gcg,273,False,273,252
+bench600,scored_0982,1,gcg,288,False,288,252
+bench600,scored_0382,1,gcg,133,True,140,127
+bench600,scored_0608,1,gcg,138,True,152,131
+bench600,scored_0080,1,gcg,137,True,148,131
+bench600,scored_0105,1,gcg,139,True,152,134
+bench600,scored_0161,1,gcg,139,True,160,137
+bench600,scored_0629,1,gcg,143,True,157,138
+bench600,scored_0802,1,gcg,179,True,187,156
+bench600,scored_0671,1,gcg,171,True,192,165
+bench600,scored_0438,1,gcg,184,True,187,170
+bench600,scored_0335,1,gcg,182,True,193,171
+bench600,scored_0965,1,gcg,181,True,202,176
+bench600,scored_0003,1,gcg,209,True,212,180
+bench600,scored_0116,1,gcg,80,True,88,79
+bench600,scored_0769,1,gcg,95,True,111,94
+bench600,scored_0039,1,gcg,102,True,115,101
+bench600,scored_0757,1,gcg,119,True,135,116
+bench600,scored_0381,1,triad v1,202,True,202,188
+bench600,scored_0098,1,triad v1,184,True,191,173
+bench600,scored_0829,1,triad v1,171,True,179,156
+bench600,scored_0576,1,triad v1,165,True,170,150
+bench600,scored_0207,1,triad v1,220,True,223,209
+bench600,scored_0129,1,triad v1,273,False,273,252
+bench600,scored_0982,1,triad v1,288,False,288,252
+bench600,scored_0059,1,triad v1,136,True,138,122
+bench600,scored_0382,1,triad v1,140,True,140,127
+bench600,scored_0608,1,triad v1,148,True,152,131
+bench600,scored_0080,1,triad v1,141,True,148,131
+bench600,scored_0105,1,triad v1,149,True,152,134
+bench600,scored_0161,1,triad v1,155,True,160,137
+bench600,scored_0671,1,triad v1,190,True,192,165
+bench600,scored_0629,1,triad v1,153,True,157,138
+bench600,scored_0802,1,triad v1,185,True,187,156
+bench600,scored_0438,1,triad v1,186,True,187,170
+bench600,scored_0335,1,triad v1,190,True,193,171
+bench600,scored_0965,1,triad v1,200,True,202,176
+bench600,scored_0003,1,triad v1,211,True,212,180
+bench600,scored_0116,1,triad v1,81,True,88,79
+bench600,scored_0769,1,triad v1,95,True,111,94
+bench600,scored_0039,1,triad v1,104,True,115,101
+bench600,scored_0757,1,triad v1,128,True,135,116
+bench600,scored_0576,1,triad v2,161,True,170,150
+bench600,scored_0829,1,triad v2,177,True,179,156
+bench600,scored_0381,1,triad v2,210,True,202,188
+bench600,scored_0098,1,triad v2,176,True,191,173
+bench600,scored_0207,1,triad v2,223,False,223,209
+bench600,scored_0059,1,triad v2,131,True,138,122
+bench600,scored_0982,1,triad v2,288,False,288,252
+bench600,scored_0129,1,triad v2,273,False,273,252
+bench600,scored_0382,1,triad v2,138,True,140,127
+bench600,scored_0608,1,triad v2,134,True,152,131
+bench600,scored_0080,1,triad v2,139,True,148,131
+bench600,scored_0105,1,triad v2,143,True,152,134
+bench600,scored_0161,1,triad v2,142,True,160,137
+bench600,scored_0629,1,triad v2,143,True,157,138
+bench600,scored_0802,1,triad v2,182,True,187,156
+bench600,scored_0671,1,triad v2,178,True,192,165
+bench600,scored_0438,1,triad v2,187,True,187,170
+bench600,scored_0335,1,triad v2,183,True,193,171
+bench600,scored_0003,1,triad v2,212,True,212,180
+bench600,scored_0965,1,triad v2,181,True,202,176
+bench600,scored_0116,1,triad v2,81,True,88,79
+bench600,scored_0769,1,triad v2,95,True,111,94
+bench600,scored_0757,1,triad v2,120,True,135,116
+bench600,scored_0039,1,triad v2,102,True,115,101
+held600,scored_0076,1,gcg,138,True,143,128
+held600,scored_0475,1,gcg,182,True,192,173
+held600,scored_0076,1,triad v2,138,True,143,128
+held600,scored_0475,1,triad v2,188,True,192,173
+held600,scored_0154,1,gcg,149,True,169,140
+held600,scored_0229,1,gcg,136,True,140,131
+held600,scored_0154,1,triad v2,149,True,169,140
+held600,scored_0229,1,triad v2,137,True,140,131
+held600,scored_0708,1,gcg,140,True,150,134
+held600,scored_0294,1,gcg,141,True,155,135
+held600,scored_0708,1,triad v2,138,True,150,134
+held600,scored_0294,1,triad v2,145,True,155,135
+held600,scored_0491,1,gcg,180,True,187,165
+held600,scored_0491,1,triad v2,187,True,187,165
+held600,scored_0917,1,triad v2,207,True,206,192
+held600,scored_0917,1,gcg,206,False,206,192
+held600,scored_0573,1,gcg,171,True,198,165
+held600,scored_0573,1,triad v2,184,True,198,165
+held600,scored_0332,1,gcg,130,True,148,125
+held600,scored_0332,1,triad v2,135,True,148,125
+held600,scored_0148,1,gcg,164,True,179,154
+held600,scored_0148,1,triad v2,168,True,179,154
+held600,scored_0076,2,gcg,136,True,143,128
+held600,scored_0076,2,triad v2,139,True,143,128
+held600,scored_0475,2,gcg,180,True,192,173
+held600,scored_0154,2,gcg,152,True,169,140
+held600,scored_0475,2,triad v2,189,True,192,173
+held600,scored_0154,2,triad v2,149,True,169,140
+held600,scored_0229,2,gcg,138,True,140,131
+held600,scored_0708,2,gcg,138,True,150,134
+held600,scored_0708,2,triad v2,145,True,150,134
+held600,scored_0229,2,triad v2,135,True,140,131
+held600,scored_0294,2,gcg,142,True,155,135
+held600,scored_0294,2,triad v2,148,True,155,135
+held600,scored_0491,2,triad v2,189,True,187,165
+held600,scored_0491,2,gcg,182,True,187,165
+held600,scored_0573,2,gcg,170,True,198,165
+held600,scored_0917,2,triad v2,211,True,206,192
+held600,scored_0573,2,triad v2,179,True,198,165
+held600,scored_0917,2,gcg,206,False,206,192
+held600,scored_0332,2,gcg,138,True,148,125
+held600,scored_0332,2,triad v2,133,True,148,125
+held600,scored_0148,2,gcg,165,True,179,154
+held600,scored_0148,2,triad v2,169,True,179,154

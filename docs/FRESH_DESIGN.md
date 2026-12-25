@@ -56,6 +56,19 @@ merges create sharing directly.
 **Risks.** Register pressure may bind on long puzzles; small swaps may stay in one basin, so large
 r or restarts may matter; structured puzzles may need moves that recognise common factors.
 
+## Final result (25 Dec, 05:10 UTC): target not met
+
+**triad is about 2 points worse than gcg at equal CPU time; the target was 2 points better.** Best estimate +2.21 pp (se 0.72; 11 unseen
+mixed puzzles, 2 seeds, 600 s, same machine); on the P29 bench +1.27 pp (se 0.45; one seed, gcg rows from another machine). v1 was +4.12 pp on that bench.
+It also found nothing below the best known programs in any run (12 puzzles x 1500 s started from them).
+
+* Worth keeping: the detector for hidden bases (`fresh/bases.py`), the only change that clearly helped (v1 to v2).
+* v3 (pair ranking, start program as fallback) has no measured gain over v2 and was not benchmarked against gcg.
+* Extra time buys about 1 pp per doubling (dev16, 200 to 400 s), so tuning or small speed-ups cannot close a gap of 4 pp to the target.
+  On the largest puzzles 200 s hardly improves on the start program at all.
+* Why gcg is better is not known. Two guesses were tested and are wrong: insertions per second, and too little deep repair.
+* Raw lengths: `fresh/results.csv`.
+
 ## Results log
 
 Benchmark: P29 (24 puzzles, 600 s per run, 1 core, start 1, seed 1). The gcg rows are the stored
@@ -125,3 +138,9 @@ exactly the bank length (0 shorter). (A first launch crashed at once because of 
 Motive: on 0573 gcg inserts ~42,000 numbers/s, triad ~10,000. Test on dev16, 200 s, seed 1, against the v3 settings (+6.36 %):
 few rebuilds and hub moves, many swaps and spares +3.97 ± 1.04; the same with mu0 40 +3.54 ± 1.05; with many useful spares
 +3.41 ± .94; almost only spares +4.37 ± .95. So insertions per second do not explain the gap to gcg; the deep rebuilds do the work here.
+
+### More deep repair (25 Dec): worse or no gain
+
+dev16, 200 s, seed 2, v3 settings +7.16 %: rebuild share .15 to .4 +3.01 ± .92; the same with three times as many searches on
+chains of 3 and more +3.48 ± .97; hub share .3 to .55 +0.67 ± .57. With the cheap-move test this shows the present mix is near a local optimum;
+moving the shares further, in either direction, does not help.
