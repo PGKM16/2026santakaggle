@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 02:40 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 02:55 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -23,7 +23,7 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | `brave-euler-9dkm67` | mixed >= 1.10, seeds 32, 38, 42: 5, 9 and 2 instructions in 12 runs each. Now seed 48: 8 of these puzzles with 6000 s instead of 2000 s, until about 03:50 UTC; 4+ instructions = long runs beat more seeds | cone rebuilds |
 | `pensive-bohr-9tnqdc` | M7 step (b), seeds 1 and 2, until about 03:15 UTC | measuring new engines and moves |
 | `quirky-shannon-abs0vj` | seed 28 on long mixed: 0 wins in 12. Free, waits for the user's approval; later judge for optimizer B | |
-| `fresh-optimizer` | optimizer A closed: 7.0 pp behind `gcg` on the P29 bench | |
+| `fresh-optimizer` | optimizer A closed (7.0 pp behind `gcg`). Assigned: do independent puzzles of 190-210 gain from 6000 s runs? 0112 0856 0115 0702, seed 55, until about 04:45 UTC | |
 | `dreamy-heisenberg-soyyhj` | optimizer B (`triad`): held-out check on 11 unseen mixed puzzles, two seeds, same machine: 2.2 pp behind `gcg` (se 0.7). Last test: 1500 s from bank programs on 12 mixed puzzles | hidden bases |
 
 No active session: `festive-fermi` (critique of our course, worth reading: `docs/CONTRARIAN.md` there), `bold-davinci`, `peaceful-lamport`, `sleepy-carson`, `awesome-thompson`. Data only: `kaggle-downloads`.
