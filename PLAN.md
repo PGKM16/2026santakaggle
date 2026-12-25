@@ -17,8 +17,33 @@ Check, 0875 and 0215 (not in the test), 35 s, 2 seeds: no frozen value lost in e
 **Reading, fixed now** (runs whose replayed 48-register program is shorter than the old one): 6 or more of 12 = the search is able, choosing the region is the problem; 0-2 = even with the right region the engine does not find it, moves or energy are the problem; 3-5 = in between, reported by size of the changed part.
 Shorter sets that do not fit are listed separately. Also reported: how much of the old part comes back, how many of the known new helpers are found.
 **Limits, known beforehand:** only puzzles whose shorter program is near the old one; one seed; 0-2 does not separate weak moves from too little time (2000 s); a list of 30-50 single helpers is more than a rule for choosing regions could give, so 6+ would be an upper bound.
-Wins only rediscover known lengths unless below today's bank. Status: **running since 25 Dec 14:30 UTC, about 1 h 45 min.** Replacements taken: 0552 0660 0687 0834 0813 (share .66-.81; the first five drawn all qualified). All 12: 29-55 helpers change, in 7-20 pieces.
+Wins only rediscover known lengths unless below today's bank. Status: **finished 25 Dec, 3 of 12 = in between.** Replacements taken: 0552 0660 0687 0834 0813 (share .66-.81; the first five drawn all qualified). All 12: 29-55 helpers change, in 7-20 pieces.
 Added before the start, as asked: the shortest pruned copy after each of the 24 equal time steps. Caution: temperature falls along with time, so a curve that is still falling at the end does not prove that a longer run would get shorter; a curve that is flat over the last, cold steps only shows that the cold end is frozen.
+
+**Result (12 of 12 runs valid, 6.7 core h): 3 of 12 beat the old program, the middle case of the reading above.** The three wins (0447, 0576, 0660) equal today's bank; nothing is below it, `data/best.csv` unchanged. By size of the changed part:
+
+| puzzle | old / known | end | helpers to change (pieces) | old ones that came back | known new ones found | new ones in neither program |
+|---|---|---|---|---|---|---|
+| 0799 | 216 / 215 | 216 | 29 (16) | 12 | 3 of 28 | 14 |
+| 0813 | 205 / 203 | 206 | 33 (14) | 6 | 2 of 31 | 26 |
+| 0576 | 151 / 150 | **150** | 36 (19) | 5 | 24 of 35 | 6 |
+| 0834 | 201 / 200 | 203 | 36 (20) | 5 | 7 of 35 | 26 |
+| 0837 | 210 / 209 | 212 | 37 (17) | 5 | 2 of 36 | 32 |
+| 0033 | 199 / 197 | 201 | 38 (7) | 3 | 4 of 36 | 33 |
+| 0447 | 207 / 206 | **206** | 38 (14) | 2 | 17 of 37 | 18 |
+| 0098 | 173 / 172 | 173 | 39 (9) | 29 | 4 of 38 | 6 |
+| 0660 | 159 / 158 | **158** | 44 (19) | 12 | 9 of 43 | 22 |
+| 0677 | 210 / 209 | 214 | 47 (18) | 10 | 15 of 46 | 26 |
+| 0687 | 212 / 211 | 212 | 54 (18) | 5 | 20 of 53 | 30 |
+| 0552 | 206 / 204 | 206 | 55 (19) | 5 | 20 of 53 | 30 |
+
+* 95 % interval of the win rate 5-57 %: one seed on 12 puzzles does not exclude either of the outer readings.
+* End minus old +0.67 (se 0.45), end minus known +1.92 (se 0.48). The known length was reachable in every run with the frozen helpers in place, and 9 of 12 missed it, 5 of them ending above their own start. So a correct region alone is not enough within 2000 s.
+* No visible trend with size: the wins have 36, 38 and 44 helpers to change, the four smallest and four largest cases contain 1 and 1 win. All wins are on puzzles with 1 known instruction of room (3 of 9); 0 of 3 with 2.
+* Registers played no part: every shortest set was placed at full length, no shorter set was left over.
+* Shortest copy over time: of the 9 misses, 7 did not change in the last quarter of the run; 0098 and 0834 only moved by 1 back and forth. No miss was still falling. As cooling and time go together, this shows runs frozen at the end, not that a slower cooling would fail.
+* On the 7 puzzles shared with the test below, the ends are 1.14 shorter than with `shi=4` without a region (se 0.88): not a clear difference, and start temperature, seed and freeze all differ.
+* An upper bound, and only for puzzles whose shorter program is near (66-84 % of the helpers shared): the region was read off the solution. No case for building a rule that chooses regions on this evidence. Seeds 126-135 unused.
 
 ## Independent puzzles: does a cooler start work? (branch `claude/independent-puzzles`, seeds 124-135), written 25 Dec before any run
 
