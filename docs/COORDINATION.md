@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 09:48 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 09:54 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -25,7 +25,8 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | `relay-runs` | step 1 since 25 Dec 09:20 UTC, seed 100: 8 mixed puzzles from the old bank at `shi` 2.5 / 5 / 10, 2000 s each, until about 12:45 UTC; then chained partial melts against independent runs, seeds 100-119. **Finding:** when a run does not win, `gcpop` writes the program of the LAST copy, not of the shortest (55 of 96 stored runs). Wins are not lost: every copy below the start length is placed and kept (code checked; 0 of 96 runs had a set below the start without the program). Matters for chaining and for stored end programs; `tools/build_relay.py` there prints all copies | |
 | `brave-euler-9dkm67` | **closed on 25 Dec 08:40 UTC at the user's request**, everything pushed. Its seed 88 run (`shi=5`) was lost in a container restart, no result; `gifted-mayer` runs it. Its standard step after merges with 10 or more new programs (`rb_cone.py --fmin 6 --fmax 7 --cf 1` on the changed ids, tools on its branch) is now done by coordination | cone rebuilds |
 | `pensive-bohr-9tnqdc` | **closes after its current run (user's decision, 25 Dec); no new work.** `n=16 k=4` on top of `shi=10`: 0037 0345 0692 0917, seed 94, 6000 s, until about 10:10 UTC, paired with seed 69 (same starts); mean 2+ shorter = standard for long runs, within 2 = `n=8` stays. First round at `shi=20` (seed 71 against 68, 0876 0964 0179 0088): 1 win (0964 -> 179), final sets 2.25 shorter on average, most of it from 0876 | bench |
-| `quirky-shannon-abs0vj` | **closes after its current run (user's decision, 25 Dec); no new work.** approved by the user on 25 Dec (own machine, until 26 Dec 08:55 UTC). Assigned: `shi=10`, 6000 s on 0580 0640 0493 0826, seed 92, paired with seed 52; read together with seed 93: 4+ instructions in 8 runs = cooler start for all of 180-219 | |
+| `quirky-shannon-abs0vj` | **closed 25 Dec 09:52 UTC**, all pushed. Seed 92 (`shi=10`, 6000 s; 0580 204, 0640 186, 0493 210, 0826 184): 0 wins, but 5 over the bank in total against 23 for seed 52 at `shi=20`, i.e. 4.5 shorter on average | Q26-Q30 |
+| `independent-puzzles` | new, starting 25 Dec 09:53 UTC: `shi=10` and `shi=4`, 2000 s, on 12 independent puzzles from the programs of 21 December (known room); 3+ of 12 beat the start = pass. Seeds 124-135 | |
 | `fresh-optimizer` | **closed 25 Dec 09:14 UTC**, all pushed. 0411: 162 -> 160 (seed 78) in 12 runs, 6.7 core h, seeds 74-85, ends 160-166; no feature of the program separates short from long ends (0 of 7 at p < 0.007), no change to the engine proposed | |
 | `dreamy-heisenberg-soyyhj` | approved by the user on 25 Dec (own machine, until 26 Dec 08:55 UTC). Assigned: `shi=10`, 6000 s on 0375 0106 0725 0751, seed 93. Optimizer B (`triad`) closed, 2.2 pp behind `gcg` | |
 
@@ -68,7 +69,7 @@ of fleongg's `starts.csv` from rough programs. Take the fixed version from `ador
 From the bank (seed 70, `elegant-euler`), 12 of these puzzles: 2 wins, 2 instructions in 6.7 core h (0335 -> 169, 0965 -> 174), both of 170 or more; the ten of 127-144 gave nothing in 5.6 core h, so the rest of the short ones is not run.
 
 **Seeds in use:** 28, 29 long mixed (2000 s); 31, 33, 37, 44, 45 Kaggle `k9`-`k13`; 53 Kaggle `k14-long` (0932 0334 0939 0263, 36,500 s each, running);
-32, 34-36, 38-43, 46-52, 54-61, 63-66, 68-90, 92-94 local; 67 Kaggle `k15`, 91 unused. 100-119 reserved for a planned session on relay runs (chained partial melts, started by the user). 95, 120, 121 local; 122, 123 Kaggle. **Next free seeds: 62, 96-99, then from 124.**
+32, 34-36, 38-43, 46-52, 54-61, 63-66, 68-90, 92-94 local; 67 Kaggle `k15`, 91 unused. 100-119 reserved for a planned session on relay runs (chained partial melts, started by the user). 95, 120, 121 local; 122, 123 Kaggle; 124-135 `independent-puzzles`. **Next free seeds: 62, 96-99, then from 136.**
 
 **Which puzzles pay: bank / `random_thr`** (`data/bounds.csv`; found by `adoring-maxwell` for structured puzzles, exp 45). Look back over all long hot runs, bank of 23 Dec 14:30 UTC
 against 123,731, puzzles in quarters by that ratio, instructions gained: structured 0, 0, 2, 17 (last quarter from 1.025); mixed 5, 10, 31, 48 (from 1.07, 1.094, 1.122); it holds
