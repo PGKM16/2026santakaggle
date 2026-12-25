@@ -11,3 +11,4 @@ __pycache__/
 !/data/hot_ends_elegant.jsonl
 !/data/hot_coverage.csv
 !/data/hot_runs_valid.csv
+!/data/chain_ends_*.jsonl
