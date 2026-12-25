@@ -119,3 +119,9 @@ results stored from another machine and one seed. The two estimates differ by ab
 
 v3, 1500 s each, one seed, mild temperature (mu0 .5), on 0795 0670 0054 0587 0573 0012 0915 0764 0843 0530 0229 0621: all 12 came back at
 exactly the bank length (0 shorter). (A first launch crashed at once because of swapped arguments in my command; it gave no data.)
+
+### Many cheap moves instead of deep rebuilds (25 Dec): clearly worse
+
+Motive: on 0573 gcg inserts ~42,000 numbers/s, triad ~10,000. Test on dev16, 200 s, seed 1, against the v3 settings (+6.36 %):
+few rebuilds and hub moves, many swaps and spares +3.97 ± 1.04; the same with mu0 40 +3.54 ± 1.05; with many useful spares
++3.41 ± .94; almost only spares +4.37 ± .95. So insertions per second do not explain the gap to gcg; the deep rebuilds do the work here.
