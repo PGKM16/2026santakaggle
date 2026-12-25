@@ -10,4 +10,4 @@ __pycache__/
 !/data/hot_runs_adoring.csv
 !/data/hot_ends_adoring.jsonl
 !/data/next_win_pred.csv
-!/data/far189_jobs.json
+!/data/far*_jobs.json
