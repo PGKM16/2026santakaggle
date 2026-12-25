@@ -174,6 +174,8 @@ P34 result (03:10-04:51 UTC, 4 x 6000 s = 6.7 core-h): **no win**. 0751 186 and 
 P35 (from 04:52 UTC): second seed on 0788 0944 0403 0208 (ratio 1.10-1.11), seed 63, 6000 s, q8; fixed before: 0 wins = these four rest. `runs/seed63.sh`.
 P35 result (4 x 6000 s = 6.7 core-h): 0 wins. 0788 203 (bank 200), 0403 205 (203), 0208 203 (201), 0944 196 (189). By the fixed reading these four rest. Bank 123,643.
 
+P36 (from 06:34 UTC): population size at 6000 s. n=16 k=4 (seg=24 shi=20 slo=0.08 shr=0.03), seed 71, on 0876 0964 0179 0088 from nifty-feynman's starts (175/180/184/189, checked). Control: brave-euler n=8 k=2 seed 68 from the same starts. Fixed before: mean final set at least 2 shorter = second round on the other four; within 2 = n=8 stays; 2 longer = dropped. `runs/seed71.sh`; popscreen jobs now take a per-job `cfg` override.
+
 Driver `runs/seed26.sh` (3 batches, bank merged from all branches before each: 123,760 at start), log `runs/seed26.log`. Smoke test (20 s, 0621): runs.
 
 ## Survey of public methods (22 Dec) — what exists, what is missing

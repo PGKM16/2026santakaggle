@@ -43,7 +43,7 @@ def jobs(path, N=8, W=4):
     from concurrent.futures import ThreadPoolExecutor
     P = load_puzzles("data/puzzles.csv"); J = json.load(open(path)); lock = threading.Lock(); todo = J[:N]; json.dump(J[N:], open(path, "w"))
     def f(x):
-        i, j = x; k = j["id"]; c = dict(n=8, kf=.25, seg=24, shi=20, slo=.08); r = one(k, read_submission("data/best.csv")[k], c, j.get("local", 3300), j["seed"], f"j{i}")
+        i, j = x; k = j["id"]; c = dict(n=8, kf=.25, seg=24, shi=20, slo=.08); c.update(j.get("cfg", {})); r = one(k, read_submission("data/best.csv")[k], c, j.get("local", 3300), j["seed"], f"j{i}")
         with lock:
             open("runs/popjobs.jsonl", "a").write(json.dumps(r) + "\n"); B = read_submission("data/best.csv"); print(k, r["set"], "bank", len(B[k]), flush=True)
             for p in progs(r["out"]):
