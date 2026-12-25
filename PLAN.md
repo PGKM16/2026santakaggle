@@ -178,6 +178,10 @@ P36 (from 06:34 UTC): population size at 6000 s. n=16 k=4 (seg=24 shi=20 slo=0.0
 
 P36 result (4 x 6000 s = 6.7 core-h): 1 win, 0964 180->179. Final sets against the starts: 0876 178 (175, +3), 0964 179 (180, -1), 0179 186 (184, +2), 0088 189 (189, 0); mean +1.0. Comparison with the n=8 seed-68 control is with the coordination session. Bank 123,621.
 
+P36 reading (coordination session): against brave-euler's n=8 seed 68 from the same starts, n=16 ended 2.25 shorter on average (0964 179/180, 0088 189/191, 0179 186/186, 0876 178/184), so n=16 gets a second round.
+
+P37 (from 08:22 UTC): second round of n=16 k=4, now with the cooler start shi=10 (else q8), seed 94, 6000 s, on 0037 0345 0692 0917 from this bank unmerged (177/181/181/192, checked; same starts as beautiful-tesla's seed 69). Control seed 69 (n=8 k=2 shi=10): 176/177/178/196. Fixed before: mean 2+ shorter = n=16 standard for long runs; within 2 = n=8 stays; 2+ longer = dropped. Merge nifty-feynman only after the run. `runs/seed94.sh`.
+
 Driver `runs/seed26.sh` (3 batches, bank merged from all branches before each: 123,760 at start), log `runs/seed26.log`. Smoke test (20 s, 0621): runs.
 
 ## Survey of public methods (22 Dec) — what exists, what is missing
