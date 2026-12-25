@@ -1,15 +1,16 @@
 """Exp 39: population cooling (bin/gcpop, plan=7 in tools/build_drift.py) against independent slow coolings with the same total time.
-Starts as in exp 27 (public rough starts); puzzles without one start from the bank program (for those judge by "ends": len may just be the start). Results in runs/pop.jsonl; finished runs are skipped on restart; new bests go into data/best.csv.
+Starts from the bank program (judge by "ends": len may just be the start). With --rough 1 the puzzles in starts.csv start from their public rough program
+instead (exp 39); until 25 Dec 06:15 UTC that was always so, which spoiled some later runs (PLAN.md, exp 49). Results in runs/pop.jsonl; finished runs are skipped on restart; new bests go into data/best.csv.
 usage: python experiments/pop_cool.py SECS "arm=n=8 seg=24 k=2;arm2=..." SEED [--ids a,b] [--jobs 4] [--limit SECS]"""
 import argparse, csv, json, re, subprocess, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from santa.core import load_puzzles, read_submission, write_submission, is_valid
-q = argparse.ArgumentParser(); q.add_argument('secs', type=int); q.add_argument('arms'); q.add_argument('seed', type=int); q.add_argument('--jobs', type=int, default=4); q.add_argument('--limit', type=float, default=1e9)
+q = argparse.ArgumentParser(); q.add_argument('secs', type=int); q.add_argument('arms'); q.add_argument('seed', type=int); q.add_argument('--jobs', type=int, default=4); q.add_argument('--limit', type=float, default=1e9); q.add_argument('--rough', type=int, default=0)
 q.add_argument('--ids', default='0012,0054,0076,0148,0154,0275,0294,0332'); a = q.parse_args(); T0 = time.time()
 P = load_puzzles('data/puzzles.csv'); B = read_submission('data/best.csv'); csv.field_size_limit(1 << 30); S = {}
-for r in csv.DictReader(open('data/raw/slow-cooling/starts.csv')): S.setdefault(r['id'], json.loads(r['program']))
+for r in csv.DictReader(open('data/raw/slow-cooling/starts.csv')) if a.rough else []: S.setdefault(r['id'], json.loads(r['program']))
 LOG = Path('runs/pop.jsonl'); T = Path('runs/pop_tmp'); T.mkdir(parents=True, exist_ok=True); lock = threading.Lock(); ARM = dict(x.split('=', 1) for x in a.arms.split(';'))
 D = {(r['k'], r['arm'], r['secs'], r['seed']): r for r in map(json.loads, LOG.open())} if LOG.exists() else {}
 def run(j):
