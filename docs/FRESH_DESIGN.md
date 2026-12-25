@@ -144,3 +144,17 @@ few rebuilds and hub moves, many swaps and spares +3.97 ± 1.04; the same with m
 dev16, 200 s, seed 2, v3 settings +7.16 %: rebuild share .15 to .4 +3.01 ± .92; the same with three times as many searches on
 chains of 3 and more +3.48 ± .97; hub share .3 to .55 +0.67 ± .57. With the cheap-move test this shows the present mix is near a local optimum;
 moving the shares further, in either direction, does not help.
+
+### gcg population runs for the coordination session (25 Dec): 1 instruction
+
+This is gcg, not triad. Seed 93, cooler start (shi 10), 6000 s on one core each, 6.7 core hours in all.
+
+| puzzle | best before | this run |
+|---|---|---|
+| 0375 | 180 | **179** |
+| 0106 | 201 | 203 |
+| 0725 | 190 | 190 |
+| 0751 | 186 | 186 |
+
+The 179 was replayed with an independent checker; the program is in `fresh/gcg_wins.csv`. One seed per puzzle; the verdict on the
+cooler start needs the four runs with seed 92 on another machine.
