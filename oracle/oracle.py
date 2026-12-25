@@ -54,6 +54,7 @@ def one(k, P, A, B, seed=SEED, cool=I.COOL):
     f = HOT / 'old.csv'; f.exists() or f.write_text('id,program\n' + ''.join(k + ',"' + json.dumps(v).replace('"', '""') + '"\n' for k, v in A.items())); I.BESTF = f   # the engine never sees the shorter programs
     os.environ['GCR_HOT'] = str(HOT); I.TMP = R / 'runs/oracle'; r = I.leg(P, k, A[k], SHI, seed, cool); o_ = (I.TMP / f"{r['tag']}.log").read_text()
     m = re.search(r'REGION hot (\d+) frozen (\d+)', o_); assert m and int(m[1]) == len(o), (k, 'region not set', m and m[0]); lost = re.findall(r'FROZEN lost so far (\d+)', o_); assert lost and int(lost[-1]) == 0, (k, 'freeze leaked', lost)
+    lens = [[int(x.split('/')[0]) for x in l.split(' len ')[1].split()] for l in re.findall(r'POP s .*', o_)]; r['best_over_time'] = [[round(cool * (i + 1) / len(lens)), min(v)] for i, v in enumerate(lens)]   # seconds, shortest pruned copy
     S = set(r['sethelpers']); r.update(frozen=int(m[2]), hot=len(o), shared_kept=round(len(S & K) / len(K), 3), old_part_back=len(S & o), known_new_found=len(S & n), known_new=len(n), trace=re.findall(r'POP s .*', o_)); return r
 def done(): return {r['k']: r for r in map(json.loads, open(LOG))} if LOG.exists() else {}
 def run(N=99):
@@ -76,6 +77,7 @@ def run(N=99):
 def report():
     Q = json.load(open(PJ)); D = done(); q = sorted(D.values(), key=lambda r: Q[r['k']]['replaced'])
     for r in q: print(r['k'], f"old {r['start']} known {Q[r['k']]['known']} set {r['set']} prog {r['proglen']} | changed part {Q[r['k']]['replaced']} | old part back {r['old_part_back']} of {r['hot']}, known new found {r['known_new_found']} of {r['known_new']}, shared kept {r['shared_kept']}")
+    for r in q: print(r['k'], 'shortest copy minus old, every 1/24 of the time:', *[v - r['start'] for _, v in r['best_over_time']])
     if q: x = [r['set'] - r['start'] for r in q]; print(f"n {len(q)}, program below old {sum((r['proglen'] or 999) < r['start'] for r in q)}, set below old {sum(v < 0 for v in x)}, set-old mean {sum(x) / len(x):+.2f}, core h {sum(r['core_h'] for r in q):.1f}")
 if __name__ == '__main__':
     a = sys.argv

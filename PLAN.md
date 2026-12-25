@@ -17,7 +17,8 @@ Check, 0875 and 0215 (not in the test), 35 s, 2 seeds: no frozen value lost in e
 **Reading, fixed now** (runs whose replayed 48-register program is shorter than the old one): 6 or more of 12 = the search is able, choosing the region is the problem; 0-2 = even with the right region the engine does not find it, moves or energy are the problem; 3-5 = in between, reported by size of the changed part.
 Shorter sets that do not fit are listed separately. Also reported: how much of the old part comes back, how many of the known new helpers are found.
 **Limits, known beforehand:** only puzzles whose shorter program is near the old one; one seed; 0-2 does not separate weak moves from too little time (2000 s); a list of 30-50 single helpers is more than a rule for choosing regions could give, so 6+ would be an upper bound.
-Wins only rediscover known lengths unless below today's bank. Status: waiting for the replacement rows.
+Wins only rediscover known lengths unless below today's bank. Status: **running since 25 Dec 14:30 UTC, about 1 h 45 min.** Replacements taken: 0552 0660 0687 0834 0813 (share .66-.81; the first five drawn all qualified). All 12: 29-55 helpers change, in 7-20 pieces.
+Added before the start, as asked: the shortest pruned copy after each of the 24 equal time steps. Caution: temperature falls along with time, so a curve that is still falling at the end does not prove that a longer run would get shorter; a curve that is flat over the last, cold steps only shows that the cold end is frozen.
 
 ## Independent puzzles: does a cooler start work? (branch `claude/independent-puzzles`, seeds 124-135), written 25 Dec before any run
 
