@@ -174,3 +174,8 @@ Level: 0621, 0047. The other nine ended 1 to 6 longer. By the rule fixed beforeh
 
 First half, seed 166, from the bank of 123,555 (6.7 core hours): **5 instructions**. 0117 170 -> 166, 0849 173 -> 172; 0518 ended at 171 (170), 0475 at 174 (172).
 Bank 123,550, replayed with the second checker. Rule fixed beforehand for both halves together: 4 or more = use such runs in this range.
+
+Second half, seed 167 (6.7 core hours): **1 instruction**, 0764 173 -> 172. Level: 0397, 0508. 0030 ended at 176 (173).
+Both halves: 6 instructions in 8 runs, 13.3 core hours, so the rule (4 or more) is met; 4 of the 6 come from one puzzle (0117), 3 of 8 runs won.
+For comparison, the coordination session reports 5 instructions in 16 runs of the same length at shi 20 in this range (other puzzles, so only a rough comparison).
+Bank 123,549, replayed with the second checker.
