@@ -6,7 +6,7 @@ import csv, json, random, re, subprocess, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 R = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(R)); csv.field_size_limit(10**9)
-from santa.core import load_puzzles, read_submission, replay, values_of, write_submission
+from santa.core import load_puzzles, read_submission, replay, values_of
 OLD = '047866e'; SECS = 2000; COOL = 1950; REP = 25   # one run = 2000 s: 1950 s cooling, at most 25 s placing (8 x 3 s) and 25 s repair
 LOG = R / 'relay/results.jsonl'; TMP = R / 'runs/relay'; lock = threading.Lock(); PUZ = R / 'data/puzzles.csv'; BIN = R / 'bin/gcrelay'
 def git(*a): return subprocess.run(['git', '-C', str(R), *a], check=True, capture_output=True, text=True).stdout
@@ -47,12 +47,16 @@ def leg(P, k, prog, shi, seed, tag, cool=COOL, puz=PUZ):
     ok.sort(key=len); end = ok[0] if ok else None; hs = helpers(P[k], values_of(P[k], prog)); h = lambda S: len(hs & helpers(P[k], S)) / len(hs)
     return dict(k=k, tag=tag, shi=shi, seed=seed, start=n, set=min([len(best)] + raw), setvals=best, ends=[len(s) for s in sets], prog=end, proglen=len(end) if end else None,
                 kept_set=h(best), kept_prog=h(values_of(P[k], end)) if end else None, cpu=COOL if cool == COOL else cool, wall=round(time.time() - t0), startprog=prog)
+def put_best(k, prog):
+    """replace one line of data/best.csv; the local puzzles.csv may hold only our puzzles, so write_submission would drop all others. prog was replayed in leg()."""
+    f = R / 'data/best.csv'; L = f.read_text().splitlines(); i = [i for i, l in enumerate(L) if l.startswith(k + ',')]; assert len(i) == 1 and len(L) == 1001
+    L[i[0]] = k + ',"' + json.dumps(prog, separators=(',', ':')).replace('"', '""') + '"'; g = f.with_suffix('.tmp'); g.write_text('\n'.join(L) + '\n'); assert len(read_submission(g)) == 1000; g.replace(f)
 def done(): return {r['tag']: r for r in map(json.loads, open(LOG))} if LOG.exists() else {}
 def save(P, r):
     with lock:
         with open(LOG, 'a') as f: f.write(json.dumps(r) + '\n')
         B = read_submission(R / 'data/best.csv'); k = r['k']
-        if r['prog'] and len(r['prog']) < len(B[k]): print('NEW BEST', k, len(B[k]), '->', len(r['prog']), flush=True); B[k] = r['prog']; write_submission(R / 'data/best.csv', P, B)
+        if r['prog'] and len(r['prog']) < len(B[k]): print('NEW BEST', k, len(B[k]), '->', len(r['prog']), flush=True); B[k] = r['prog']; put_best(k, r['prog'])
         print(r['tag'], 'start', r['start'], 'set', r['set'], 'prog', r['proglen'], 'kept %.2f' % r['kept_set'], flush=True)
         git('add', 'relay', 'data/best.csv'); git('commit', '-m', f"Relay runs: {r['tag']} {r['start']} -> set {r['set']}\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01RJ5rxQsdUa6bTCUC3K2k6p")
         subprocess.run(['git', '-C', str(R), 'push', '-q', 'origin', 'claude/relay-runs'])
