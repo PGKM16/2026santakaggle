@@ -169,3 +169,8 @@ program of all 16 runs; `set` can be smaller than `length` where the smaller set
 Third batch, seed 144, the same 12 puzzles and settings, from the merged bank of 123,566 (6.7 core hours): **1 instruction**, 0935 149 -> 148.
 Level: 0621, 0047. The other nine ended 1 to 6 longer. By the rule fixed beforehand (0-1) these 12 puzzles rest. Both seeds together: 5 instructions in 24 runs,
 13.3 core hours. Bank 123,565, all programs replayed with the second checker; end programs added to `fresh/gcg_ends.csv`.
+
+### gcg, very cool start (shi 5), 6000 s, mixed puzzles of 160-179 (25 Dec)
+
+First half, seed 166, from the bank of 123,555 (6.7 core hours): **5 instructions**. 0117 170 -> 166, 0849 173 -> 172; 0518 ended at 171 (170), 0475 at 174 (172).
+Bank 123,550, replayed with the second checker. Rule fixed beforehand for both halves together: 4 or more = use such runs in this range.
