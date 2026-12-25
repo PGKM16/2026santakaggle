@@ -40,13 +40,13 @@ def work():
 W = [threading.Thread(target=work) for _ in range(n)]; [w.start() for w in W]; [w.join() for w in W]; print("done, not started:", len(Q))
 '''
 def main():
-    a = argparse.ArgumentParser(); a.add_argument("cmd"); a.add_argument("name"); a.add_argument("jobs", nargs="?"); a.add_argument("--hours", type=float, default=11.3); a.add_argument("--user", default="moritzpaal"); a.add_argument("--dry", action="store_true"); a.add_argument("--rough", action="store_true"); a = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument("cmd"); a.add_argument("name"); a.add_argument("jobs", nargs="?"); a.add_argument("--hours", type=float, default=11.3); a.add_argument("--user", default="moritzpaal"); a.add_argument("--dry", action="store_true"); a.add_argument("--rough", action="store_true"); a.add_argument("--own", action="store_true", help="start from the program in each job (field prog)"); a = a.parse_args()
     P, B = load_puzzles("data/puzzles.csv"), read_submission("data/best.csv"); d = Path("kaggle_runs") / a.name; ref = f"{a.user}/santa26-{a.name}"
     if a.cmd == "push":
         jobs = json.load(open(a.jobs)); csv.field_size_limit(1 << 30); S = {}
         for r in csv.DictReader(open("data/raw/slow-cooling/starts.csv")): S.setdefault(r["id"], json.loads(r["program"]))
-        for j in jobs: j["prog"] = S.get(j["id"]) if a.rough and j["id"] in S else B[j["id"]]   # the bank, unless the rough public starts are asked for
-        for j in jobs: j["start"] = len(j["prog"])
+        for j in jobs: j["prog"] = j["prog"] if a.own else S.get(j["id"]) if a.rough and j["id"] in S else B[j["id"]]   # the bank, unless the rough public starts are asked for
+        for j in jobs: j["start"] = replay(P[j["id"]], j["prog"])
         print("starts equal to the bank:", sum(j["start"] == len(B[j["id"]]) for j in jobs), "of", len(jobs), "|", " ".join(f"{j['id'][-4:]}:{j['start']}" for j in jobs))
         L = open("data/puzzles.csv").read().split("\n"); ids = {j["id"] for j in jobs}; b = io.BytesIO()
         with tarfile.open(fileobj=b, mode="w") as t:
