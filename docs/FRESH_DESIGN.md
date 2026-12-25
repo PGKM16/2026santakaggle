@@ -123,3 +123,40 @@ tools/repair_sets.py (beautiful-tesla) with bin/gcpop --finish 1, start = bank o
 claude/nifty-feynman-8p5dgv (123,623; 0820 = 192). Round 1: seeds 1-4 x 1200 s;
 round 2: seeds 11-14 x 3000 s. All 8 runs: "REP tried 1 -> 0", no 48-register
 program for the set. 4.7 core hours. data/best.csv not changed. Stopped.
+
+## 0411: what do short solutions have in common? (2026-12-25)
+
+12 runs of gcg population cooling (q8, shr=0.03, popscreen.py jobs, 4 parallel), seeds
+74-85, 2000 s each, 6.7 core h, start = bank of nifty-feynman (0411 = 162). popscreen
+reads the bank at each job start, so seeds 82-85 may have started from 161/160.
+Final programs: 74 162, 75 162, 76 164, 77 162, 78 **160**, 79 165, 80 163, 81 161,
+82 163, 83 163, 84 166, 85 164. **Win: 0411 162 -> 160 (seed 78)**, in data/best.csv
+(= nifty-feynman bank + this, 123,621, all 1000 programs replayed).
+
+Compared with the bank 162, public 163 and old 164 (commit c4a0699) programs: 15 points
+(the 166 of G25 was not at hand). Seven features fixed before looking (fresh/feat0411.py),
+Spearman with length, permutation p, threshold 0.007:
+
+| feature | rho | p |
+|---|---|---|
+| mean uses of the 5 most used helpers | +0.19 | 0.49 |
+| share of helpers used once | +0.28 | 0.30 |
+| mean target depth | +0.03 | 0.90 |
+| share of * and / | -0.21 | 0.46 |
+| median log10 helper size | +0.21 | 0.46 |
+| targets made from another target | -0.33 | 0.22 |
+| helpers shared with the other programs | -0.47 | 0.08 |
+
+None goes with length. The two features that look different at all (helper size about
+10^6 against 10^9, sharing 33-46 against 11) only split the bank's family from the
+public/old family; all 12 runs stayed in the bank's family (33-46 shared helpers), so
+within it length depends on none of these. Nothing about the early cooling could be
+read: only final programs exist. No search change proposed; question closed.
+Data: fresh/p0411_progs.json, fresh/r0411_popjobs.jsonl, fresh/feat0411_result.txt.
+
+## Closing note
+
+This session ends here (older model phased out). Outcomes: optimizer A (ruin and
+recreate) 7 pp behind gcg, closed; long runs on independents and mixed share F: 0 wins;
+0820 191 set: no 48-register fit in 8 repairs; 0411 study: one win (162 -> 160), no
+structural feature predicts length.
