@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 22:28 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 22:30 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -73,6 +73,8 @@ From the bank (seed 70, `elegant-euler`), 12 of these puzzles: 2 wins, 2 instruc
 **Which mixed puzzles pay: look at `value_limit` first** (coordination, 25 Dec 16:00 UTC, `data/hot_runs_valid.csv` of `elegant-euler`, valid runs of 1500 s or more). Limit near 10^18 (8e17 or more), 180-219 instructions: 5 wins, 11 instructions in 123 runs.
 Limit below that: 15 wins, 35 instructions in 32 runs. At the same ratio (1.12 or more): 0 wins in 13 runs against 13 in 25. All eight puzzles won at `shi=5` have a low limit, none of the ten with a high one won. Caution: found after the fact, and few puzzles (6 low ones at 180-219).
 Prediction written before the results: seeds 163, 165 and 172 (12 puzzles, all near 10^18) bring 0 or 1 wins. **Result 16:33 UTC: 0 wins in 12.** All long runs at `shi=5` so far (6000 s; seeds 88, 141, 162-168, 172, 174): high limit 0 wins in 20 runs (18 puzzles), low limit 17 wins, 35 instructions in 52 runs (46 puzzles, seeds 173, 177, 180, 181, 183-185 included); this first round is finished except for k19. Not a clean comparison: the high ones are also longer. So no more hot runs on mixed puzzles with a high limit; that leaves 62 mixed ones of 150 or more with a low limit.
+
+**Ranking for new lists, decided 25 Dec 22:30 UTC** (`adoring-maxwell`, `experiments/next_win_check.py`, 112 runs in nine lists, 15 wins): **`value_limit` below 8e17 as a filter, then the ratio.** Winner before loser: ratio alone 0.59, fitted forecast 0.54 (dropped), filter then ratio 0.67 (gain 0.08, 95 % 0.00 to 0.28, resting on two lists, one of them known when the filter was found).
 
 **Which puzzles pay: bank / `random_thr`** (`data/bounds.csv`; found by `adoring-maxwell` for structured puzzles, exp 45). Look back over all long hot runs, bank of 23 Dec 14:30 UTC
 against 123,731, puzzles in quarters by that ratio, instructions gained: structured 0, 0, 2, 17 (last quarter from 1.025); mixed 5, 10, 31, 48 (from 1.07, 1.094, 1.122); it holds
