@@ -16,13 +16,18 @@ def main(d, slack=0):
         try: replay(P[k], q)
         except (ValueError, TypeError): return
         C.setdefault(k, {})[json.dumps(q)] = q
-    for f in [*Path(d).iterdir(), Path("runs/popjobs.jsonl")]:
+    for f in [*sorted((Path(d) / "hist").glob("*.csv"))]:  # older or public submission files
+        try: q = read_submission(f)
+        except Exception as e: print("skipped", f.name, e); continue
+        for k, p in q.items():
+            if k in B and len(p) <= len(B[k]) + slack: add(k, p)
+    for f in [*[x for x in Path(d).iterdir() if x.is_file()], Path("runs/popjobs.jsonl")]:
         if f.suffix == ".csv":
             for x in csv.DictReader(open(f)): add(x["id"], json.loads(x["program"] or "[]"))
         else:
             for l in open(f):
                 x = json.loads(l)
-                for q in ([x["p"]] if x.get("p") else progs(x["out"]) if x.get("out") else [x["prog"]] if isinstance(x.get("prog"), list) else []): add(x["k"], q)
+                for q in ([x["p"]] if x.get("p") else progs(x["out"]) if x.get("out") else [x["prog"]] if isinstance(x.get("prog"), list) else []): add(x.get("k") or x["id"], q)
     R = {x["id"]: x for x in csv.DictReader(open("data/bounds.csv"))}; O = []
     for k, qs in C.items():
         hb = helpers(P[k], B[k])
