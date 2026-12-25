@@ -114,3 +114,8 @@ results stored from another machine and one seed. The two estimates differ by ab
 * Reheating the result of a first run, 400 s in total against one fresh 400 s run: −0.36 ± .55, +0.33 ± .58, +0.01 ± .54 (mu .5, 1.5, 4).
 * Choosing pairs of hidden bases: −0.11 ± .55.
 * Larger presence filters (bitmap 2^21-2^23 bits, multi filter 2^18-2^19): speed 0.93-1.00 of the default over 4 puzzles x 2 seeds of 40 s. Default kept.
+
+### Started from the best known programs (25 Dec): nothing found
+
+v3, 1500 s each, one seed, mild temperature (mu0 .5), on 0795 0670 0054 0587 0573 0012 0915 0764 0843 0530 0229 0621: all 12 came back at
+exactly the bank length (0 shorter). (A first launch crashed at once because of swapped arguments in my command; it gave no data.)
