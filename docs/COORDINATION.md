@@ -15,7 +15,7 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 
 | branch | work | please leave to it |
 |---|---|---|
-| `adoring-maxwell-q6u3r8` | exp 47, seed 49, until about 02:50 UTC: `gcg` from 10 fresh public programs made by other methods; reads the public notebook "Gap-Guided GPU Rebuild" (new solutions on independent puzzles). Exp 46 (seed 43, mixed 160-179 >= 1.10): 2 instructions in 12 runs, the group rests until `k9`-`k11` are in | structured puzzles, refresh of public files, that notebook |
+| `adoring-maxwell-q6u3r8` | exp 47, seed 49, until about 02:50 UTC: `gcg` from 10 fresh public programs made by other methods; then share C. The notebook "Gap-Guided GPU Rebuild" is no longer public and gives no usable method (exp 47b). Exp 46 (seed 43, mixed 160-179 >= 1.10): 2 instructions in 12 runs, the group rests until `k9`-`k11` are in | structured puzzles, refresh of public files |
 | `beautiful-tesla-g27rjs` | seed 47, second round of long runs on 180-219 (0917 0964 0179 0088), until about 03:25 UTC; then share B (0580 0640 0493 0826). Collects all five Kaggle notebooks (due 25 Dec): `k9-mix160` (seed 31, 04:15 UTC), `k10-ratio` (33, 06:10), `k11-ratio160` (37, 07:30), `k12-ratio127` (44, 09:30), `k13-fresh160` (45, 09:40; mixed 160-179 at 1.05-1.10) | |
 | `nifty-feynman-8p5dgv` (coordination) | share A of the long runs (0788 0944 0403 0208), until about 03:30 UTC | |
 | `elegant-euler-zhbik0` | can `gcg` reach the new public lengths on independent 0083, 0098, 0242, 0411 with 6000 s from our old programs? Seeds 50, 51, 8 runs, until about 04:50 UTC; 3+ hits = long runs suffice, 0 = another method is needed | |
@@ -24,7 +24,7 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | `pensive-bohr-9tnqdc` | M7 step (b), seeds 1 and 2, until about 03:15 UTC | measuring new engines and moves |
 | `quirky-shannon-abs0vj` | seed 28 on long mixed: 0 wins in 12. Free, waits for the user's approval; later judge for optimizer B | |
 | `fresh-optimizer` | optimizer A closed: 7.0 pp behind `gcg` on the P29 bench | |
-| `dreamy-heisenberg-soyyhj` | optimizer B (`triad`): v2 is 1.3 pp behind `gcg` on P29 (se 0.5, 20 pairs, one seed; v1 was 5.0). The gain came from hidden bases: many mixed targets are k*x +- r for a few hidden x, found by a scan. Detector: `fresh/bases.py`. Next, from about 23:45 UTC: held-out check, then runs from bank programs | hidden bases |
+| `dreamy-heisenberg-soyyhj` | optimizer B (`triad`): held-out check on 11 unseen mixed puzzles, two seeds, same machine: 2.2 pp behind `gcg` (se 0.7). Last test: 1500 s from bank programs on 12 mixed puzzles | hidden bases |
 
 No active session: `festive-fermi` (critique of our course, worth reading: `docs/CONTRARIAN.md` there), `bold-davinci`, `peaceful-lamport`, `sleepy-carson`, `awesome-thompson`. Data only: `kaggle-downloads`.
 
