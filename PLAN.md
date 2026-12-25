@@ -9,6 +9,7 @@ Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No 
 0257 had three long hot runs before (3 instructions saved), the other three none.
 **Reading, fixed by the coordination session, over these 4 and the 4 of seed 173 (`gifted-mayer`: 0965 0287 0293 0349):** 4+ instructions = the other low-limit mixed puzzles get one `shi=5` run each; 2-3 = undecided; 0-1 = the limit alone is not enough, the ratio still decides.
 Run it: `python3 lowlimit/lowlimit.py check`, `run`, `report`. Status: **running since 25 Dec 16:13 UTC, about 1 h 45 min.** (Rows md5 and replays checked.)
+**Independent puzzles: a low limit shows no sign of paying** (counted by the coordination session, all 247 limits): limit and length cannot be separated, about 1e12 = 69-172 long (87 puzzles), 1e15 = 189-218 (73), 1e17-1e18 = 224-264 (60), the rest short; valid hot runs of 1500 s or more: 2 wins in 54 runs (40 puzzles), 0 in 4, 0 in 8.
 
 ## Oracle test: is it the choice of the region or the search inside it? (seed 125), written 25 Dec before any run that counts
 
