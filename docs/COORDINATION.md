@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 01:20 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 01:50 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -8,7 +8,7 @@ What the user asks a session to do comes before anything in this file.
 
 ## Best bank
 
-**123,670**, `data/best.csv` on `claude/adoring-maxwell-q6u3r8`, 25 Dec 00:50 UTC, with 14 instructions from the public file of 24 Dec 20:34. **Please merge it before the next runs.**
+**123,660** over all branches, 25 Dec 01:47 UTC, on `claude/beautiful-tesla-g27rjs`.
 Merge per puzzle with `python -m tools.frontier merge` (it replays every program).
 
 ## Who does what
@@ -16,7 +16,8 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | branch | work | please leave to it |
 |---|---|---|
 | `adoring-maxwell-q6u3r8` | exp 47, seed 49, until about 02:50 UTC: `gcg` from 10 fresh public programs made by other methods; reads the public notebook "Gap-Guided GPU Rebuild" (new solutions on independent puzzles). Exp 46 (seed 43, mixed 160-179 >= 1.10): 2 instructions in 12 runs, the group rests until `k9`-`k11` are in | structured puzzles, refresh of public files, that notebook |
-| `beautiful-tesla-g27rjs` | seed 47: do long puzzles need longer runs? 8 mixed 180-219 with the highest ratio, 6000 s instead of 2000 s, until about 03:30 UTC; 3+ instructions = long runs for the rest from 1.08, 0 = 180-219 rests. Collects all five Kaggle notebooks (due 25 Dec): `k9-mix160` (seed 31, 04:15 UTC), `k10-ratio` (33, 06:10), `k11-ratio160` (37, 07:30), `k12-ratio127` (44, 09:30), `k13-fresh160` (45, 09:40; mixed 160-179 at 1.05-1.10) | |
+| `beautiful-tesla-g27rjs` | seed 47, second round of long runs on 180-219 (0917 0964 0179 0088), until about 03:25 UTC; then share B (0580 0640 0493 0826). Collects all five Kaggle notebooks (due 25 Dec): `k9-mix160` (seed 31, 04:15 UTC), `k10-ratio` (33, 06:10), `k11-ratio160` (37, 07:30), `k12-ratio127` (44, 09:30), `k13-fresh160` (45, 09:40; mixed 160-179 at 1.05-1.10) | |
+| `nifty-feynman-8p5dgv` (coordination) | share A of the long runs (0788 0944 0403 0208), until about 03:30 UTC | |
 | `elegant-euler-zhbik0` | can `gcg` reach the new public lengths on independent 0083, 0098, 0242, 0411 with 6000 s from our old programs? Seeds 50, 51, 8 runs, until about 04:50 UTC; 3+ hits = long runs suffice, 0 = another method is needed | |
 | `gifted-mayer-d34bvk` | hidden bases in `gcg` (M7). Step (a), P29, 26 pairs: 0.6 pp better in set size (se 0.6), below its mark of 1.0. Step (b) on 12 fresh puzzles runs all the same, by decision of the coordination session, since (a) could not detect 0.6 pp: seeds 3 and 4 here, until about 03:15 UTC. Rule: programs 1.0 pp shorter with t >= 2 over four seeds, otherwise dropped | changes to `gcg` |
 | `brave-euler-9dkm67` | mixed >= 1.10, seeds 32, 38, 42: 5, 9 and 2 instructions in 12 runs each. Now seed 48: 8 of these puzzles with 6000 s instead of 2000 s, until about 03:50 UTC; 4+ instructions = long runs beat more seeds | cone rebuilds |
@@ -35,12 +36,13 @@ fixed beforehand. Batches running at that time finish (24 on 41-60, 26 on 1-20, 
 With seed 7 of `adoring-maxwell` (not a first pass either) the pool is 9 in 44.7 = 5.0. Decision after T4, about 18:00 UTC: T4 wins = its puzzles
 are split over the free machines; no win = the passes go on as a stopgap, seeds from 28.
 
-**Long mixed puzzles 180-219: no gain in 63 local runs** (0 wins, 35 core h, 2000 s each), so no more of them. Before that (24 Dec, 17:20 UTC, `k5`/`k6`): 38 Kaggle runs, 5 wins, 9 instructions (5 on 0375), about 1.8 local core h each. In progress, q8,
-`shr=0.03`, 2000 s local: the 24 never run (`data/long_mixed.json` on `beautiful-tesla`), seed 28; the other 39, seed 29, in three shares. Seed 31 is for mixed 160-179 on Kaggle (4800 s), seed 32 for the ratio test, seed 33 for the Kaggle notebook `k10-ratio` (32 mixed 90-159 by ratio), seeds 34-36 local, seed 37 for the next notebook (20 mixed by ratio, 8000 s). Seeds 38, 39 local. Seed 40 local. Seeds 41-43 local, seed 44 for the next notebook (20 mixed 127-159 by ratio). Seed 45: Kaggle `k13-fresh160`. Seeds 46-51 local. Next free seed: 52.
+**Long mixed puzzles 180-219 need long runs.** 6000 s local (seed 47, `beautiful-tesla`): 3 wins, 10 instructions in 4 runs, 0.7 core h each (0876 182 -> 175, 0345 -> 182, 0692 -> 184).
+2000 s brought 0 wins in 63 runs (35 core h), so don't use that length there. Next, seed 52, 6000 s, shares of 4 by ratio: A coordination, B `beautiful-tesla`,
+C (0698 0106 0375 0594) `adoring-maxwell` from about 02:50 UTC, D (0819 0725 0342 0751) `pensive-bohr` from about 03:15 UTC.
 
 **Which puzzles pay: bank / `random_thr`** (`data/bounds.csv`; found by `adoring-maxwell` for structured puzzles, exp 45). Look back over all long hot runs, bank of 23 Dec 14:30 UTC
 against 123,731, puzzles in quarters by that ratio, instructions gained: structured 0, 0, 2, 17 (last quarter from 1.025); mixed 5, 10, 31, 48 (from 1.07, 1.094, 1.122); it holds
-inside every length group of the mixed puzzles. **Confirmed for mixed puzzles** on fresh runs (seed 32, rule fixed beforehand): 7 wins, 12 instructions in 24 runs, 1.1 core h each (0795, 0117, 0466, 0573, 0012, 0587, 0415). **Not confirmed for structured puzzles:** 48 fresh runs at 1.05 or more (exp 45, `pensive-bohr` P33, `elegant-euler` G23): 3 wins, 5 instructions, 6.1 core h each. **Best group so far: mixed 160-179 at 1.10 or more**: 8 wins, 16 instructions in 29 local runs (seed 32: 0795, 0117, 0466, 0573, 0012; seed 35: 0764, 0915, 0397); second seed on the same puzzles (40): 1 win, 4 instructions in 12 (0531 -4). Seed 38: 3 wins, 9 instructions in 12 runs (0670 -3, 0054 -3 with few earlier runs, 0587 -3 with many), 0.74 core h each. Many earlier runs wear it off: seed 36, 12 mixed at 1.13-1.15 with 6-8 runs before, 1 win, 1 instruction in 4.3 core h. Below the mark: seed 34, 12 mixed 128-155 at 1.095-1.108, 0 wins. On long puzzles the ratio has not helped: 12 mixed 180-219 at 1.10 or more, 0 wins (seeds 28, 29). Structured on Kaggle, all notebooks: 2 wins in 56 runs at 1.05 or more, 1 in 228 below. 
+inside every length group of the mixed puzzles. **Confirmed for mixed puzzles** on fresh runs (seed 32, rule fixed beforehand): 7 wins, 12 instructions in 24 runs, 1.1 core h each (0795, 0117, 0466, 0573, 0012, 0587, 0415). **Not confirmed for structured puzzles:** 48 fresh runs at 1.05 or more (exp 45, `pensive-bohr` P33, `elegant-euler` G23): 3 wins, 5 instructions, 6.1 core h each. **Best group so far: mixed 160-179 at 1.10 or more**: 8 wins, 16 instructions in 29 local runs (seed 32: 0795, 0117, 0466, 0573, 0012; seed 35: 0764, 0915, 0397); second seed on the same puzzles (40): 1 win, 4 instructions in 12 (0531 -4). Seed 38: 3 wins, 9 instructions in 12 runs (0670 -3, 0054 -3 with few earlier runs, 0587 -3 with many), 0.74 core h each. Many earlier runs wear it off: seed 36, 12 mixed at 1.13-1.15 with 6-8 runs before, 1 win, 1 instruction in 4.3 core h. Below the mark: seed 34, 12 mixed 128-155 at 1.095-1.108, 0 wins. On long puzzles 2000 s runs brought nothing even at 1.10 or more; they need 6000 s, see below. Structured on Kaggle, all notebooks: 2 wins in 56 runs at 1.05 or more, 1 in 228 below. 
 Mixed 160-179 at 1.05-1.10 with few earlier runs (seeds 39, 41): 4 wins, 5 instructions in 20 runs, 2.2 core h each, all at 1.063-1.084. Second seed there (46): 0 wins in 12, so the group rests until the notebooks are in.
 **Choose puzzles by this ratio: mixed from 1.10, mixed 160-179 from 1.05; prefer those with few long runs.** It explains the 24 long mixed puzzles of seed 28 (0 wins in 13.4 core h; median ratio 1.05).
 
