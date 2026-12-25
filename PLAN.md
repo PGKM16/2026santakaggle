@@ -8,7 +8,24 @@ Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No 
 **Runs.** Mixed 0622 0582 0148 0257, limit about 1e15-3e15, start = bank of `9c3151b` (123,546): 151 152 154 162, ratio now 1.061 1.061 1.059 1.044. `shi=5` -> 0.08, n=8 k=2 seg=24 shr=0.03, 6000 s, seed 177, one run each, 6.7-6.9 core h. `bin/gcrelay`: same search as `gcpop`, also prints every final copy.
 0257 had three long hot runs before (3 instructions saved), the other three none.
 **Reading, fixed by the coordination session, over these 4 and the 4 of seed 173 (`gifted-mayer`: 0965 0287 0293 0349):** 4+ instructions = the other low-limit mixed puzzles get one `shi=5` run each; 2-3 = undecided; 0-1 = the limit alone is not enough, the ratio still decides.
-Run it: `python3 lowlimit/lowlimit.py check`, `run`, `report`. Status: **running since 25 Dec 16:13 UTC, about 1 h 45 min.** (Rows md5 and replays checked.)
+Run it: `python3 lowlimit/lowlimit.py check`, `run`, `report`. Status: **finished 25 Dec 17:53 UTC: 2 instructions here, 8 with seed 173, so the mark of 4+ is met.** (Rows md5 and replays checked.)
+
+**Result (4 of 4 runs valid, 6.7 core h): 1 win, 0257 162 -> 160 (in `data/best.csv` here).** With seed 173: 4 wins, 8 instructions in 8 runs, 13.4 core h, 1.7 core h per instruction. By start length:
+
+| puzzle | seed | start | shortest end | ratio | start values |
+|---|---|---|---|---|---|
+| 0622 | 177 | 151 | 155 (+4) | 1.061 | 5 |
+| 0582 | 177 | 152 | 156 (+4) | 1.061 | 5 |
+| 0148 | 177 | 154 | 158 (+4) | 1.059 | 4 |
+| 0349 | 173 | 157 | 162 (+5) | 1.051 | 5 |
+| 0257 | 177 | 162 | **160 (-2)** | 1.044 | 2 |
+| 0287 | 173 | 171 | **169 (-2)** | 1.055 | 2 |
+| 0293 | 173 | 171 | **170 (-1)** | 1.050 | 2 |
+| 0965 | 173 | 174 | **171 (-3)** | 1.068 | 2 |
+
+* **The eight split cleanly, but not by limit or ratio:** all wins have 2 start values and 162 or more instructions, all misses 4-5 start values and 157 or fewer. Found after the fact (Fisher p 0.03, two-sided), and the two explanations cannot be told apart here.
+* Check on older data (valid mixed runs of 1500 s or more in `data/hot_runs_valid.csv`, these eight puzzles left out): win runs 23 % with 2 start values (101 runs), 15 % with 3 (149), 12 % with 4-5 (185); puzzles won at least once 13 of 33, 11 of 51, 11 of 68. Same direction, much weaker: instructions per run differ little at 160-179 long (0.36 / 0.31 / 0.31), and first long runs at 140-179 show no advantage (2 of 11, 2 of 18, 4 of 20). A hint for the order of the puzzles, no rule.
+* The three misses here end exactly 4 above the bank, with most copies within 0-2 of each other: not near misses.
 **Independent puzzles: a low limit shows no sign of paying** (counted by the coordination session, all 247 limits): limit and length cannot be separated, about 1e12 = 69-172 long (87 puzzles), 1e15 = 189-218 (73), 1e17-1e18 = 224-264 (60), the rest short; valid hot runs of 1500 s or more: 2 wins in 54 runs (40 puzzles), 0 in 4, 0 in 8.
 
 ## Oracle test: is it the choice of the region or the search inside it? (seed 125), written 25 Dec before any run that counts
