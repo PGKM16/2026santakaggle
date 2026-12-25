@@ -1,6 +1,8 @@
 """Hand value sets that have no 48-register program yet to the engine's repair walk (bin/gcp --finish 1: neutral swaps + schedule annealing,
 `Repair::run`), shortest first. The engine resumes from a checkpoint (the start program's value set) and repairs the sets of its .raw file.
 python -m tools.repair_sets ID START.csv SETS.json SECS [--exe bin/gcp] [--seed 1]   (SETS.json: list of lists of derived values)
+TRAP: only sets shorter than the number of different VALUES of the start program are tried (a program that computes a value twice has fewer values
+than instructions). Check 'tried' in the REP line; if it is 0, start from a longer program.
 Prints the repaired length; a valid shorter program is printed as JSON on the last line."""
 import argparse, json, re, subprocess, sys
 from pathlib import Path
