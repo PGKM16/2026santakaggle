@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 01:50 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 02:40 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -8,14 +8,14 @@ What the user asks a session to do comes before anything in this file.
 
 ## Best bank
 
-**123,660** over all branches, 25 Dec 01:47 UTC, on `claude/beautiful-tesla-g27rjs`.
+**123,656**, `data/best.csv` on `claude/adoring-maxwell-q6u3r8`, merged over all branches, 25 Dec 02:39 UTC.
 Merge per puzzle with `python -m tools.frontier merge` (it replays every program).
 
 ## Who does what
 
 | branch | work | please leave to it |
 |---|---|---|
-| `adoring-maxwell-q6u3r8` | exp 47, seed 49, until about 02:50 UTC: `gcg` from 10 fresh public programs made by other methods; then share C. The notebook "Gap-Guided GPU Rebuild" is no longer public and gives no usable method (exp 47b). Exp 46 (seed 43, mixed 160-179 >= 1.10): 2 instructions in 12 runs, the group rests until `k9`-`k11` are in | structured puzzles, refresh of public files |
+| `adoring-maxwell-q6u3r8` | share C of the long runs, until about 04:25 UTC; then seed 54: rerun puzzles right after a win (0531 0706 0335 0965 0257 0838 0415 0518 0117). Exp 47: fresh public programs as starts brought 0 instructions in 8 runs; 0518 and 0117 won again, 172 -> 170 each | structured puzzles, refresh of public files |
 | `beautiful-tesla-g27rjs` | seed 47, second round of long runs on 180-219 (0917 0964 0179 0088), until about 03:25 UTC; then share B (0580 0640 0493 0826). Collects all five Kaggle notebooks (due 25 Dec): `k9-mix160` (seed 31, 04:15 UTC), `k10-ratio` (33, 06:10), `k11-ratio160` (37, 07:30), `k12-ratio127` (44, 09:30), `k13-fresh160` (45, 09:40; mixed 160-179 at 1.05-1.10) | |
 | `nifty-feynman-8p5dgv` (coordination) | share A of the long runs (0788 0944 0403 0208), until about 03:30 UTC | |
 | `elegant-euler-zhbik0` | can `gcg` reach the new public lengths on independent 0083, 0098, 0242, 0411 with 6000 s from our old programs? Seeds 50, 51, 8 runs, until about 04:50 UTC; 3+ hits = long runs suffice, 0 = another method is needed | |
