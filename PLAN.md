@@ -172,6 +172,8 @@ M7 step (b) seeds 1-2 result (01:11-03:10 UTC, 48 runs, 8 core-h): b10 vs base, 
 P34 (from 03:10 UTC): share D, long mixed 0819 0725 0342 0751, seed 52, 6000 s, q8: `runs/seed52.sh`. Bank at start 123,653.
 P34 result (03:10-04:51 UTC, 4 x 6000 s = 6.7 core-h): **no win**. 0751 186 and 0725 190 tie, 0342 +4, 0819 +2. Bank 123,653.
 P35 (from 04:52 UTC): second seed on 0788 0944 0403 0208 (ratio 1.10-1.11), seed 63, 6000 s, q8; fixed before: 0 wins = these four rest. `runs/seed63.sh`.
+P35 result (4 x 6000 s = 6.7 core-h): 0 wins. 0788 203 (bank 200), 0403 205 (203), 0208 203 (201), 0944 196 (189). By the fixed reading these four rest. Bank 123,643.
+
 Driver `runs/seed26.sh` (3 batches, bank merged from all branches before each: 123,760 at start), log `runs/seed26.log`. Smoke test (20 s, 0621): runs.
 
 ## Survey of public methods (22 Dec) — what exists, what is missing
