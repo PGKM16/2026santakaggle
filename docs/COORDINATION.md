@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 13:20 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 13:21 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -26,7 +26,7 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | `brave-euler-9dkm67` | **closed on 25 Dec 08:40 UTC at the user's request**, everything pushed. Its seed 88 run (`shi=5`) was lost in a container restart, no result; `gifted-mayer` runs it. Its standard step after merges with 10 or more new programs (`rb_cone.py --fmin 6 --fmax 7 --cf 1` on the changed ids, tools on its branch) is now done by coordination | cone rebuilds |
 | `pensive-bohr-9tnqdc` | **closed 25 Dec 10:04 UTC**, all pushed (`docs/CLOSING_pensive-bohr.md`). `n=16 k=4` with `shi=10` (seed 94, 6000 s): final sets 0037 177, 0345 180, 0692 179, 0917 195 against 176 177 178 196 with `n=8` (seed 69), 1.0 longer on average: **`n=8 k=2` stays the setting**. Its 2 wins came from older starts and are behind today's bank | engine settings |
 | `quirky-shannon-abs0vj` | **closed 25 Dec 09:52 UTC**, all pushed. Seed 92 (`shi=10`, 6000 s; 0580 204, 0640 186, 0493 210, 0826 184): 0 wins, but 5 over the bank in total against 23 for seed 52 at `shi=20`, i.e. 4.5 shorter on average | Q26-Q30 |
-| `independent-puzzles` | new, starting 25 Dec 09:53 UTC: `shi=10` and `shi=4`, 2000 s, on 12 independent puzzles from the programs of 21 December (known room); 3+ of 12 beat the start = pass. Seeds 124-135 | |
+| `independent-puzzles` | free; next work after the leash test and seed 161 (about 14:30 UTC). **Cooler starts on independent puzzles: dropped.** 12 puzzles from the programs of 21 December (known room mostly 1), 2000 s, seed 124: `shi=10` 0 of 12 beat the start, sets 3.75 above it, 35 % kept; `shi=4` 1 of 12, 1.83 above, 59 % kept; 13.4 core h. `shi=4` ends 1.92 shorter (se 0.69), perhaps only because it stays nearer to the start. This is the control for the leash test. All programs in `indep/results.jsonl` | |
 | `fresh-optimizer` | **closed 25 Dec 09:14 UTC**, all pushed. 0411: 162 -> 160 (seed 78) in 12 runs, 6.7 core h, seeds 74-85, ends 160-166; no feature of the program separates short from long ends (0 of 7 at p < 0.007), no change to the engine proposed | |
 | `dreamy-heisenberg-soyyhj` | `shi=5`, 6000 s on mixed 160-179: seed 166 on 0518 0117 0475 0849 until about 15:00 UTC, then seed 167 on 0508 0764 0397 0030 until about 16:45; 4+ instructions = long runs at `shi=5` for this range, 0-1 = short runs only. Seeds 136 and 144 (`shi=10`, 2000 s, the same 12 mixed of 150-179): 4, then 1 instruction, 2.7 core h each: **they rest**. End programs in `fresh/gcg_ends.csv` | optimizer B, closed |
 
