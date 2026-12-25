@@ -222,3 +222,8 @@ Paired difference +0.25 (se 0.58). The seven puzzles with the same start program
 start: +2.25 against +1.42. The instruction mark is met by one puzzle; the averages do not favour the warmer end.
 Not stopped too early as far as visible: mean length of the 8 copies above the start 2.17, 2.24, 2.11, 1.83, 1.85 over the last five steps (s .34 to .20),
 final spread 2.1 (2.6 in seed 193 at slo 0.08, other puzzles). Bank 123,508, replayed with the second checker.
+
+### Warmer end, paired test (from 25 Dec, 23:26 UTC): running
+
+Seed 211, shi 5, 2000 s, slo 0.2 and slo 0.08 side by side from the same start and seed on 0605 0140 0291 0148 0349 0172, bank 123,495. Rule fixed beforehand:
+0.2 replaces 0.08 only if its mean is at least 0.5 shorter and it wins no fewer instructions; otherwise 0.08 stays and the question is closed.
