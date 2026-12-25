@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 08:23 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 08:31 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -8,7 +8,7 @@ What the user asks a session to do comes before anything in this file.
 
 ## Best bank
 
-**123,602**, `data/best.csv` on `claude/nifty-feynman-8p5dgv`, merged over all branches, all programs replayed, 25 Dec 08:23 UTC. Submission of 123,603 to the competition approved by the user on 25 Dec, waiting for Kaggle's request limit; coordination submits, nobody else.
+**123,601**, `data/best.csv` on `claude/nifty-feynman-8p5dgv`, merged over all branches, all programs replayed, 25 Dec 08:30 UTC. Submission of 123,603 to the competition approved by the user on 25 Dec, waiting for Kaggle's request limit; coordination submits, nobody else.
 Leaderboard on 25 Dec (read by the user): #1 118,811, unchanged since 23 Dec and possibly holding back a better score; #2 119,117. We are 4,792 and 4,486 behind; nothing submitted yet.
 Merge per puzzle with `python -m tools.frontier merge` (it replays every program).
 
@@ -18,7 +18,7 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 |---|---|---|
 | `adoring-maxwell-q6u3r8` | 6000 s on 0117 0663 0397 0915, seed 86, until about 09:50 UTC; 2+ instructions = long runs standard for 160-179 at 1.10+, 0-1 = closed. Before (seed 59, 0849 0764 0508 0518): 1 win, 2 instructions (0764 -> 175); with seed 48 that is 4 in 12 long runs below 180, 5.0 core h each. Public file of 25 Dec 07:34 merged: 5 instructions (0093 0224 0379 0787) | structured puzzles, refresh of public files |
 | `beautiful-tesla-g27rjs` | cooler start (`shi=10`), second half: 0876 0964 0179 0088, seed 87, 6000 s, until about 09:45 UTC, paired with seed 68; 5+ instructions or sets 2+ shorter = `shi=10` for long runs. Collects the Kaggle notebooks: `k10-ratio` (seed 33, done, download still refused with 429), `k11-ratio160` (37, 07:30), `k12-ratio127` (44, 09:30), `k13-fresh160` (45, 09:40), `k14-long` (53, about 15:00), `k15-top8` (67, about 17:00; to be replaced by a cooler version, seed 91, if the tests agree) | |
-| `nifty-feynman-8p5dgv` (coordination) | mixed 129-150 at ratio 1.12-1.15 without a run since seed 30: 0140 0854 0353 0194 0673 0407 0861 0969 0062 0291 0038 0934, seed 72, 2000 s, until about 08:35 UTC; read together with seed 73 | |
+| `nifty-feynman-8p5dgv` (coordination) | `shi=10`, 6000 s on 0788 0944 0403 0208, seed 90, until about 10:15 UTC, paired with seeds 52 and 63 (0 wins; seed 63 sets 203 196 205 203 at bank 200 189 203 201); 2+ instructions or sets 2+ shorter = the cooler start reopens these. Before: seed 72 on 12 mixed of 129-150: 2 wins, 2 instructions in 6.7 core h (0353 -> 133, 0291 -> 147); read together with seed 73 | |
 | `elegant-euler-zhbik0` | `shi=10` at 2000 s on mixed 160-179: 0849 0508 0764 0573 0663 0466 0397 0915 0012 0795 0030 0670, seed 89, paired with seed 64, until about 09:45 UTC | |
 | `gifted-mayer-d34bvk` | mixed 127-150 at ratio 1.11-1.12: 0734 0903 0468 0935 0666 0782 0920 0426 0489 0384 0458 0157, seed 73, 2000 s, until about 09:15 UTC; read together with seed 72: 6+ instructions in 24 runs = go on, 0-2 = rests. 0051 stays at 259 (0 of 12 shorter sets fit, 900 s each) | changes to `gcg` |
 | `brave-euler-9dkm67` | still cooler: `shi=5` on 0037 0345 0692 0917, seed 88, 6000 s, until about 09:50 UTC. Standard step after merges with 10 or more new programs: cone search on cones of 6-7 (E39: 1 win in 60 new programs, 0.24 core h); on the whole bank and on ties 0 (E39b) | cone rebuilds |
