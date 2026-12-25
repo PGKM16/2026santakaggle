@@ -1,0 +1,1001 @@
+id,family,bank,ratio,proper_runs,short_runs,rough_runs,local_core_h,wins,instructions,closest_set_to_bank,running,runs
+scored_0001,independent,213,1.192,0,0,0,0.0,0,0,,,
+scored_0002,independent,227,1.189,0,0,0,0.0,0,0,,,
+scored_0003,mixed,180,1.043,1,0,1,0.56,0,0,5,,k6-longmix* s29
+scored_0004,independent,199,1.201,0,0,0,0.0,0,0,,,
+scored_0005,independent,46,1.153,0,0,0,0.0,0,0,,,
+scored_0006,structured,107,0.685,2,0,0,1.28,0,0,0,,exp41b-e-s3 exp41g-s4
+scored_0007,structured,127,0.764,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0008,structured,102,0.829,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0009,mixed,28,0.814,0,0,0,0.0,0,0,,,
+scored_0010,independent,167,1.179,0,1,0,0.36,0,0,4,,k1-ind~
+scored_0011,structured,104,0.675,1,0,0,0.64,0,0,1,,exp41b-e-s3
+scored_0012,mixed,159,1.091,7,0,9,3.89,2,4,0,k16-cool160 s140,exp39-s3-rough-p8* exp39-s3-rough-c8* exp39-s4-rough-p8* k3k4* k3k4* exp42-s5-rough* k9-s31* s32 s35 k11-ratio160* exp46-s43-rough* s40 s64 s65 G28-s89 G29-s121
+scored_0013,independent,162,1.166,1,0,0,0.61,0,0,6,,G19-ind-s31
+scored_0014,mixed,24,1.159,0,0,0,0.0,0,0,,,
+scored_0015,independent,205,1.19,0,0,0,0.0,0,0,,,
+scored_0016,structured,120,0.805,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0017,structured,105,0.956,1,0,0,0.64,0,0,1,,exp41b-e-s3
+scored_0018,structured,108,0.984,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0019,structured,22,1.128,0,0,0,0.0,0,0,,,
+scored_0020,independent,228,1.199,0,0,0,0.0,0,0,,,
+scored_0021,mixed,36,1.081,0,0,0,0.0,0,0,,,
+scored_0022,structured,100,0.934,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0023,independent,146,1.143,1,0,0,0.61,0,0,12,,G19-ind-s31
+scored_0024,structured,28,1.124,0,0,0,0.0,0,0,,,
+scored_0025,structured,114,0.956,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0026,independent,164,1.137,0,0,0,0.0,0,0,,,
+scored_0027,structured,99,0.912,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0028,structured,116,0.731,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0029,mixed,34,1.033,0,0,0,0.0,0,0,,,
+scored_0030,mixed,173,1.101,8,2,0,6.11,0,0,2,k16-cool160 s140,exp42-s5~ k9-s31~ s32 s38 k11-ratio160 s42 s48-6000 s64 G28-s89 G29-s121
+scored_0031,independent,232,1.215,1,0,0,0.85,0,0,1,,k5-long
+scored_0032,structured,97,0.95,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0033,independent,197,1.195,0,0,0,0.0,0,0,,,
+scored_0034,independent,156,1.162,1,0,0,0.61,0,0,5,,G19-ind-s31
+scored_0035,structured,98,1.013,1,0,0,0.64,0,0,2,,exp41b-e-s3
+scored_0036,independent,214,1.18,0,0,0,0.0,0,0,,,
+scored_0037,mixed,173,1.103,8,0,0,11.41,3,9,0,k15-top8 s137-139,k5-long s29 s47-6000 s57-6000 s66-6000 s69-6000-cool s88 s94-n16
+scored_0038,mixed,131,1.125,2,8,0,3.65,0,0,3,k18-cool127,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ T3-s25~ exp41h-s7~ P30-s26~ k10-ratio~ k12-ratio127 s72
+scored_0039,structured,101,1.122,0,0,2,0.0,0,0,1,s95,exp42b-s7-rough* exp45-s3-rough*
+scored_0040,independent,158,1.14,0,0,0,0.0,0,0,,,
+scored_0041,structured,113,0.938,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0042,independent,154,1.187,0,0,0,0.0,0,0,,,
+scored_0043,independent,200,1.2,0,0,0,0.0,0,0,,,
+scored_0044,structured,71,1.101,0,0,0,0.0,0,0,,,
+scored_0045,mixed,144,1.12,1,4,6,2.0,0,0,2,k18-cool127,exp42-s5-rough* k7-s21* k8-s22* T3-s23~ exp41h-s7-rough* M3-s24~ P30-s26~ G20-s27~ k10-ratio* k12-ratio127* s70
+scored_0046,structured,27,0.978,0,0,0,0.0,0,0,,,
+scored_0047,mixed,155,1.097,1,7,0,2.72,1,2,0,s136,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ exp41h-s7~ M3-s24~ G20-s27~ s34
+scored_0048,mixed,127,1.057,0,5,0,1.44,0,0,5,,exp42-s5~ k7-s21~ T3-s23~ exp41h-s7~ G20-s27~
+scored_0049,mixed,137,1.075,0,8,0,2.35,0,0,0,,exp42-s5~ k7-s21~ k8-s22~ T3-s23~ exp41h-s7~ M3-s24~ P30-s26~ G20-s27~
+scored_0050,structured,26,1.079,0,0,0,0.0,0,0,,,
+scored_0051,independent,259,1.207,0,0,0,0.0,0,0,,,
+scored_0052,structured,97,1.067,1,0,0,0.64,0,0,1,,exp41b-e-s3
+scored_0053,structured,107,0.672,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0054,mixed,165,1.087,6,0,8,4.44,1,3,0,k17-cool105,exp39-s3-rough-p8* exp39-s3-rough-c8* exp39-s4-rough-p8* k3k4* k3k4* exp42-s5-rough* k9-s31* s32 s38 s42 k13-fresh160* s46 s48-6000 s65
+scored_0055,independent,69,1.092,0,0,0,0.0,0,0,,,
+scored_0056,mixed,24,1.091,0,0,0,0.0,0,0,,,
+scored_0057,independent,200,1.189,0,0,0,0.0,0,0,,,
+scored_0058,independent,245,1.185,0,0,0,0.0,0,0,,,
+scored_0059,mixed,122,1.037,0,2,4,0.72,0,0,1,,exp40-s3-rough* exp42-s5-rough* k7-s21* T3-s23~ exp41h-s7-rough* G20-s27~
+scored_0060,independent,238,1.201,0,0,0,0.0,0,0,,,
+scored_0061,tiny,4,1.0,0,0,0,0.0,0,0,,,
+scored_0062,mixed,131,1.114,2,8,0,3.65,1,2,1,k18-cool127,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ exp41h-s7~ M3-s24~ k10-ratio~ s36~ k12-ratio127 s72
+scored_0063,structured,100,0.908,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0064,structured,107,0.927,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0065,mixed,34,1.076,0,0,0,0.0,0,0,,,
+scored_0066,mixed,36,1.108,0,0,0,0.0,0,0,,,
+scored_0067,independent,245,1.208,1,0,0,0.85,0,0,1,,k5-long
+scored_0068,structured,114,0.738,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0069,independent,259,1.216,1,0,0,0.85,0,0,1,,k5-long
+scored_0070,structured,113,0.811,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0071,structured,100,1.106,2,1,0,1.45,0,0,1,s95,exp42b-s7~ exp45-s3 exp47-s49
+scored_0072,structured,99,0.767,2,0,0,1.28,0,0,0,,exp41b-e-s3 exp41g-s4
+scored_0073,structured,107,1.014,1,0,0,0.64,0,0,1,,exp41b-e-s3
+scored_0074,independent,194,1.186,0,0,0,0.0,0,0,,,
+scored_0075,independent,240,1.212,0,0,0,0.0,0,0,,,
+scored_0076,mixed,128,1.108,2,2,8,1.83,0,0,3,,exp39-s3-rough-p8* exp39-s3-rough-c8* exp39-s4-rough-p8* k3k4* k3k4* exp42-s5-rough* k7-s21* T3-s23~ exp41h-s7-rough* G20-s27~ s34 s70
+scored_0077,structured,95,1.051,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0078,structured,96,1.109,2,0,0,1.28,1,2,0,s95,exp41b-e-s3 exp41g-s4
+scored_0079,structured,127,0.995,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0080,mixed,131,1.084,1,2,5,1.28,1,3,2,,exp39-s3-rough-p8* exp40-s3-rough* exp42-s5-rough* k7-s21* T3-s23~ exp42b-s7-rough* T3-s25~ s70
+scored_0081,structured,109,1.076,1,1,0,0.81,0,0,1,,exp42b-s7~ s45x-struct
+scored_0082,structured,92,0.603,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0083,independent,160,1.16,1,1,2,1.0,0,0,3,,k1-ind~ exp47-s49 s50s51-ind-6000* s50s51-ind-6000*
+scored_0084,mixed,37,1.072,0,0,0,0.0,0,0,,,
+scored_0085,structured,84,1.116,0,0,0,0.0,0,0,,,
+scored_0086,structured,95,0.995,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0087,independent,229,1.2,0,0,0,0.0,0,0,,,
+scored_0088,mixed,189,1.12,6,0,0,8.89,0,0,0,k15-top8 s141,s28 s47-6000 s58-6000 s68-6000 s71-6000-n16 s87
+scored_0089,structured,103,1.016,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0090,mixed,161,1.083,3,2,0,2.22,0,0,1,k17-cool105,exp42-s5~ k9-s31~ s39 k13-fresh160 s46
+scored_0091,structured,23,0.858,0,0,0,0.0,0,0,,,
+scored_0092,mixed,33,1.093,0,0,0,0.0,0,0,,,
+scored_0093,structured,95,1.002,0,1,0,0.17,0,0,3,,exp42b-s7~
+scored_0094,independent,233,1.191,0,0,0,0.0,0,0,,,
+scored_0095,mixed,31,1.088,0,0,0,0.0,0,0,,,
+scored_0096,independent,160,1.167,1,0,0,0.61,0,0,4,,G19-ind-s31
+scored_0097,structured,86,1.08,0,0,0,0.0,0,0,,,
+scored_0098,independent,172,1.185,0,0,5,0.0,0,0,1,,exp39-s3-rough-p8* exp40-s3-rough* exp47-s49-rough* s50s51-ind-6000* s50s51-ind-6000*
+scored_0099,structured,118,0.809,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0100,structured,116,0.923,1,0,0,0.64,0,0,1,,exp41b-e-s3
+scored_0101,structured,108,1.067,1,1,0,0.81,0,0,0,,exp42b-s7~ s45x-struct
+scored_0102,structured,112,0.749,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0103,mixed,38,1.041,0,0,0,0.0,0,0,,,
+scored_0104,independent,215,1.198,0,0,0,0.0,0,0,,,
+scored_0105,mixed,134,1.119,1,4,5,2.0,2,2,0,,exp40-s3-rough* exp42-s5-rough* T3-s21~ k8-s22* T3-s23~ exp41h-s7-rough* M3-s24~ G20-s27~ k10-ratio* s70
+scored_0106,mixed,201,1.082,3,0,0,3.89,1,1,0,,s28 exp48-s52 s93
+scored_0107,independent,229,1.2,0,0,0,0.0,0,0,,,
+scored_0108,independent,171,1.185,0,0,0,0.0,0,0,,,
+scored_0109,structured,108,0.802,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0110,mixed,151,1.067,0,5,0,1.44,0,0,2,,exp42-s5~ k7-s21~ T3-s23~ T3-s25~ exp41h-s7~
+scored_0111,mixed,185,1.047,1,0,0,0.56,0,0,6,,s28
+scored_0112,independent,200,1.213,1,0,0,1.67,0,0,,,s55-ind-6000
+scored_0113,structured,26,1.176,0,0,0,0.0,0,0,,,
+scored_0114,independent,158,1.165,1,0,0,0.61,0,0,4,,G19-ind-s31
+scored_0115,independent,195,1.21,1,0,0,1.67,0,0,,,s55-ind-6000
+scored_0116,structured,79,1.106,0,0,0,0.0,0,0,,,
+scored_0117,mixed,170,1.109,8,2,0,6.54,4,5,1,k16-cool160 s136,k6-longmix~ k9-s31~ s32 s35 k11-ratio160 exp46-s43 s40 exp47-s49 exp49-s54 exp51-s86
+scored_0118,structured,95,1.098,1,1,0,0.81,0,0,1,,exp42b-s7~ exp45-s3
+scored_0119,mixed,192,1.063,2,1,0,2.58,0,0,0,,k6-longmix~ s29 s60s61-6000
+scored_0120,mixed,173,1.052,1,2,0,1.1,0,0,1,,exp42-s5~ k9-s31~ s41
+scored_0121,independent,42,1.12,0,0,0,0.0,0,0,,,
+scored_0122,independent,147,1.151,1,0,0,0.61,0,0,5,,G19-ind-s31
+scored_0123,independent,202,1.186,0,0,0,0.0,0,0,,,
+scored_0124,mixed,24,1.091,0,0,0,0.0,0,0,,,
+scored_0125,structured,95,0.93,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0126,tiny,4,1.0,0,0,0,0.0,0,0,,,
+scored_0127,structured,95,0.74,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0128,structured,98,0.911,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0129,independent,252,1.191,0,0,0,0.0,0,0,,,
+scored_0130,mixed,22,1.095,0,0,0,0.0,0,0,,,
+scored_0131,structured,87,1.118,0,1,0,0.25,0,0,1,,exp41f-s3~
+scored_0132,structured,91,1.033,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0133,mixed,197,1.056,2,0,0,2.22,0,0,1,,s28 s60s61-6000
+scored_0134,independent,26,0.992,0,0,0,0.0,0,0,,,
+scored_0135,structured,84,1.113,0,0,0,0.0,0,0,,,
+scored_0136,structured,95,0.675,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0137,independent,48,1.137,0,0,0,0.0,0,0,,,
+scored_0138,structured,86,1.148,0,1,0,0.25,0,0,1,,exp41f-s3~
+scored_0139,independent,163,1.135,0,0,0,0.0,0,0,,,
+scored_0140,mixed,146,1.152,2,7,0,3.29,0,0,1,k18-cool127,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ exp41h-s7~ M3-s24~ k10-ratio~ k12-ratio127 s72
+scored_0141,structured,112,1.031,0,1,0,0.17,1,1,0,,exp42b-s7~
+scored_0142,structured,104,1.088,1,1,0,0.81,1,1,1,,exp42b-s7~ exp45-s3
+scored_0143,structured,112,0.669,1,0,0,0.64,0,0,1,,exp41b-e-s3
+scored_0144,structured,103,1.01,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0145,independent,207,1.209,0,0,0,0.0,0,0,,,
+scored_0146,independent,244,1.208,0,0,0,0.0,0,0,,,
+scored_0147,structured,87,1.064,0,1,0,0.25,0,0,0,,exp41f-s3~
+scored_0148,mixed,154,1.059,0,3,9,1.08,0,0,0,,exp39-s3-rough-p8* exp39-s3-rough-c8* exp39-s4-rough-p8* k3k4* k3k4* exp42-s5-rough* k7-s21* k8-s22* T3-s23~ exp41h-s7-rough* M3-s24~ P30-s26~
+scored_0149,structured,16,1.019,0,0,0,0.0,0,0,,,
+scored_0150,independent,153,1.165,1,0,0,0.61,0,0,5,,G19-ind-s31
+scored_0151,structured,26,0.989,0,0,0,0.0,0,0,,,
+scored_0152,structured,103,1.013,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0153,structured,91,0.843,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0154,mixed,140,1.058,0,3,9,1.08,0,0,2,,exp39-s3-rough-p8* exp39-s3-rough-c8* exp39-s4-rough-p8* k3k4* k3k4* exp42-s5-rough* k7-s21* k8-s22* T3-s23~ exp41h-s7-rough* M3-s24~ P30-s26~
+scored_0155,independent,209,1.189,0,0,0,0.0,0,0,,,
+scored_0156,structured,108,0.934,1,0,0,0.64,0,0,2,,exp41b-e-s3
+scored_0157,mixed,139,1.11,1,8,0,3.08,0,0,0,,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ T3-s25~ exp41h-s7~ P30-s26~ k10-ratio~ s73
+scored_0158,mixed,136,1.154,4,7,0,4.4,0,0,2,k18-cool127,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ T3-s25~ exp41h-s7~ M3-s24~ s32 s38 s42 k12-ratio127
+scored_0159,mixed,200,1.063,1,1,0,0.92,0,0,0,,k6-longmix~ s29
+scored_0160,mixed,166,1.031,0,1,0,0.18,0,0,0,,exp42-s5~
+scored_0161,mixed,137,1.102,2,4,6,2.56,0,0,1,,exp39-s3-rough-p8* exp40-s3-rough* exp42-s5-rough* k7-s21* k8-s22* T3-s23~ exp41h-s7-rough* M3-s24~ P30-s26~ G20-s27~ s34 s70
+scored_0162,structured,131,0.776,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0163,independent,233,1.191,0,0,0,0.0,0,0,,,
+scored_0164,structured,106,1.005,0,1,0,0.17,0,0,3,,exp42b-s7~
+scored_0165,independent,226,1.193,0,0,0,0.0,0,0,,,
+scored_0166,independent,194,1.191,0,0,0,0.0,0,0,,,
+scored_0167,independent,229,1.174,0,0,0,0.0,0,0,,,
+scored_0168,independent,253,1.21,0,0,0,0.0,0,0,,,
+scored_0169,structured,92,1.045,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0170,mixed,199,1.05,1,0,0,0.56,0,0,0,,s28
+scored_0171,structured,107,0.985,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0172,mixed,145,1.045,0,5,0,1.44,0,0,7,,exp42-s5~ k7-s21~ T3-s23~ exp41h-s7~ G20-s27~
+scored_0173,mixed,166,1.099,3,2,0,2.22,0,0,0,k17-cool105,exp42-s5~ k9-s31~ s39 k13-fresh160 s46
+scored_0174,structured,115,0.987,0,0,2,0.0,0,0,0,,exp39-s3-rough-p8* exp41g-s4-rough*
+scored_0175,structured,89,0.936,0,0,0,0.0,0,0,,,
+scored_0176,structured,96,0.929,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0177,structured,103,0.766,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0178,structured,96,1.062,1,0,1,0.64,0,0,1,,exp42b-s7-rough* s45x-struct
+scored_0179,mixed,184,1.103,7,0,0,9.74,2,4,0,k15-top8 s141,k5-long s29 s47-6000 s58-6000 s68-6000 s71-6000-n16 s87
+scored_0180,structured,77,1.124,0,1,0,0.25,0,0,0,,exp41f-s3~
+scored_0181,mixed,29,1.115,0,0,0,0.0,0,0,,,
+scored_0182,structured,118,0.862,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0183,independent,264,1.224,1,0,0,0.85,0,0,1,,k5-long
+scored_0184,structured,110,0.931,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0185,structured,124,0.823,0,0,1,0.0,0,0,1,,exp40-s3-rough*
+scored_0186,structured,107,0.736,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0187,structured,85,1.115,0,1,0,0.25,0,0,1,,exp41f-s3~
+scored_0188,structured,87,1.136,0,1,0,0.25,0,0,1,,exp41f-s3~
+scored_0189,structured,111,0.679,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0190,structured,106,0.989,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0191,structured,100,0.693,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0192,structured,111,0.762,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0193,structured,110,1.098,1,0,0,0.67,1,1,2,,exp41-s3
+scored_0194,mixed,140,1.144,2,9,0,3.82,0,0,0,k18-cool127,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ exp42b-s7~ T3-s25~ M3-s24~ k10-ratio~ s36~ k12-ratio127 s72
+scored_0195,structured,105,1.027,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0196,structured,24,0.913,0,0,0,0.0,0,0,,,
+scored_0197,structured,104,0.992,1,0,0,0.64,0,0,2,,exp41b-e-s3
+scored_0198,mixed,190,1.071,2,0,0,2.22,0,0,2,,s28 s56-6000
+scored_0199,structured,88,1.121,0,1,0,0.25,0,0,3,,exp41f-s3~
+scored_0200,structured,98,0.664,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0201,mixed,132,1.059,0,2,4,0.72,0,0,3,,exp40-s3-rough* exp42-s5-rough* k7-s21* T3-s23~ exp41h-s7-rough* G20-s27~
+scored_0202,structured,107,0.968,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0203,mixed,187,1.052,1,1,0,0.92,0,0,2,,k6-longmix~ s29
+scored_0204,mixed,188,1.07,2,1,0,2.58,0,0,1,,k6-longmix~ s29 s56-6000
+scored_0205,structured,117,1.051,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0206,mixed,138,1.098,1,5,0,2.0,0,0,3,,exp42-s5~ k7-s21~ T3-s23~ T3-s25~ exp41h-s7~ s34
+scored_0207,independent,209,1.195,0,0,0,0.0,0,0,,,
+scored_0208,mixed,201,1.103,4,1,0,5.92,0,0,1,,k6-longmix~ s29 s52-6000 s63-6000 s90
+scored_0209,independent,209,1.209,0,0,0,0.0,0,0,,,
+scored_0210,structured,82,1.14,0,0,0,0.0,0,0,,,
+scored_0211,mixed,37,1.088,0,0,0,0.0,0,0,,,
+scored_0212,structured,19,1.203,0,0,0,0.0,0,0,,,
+scored_0213,mixed,94,0.629,0,5,0,1.44,0,0,1,,exp42-s5~ k7-s21~ T3-s23~ exp41h-s7~ G20-s27~
+scored_0214,structured,123,0.847,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0215,independent,149,1.149,1,0,0,0.61,0,0,7,,G19-ind-s31
+scored_0216,structured,109,0.667,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0217,mixed,203,1.03,2,1,0,1.55,1,1,1,,k6-longmix~ s29 exp47-s49
+scored_0218,independent,260,1.205,0,0,0,0.0,0,0,,,
+scored_0219,structured,106,1.001,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0220,structured,99,1.081,1,1,0,0.81,0,0,1,,exp42b-s7~ s45x-struct
+scored_0221,mixed,34,1.1,0,0,0,0.0,0,0,,,
+scored_0222,independent,32,1.092,0,0,0,0.0,0,0,,,
+scored_0223,mixed,183,1.009,1,0,0,0.56,0,0,0,,s28
+scored_0224,independent,164,1.158,0,1,0,0.36,0,0,10,,k1-ind~
+scored_0225,structured,97,1.069,1,1,0,0.81,0,0,1,,exp42b-s7~ s45x-struct
+scored_0226,structured,107,1.02,1,0,0,0.67,0,0,1,,exp41-s3
+scored_0227,structured,109,0.686,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0228,structured,100,0.765,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0229,mixed,131,1.156,4,4,6,3.67,0,0,0,k18-cool127,exp39-s3-rough-p8* exp42-s5-rough* k7-s21* k8-s22* T3-s23~ exp42b-s7-rough* M3-s24~ P30-s26~ G20-s27~ s32 s38 s42 k12-ratio127* s65
+scored_0230,independent,197,1.195,0,0,0,0.0,0,0,,,
+scored_0231,independent,163,1.165,1,0,0,0.61,0,0,5,,G19-ind-s31
+scored_0232,independent,149,1.149,1,0,0,0.61,0,0,7,,G19-ind-s31
+scored_0233,mixed,32,0.867,0,0,0,0.0,0,0,,,
+scored_0234,independent,168,1.17,0,1,0,0.36,0,0,1,,k1-ind~
+scored_0235,mixed,183,1.058,2,0,0,2.22,0,0,1,,s28 s60s61-6000
+scored_0236,structured,97,1.125,1,1,0,0.81,1,3,0,s95,exp42b-s7~ exp45-s3
+scored_0237,structured,29,1.07,0,0,0,0.0,0,0,,,
+scored_0238,mixed,128,1.1,1,5,0,2.0,0,0,2,,exp42-s5~ k7-s21~ T3-s23~ T3-s25~ exp41h-s7~ s34
+scored_0239,independent,160,1.183,0,0,0,0.0,0,0,,,
+scored_0240,structured,100,0.969,1,0,0,0.64,0,0,1,,exp41b-e-s3
+scored_0241,structured,25,0.919,0,0,0,0.0,0,0,,,
+scored_0242,independent,145,1.135,2,0,2,1.25,0,0,5,,G19-ind-s31 exp47-s49 s50s51-ind-6000* s50s51-ind-6000*
+scored_0243,structured,102,0.913,1,0,0,0.64,0,0,1,,exp41b-e-s3
+scored_0244,mixed,168,1.093,3,1,0,1.86,0,0,3,k17-cool105,exp42-s5~ s39 k13-fresh160 s46
+scored_0245,structured,101,1.033,1,0,0,0.64,0,0,1,,exp41b-e-s3
+scored_0246,structured,108,0.871,1,0,0,0.64,0,0,1,,exp41b-e-s3
+scored_0247,structured,104,0.828,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0248,independent,160,1.154,1,0,0,0.61,0,0,9,,G19-ind-s31
+scored_0249,independent,238,1.186,0,0,0,0.0,0,0,,,
+scored_0250,mixed,20,0.943,0,0,0,0.0,0,0,,,
+scored_0251,mixed,188,1.03,2,0,0,1.47,0,0,2,,E15 s29
+scored_0252,independent,61,1.095,0,0,0,0.0,0,0,,,
+scored_0253,independent,70,1.099,0,0,0,0.0,0,0,,,
+scored_0254,mixed,194,1.023,1,0,0,0.56,0,0,4,,s28
+scored_0255,independent,255,1.201,0,0,0,0.0,0,0,,,
+scored_0256,structured,77,1.146,0,0,0,0.0,0,0,,,
+scored_0257,mixed,162,1.044,3,2,0,2.3,2,3,0,,exp42-s5~ k9-s31~ k13-fresh160 s41 exp49-s54
+scored_0258,independent,254,1.215,1,0,0,0.85,0,0,1,,k5-long
+scored_0259,structured,98,1.094,1,1,0,0.81,0,0,1,,exp42b-s7~ exp45-s3
+scored_0260,structured,81,1.133,0,0,0,0.0,0,0,,,
+scored_0261,independent,158,1.17,0,1,0,0.36,0,0,6,,k1-ind~
+scored_0262,mixed,190,1.042,1,0,0,0.56,0,0,2,,s28
+scored_0263,mixed,203,1.062,1,1,0,0.92,0,0,2,k14-long,k6-longmix~ s29
+scored_0264,mixed,190,1.055,2,0,0,2.22,0,0,1,,s28 s60s61-6000
+scored_0265,mixed,173,1.03,0,1,0,0.18,0,0,0,,exp42-s5~
+scored_0266,structured,99,1.007,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0267,structured,103,0.966,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0268,mixed,178,1.022,0,1,0,0.18,0,0,2,,exp42-s5~
+scored_0269,independent,256,1.197,0,0,0,0.0,0,0,,,
+scored_0270,structured,105,0.95,2,0,0,1.28,0,0,0,,exp41b-e-s3 exp41g-s4
+scored_0271,mixed,37,1.028,0,0,0,0.0,0,0,,,
+scored_0272,structured,21,1.117,0,0,0,0.0,0,0,,,
+scored_0273,independent,165,1.155,1,0,0,0.61,0,0,7,,G19-ind-s31
+scored_0274,structured,128,0.89,1,0,0,0.64,0,0,2,,exp41b-e-s3
+scored_0275,mixed,131,1.111,1,2,9,1.28,0,0,1,,exp39-s3-rough-p8* exp39-s3-rough-c8* exp39-s4-rough-p8* k3k4* k3k4* exp42-s5-rough* k7-s21* T3-s23~ T3-s25~ exp41h-s7-rough* k10-ratio* s70
+scored_0276,independent,65,1.123,0,0,0,0.0,0,0,,,
+scored_0277,structured,107,0.8,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0278,structured,74,1.164,0,1,0,0.25,0,0,2,,exp41f-s3~
+scored_0279,independent,241,1.193,0,0,0,0.0,0,0,,,
+scored_0280,structured,109,0.686,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0281,independent,164,1.153,1,0,0,0.61,0,0,12,,G19-ind-s31
+scored_0282,mixed,41,1.123,0,0,0,0.0,0,0,,,
+scored_0283,independent,200,1.193,0,0,0,0.0,0,0,,,
+scored_0284,structured,115,0.847,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0285,independent,196,1.189,0,0,0,0.0,0,0,,,
+scored_0286,structured,108,0.834,2,0,0,1.28,0,0,0,,exp41b-e-s3 exp41g-s4
+scored_0287,mixed,171,1.055,1,0,1,0.56,0,0,18,,exp42-s5-rough* s41
+scored_0288,structured,116,1.013,0,0,1,0.0,0,0,0,,exp42b-s7-rough*
+scored_0289,structured,18,1.233,0,0,0,0.0,0,0,,,
+scored_0290,mixed,130,1.103,1,5,0,2.0,0,0,2,,exp42-s5~ k7-s21~ T3-s23~ T3-s25~ exp41h-s7~ s34
+scored_0291,mixed,147,1.121,2,8,0,3.65,1,1,3,k18-cool127,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ T3-s25~ exp41h-s7~ P30-s26~ k10-ratio~ k12-ratio127 s72
+scored_0292,independent,46,1.1,0,0,0,0.0,0,0,,,
+scored_0293,mixed,171,1.05,2,2,0,1.67,1,3,1,k17-cool105,exp42-s5~ k9-s31~ k13-fresh160 s41
+scored_0294,mixed,135,1.077,1,2,8,1.28,0,0,1,,exp39-s3-rough-p8* exp39-s3-rough-c8* exp39-s4-rough-p8* k3k4* k3k4* exp42-s5-rough* k7-s21* T3-s23~ T3-s25~ exp41h-s7-rough* s70
+scored_0295,structured,105,0.915,1,0,0,0.67,0,0,1,,exp41-s3
+scored_0296,mixed,37,1.114,0,0,0,0.0,0,0,,,
+scored_0297,structured,109,1.052,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0298,structured,88,1.051,0,1,0,0.25,0,0,2,,exp41f-s3~
+scored_0299,independent,86,1.156,0,0,0,0.0,0,0,,,
+scored_0300,mixed,37,1.142,0,0,0,0.0,0,0,,,
+scored_0301,tiny,4,1.0,0,0,0,0.0,0,0,,,
+scored_0302,structured,115,0.759,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0303,independent,189,1.189,0,0,0,0.0,0,0,,,
+scored_0304,structured,119,0.846,1,0,0,0.64,0,0,1,,exp41b-e-s3
+scored_0305,structured,117,0.759,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0306,independent,243,1.198,0,0,0,0.0,0,0,,,
+scored_0307,structured,94,0.646,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0308,structured,29,0.887,0,0,0,0.0,0,0,,,
+scored_0309,structured,108,0.911,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0310,structured,103,0.942,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0311,structured,96,1.098,1,1,0,0.81,0,0,1,,exp42b-s7~ exp45-s3
+scored_0312,independent,232,1.205,0,0,0,0.0,0,0,,,
+scored_0313,independent,159,1.175,0,1,0,0.36,0,0,10,,k1-ind~
+scored_0314,mixed,165,1.04,0,1,0,0.18,0,0,2,,exp42-s5~
+scored_0315,independent,208,1.173,0,0,0,0.0,0,0,,,
+scored_0316,structured,99,1.028,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0317,independent,165,1.173,0,1,0,0.36,0,0,3,,k1-ind~
+scored_0318,independent,164,1.153,1,0,0,0.61,0,0,5,,G19-ind-s31
+scored_0319,mixed,195,1.048,1,0,0,0.56,0,0,2,,s28
+scored_0320,structured,27,0.879,0,0,0,0.0,0,0,,,
+scored_0321,independent,256,1.202,0,0,0,0.0,0,0,,,
+scored_0322,independent,161,1.159,0,0,0,0.0,0,0,9,,
+scored_0323,structured,115,0.785,1,0,0,0.64,0,0,1,,exp41b-e-s3
+scored_0324,mixed,152,1.072,0,7,0,2.17,0,0,3,,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ exp41h-s7~ M3-s24~ G20-s27~
+scored_0325,structured,100,0.832,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0326,structured,120,0.927,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0327,structured,109,0.932,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0328,mixed,195,1.051,1,0,0,0.56,0,0,3,,s28
+scored_0329,structured,109,1.032,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0330,structured,117,0.769,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0331,independent,230,1.195,0,0,0,0.0,0,0,,,
+scored_0332,mixed,125,1.04,0,2,8,0.72,0,0,3,,exp39-s3-rough-p8* exp39-s3-rough-c8* exp39-s4-rough-p8* k3k4* k3k4* exp42-s5-rough* k7-s21* T3-s23~ exp41h-s7-rough* G20-s27~
+scored_0333,independent,200,1.2,0,0,0,0.0,0,0,,,
+scored_0334,mixed,199,1.073,1,1,0,0.92,0,0,2,k14-long,k6-longmix~ s29
+scored_0335,mixed,169,1.065,2,0,3,1.11,2,2,0,k17-cool105,exp42-s5-rough* s39 k13-fresh160* exp49-s54-rough* s70
+scored_0336,mixed,136,1.089,0,7,0,1.8,0,0,3,,exp42-s5~ k7-s21~ k8-s22~ T3-s23~ exp42b-s7~ M3-s24~ P30-s26~
+scored_0337,structured,106,1.081,1,1,0,0.81,0,0,0,,exp42b-s7~ s45x-struct
+scored_0338,independent,164,1.166,1,0,0,0.61,0,0,4,,G19-ind-s31
+scored_0339,structured,82,1.085,0,1,0,0.25,0,0,1,,exp41f-s3~
+scored_0340,structured,95,0.862,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0341,structured,111,1.005,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0342,mixed,190,1.081,3,1,0,4.25,0,0,2,,k6-longmix~ s29 s52-6000 s120
+scored_0343,structured,98,1.047,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0344,independent,148,1.159,1,0,0,0.61,0,0,4,,G19-ind-s31
+scored_0345,mixed,177,1.123,7,1,0,10.92,4,7,2,k15-top8 s137-139,k6-longmix~ s29 s47-6000 s57-6000 s66-6000 s69-6000-cool s88 s94-n16
+scored_0346,independent,158,1.17,0,1,0,0.36,0,0,5,,k1-ind~
+scored_0347,structured,94,0.89,1,0,0,0.64,0,0,1,,exp41b-e-s3
+scored_0348,tiny,3,1.0,0,0,0,0.0,0,0,,,
+scored_0349,mixed,157,1.051,0,8,0,2.16,0,0,1,,exp42-s5~ k7-s21~ k8-s22~ T3-s23~ exp42b-s7~ M3-s24~ P30-s26~ G20-s27~
+scored_0350,independent,48,1.064,0,0,0,0.0,0,0,,,
+scored_0351,mixed,140,1.091,0,5,0,1.44,0,0,5,,exp42-s5~ k7-s21~ T3-s23~ T3-s25~ exp41h-s7~
+scored_0352,independent,208,1.176,0,0,0,0.0,0,0,,,
+scored_0353,mixed,133,1.138,2,8,0,3.65,1,1,1,k18-cool127,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ T3-s25~ exp41h-s7~ P30-s26~ k10-ratio~ k12-ratio127 s72
+scored_0354,structured,114,0.758,1,0,0,0.64,0,0,1,,exp41b-e-s3
+scored_0355,structured,103,1.013,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0356,structured,76,1.138,0,1,0,0.25,0,0,1,,exp41f-s3~
+scored_0357,independent,211,1.185,0,0,0,0.0,0,0,,,
+scored_0358,structured,114,0.758,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0359,structured,101,1.002,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0360,structured,113,1.059,1,1,0,0.81,0,0,0,,exp42b-s7~ s45x-struct
+scored_0361,structured,125,0.797,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0362,structured,95,0.913,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0363,mixed,136,1.068,0,7,0,1.98,1,1,2,,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ exp42b-s7~ T3-s25~ M3-s24~
+scored_0364,structured,115,0.688,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0365,tiny,4,1.0,0,0,0,0.0,0,0,,,
+scored_0366,structured,104,0.989,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0367,structured,105,1.094,1,1,0,0.81,0,0,0,,exp42b-s7~ exp45-s3
+scored_0368,structured,28,0.761,0,0,0,0.0,0,0,,,
+scored_0369,mixed,196,1.052,1,0,0,0.56,0,0,0,,s28
+scored_0370,independent,248,1.203,0,0,0,0.0,0,0,,,
+scored_0371,structured,108,0.832,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0372,structured,100,1.033,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0373,mixed,190,1.042,1,1,0,0.92,0,0,2,,k6-longmix~ s29
+scored_0374,mixed,191,1.041,1,0,0,0.56,0,0,4,,s28
+scored_0375,mixed,179,1.064,4,0,0,4.74,3,9,2,,k5-long s29 exp48-s52 s93
+scored_0376,mixed,23,1.139,0,0,0,0.0,0,0,,,
+scored_0377,structured,80,1.144,0,1,0,0.25,0,0,2,,exp41f-s3~
+scored_0378,independent,76,1.098,0,0,0,0.0,0,0,,,
+scored_0379,structured,102,1.074,1,1,0,0.81,0,0,1,,exp42b-s7~ exp45-s3
+scored_0380,mixed,138,1.076,0,5,0,1.44,0,0,5,,exp42-s5~ k7-s21~ T3-s23~ T3-s25~ exp41h-s7~
+scored_0381,independent,188,1.182,0,0,0,0.0,0,0,,,
+scored_0382,mixed,127,1.076,0,2,4,0.72,1,1,0,,exp39-s3-rough-p8* exp42-s5-rough* k7-s21* T3-s23~ exp41h-s7-rough* G20-s27~
+scored_0383,structured,121,0.919,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0384,mixed,131,1.113,1,8,0,3.08,0,0,0,,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ exp41h-s7~ M3-s24~ G20-s27~ k10-ratio~ s73
+scored_0385,structured,109,0.796,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0386,mixed,169,1.088,3,2,0,2.22,0,0,3,k17-cool105,exp42-s5~ k9-s31~ s39 k13-fresh160 s46
+scored_0387,independent,23,1.041,0,0,0,0.0,0,0,,,
+scored_0388,structured,18,1.017,0,0,0,0.0,0,0,,,
+scored_0389,independent,162,1.182,0,1,0,0.36,0,0,5,,k1-ind~
+scored_0390,structured,89,0.879,0,1,0,0.25,0,0,1,,exp41f-s3~
+scored_0391,mixed,179,1.019,0,1,0,0.18,0,0,2,,exp42-s5~
+scored_0392,structured,93,0.958,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0393,mixed,23,0.902,0,0,0,0.0,0,0,,,
+scored_0394,structured,113,0.921,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0395,structured,79,1.093,0,0,0,0.0,0,0,,,
+scored_0396,mixed,33,1.15,0,0,0,0.0,0,0,,,
+scored_0397,mixed,167,1.107,9,2,0,6.75,1,1,0,k16-cool160 s140,exp42-s5~ k9-s31~ s32 s35 k11-ratio160 exp46-s43 s40 s64 exp51-s86 G28-s89 G29-s121
+scored_0398,independent,194,1.204,0,0,0,0.0,0,0,,,
+scored_0399,structured,21,1.18,0,0,0,0.0,0,0,,,
+scored_0400,independent,207,1.194,0,0,0,0.0,0,0,,,
+scored_0401,mixed,24,1.076,0,0,0,0.0,0,0,,,
+scored_0402,structured,82,1.136,0,0,0,0.0,0,0,,,
+scored_0403,mixed,202,1.104,4,1,0,5.92,1,1,0,,k6-longmix~ s29 s52-6000 s63-6000 s90
+scored_0404,structured,94,1.066,1,1,0,0.81,0,0,0,,exp42b-s7~ s45x-struct
+scored_0405,independent,256,1.218,0,0,0,0.0,0,0,,,
+scored_0406,structured,111,0.931,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0407,mixed,143,1.138,2,7,0,3.29,0,0,2,k18-cool127,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ exp41h-s7~ M3-s24~ k10-ratio~ k12-ratio127 s72
+scored_0408,mixed,141,1.041,0,5,0,1.44,0,0,0,,exp42-s5~ k7-s21~ T3-s23~ exp41h-s7~ G20-s27~
+scored_0409,structured,21,1.071,0,0,0,0.0,0,0,,,
+scored_0410,independent,165,1.157,0,1,0,0.36,1,3,1,,k1-ind~
+scored_0411,independent,160,1.122,14,0,2,7.92,1,2,0,,G19-ind-s31 exp47-s49 s50s51-ind-6000* s50s51-ind-6000* s74-85 s74-85 s74-85 s74-85 s74-85 s74-85 s74-85 s74-85 s74-85 s74-85 s74-85 s74-85
+scored_0412,independent,162,1.166,1,0,0,0.61,0,0,2,,G19-ind-s31
+scored_0413,mixed,136,1.107,1,7,0,2.72,1,3,0,,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ T3-s25~ exp41h-s7~ P30-s26~ s34
+scored_0414,structured,103,0.82,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0415,mixed,138,1.148,4,7,0,4.49,2,2,0,k18-cool127,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ T3-s25~ exp41h-s7~ P30-s26~ s32 s38 k12-ratio127 exp49-s54
+scored_0416,structured,122,0.76,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0417,independent,160,1.183,0,1,0,0.36,0,0,2,,k1-ind~
+scored_0418,structured,107,0.993,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0419,structured,22,1.089,0,0,0,0.0,0,0,,,
+scored_0420,structured,118,0.889,0,0,1,0.0,0,0,1,,exp42b-s7-rough*
+scored_0421,structured,109,0.728,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0422,independent,154,1.17,1,0,0,0.61,0,0,1,,G19-ind-s31
+scored_0423,structured,82,1.076,0,1,0,0.25,0,0,1,,exp41f-s3~
+scored_0424,mixed,192,1.049,1,0,0,0.56,0,0,2,,s28
+scored_0425,structured,22,0.905,0,0,0,0.0,0,0,,,
+scored_0426,mixed,127,1.113,1,6,0,2.36,0,0,3,,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ M3-s24~ k10-ratio~ s73
+scored_0427,structured,113,0.71,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0428,mixed,186,1.032,1,0,0,0.56,0,0,1,,s28
+scored_0429,structured,101,1.076,1,1,0,0.81,0,0,1,,exp42b-s7~ s45x-struct
+scored_0430,structured,80,1.116,0,1,0,0.25,0,0,1,,exp41f-s3~
+scored_0431,structured,75,1.116,0,1,0,0.25,0,0,1,,exp41f-s3~
+scored_0432,structured,106,0.89,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0433,structured,115,1.048,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0434,structured,95,1.1,2,1,0,1.45,0,0,2,,exp42b-s7~ exp45-s3 exp47-s49
+scored_0435,structured,115,0.854,2,0,0,1.31,0,0,0,,exp41-s3 exp41g-s4
+scored_0436,structured,105,0.645,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0437,structured,121,0.755,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0438,mixed,170,1.034,0,0,3,0.0,0,0,7,,exp39-s3-rough-p8* exp40-s3-rough* exp42-s5-rough*
+scored_0439,structured,113,0.696,1,0,0,0.67,0,0,1,,exp41-s3
+scored_0440,mixed,165,1.062,2,1,0,1.31,0,0,6,k17-cool105,exp42-s5~ k13-fresh160 s41
+scored_0441,mixed,157,1.087,0,7,0,2.17,0,0,0,s136,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ T3-s25~ exp41h-s7~ P30-s26~
+scored_0442,mixed,154,1.075,0,7,0,2.17,2,4,0,,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ T3-s25~ exp41h-s7~ P30-s26~
+scored_0443,mixed,27,1.089,0,0,0,0.0,0,0,,,
+scored_0444,independent,226,1.193,1,0,0,0.92,0,0,,,E15
+scored_0445,independent,214,1.18,0,0,0,0.0,0,0,,,
+scored_0446,independent,229,1.195,0,0,0,0.0,0,0,,,
+scored_0447,independent,206,1.183,0,0,0,0.0,0,0,,,
+scored_0448,independent,191,1.18,0,0,0,0.0,0,0,,,
+scored_0449,structured,84,1.098,0,0,0,0.0,0,0,,,
+scored_0450,independent,256,1.206,0,0,0,0.0,0,0,,,
+scored_0451,structured,103,1.056,1,1,0,0.81,0,0,0,,exp42b-s7~ s45x-struct
+scored_0452,independent,190,1.174,0,0,0,0.0,0,0,,,
+scored_0453,structured,106,0.77,1,0,0,0.64,0,0,1,,exp41b-e-s3
+scored_0454,independent,194,1.191,0,0,0,0.0,0,0,,,
+scored_0455,mixed,25,1.064,0,0,0,0.0,0,0,,,
+scored_0456,structured,102,0.991,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0457,structured,109,0.793,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0458,mixed,133,1.111,1,8,0,2.9,0,0,3,,exp42-s5~ k7-s21~ k8-s22~ T3-s23~ M3-s24~ P30-s26~ G20-s27~ k10-ratio~ s73
+scored_0459,structured,78,1.134,0,0,0,0.0,0,0,,,
+scored_0460,independent,151,1.164,1,0,0,0.61,0,0,9,,G19-ind-s31
+scored_0461,structured,28,0.921,0,0,0,0.0,0,0,,,
+scored_0462,structured,104,1.077,1,1,0,0.81,0,0,1,,exp42b-s7~ s45x-struct
+scored_0463,structured,94,1.077,1,0,1,0.64,0,0,1,,exp42b-s7-rough* s45x-struct
+scored_0464,structured,71,1.096,0,1,0,0.25,0,0,1,,exp41f-s3~
+scored_0465,structured,107,0.728,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0466,mixed,165,1.095,8,2,0,5.08,3,3,0,k16-cool160 s140,exp42-s5~ k9-s31~ s32 s35 k11-ratio160 exp46-s43 s40 s64 G28-s89 G29-s121
+scored_0467,structured,85,1.117,0,1,0,0.25,0,0,2,,exp41f-s3~
+scored_0468,mixed,136,1.118,1,8,0,3.08,2,4,0,,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ T3-s25~ exp41h-s7~ P30-s26~ k10-ratio~ s73
+scored_0469,structured,78,1.079,0,1,0,0.25,0,0,2,,exp41f-s3~
+scored_0470,independent,237,1.173,0,0,0,0.0,0,0,,,
+scored_0471,structured,89,1.087,0,0,0,0.0,0,0,,,
+scored_0472,structured,21,0.879,0,0,0,0.0,0,0,,,
+scored_0473,structured,24,1.137,0,0,0,0.0,0,0,,,
+scored_0474,structured,79,1.153,0,0,0,0.0,0,0,,,
+scored_0475,mixed,172,1.096,5,0,3,3.89,1,1,0,k16-cool160 s136,exp42-s5-rough* k9-s31* s32 s38 k11-ratio160* s42 s48-6000 s65
+scored_0476,mixed,187,1.014,1,0,0,0.56,0,0,2,,s28
+scored_0477,structured,125,0.88,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0478,independent,74,1.146,0,0,0,0.0,0,0,,,
+scored_0479,structured,104,1.09,1,1,0,0.81,0,0,0,,exp42b-s7~ exp45-s3
+scored_0480,mixed,129,1.07,0,4,0,1.08,0,0,6,,exp42-s5~ k7-s21~ T3-s23~ G20-s27~
+scored_0481,independent,172,1.204,0,0,0,0.0,0,0,,,
+scored_0482,mixed,167,1.082,3,1,0,1.86,0,0,0,k17-cool105,exp42-s5~ s39 k13-fresh160 s46
+scored_0483,independent,156,1.169,0,0,0,0.0,0,0,4,,
+scored_0484,structured,114,0.941,2,0,0,1.28,0,0,0,,exp41b-e-s3 exp41g-s4
+scored_0485,tiny,2,1.0,0,0,0,0.0,0,0,,,
+scored_0486,structured,95,1.038,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0487,mixed,25,1.064,0,0,0,0.0,0,0,,,
+scored_0488,structured,121,1.025,1,0,0,0.64,0,0,1,,exp41b-e-s3
+scored_0489,mixed,130,1.113,1,5,0,2.0,0,0,3,,exp42-s5~ k7-s21~ T3-s23~ T3-s25~ k10-ratio~ s73
+scored_0490,tiny,4,1.0,0,0,0,0.0,0,0,,,
+scored_0491,mixed,165,1.08,2,0,4,1.11,0,0,5,k17-cool105,exp39-s3-rough-p8* exp40-s3-rough* exp42-s5-rough* k13-fresh160* s46 s65
+scored_0492,mixed,31,1.084,0,0,0,0.0,0,0,,,
+scored_0493,mixed,208,1.094,4,0,0,4.74,0,0,2,,k5-long s29 s52-6000 s92
+scored_0494,mixed,195,1.055,2,0,0,2.22,0,0,0,,s28 s60s61-6000
+scored_0495,structured,94,0.887,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0496,structured,104,0.871,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0497,mixed,158,1.082,0,4,0,1.08,0,0,7,k17-cool105,exp42-s5~ k7-s21~ T3-s23~ T3-s25~
+scored_0498,structured,113,0.693,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0499,structured,109,0.704,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0500,structured,75,1.116,0,1,0,0.25,0,0,0,,exp41f-s3~
+scored_0501,structured,107,0.835,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0502,independent,149,1.155,1,0,0,0.61,0,0,4,,G19-ind-s31
+scored_0503,structured,76,1.131,0,0,0,0.0,0,0,,,
+scored_0504,mixed,162,1.074,3,1,0,1.86,0,0,4,k17-cool105,exp42-s5~ s39 k13-fresh160 s46
+scored_0505,structured,102,0.962,0,0,1,0.0,0,0,2,,exp42b-s7-rough*
+scored_0506,structured,103,1.016,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0507,independent,152,1.164,1,0,0,0.61,0,0,2,,G19-ind-s31
+scored_0508,mixed,171,1.095,9,2,0,6.75,3,4,0,k16-cool160 s140,exp42-s5~ k9-s31~ s32 s35 k11-ratio160 exp46-s43 s40 s64 exp50-s59 G28-s89 G29-s121
+scored_0509,structured,114,0.988,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0510,structured,81,1.134,0,0,0,0.0,0,0,,,
+scored_0511,independent,227,1.193,0,0,0,0.0,0,0,,,
+scored_0512,structured,117,0.85,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0513,mixed,130,1.071,0,5,0,1.44,0,0,2,,exp42-s5~ k7-s21~ T3-s23~ T3-s25~ exp41h-s7~
+scored_0514,independent,199,1.194,0,0,0,0.0,0,0,,,
+scored_0515,mixed,26,0.788,0,0,0,0.0,0,0,,,
+scored_0516,mixed,136,1.065,0,2,4,0.72,1,1,3,,exp40-s3-rough* exp42-s5-rough* k7-s21* T3-s23~ exp42b-s7-rough* G20-s27~
+scored_0517,structured,128,0.934,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0518,mixed,170,1.114,8,2,0,6.36,2,3,0,k16-cool160 s136,exp42-s5~ k9-s31~ s32 s35 k11-ratio160 exp46-s43 s40 exp47-s49 exp49-s54 exp50-s59
+scored_0519,structured,81,1.102,0,1,0,0.25,0,0,0,,exp41f-s3~
+scored_0520,independent,160,1.18,0,0,0,0.0,0,0,,,
+scored_0521,structured,110,0.701,2,0,0,1.28,0,0,0,,exp41b-e-s3 exp41g-s4
+scored_0522,structured,80,1.149,0,1,0,0.25,0,0,1,,exp41f-s3~
+scored_0523,structured,101,0.923,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0524,structured,106,0.781,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0525,structured,98,0.977,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0526,independent,196,1.176,0,0,0,0.0,0,0,,,
+scored_0527,mixed,192,1.061,2,0,0,2.22,0,0,2,,s28 s60s61-6000
+scored_0528,structured,120,1.07,1,0,0,0.64,1,1,2,,exp41b-e-s3
+scored_0529,structured,113,0.776,1,0,0,0.64,0,0,2,,exp41b-e-s3
+scored_0530,mixed,142,1.143,5,7,0,6.07,3,5,0,k16-cool160,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ T3-s25~ exp41h-s7~ P30-s26~ s32 s38 k11-ratio160 s42 s48-6000
+scored_0531,mixed,166,1.07,6,2,0,4.05,3,6,2,k16-cool160,exp42-s5~ k9-s31~ s32 s35 k11-ratio160 exp46-s43 s40 exp49-s54
+scored_0532,structured,72,1.154,0,1,0,0.25,0,0,2,,exp41f-s3~
+scored_0533,structured,102,1.117,1,1,0,0.81,0,0,1,s95,exp42b-s7~ exp45-s3
+scored_0534,structured,104,0.879,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0535,structured,106,0.882,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0536,independent,228,1.194,0,0,0,0.0,0,0,,,
+scored_0537,tiny,2,1.0,0,0,0,0.0,0,0,,,
+scored_0538,independent,159,1.173,0,1,0,0.36,0,0,5,,k1-ind~
+scored_0539,structured,83,1.061,0,0,0,0.0,0,0,,,
+scored_0540,independent,154,1.141,0,0,0,0.0,0,0,,,
+scored_0541,independent,48,1.135,0,0,0,0.0,0,0,,,
+scored_0542,structured,96,0.994,1,0,0,0.64,0,0,1,,exp41b-e-s3
+scored_0543,structured,88,1.128,0,1,0,0.25,1,1,2,,exp41f-s3~
+scored_0544,independent,160,1.167,1,0,0,0.61,0,0,6,,G19-ind-s31
+scored_0545,structured,99,1.008,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0546,mixed,132,1.086,0,8,0,2.35,1,2,0,,exp42-s5~ k7-s21~ k8-s22~ T3-s23~ exp41h-s7~ M3-s24~ P30-s26~ G20-s27~
+scored_0547,structured,97,1.054,0,0,1,0.0,0,0,2,,exp42b-s7-rough*
+scored_0548,mixed,33,1.138,0,0,0,0.0,0,0,,,
+scored_0549,structured,99,1.077,1,0,1,0.64,0,0,0,,exp42b-s7-rough* s45x-struct
+scored_0550,structured,87,0.708,0,1,0,0.25,0,0,1,,exp41f-s3~
+scored_0551,independent,161,1.156,1,0,0,0.61,0,0,9,,G19-ind-s31
+scored_0552,independent,204,1.181,0,0,0,0.0,0,0,,,
+scored_0553,structured,123,0.783,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0554,structured,95,0.974,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0555,structured,103,0.846,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0556,mixed,25,0.916,0,0,0,0.0,0,0,,,
+scored_0557,structured,101,0.91,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0558,structured,104,1.038,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0559,mixed,31,1.076,0,0,0,0.0,0,0,,,
+scored_0560,structured,31,0.816,0,0,0,0.0,0,0,,,
+scored_0561,structured,88,1.065,0,0,0,0.0,0,0,,,
+scored_0562,structured,82,1.12,0,0,0,0.0,0,0,,,
+scored_0563,structured,95,1.1,1,1,0,0.81,0,0,2,,exp42b-s7~ exp45-s3
+scored_0564,mixed,24,0.934,0,0,0,0.0,0,0,,,
+scored_0565,independent,199,1.183,0,0,0,0.0,0,0,,,
+scored_0566,structured,21,1.099,0,0,0,0.0,0,0,,,
+scored_0567,structured,95,0.636,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0568,structured,101,0.928,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0569,structured,110,0.797,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0570,structured,77,1.061,0,0,0,0.0,0,0,,,
+scored_0571,mixed,169,1.096,3,2,0,2.22,0,0,0,k17-cool105,exp42-s5~ k9-s31~ s39 k13-fresh160 s46
+scored_0572,independent,209,1.174,0,0,0,0.0,0,0,,,
+scored_0573,mixed,160,1.097,7,0,4,3.89,2,5,0,k16-cool160 s140,exp42-s5-rough* k9-s31* s32 s35 k11-ratio160* exp46-s43-rough* s40 s64 s65 G28-s89 G29-s121
+scored_0574,structured,91,1.102,0,0,2,0.0,0,0,2,s95,exp42b-s7-rough* exp45-s3-rough*
+scored_0575,structured,100,0.661,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0576,independent,150,1.163,0,0,1,0.0,0,0,5,,k1-ind*
+scored_0577,structured,115,0.788,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0578,structured,96,0.748,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0579,independent,156,1.182,0,1,0,0.36,0,0,2,,k1-ind~
+scored_0580,mixed,203,1.101,3,1,0,4.25,0,0,0,,k6-longmix~ s29 s52-6000 s92
+scored_0581,independent,236,1.202,0,0,0,0.0,0,0,,,
+scored_0582,mixed,152,1.061,0,6,0,1.8,0,0,1,,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ M3-s24~ G20-s27~
+scored_0583,structured,30,0.943,0,0,0,0.0,0,0,,,
+scored_0584,independent,41,1.123,0,0,0,0.0,0,0,,,
+scored_0585,independent,166,1.187,0,0,0,0.0,0,0,,,
+scored_0586,structured,77,1.158,0,0,1,0.0,0,0,2,,exp41f-s3-rough*
+scored_0587,mixed,134,1.13,4,5,0,3.68,2,3,0,k18-cool127,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ M3-s24~ s32 s38 s42 k12-ratio127
+scored_0588,mixed,122,1.073,0,4,0,1.08,2,3,1,,exp42-s5~ k7-s21~ T3-s23~ T3-s25~
+scored_0589,structured,77,1.132,0,1,0,0.25,0,0,1,,exp41f-s3~
+scored_0590,structured,106,0.72,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0591,structured,110,1.039,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0592,mixed,182,1.069,2,1,0,2.58,0,0,0,,k6-longmix~ s29 s56-6000
+scored_0593,independent,216,1.203,0,0,0,0.0,0,0,,,
+scored_0594,mixed,196,1.086,4,0,0,4.74,0,0,0,,k5-long s29 exp48-s52 s120
+scored_0595,structured,93,0.914,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0596,structured,92,0.677,1,0,0,0.64,0,0,1,,exp41b-e-s3
+scored_0597,tiny,3,1.0,0,0,0,0.0,0,0,,,
+scored_0598,structured,74,1.126,0,1,0,0.25,0,0,1,,exp41f-s3~
+scored_0599,structured,115,0.667,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0600,tiny,3,1.0,0,0,0,0.0,0,0,,,
+scored_0601,structured,105,1.095,1,1,0,0.81,1,1,1,,exp42b-s7~ exp45-s3
+scored_0602,structured,91,0.965,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0603,structured,115,0.869,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0604,structured,103,0.732,1,1,0,0.81,0,0,1,,exp42b-s7~ exp47-s49
+scored_0605,mixed,143,1.104,1,6,0,2.36,1,1,1,,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ M3-s24~ G20-s27~ s34
+scored_0606,mixed,143,1.07,0,4,0,1.08,0,0,3,,exp42-s5~ k7-s21~ T3-s23~ T3-s25~
+scored_0607,structured,102,0.965,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0608,mixed,131,1.085,1,4,4,2.0,1,2,0,,exp40-s3-rough* exp42-s5-rough* T3-s21~ k8-s22* T3-s23~ T3-s25~ exp41h-s7-rough* M3-s24~ s70
+scored_0609,mixed,133,1.096,1,7,0,2.72,1,2,1,,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ exp41h-s7~ M3-s24~ G20-s27~ s34
+scored_0610,independent,249,1.191,0,0,0,0.0,0,0,,,
+scored_0611,mixed,26,0.919,0,0,0,0.0,0,0,,,
+scored_0612,independent,242,1.198,0,0,0,0.0,0,0,,,
+scored_0613,structured,89,0.971,0,0,0,0.0,0,0,,,
+scored_0614,structured,19,1.118,0,0,0,0.0,0,0,,,
+scored_0615,structured,100,1.111,2,0,0,1.28,0,0,0,s95,exp41b-e-s3 exp41g-s4
+scored_0616,structured,111,0.774,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0617,structured,90,0.871,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0618,structured,95,1.1,1,1,0,0.81,0,0,0,,exp42b-s7~ exp45-s3
+scored_0619,structured,113,0.779,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0620,mixed,31,1.006,0,0,0,0.0,0,0,,,
+scored_0621,mixed,154,1.15,4,7,0,5.51,2,4,1,k16-cool160 s136,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ T3-s25~ exp41h-s7~ P30-s26~ s32 k11-ratio160 s42 s48-6000
+scored_0622,mixed,151,1.061,0,4,0,1.08,0,0,2,,exp42-s5~ k7-s21~ T3-s23~ G20-s27~
+scored_0623,structured,71,1.153,0,0,0,0.0,0,0,,,
+scored_0624,structured,98,1.005,0,0,1,0.0,0,0,1,,exp42b-s7-rough*
+scored_0625,structured,86,1.124,0,1,0,0.25,0,0,1,,exp41f-s3~
+scored_0626,mixed,147,1.024,0,5,0,1.44,0,0,3,,exp42-s5~ k7-s21~ T3-s23~ exp41h-s7~ G20-s27~
+scored_0627,structured,107,0.844,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0628,independent,194,1.198,0,0,0,0.0,0,0,,,
+scored_0629,mixed,136,1.053,0,3,4,1.08,1,1,2,,exp42-s5-rough* k7-s21* k8-s22* T3-s23~ M3-s24~ P30-s26~ exp47-s49-rough*
+scored_0630,mixed,25,0.772,0,0,0,0.0,0,0,,,
+scored_0631,structured,102,0.723,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0632,mixed,169,1.092,3,2,0,2.22,0,0,5,k17-cool105,exp42-s5~ k9-s31~ s39 k13-fresh160 s46
+scored_0633,independent,152,1.152,1,0,0,0.61,0,0,7,,G19-ind-s31
+scored_0634,independent,155,1.181,0,1,0,0.36,0,0,4,,k1-ind~
+scored_0635,independent,32,1.115,0,0,0,0.0,0,0,,,
+scored_0636,independent,234,1.196,0,0,0,0.0,0,0,,,
+scored_0637,mixed,28,0.821,0,0,0,0.0,0,0,,,
+scored_0638,independent,247,1.19,0,0,0,0.0,0,0,,,
+scored_0639,structured,98,0.912,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0640,mixed,184,1.097,3,1,0,4.25,0,0,2,,k6-longmix~ s29 s52-6000 s92
+scored_0641,structured,102,1.007,0,1,0,0.17,0,0,3,,exp42b-s7~
+scored_0642,structured,107,1.075,1,1,0,0.81,0,0,1,,exp42b-s7~ s45x-struct
+scored_0643,structured,120,0.721,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0644,mixed,128,1.107,1,7,0,2.54,0,0,0,,exp42-s5~ k7-s21~ k8-s22~ T3-s23~ exp41h-s7~ M3-s24~ P30-s26~ s34
+scored_0645,mixed,165,1.062,2,1,0,1.31,0,0,5,k17-cool105,exp42-s5~ k13-fresh160 s41
+scored_0646,structured,121,0.78,1,0,0,0.64,0,0,1,,exp41b-e-s3
+scored_0647,independent,194,1.191,0,0,0,0.0,0,0,,,
+scored_0648,structured,89,1.063,0,1,0,0.25,0,0,1,,exp41f-s3~
+scored_0649,structured,105,1.057,1,1,0,0.81,0,0,0,,exp42b-s7~ s45x-struct
+scored_0650,structured,26,1.0,0,0,0,0.0,0,0,,,
+scored_0651,structured,119,0.746,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0652,structured,87,1.14,0,0,0,0.0,0,0,,,
+scored_0653,structured,128,0.871,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0654,structured,30,1.027,0,0,0,0.0,0,0,,,
+scored_0655,independent,239,1.187,0,0,0,0.0,0,0,,,
+scored_0656,structured,30,0.86,0,0,0,0.0,0,0,,,
+scored_0657,structured,87,1.09,0,1,0,0.25,0,0,0,,exp41f-s3~
+scored_0658,independent,157,1.163,1,0,0,0.61,0,0,3,,G19-ind-s31
+scored_0659,structured,78,1.124,0,0,0,0.0,0,0,,,
+scored_0660,independent,158,1.165,0,1,0,0.36,0,0,7,,k1-ind~
+scored_0661,independent,209,1.179,0,0,0,0.0,0,0,,,
+scored_0662,mixed,151,1.095,1,5,0,2.0,0,0,5,s136,exp42-s5~ k7-s21~ T3-s23~ T3-s25~ exp41h-s7~ s34
+scored_0663,mixed,162,1.109,9,2,0,6.75,0,0,1,k16-cool160 s140,exp42-s5~ k9-s31~ s32 s35 k11-ratio160 exp46-s43 s40 s64 exp51-s86 G28-s89 G29-s121
+scored_0664,independent,197,1.204,0,0,0,0.0,0,0,,,
+scored_0665,structured,84,1.053,0,0,0,0.0,0,0,,,
+scored_0666,mixed,135,1.117,1,9,0,3.26,1,1,0,,exp42-s5~ k7-s21~ k8-s22~ T3-s23~ exp41h-s7~ M3-s24~ P30-s26~ G20-s27~ k10-ratio~ s73
+scored_0667,structured,116,0.742,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0668,structured,98,0.931,0,0,1,0.0,0,0,1,,exp42b-s7-rough*
+scored_0669,structured,107,0.829,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0670,mixed,154,1.091,7,3,0,5.91,4,9,0,k16-cool160 s140,exp42-s5~ k9-s31~ k10-ratio~ s38 k11-ratio160 s42 s48-6000 s64 G28-s89 G29-s121
+scored_0671,mixed,164,1.065,3,0,3,1.67,2,3,1,k17-cool105,exp42-s5-rough* k9-s31* s39 k13-fresh160* s46 s65
+scored_0672,independent,48,1.103,0,0,0,0.0,0,0,,,
+scored_0673,mixed,150,1.142,2,8,0,3.65,0,0,0,k18-cool127 s136,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ T3-s25~ exp41h-s7~ P30-s26~ k10-ratio~ k12-ratio127 s72
+scored_0674,structured,101,0.833,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0675,structured,112,0.787,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0676,tiny,6,1.0,0,0,0,0.0,0,0,,,
+scored_0677,independent,209,1.195,0,0,0,0.0,0,0,,,
+scored_0678,independent,150,1.175,0,1,0,0.36,0,0,11,,k1-ind~
+scored_0679,structured,101,1.058,1,1,0,0.81,0,0,1,,exp42b-s7~ s45x-struct
+scored_0680,mixed,175,1.072,2,2,0,1.67,0,0,0,k17-cool105,exp42-s5~ k9-s31~ k13-fresh160 s41
+scored_0681,mixed,177,1.027,0,2,0,0.54,0,0,2,,exp42-s5~ k9-s31~
+scored_0682,independent,245,1.189,0,0,0,0.0,0,0,,,
+scored_0683,structured,116,0.874,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0684,structured,93,0.856,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0685,independent,164,1.183,0,0,0,0.0,0,0,,,
+scored_0686,structured,85,1.097,0,1,0,0.25,0,0,0,,exp41f-s3~
+scored_0687,independent,211,1.19,0,0,0,0.0,0,0,,,
+scored_0688,independent,147,1.151,1,0,0,0.61,0,0,9,,G19-ind-s31
+scored_0689,independent,168,1.17,0,1,0,0.36,0,0,2,,k1-ind~
+scored_0690,independent,245,1.203,0,0,0,0.0,0,0,,,
+scored_0691,structured,119,1.024,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0692,mixed,178,1.115,7,1,0,10.92,3,7,1,k15-top8 s137-139,k6-longmix~ s29 s47-6000 s57-6000 s66-6000 s69-6000-cool s88 s94-n16
+scored_0693,structured,117,0.808,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0694,mixed,138,1.094,1,4,0,1.75,0,0,5,,exp41-s3 exp42-s5~ k7-s21~ T3-s23~ T3-s25~
+scored_0695,structured,100,0.958,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0696,structured,71,1.116,0,0,0,0.0,0,0,,,
+scored_0697,structured,93,0.874,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0698,mixed,200,1.092,3,1,0,4.25,0,0,5,,k6-longmix~ s29 exp48-s52 s120
+scored_0699,structured,112,0.872,0,1,0,0.17,0,0,3,,exp42b-s7~
+scored_0700,independent,155,1.162,0,0,0,0.0,0,0,7,,
+scored_0701,independent,26,1.116,0,0,0,0.0,0,0,,,
+scored_0702,independent,197,1.209,1,0,0,1.67,0,0,,,s55-ind-6000
+scored_0703,independent,157,1.183,0,0,0,0.0,0,0,,,
+scored_0704,structured,107,1.017,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0705,structured,106,0.687,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0706,mixed,160,1.092,5,2,0,3.42,1,2,0,k16-cool160 s136,exp42-s5~ k9-s31~ s32 s38 k11-ratio160 s42 exp49-s54
+scored_0707,structured,79,1.087,0,0,0,0.0,0,0,,,
+scored_0708,mixed,134,1.059,0,2,3,0.72,0,0,3,,exp40-s3-rough* exp42-s5-rough* k7-s21* T3-s23~ G20-s27~
+scored_0709,structured,99,0.635,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0710,structured,99,0.985,1,0,0,0.64,0,0,2,,exp41b-e-s3
+scored_0711,structured,20,1.099,0,0,0,0.0,0,0,,,
+scored_0712,mixed,164,1.083,3,2,0,2.22,0,0,8,k17-cool105,exp42-s5~ k9-s31~ s39 k13-fresh160 s46
+scored_0713,structured,90,1.111,1,1,0,0.81,0,0,1,s95,exp42b-s7~ exp45-s3
+scored_0714,structured,135,0.785,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0715,structured,116,0.869,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0716,structured,104,1.119,1,1,0,0.81,0,0,2,s95,exp42b-s7~ exp45-s3
+scored_0717,structured,105,1.024,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0718,structured,108,0.859,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0719,independent,235,1.201,0,0,0,0.0,0,0,,,
+scored_0720,structured,29,1.021,0,0,0,0.0,0,0,,,
+scored_0721,tiny,4,1.0,0,0,0,0.0,0,0,,,
+scored_0722,structured,114,0.718,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0723,structured,86,1.135,0,1,0,0.25,0,0,0,,exp41f-s3~
+scored_0724,independent,151,1.171,0,1,0,0.36,0,0,3,,k1-ind~
+scored_0725,mixed,190,1.081,3,1,0,4.25,0,0,0,,k6-longmix~ s29 s52-6000 s93
+scored_0726,mixed,133,1.093,0,7,0,1.8,1,1,1,,exp42-s5~ k7-s21~ k8-s22~ T3-s23~ exp42b-s7~ M3-s24~ P30-s26~
+scored_0727,structured,72,1.113,0,0,0,0.0,0,0,,,
+scored_0728,independent,237,1.196,0,0,0,0.0,0,0,,,
+scored_0729,independent,256,1.193,0,0,0,0.0,0,0,,,
+scored_0730,structured,104,0.845,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0731,structured,119,0.806,1,0,0,0.64,0,0,1,,exp41b-e-s3
+scored_0732,structured,106,1.018,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0733,independent,85,1.132,0,0,0,0.0,0,0,,,
+scored_0734,mixed,128,1.111,2,8,0,3.28,1,1,0,k18-cool127,exp42-s5~ k7-s21~ k8-s22~ T3-s23~ exp42b-s7~ M3-s24~ P30-s26~ k10-ratio~ k12-ratio127 s73
+scored_0735,structured,97,0.923,1,0,0,0.64,0,0,1,,exp41b-e-s3
+scored_0736,structured,108,0.675,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0737,structured,99,1.041,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0738,structured,96,0.791,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0739,mixed,132,1.121,1,7,0,2.55,2,2,0,k18-cool127,exp42-s5~ k7-s21~ k8-s22~ T3-s23~ M3-s24~ P30-s26~ k10-ratio~ k12-ratio127
+scored_0740,structured,112,1.053,0,0,1,0.0,0,0,1,,exp40-s3-rough*
+scored_0741,structured,113,0.978,1,0,0,0.64,0,0,2,,exp41b-e-s3
+scored_0742,independent,165,1.16,1,0,0,0.61,0,0,6,,G19-ind-s31
+scored_0743,structured,93,1.08,1,1,0,0.81,0,0,0,,exp42b-s7~ s45x-struct
+scored_0744,independent,257,1.202,0,0,0,0.0,0,0,,,
+scored_0745,independent,163,1.135,0,0,0,0.0,0,0,,,
+scored_0746,structured,112,0.815,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0747,mixed,136,1.094,0,5,0,1.25,0,0,3,,exp42-s5~ k7-s21~ T3-s23~ exp42b-s7~ G20-s27~
+scored_0748,independent,212,1.191,0,0,0,0.0,0,0,,,
+scored_0749,structured,81,1.04,0,1,0,0.25,0,0,2,,exp41f-s3~
+scored_0750,structured,99,1.007,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0751,mixed,186,1.08,3,1,0,4.25,0,0,0,,k6-longmix~ s29 s52-6000 s93
+scored_0752,structured,87,1.143,0,1,0,0.25,0,0,1,,exp41f-s3~
+scored_0753,structured,83,1.047,0,1,0,0.25,0,0,0,,exp41f-s3~
+scored_0754,independent,156,1.153,1,0,0,0.61,0,0,8,,G19-ind-s31
+scored_0755,structured,91,0.669,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0756,mixed,134,1.112,1,4,5,2.0,0,0,1,k18-cool127,exp39-s3-rough-p8* exp42-s5-rough* T3-s21~ k8-s22* T3-s23~ T3-s25~ P30-s26~ k10-ratio* k12-ratio127* s70
+scored_0757,structured,116,1.087,0,0,2,0.0,0,0,1,,exp39-s3-rough-p8* exp40-s3-rough*
+scored_0758,structured,95,1.073,1,1,0,0.81,0,0,1,,exp42b-s7~ s45x-struct
+scored_0759,mixed,165,1.039,0,1,0,0.18,0,0,6,,exp42-s5~
+scored_0760,structured,96,1.016,0,0,1,0.0,0,0,1,,exp42b-s7-rough*
+scored_0761,structured,87,1.133,0,0,0,0.0,0,0,,,
+scored_0762,independent,248,1.186,0,0,0,0.0,0,0,,,
+scored_0763,independent,83,1.116,0,0,0,0.0,0,0,,,
+scored_0764,mixed,173,1.11,8,0,5,5.56,3,6,0,k16-cool160 s140,exp39-s3-rough-p8* exp42-s5-rough* k9-s31* s32 s35 k11-ratio160* exp46-s43-rough* s40 s64 s65 exp50-s59 G28-s89 G29-s121
+scored_0765,independent,169,1.164,1,0,0,0.61,0,0,7,,G19-ind-s31
+scored_0766,independent,195,1.183,0,0,0,0.0,0,0,,,
+scored_0767,structured,99,0.962,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0768,mixed,92,0.649,0,4,0,1.08,0,0,0,,exp42-s5~ k7-s21~ T3-s23~ G20-s27~
+scored_0769,structured,94,0.792,0,0,1,0.0,0,0,2,,exp42b-s7-rough*
+scored_0770,structured,109,0.749,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0771,independent,241,1.201,0,0,0,0.0,0,0,,,
+scored_0772,structured,104,0.993,0,0,1,0.0,0,0,2,,exp42b-s7-rough*
+scored_0773,independent,38,1.083,0,0,0,0.0,0,0,,,
+scored_0774,independent,256,1.197,0,0,0,0.0,0,0,,,
+scored_0775,structured,111,0.676,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0776,independent,205,1.186,0,0,0,0.0,0,0,,,
+scored_0777,mixed,34,0.994,0,0,0,0.0,0,0,,,
+scored_0778,structured,109,1.025,1,0,0,0.64,0,0,2,,exp41b-e-s3
+scored_0779,structured,111,0.789,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0780,independent,243,1.198,0,0,0,0.0,0,0,,,
+scored_0781,independent,224,1.173,0,0,0,0.0,0,0,,,
+scored_0782,mixed,136,1.117,1,8,0,2.89,1,1,1,,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ exp42b-s7~ M3-s24~ G20-s27~ k10-ratio~ s73
+scored_0783,structured,100,1.101,1,1,0,0.81,0,0,1,s95,exp42b-s7~ exp45-s3
+scored_0784,independent,208,1.208,0,0,0,0.0,0,0,,,
+scored_0785,structured,94,1.068,1,1,0,0.81,0,0,1,,exp42b-s7~ s45x-struct
+scored_0786,independent,225,1.183,1,0,0,0.92,0,0,,,E15
+scored_0787,structured,88,1.073,0,0,0,0.0,0,0,,,
+scored_0788,mixed,200,1.114,4,1,0,5.92,0,0,0,,k6-longmix~ s29 s52-6000 s63-6000 s90
+scored_0789,structured,117,0.782,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0790,mixed,192,1.05,1,1,0,0.92,0,0,0,,k6-longmix~ s29
+scored_0791,structured,117,0.844,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0792,structured,107,0.867,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0793,mixed,185,1.068,1,1,0,0.92,0,0,1,,k6-longmix~ s29
+scored_0794,structured,114,0.705,1,0,0,0.64,0,0,1,,exp41b-e-s3
+scored_0795,mixed,164,1.148,8,2,0,6.11,1,3,0,k16-cool160 s140,exp42-s5~ k9-s31~ s32 s38 k11-ratio160 s42 s48-6000 s64 G28-s89 G29-s121
+scored_0796,independent,204,1.185,0,0,0,0.0,0,0,,,
+scored_0797,independent,69,1.175,0,0,0,0.0,0,0,,,
+scored_0798,tiny,2,1.0,0,0,0,0.0,0,0,,,
+scored_0799,independent,215,1.198,0,0,0,0.0,0,0,,,
+scored_0800,mixed,70,1.094,0,0,0,0.0,0,0,,,
+scored_0801,structured,90,1.014,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0802,mixed,156,1.038,0,4,3,1.44,0,0,7,,exp39-s3-rough-p8* exp42-s5-rough* T3-s21~ k8-s22* T3-s23~ T3-s25~ P30-s26~
+scored_0803,structured,111,0.967,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0804,structured,100,1.035,1,0,0,0.64,0,0,2,,exp41b-e-s3
+scored_0805,structured,108,0.744,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0806,structured,81,1.093,0,1,0,0.25,0,0,2,,exp41f-s3~
+scored_0807,structured,112,0.917,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0808,independent,230,1.195,0,0,0,0.0,0,0,,,
+scored_0809,structured,107,0.853,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0810,structured,29,0.747,0,0,0,0.0,0,0,,,
+scored_0811,structured,78,1.145,0,1,0,0.25,0,0,0,,exp41f-s3~
+scored_0812,structured,92,1.099,1,1,0,0.81,0,0,0,,exp42b-s7~ exp45-s3
+scored_0813,independent,203,1.186,0,0,0,0.0,0,0,,,
+scored_0814,structured,116,0.767,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0815,mixed,182,1.02,2,0,0,1.19,0,0,2,,s28 exp47-s49
+scored_0816,structured,94,1.04,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0817,mixed,148,1.072,0,5,0,1.44,0,0,4,,exp42-s5~ k7-s21~ T3-s23~ T3-s25~ exp41h-s7~
+scored_0818,mixed,21,1.207,0,0,0,0.0,0,0,,,
+scored_0819,mixed,195,1.084,3,1,0,4.25,0,0,1,,k6-longmix~ s29 s52-6000 s120
+scored_0820,mixed,192,1.061,2,1,0,2.58,1,1,1,,k6-longmix~ s29 s60s61-6000
+scored_0821,structured,88,1.071,0,1,0,0.25,0,0,1,,exp41f-s3~
+scored_0822,mixed,30,0.86,0,0,0,0.0,0,0,,,
+scored_0823,structured,121,0.786,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0824,structured,114,0.994,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0825,structured,107,1.052,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0826,mixed,184,1.093,3,1,0,4.25,0,0,0,,k6-longmix~ s29 s52-6000 s92
+scored_0827,mixed,165,1.04,0,1,0,0.18,0,0,8,,exp42-s5~
+scored_0828,structured,31,0.948,0,0,0,0.0,0,0,,,
+scored_0829,independent,156,1.145,1,0,0,0.61,0,0,7,,G19-ind-s31
+scored_0830,structured,91,1.009,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0831,structured,83,1.131,0,0,0,0.0,0,0,,,
+scored_0832,independent,167,1.163,1,0,0,0.61,0,0,5,,G19-ind-s31
+scored_0833,structured,105,0.956,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0834,independent,200,1.2,0,0,0,0.0,0,0,,,
+scored_0835,structured,98,1.044,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0836,independent,171,1.178,0,1,0,0.36,0,0,5,,k1-ind~
+scored_0837,independent,209,1.179,0,0,0,0.0,0,0,,,
+scored_0838,mixed,127,1.12,1,8,0,3.16,1,1,0,,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ M3-s24~ G20-s27~ k10-ratio~ s36~ exp49-s54
+scored_0839,independent,157,1.152,1,0,0,0.61,0,0,1,,G19-ind-s31
+scored_0840,independent,213,1.187,0,0,0,0.0,0,0,,,
+scored_0841,structured,114,0.769,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0842,structured,25,1.082,0,0,0,0.0,0,0,,,
+scored_0843,mixed,132,1.176,5,6,0,5.71,0,0,0,k16-cool160,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ T3-s25~ P30-s26~ s32 s38 k11-ratio160 s42 s48-6000
+scored_0844,independent,240,1.217,1,0,0,0.85,0,0,0,,k5-long
+scored_0845,independent,201,1.19,0,0,0,0.0,0,0,,,
+scored_0846,structured,87,0.975,0,1,0,0.25,0,0,0,,exp41f-s3~
+scored_0847,independent,161,1.181,0,1,0,0.36,0,0,5,,k1-ind~
+scored_0848,independent,232,1.199,0,0,0,0.0,0,0,,,
+scored_0849,mixed,173,1.13,9,2,0,6.75,1,1,0,k16-cool160 s140,exp42-s5~ k9-s31~ s32 s35 k11-ratio160 exp46-s43 s40 s64 exp50-s59 G28-s89 G29-s121
+scored_0850,independent,163,1.176,0,1,0,0.36,0,0,5,,k1-ind~
+scored_0851,mixed,26,0.783,0,0,0,0.0,0,0,,,
+scored_0852,structured,115,0.823,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0853,independent,163,1.165,1,0,0,0.61,0,0,6,,G19-ind-s31
+scored_0854,mixed,146,1.141,2,8,0,3.46,3,3,0,k18-cool127,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ exp42b-s7~ T3-s25~ P30-s26~ k10-ratio~ k12-ratio127 s72
+scored_0855,structured,61,1.16,0,1,0,0.25,0,0,1,,exp41f-s3~
+scored_0856,independent,202,1.212,1,0,0,1.67,0,0,,,s55-ind-6000
+scored_0857,mixed,190,1.056,2,0,0,2.22,0,0,2,,s28 s60s61-6000
+scored_0858,structured,32,0.842,0,0,0,0.0,0,0,,,
+scored_0859,independent,205,1.204,0,0,0,0.0,0,0,,,
+scored_0860,mixed,127,1.144,1,4,8,2.0,0,0,0,k18-cool127,exp39-s3-rough-p8* exp40-s3-rough* exp42-s5-rough* k7-s21* k8-s22* T3-s23~ exp41h-s7-rough* M3-s24~ P30-s26~ k10-ratio* s36~ k12-ratio127* s70
+scored_0861,mixed,141,1.134,2,8,0,3.65,1,2,2,k18-cool127,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ T3-s25~ exp41h-s7~ P30-s26~ k10-ratio~ k12-ratio127 s72
+scored_0862,structured,104,0.674,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0863,mixed,30,0.85,0,0,0,0.0,0,0,,,
+scored_0864,mixed,166,1.023,0,1,0,0.18,0,0,1,,exp42-s5~
+scored_0865,independent,217,1.197,0,0,0,0.0,0,0,,,
+scored_0866,mixed,25,1.121,0,0,0,0.0,0,0,,,
+scored_0867,independent,82,1.18,0,0,0,0.0,0,0,,,
+scored_0868,structured,28,1.073,0,0,0,0.0,0,0,,,
+scored_0869,structured,100,0.884,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0870,mixed,184,1.047,1,0,0,0.56,0,0,0,,s28
+scored_0871,structured,97,1.067,1,0,0,0.64,1,2,1,,exp41b-e-s3
+scored_0872,structured,97,1.115,1,1,0,0.81,0,0,1,s95,exp42b-s7~ exp45-s3
+scored_0873,mixed,34,1.141,0,0,0,0.0,0,0,,,
+scored_0874,structured,27,0.831,0,0,0,0.0,0,0,,,
+scored_0875,independent,150,1.163,0,1,0,0.36,0,0,7,,k1-ind~
+scored_0876,mixed,175,1.117,7,0,0,9.74,2,8,3,k15-top8 s137-139 s141,k5-long s29 s47-6000 s58-6000 s68-6000 s71-6000-n16 s87
+scored_0877,independent,49,1.126,0,0,0,0.0,0,0,,,
+scored_0878,mixed,137,1.09,0,5,0,1.44,0,0,2,,exp42-s5~ k7-s21~ T3-s23~ T3-s25~ exp41h-s7~
+scored_0879,structured,94,1.139,2,0,0,1.28,1,2,0,s95,exp41b-e-s3 exp41g-s4
+scored_0880,mixed,32,1.103,0,0,0,0.0,0,0,,,
+scored_0881,structured,78,1.091,0,0,0,0.0,0,0,,,
+scored_0882,structured,23,1.041,0,0,0,0.0,0,0,,,
+scored_0883,tiny,7,1.0,0,0,0,0.0,0,0,,,
+scored_0884,structured,96,1.084,1,1,0,0.81,0,0,0,,exp42b-s7~ s45x-struct
+scored_0885,mixed,143,1.086,0,4,0,1.08,0,0,6,,exp42-s5~ k7-s21~ T3-s23~ T3-s25~
+scored_0886,structured,116,0.821,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0887,tiny,3,1.0,0,0,0,0.0,0,0,,,
+scored_0888,structured,111,1.001,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0889,structured,96,1.085,1,1,0,0.81,1,1,0,,exp42b-s7~ exp45-s3
+scored_0890,structured,80,1.084,0,1,0,0.25,0,0,0,,exp41f-s3~
+scored_0891,structured,99,1.094,0,0,2,0.0,0,0,1,,exp42b-s7-rough* exp45-s3-rough*
+scored_0892,structured,16,1.111,0,0,0,0.0,0,0,,,
+scored_0893,structured,110,0.982,1,0,0,0.64,0,0,3,,exp41b-e-s3
+scored_0894,structured,105,0.89,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0895,structured,105,1.056,0,1,0,0.17,1,1,1,,exp42b-s7~
+scored_0896,structured,127,0.773,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0897,mixed,33,1.038,0,0,0,0.0,0,0,,,
+scored_0898,independent,73,1.135,0,0,0,0.0,0,0,,,
+scored_0899,mixed,193,1.04,1,0,0,0.56,0,0,1,,s28
+scored_0900,mixed,145,1.085,0,8,0,2.35,0,0,0,,exp42-s5~ k7-s21~ k8-s22~ T3-s23~ exp41h-s7~ M3-s24~ P30-s26~ G20-s27~
+scored_0901,structured,17,1.164,0,0,0,0.0,0,0,,,
+scored_0902,independent,199,1.207,0,0,0,0.0,0,0,,,
+scored_0903,mixed,135,1.119,1,8,0,2.89,3,4,0,,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ exp42b-s7~ T3-s25~ P30-s26~ k10-ratio~ s73
+scored_0904,structured,106,0.63,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0905,independent,215,1.186,0,0,0,0.0,0,0,,,
+scored_0906,independent,193,1.204,0,0,0,0.0,0,0,,,
+scored_0907,structured,103,1.048,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0908,mixed,28,1.134,0,0,0,0.0,0,0,,,
+scored_0909,structured,111,0.736,1,0,0,0.67,0,0,1,,exp41-s3
+scored_0910,mixed,30,1.154,0,0,0,0.0,0,0,,,
+scored_0911,independent,74,1.109,0,0,0,0.0,0,0,,,
+scored_0912,independent,196,1.194,0,0,0,0.0,0,0,,,
+scored_0913,structured,25,1.096,0,0,0,0.0,0,0,,,
+scored_0914,independent,35,1.115,0,0,0,0.0,0,0,,,
+scored_0915,mixed,165,1.099,9,2,0,6.75,3,5,0,k16-cool160 s140,exp42-s5~ k9-s31~ s32 s35 k11-ratio160 exp46-s43 s40 s64 exp51-s86 G28-s89 G29-s121
+scored_0916,independent,208,1.176,0,0,0,0.0,0,0,,,
+scored_0917,mixed,192,1.138,7,0,2,10.56,0,0,3,k15-top8,exp39-s3-rough-p8* exp40-s3-rough* s29 s47-6000 s57-6000 s66-6000 s69-6000-cool s88 s94-n16
+scored_0918,independent,198,1.181,0,0,0,0.0,0,0,,,
+scored_0919,structured,117,0.805,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0920,mixed,129,1.116,1,6,0,2.36,0,0,2,,exp42-s5~ k7-s21~ T3-s23~ T3-s25~ exp41h-s7~ k10-ratio~ s73
+scored_0921,independent,153,1.165,1,0,0,0.61,0,0,6,,G19-ind-s31
+scored_0922,independent,21,1.045,0,0,0,0.0,0,0,,,
+scored_0923,structured,135,0.809,1,0,0,0.64,0,0,1,,exp41b-e-s3
+scored_0924,structured,101,0.982,1,0,0,0.64,0,0,2,,exp41b-e-s3
+scored_0925,structured,113,0.715,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0926,mixed,20,0.784,0,0,0,0.0,0,0,,,
+scored_0927,structured,115,0.964,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0928,structured,28,1.089,0,0,0,0.0,0,0,,,
+scored_0929,structured,107,0.812,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0930,structured,76,1.131,0,0,0,0.0,0,0,,,
+scored_0931,tiny,2,1.0,0,0,0,0.0,0,0,,,
+scored_0932,mixed,199,1.073,1,1,0,0.92,0,0,0,k14-long,k6-longmix~ s29
+scored_0933,structured,110,0.752,0,1,0,0.17,0,0,3,,exp42b-s7~
+scored_0934,mixed,129,1.123,1,7,0,2.72,1,1,2,,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ M3-s24~ G20-s27~ k10-ratio~ s72
+scored_0935,mixed,150,1.117,1,8,0,3.08,3,3,1,s136,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ T3-s25~ exp41h-s7~ P30-s26~ k10-ratio~ s73
+scored_0936,mixed,135,1.099,1,6,0,2.18,0,0,2,,exp42-s5~ k7-s21~ k8-s22~ T3-s23~ M3-s24~ P30-s26~ s34
+scored_0937,mixed,24,0.938,0,0,0,0.0,0,0,,,
+scored_0938,structured,99,0.628,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0939,mixed,205,1.062,1,1,0,0.92,0,0,2,k14-long,k6-longmix~ s29
+scored_0940,structured,111,1.02,0,1,0,0.17,0,0,3,,exp42b-s7~
+scored_0941,independent,214,1.187,0,0,0,0.0,0,0,,,
+scored_0942,structured,108,0.703,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0943,structured,81,1.098,0,1,0,0.25,0,0,0,,exp41f-s3~
+scored_0944,mixed,189,1.109,4,1,0,5.92,0,0,1,,k6-longmix~ s29 s52-6000 s63-6000 s90
+scored_0945,structured,28,1.033,0,0,0,0.0,0,0,,,
+scored_0946,independent,200,1.189,0,0,0,0.0,0,0,,,
+scored_0947,structured,83,1.131,0,1,0,0.25,0,0,1,,exp41f-s3~
+scored_0948,structured,113,1.067,1,1,0,0.81,0,0,0,,exp42b-s7~ s45x-struct
+scored_0949,structured,78,1.149,0,1,0,0.25,0,0,1,,exp41f-s3~
+scored_0950,structured,107,0.948,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0951,structured,81,1.131,0,1,0,0.25,0,0,1,,exp41f-s3~
+scored_0952,independent,200,1.2,0,0,0,0.0,0,0,,,
+scored_0953,independent,165,1.16,1,0,0,0.61,0,0,7,,G19-ind-s31
+scored_0954,structured,70,1.149,0,1,0,0.25,0,0,0,,exp41f-s3~
+scored_0955,structured,77,1.11,0,1,0,0.25,0,0,0,,exp41f-s3~
+scored_0956,independent,209,1.2,0,0,0,0.0,0,0,,,
+scored_0957,mixed,26,1.126,0,0,0,0.0,0,0,,,
+scored_0958,mixed,24,1.101,0,0,0,0.0,0,0,,,
+scored_0959,independent,215,1.198,0,0,0,0.0,0,0,,,
+scored_0960,structured,107,1.059,1,1,0,0.81,0,0,1,,exp42b-s7~ s45x-struct
+scored_0961,structured,101,0.956,2,0,0,1.28,0,0,0,,exp41b-e-s3 exp41g-s4
+scored_0962,mixed,30,0.901,0,0,0,0.0,0,0,,,
+scored_0963,structured,108,1.062,1,0,0,0.67,0,0,0,,exp41-s3
+scored_0964,mixed,179,1.11,6,1,0,9.25,4,5,0,k15-top8 s136 s141,k6-longmix~ s29 s47-6000 s58-6000 s68-6000 s71-6000-n16 s87
+scored_0965,mixed,174,1.068,2,0,5,1.11,2,2,0,k17-cool105,exp39-s3-rough-p8* exp42-s5-rough* k9-s31* s39 k13-fresh160* exp49-s54-rough* s70
+scored_0966,structured,78,1.105,0,0,0,0.0,0,0,,,
+scored_0967,structured,95,1.08,1,1,0,0.81,0,0,1,,exp42b-s7~ s45x-struct
+scored_0968,independent,148,1.154,1,0,0,0.61,0,0,8,,G19-ind-s31
+scored_0969,mixed,136,1.134,2,7,0,3.29,0,0,1,k18-cool127,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ exp41h-s7~ M3-s24~ k10-ratio~ k12-ratio127 s72
+scored_0970,independent,215,1.198,0,0,0,0.0,0,0,,,
+scored_0971,structured,17,1.126,0,0,0,0.0,0,0,,,
+scored_0972,structured,107,1.072,1,1,0,0.81,0,0,0,,exp42b-s7~ s45x-struct
+scored_0973,structured,95,1.05,0,0,1,0.0,0,0,2,,exp42b-s7-rough*
+scored_0974,independent,213,1.187,0,0,0,0.0,0,0,,,
+scored_0975,structured,102,0.861,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0976,structured,95,0.886,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0977,independent,152,1.172,0,1,0,0.36,0,0,3,,k1-ind~
+scored_0978,structured,93,1.092,1,1,0,0.81,0,0,0,,exp42b-s7~ exp45-s3
+scored_0979,mixed,155,1.093,0,7,0,2.17,0,0,3,s136,exp42-s5~ T3-s21~ k8-s22~ T3-s23~ T3-s25~ exp41h-s7~ P30-s26~
+scored_0980,structured,114,1.058,1,0,0,0.64,1,1,0,,exp41b-e-s3
+scored_0981,independent,25,1.046,0,0,0,0.0,0,0,,,
+scored_0982,independent,252,1.199,0,0,1,0.0,0,0,30,,exp39-s3-rough-p8*
+scored_0983,structured,114,0.93,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0984,structured,113,1.014,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0985,structured,106,0.968,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0986,independent,158,1.159,1,0,0,0.61,1,1,0,,G19-ind-s31
+scored_0987,structured,104,0.759,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0988,structured,110,0.691,0,1,0,0.17,0,0,0,,exp42b-s7~
+scored_0989,independent,74,1.146,0,0,0,0.0,0,0,,,
+scored_0990,independent,161,1.144,1,0,0,0.61,0,0,8,,G19-ind-s31
+scored_0991,mixed,154,1.078,0,8,0,2.35,0,0,4,,exp42-s5~ k7-s21~ k8-s22~ T3-s23~ exp41h-s7~ M3-s24~ P30-s26~ G20-s27~
+scored_0992,independent,239,1.187,0,0,0,0.0,0,0,,,
+scored_0993,mixed,191,1.07,3,1,0,3.5,0,0,0,,E15 k6-longmix~ s29 s56-6000
+scored_0994,structured,117,0.827,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_0995,structured,115,0.876,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0996,structured,104,0.922,1,0,0,0.64,0,0,1,,exp41b-e-s3
+scored_0997,structured,102,0.846,0,1,0,0.17,0,0,2,,exp42b-s7~
+scored_0998,mixed,174,1.061,2,2,0,1.67,0,0,4,k17-cool105,exp42-s5~ k9-s31~ k13-fresh160 s41
+scored_0999,structured,95,0.944,0,1,0,0.17,0,0,1,,exp42b-s7~
+scored_1000,independent,218,1.202,0,0,0,0.0,0,0,,,
