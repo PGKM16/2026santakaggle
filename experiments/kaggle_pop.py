@@ -34,7 +34,7 @@ print('finished', round(time.time() - T0), 's', flush=True)
 CFG = 'q8 deep=1 h=1 M=200 shi=20 slo=0.08 shr=0.03 plan=7 n=8 seg=24 k=2'
 def build(a):
     csv.field_size_limit(1 << 30); B = read_submission('data/best.csv'); S = {}
-    for r in csv.DictReader(open('data/raw/slow-cooling/starts.csv')): S.setdefault(r['id'], json.loads(r['program']))
+    for r in csv.DictReader(open('data/raw/slow-cooling/starts.csv')) if a.rough else []: S.setdefault(r['id'], json.loads(r['program']))
     K = ['scored_' + i for i in a.ids.split(',')] if a.ids else sorted(k for k in B if a.lo <= len(B[k]) < a.hi)
     random.Random(a.seed).shuffle(K)
     if a.bounds:   # only one family, largest estimated headroom relative to the length first
@@ -59,4 +59,4 @@ def collect(a):
     if win: write_submission('data/best.csv', P, B)
     print(n, 'runs', bad, 'invalid', tie, 'as short as the bank or shorter; saved', win, 'instructions; bank', sum(map(len, B.values())))
 q = argparse.ArgumentParser(); s = q.add_subparsers(dest='cmd', required=True); b = s.add_parser('build'); b.add_argument('name'); b.add_argument('owner'); b.add_argument('--parts', type=int, default=7); b.add_argument('--secs', type=int, default=2400); b.add_argument('--seed', type=int, default=5); b.add_argument('--ids'); b.add_argument('--bounds', help='data/bounds.csv of the bounds session'); b.add_argument('--family', default='mixed'); b.add_argument('--lo', type=int, default=90); b.add_argument('--hi', type=int, default=140); b.add_argument('--limit', type=int, default=41400)
-c = s.add_parser('collect'); c.add_argument('files', nargs='+'); a = q.parse_args(); {'build': build, 'collect': collect}[a.cmd](a)
+b.add_argument('--rough', type=int, default=0, help='1: the 68 puzzles of starts.csv start from their public rough program (always so until 25 Dec)'); c = s.add_parser('collect'); c.add_argument('files', nargs='+'); a = q.parse_args(); {'build': build, 'collect': collect}[a.cmd](a)
