@@ -58,8 +58,10 @@ def save(P, r):
         B = read_submission(R / 'data/best.csv'); k = r['k']
         if r['prog'] and len(r['prog']) < len(B[k]): print('NEW BEST', k, len(B[k]), '->', len(r['prog']), flush=True); B[k] = r['prog']; put_best(k, r['prog'])
         print(r['tag'], 'start', r['start'], 'set', r['set'], 'prog', r['proglen'], 'kept %.2f' % r['kept_set'], flush=True)
-        git('add', 'relay', 'data/best.csv'); git('commit', '-m', f"Relay runs: {r['tag']} {r['start']} -> set {r['set']}\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01RJ5rxQsdUa6bTCUC3K2k6p")
-        subprocess.run(['git', '-C', str(R), 'push', '-q', 'origin', 'claude/relay-runs'])
+        try:   # the result line is already on disk; a git problem must not stop the queue, the next save commits it
+            git('add', 'relay', 'data/best.csv'); git('commit', '-m', f"Relay runs: {r['tag']} {r['start']} -> set {r['set']}\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01RJ5rxQsdUa6bTCUC3K2k6p")
+            subprocess.run(['git', '-C', str(R), 'push', '-q', 'origin', 'claude/relay-runs'])
+        except subprocess.CalledProcessError as e: print('GIT', e.stderr[-300:], flush=True)
 def step1():
     P = load_puzzles(PUZ); A = bank(OLD); Q = json.load(open(R / 'relay/puzzles.json'))['step1']; D = done(); J = [(k, s) for k in Q for s in (2.5, 5, 10)]; random.Random(1).shuffle(J)
     for k in Q: assert replay(P[k], A[k]) == Q[k][0], k

@@ -5,7 +5,7 @@ Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No 
 ## Relay runs (R1-R3, branch `claude/relay-runs`, seeds 100-119): plan written 25 Dec, before any run
 
 **Question:** do chained partial melts (each run starts from the last result) beat independent runs at equal total time? Everything is in `relay/`: `relay.py` (runner), `puzzles.json`, `results.jsonl` (one line per run, with
-its start program, best final set and end program). Status: **no run yet; `data/puzzles.csv` is missing on this machine and Kaggle calls are not allowed here.**
+its start program, best final set and end program). Status: **R1 running since 25 Dec 09:20 UTC, about 3.4 h.** The 16 puzzle rows came from the coordination session (md5 and replay of the old, E16 and today's programs checked; local only, not committed), no Kaggle call.
 
 **Setup, all runs.** Start = OLD bank, commit `047866e` (124,127, checked by the runner), never today's bank. Engine `bin/gcrelay` (`python3 tools/build_relay.py ENGINE_DIR`) = `gcpop` plus output of every final replica:
 `gcpop` writes the program of the *last* replica, not of the shortest (example: set 202, program written 204), and a relay would start from the wrong one. The search itself is unchanged. n=8 k=2 seg=24 slo=0.08 shr=0.03, one thread.
