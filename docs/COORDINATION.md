@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 06:20 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 06:22 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -54,7 +54,7 @@ Earlier (24 Dec, Kaggle `k5`/`k6`): 38 runs on this length group, 5 wins, 9 inst
 `k9` 0573 0764 0054 0671 0475 0012 0965; `k10` 0860 0756 0045 0105 0275; `k11` 0573 0764 0012 0475; `k12` 0860 0229 0756 0045; `k13` 0054 0491 0965 0671 0335; `k1` 0576; `k6` 0003. Local runs and `k14` are fine.
 
 **The same flaw in `experiments/pop_cool.py` and `kaggle_pop.py`** (found by `adoring-maxwell`; copies on `beautiful-tesla`, `elegant-euler`, `gifted-mayer`, `fresh-optimizer`): `g = S.get(k) or B[k]` starts the 68 puzzles
-of fleongg's `starts.csv` from rough programs. Take the fixed version from `adoring-maxwell` (bank as default, `--rough 1` for the old way); `popscreen.py jobs` is fine. Mixed puzzles touched: 0003 0012 0045 0054 0059 0076 0080 0105 0148 0154
+of fleongg's `starts.csv` from rough programs. Take the fixed version from `adoring-maxwell` (bank as default, `--rough 1` for the old way); `popscreen.py jobs` and `gifted-mayer`'s `seed_pass.py` (seeds 24, 29, 35, 40, 56, 64) are fine. The `santa-pop` notebooks (exp 42, 42b) are touched too. Mixed puzzles touched: 0003 0012 0045 0054 0059 0076 0080 0105 0148 0154
 0161 0201 0229 0275 0287 0294 0332 0335 0382 0438 0475 0491 0516 0573 0608 0629 0671 0708 0756 0764 0802 0860 0917 0965. **Check in every run that the start length equals the bank.**
 
 **Seeds in use:** 28, 29 long mixed (2000 s); 31, 33, 37, 44, 45 Kaggle `k9`-`k13`; 53 Kaggle `k14-long` (0932 0334 0939 0263, 36,500 s each, running);
