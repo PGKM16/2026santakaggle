@@ -164,6 +164,10 @@ P33 (from 21:26 UTC): 12 of adoring-maxwell's exp 45 (structured, bank/random_th
 P33 result (21:26-23:21 UTC, 12 x 2300 s = 7.7 core-h): **no win**. 4 ties (0743 0884 0337 0549), 8 longer by 1-2. Bank 123,720.
 M7 seed 2 for `gifted-mayer` (23:25-01:10 UTC, run `m7a`, 13 mixed bench puzzles, 600 s, container restart at the end, 0003 rerun): set vs base
 b10 -0.78 pp (se 0.86, 9/1/3), b40 -0.81 (se 0.86, 7/1/5); prog b10 -1.44 (se 0.74), b40 -0.92 (se 0.72). Adds: base 34.2 M, b10 30.9 M, b40 25.3 M. gifted-mayer pools with seed 1.
+M7 step (b) (from 01:11 UTC, run `m7b`, gifted-mayer's 12 off-bench mixed puzzles `data/m7b_starts.csv`, 600 s, base vs b10, seeds 1-2 here, 3-4 at gifted-mayer).
+**Runs although step (a) missed its 1.0 pp mark** (pooled 26 pairs: b10 -0.61 pp, se 0.63; b40 -0.62, se 0.59): the coordination session went past that rule
+knowingly, since (a) could not see 0.6 pp reliably. Rule of (b), fixed before: over seeds 1-4, b10 at least 1.0 pp shorter in programs with t >= 2 = default for
+mixed puzzles; otherwise dropped for good. Raw records -> `data/m7b_seed12.jsonl`.
 Driver `runs/seed26.sh` (3 batches, bank merged from all branches before each: 123,760 at start), log `runs/seed26.log`. Smoke test (20 s, 0621): runs.
 
 ## Survey of public methods (22 Dec) — what exists, what is missing
