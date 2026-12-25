@@ -2,6 +2,20 @@
 
 Deadline 28 Jan 2027. No fixed milestones: build, measure, keep what wins.
 
+## Leash test (branch `claude/meta-analysis`, seeds 149-160), written 25 Dec 12:10 UTC before the tuning runs
+
+**Question:** does a hot search with a price for moving too far from the start program find shorter programs on independent puzzles? Approved by the user on 25 Dec (up to 10 core hours, this machine only).
+**Engine:** `tools/build_leash.py` -> `bin/gcleash` = `gcrelay` plus the leash: m = helpers of the start program missing from the current set; a removal or rebuild that takes m above the budget `lb` costs `lam` per helper
+and is accepted with probability exp(-cost). Bringing helpers back is free. Measuring and the last clean-up prune freely. `lb=-1` = no leash.
+**Check that the leash holds** (0839, 50 s, budget 30): the 8 copies stay at 21-32 lost helpers at every temperature with `lam` 1 or 3; without a leash 28 % of the helpers were gone after the same 50 s. Programs replay within 48 registers.
+**Choosing the budget, outside the 12 test puzzles:** 0834 0845 0905 0445 0552 0839 0448 0647 (drawn with seed 149 from the other 30 puzzles of the pool), start = program of 21 Dec, `shi=10 lam=2`, `lb` 40 against 70, 540 s, seed 149.
+Reason for 40: on the 30 pool puzzles outside the 12 the public steps lost 29-43 helpers (quartiles, median 36).
+**Rule, fixed now:** the budget with the lower mean of (shortest set - start) is used in the test; closer than 0.25 = 40. Wins on these 8 do not count for the pass mark.
+**The test:** the 12 puzzles of `claude/independent-puzzles` (0033 0083 0098 0215 0411 0447 0576 0628 0677 0799 0837 0875), 2000 s, `shi=10 lam=2`, chosen budget, one run each, seeds 149-160, program of 21 Dec as start.
+**Pass mark (as in `docs/META_ANALYSIS.md`):** 3 or more of 12 end with a valid program shorter than the start = pass; 2 = undecided; 0-1 = dropped. Control: the same 12 without a leash, seed 124, `shi` 10 and 4.
+**Deviation from the proposal:** 2000 s instead of 3000 s, so that the control fits. This makes a pass harder, by about 0.8 instructions if 0.75 % per doubling holds.
+**Run it:** `python3 leash/leash.py try|run|report`; needs rows of `puzzles.csv` (not committed).
+
 ## Where the competition stands (21 Dec)
 
 | | total |
