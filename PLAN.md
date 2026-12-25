@@ -2,6 +2,15 @@
 
 Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No fixed milestones: build, measure, keep what wins. Before building something new, check `docs/ideas_280/README.md` (280 ideas another competitor tested, compared with ours).
 
+## Far starts for independent puzzles: can they be made? (seed 128, step A), written 25 Dec before any run
+
+**Question** (coordination session): `shi=5` runs from programs almost unrelated to the bank win now and then on independent puzzles (seed 189, `adoring-maxwell`: 1 win in 4, 0989 74 -> 72). The stored supply is nearly used up; can a hot run turn a longer unrelated program into a new start?
+**Runs.** Of 0033 0447 0552 0576 0660 0677 0687 0799 0813 0834 0837 those with a stored valid program sharing under 10 % with the bank of `5ef8f8c` (123,512), the shortest such one. One run each, `shi=10` (20 if the start is more than 15 above the bank), 2000 s, seed 128, else n=8 k=2 seg=24 slo=0.08 shr=0.03, `bin/gcrelay`, all copies kept; at most 6.1 core h.
+**Usable** = a final copy within 3 of the bank that shares under 10 % with it.
+**Reading, fixed by the coordination session:** 3+ usable = step B (`shi=5` from them) if `adoring-maxwell`'s 12 (seed 193) give a win; 2 = step B decides on that result; 0-1 = the supply cannot be made at this price. A win against the bank counts in any case.
+**Supply found so far:** full git history of all branches and all final copies of this session's runs hold such a program only for 0576 (156, bank 150, share .025); none under 20 % for the other ten. The public program files are not in git and this session makes no Kaggle calls; asked the coordination session at 20:47 UTC. With too few starts the outcome is "no supply", not "0 usable".
+Run it: `python3 far/far.py check`, `run`, `report`. Status: **0576 running since 25 Dec 20:47 UTC; the others wait for their starts.**
+
 ## Chain: start from a different program of the same length (seed 127), written 25 Dec before any run
 
 **Question** (coordination session): does `shi=5` win from a program that is as long as the bank's but shares few helpers with it? For: seed 178 (`beautiful-tesla`), 3 wins in 12, all three from starts sharing under 10 %, one of them structured (0615 100 -> 98).
