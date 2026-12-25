@@ -7,7 +7,13 @@ Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No 
 **Question** (coordination session): do structured puzzles that never had a valid run of 1500 s or more pay at ratio 1.11-1.15? For: 5 wins, 9 instructions in 20 long runs at 1.075 or more, but on puzzles already chosen. Against: seed 143, 12 other uncovered ones, 0.
 **Runs.** 0138 0752 0652 0188 0723 0761 0543 0039 0199 0131 0467 0187, 85-101 long, start = bank of `28cb1c4` (123,530). `shi=20` -> 0.08, n=8 k=2 seg=24 shr=0.03, 2000 s, seed 126, one run each, 6.7 core h, engine `bin/gcrelay`.
 **Reading, fixed by the coordination session:** 4+ instructions = the next 24 by ratio; 2-3 = the next 12; 0-1 = uncovered structured puzzles stay closed for good.
-Run it: `python3 structured/structured.py check`, `run`, `report`. Status: **running since 25 Dec 17:55 UTC, about 1 h 45 min.**
+Run it: `python3 structured/structured.py check`, `run`, `report`. Status: **finished 25 Dec 19:36 UTC: 0 instructions, so uncovered structured puzzles stay closed.**
+
+**Result (12 of 12 runs valid, 6.7 core h): 0 wins, 0 instructions; `data/best.csv` unchanged.** Shortest end minus start: 0 on eight (0752 0652 0723 0761 0039 0199 0131 0467), +1 on four (0138 0188 0543 0187); mean +0.33 (se 0.14). Every shortest set was placed at full length.
+
+* 95 % interval of the win rate 0-26 %; with the 12 of seed 143 (also 0, counted by the coordination session) 0-14 %.
+* The eight ties are mostly other programs, not the start again: they share 3-15 % of the start's helpers (0723: 27 %). Reaching the same length from almost nothing in common suggests that little is left here for this search; it does not prove that nothing shorter exists.
+* So the high ratio (1.115-1.148) did not mean room on these short structured puzzles.
 
 ## Low limit: do mixed puzzles with a low `value_limit` pay at ratio 1.04-1.07? (seed 177), written 25 Dec before any run
 
