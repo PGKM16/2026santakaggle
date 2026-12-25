@@ -85,3 +85,19 @@ private cone: same length 19, worse 7 (cones of 4-7 rebuilt with +1..+3), better
   DAG that fits 48 in its original order.
 
 Stopped early (before 6 h) because the gap is 7 pp with se 0.9 and no run showed descent beyond a few instructions.
+
+## Long-run check, independent puzzles, seed 55 (2026-12-25)
+
+Engine and bank from claude/beautiful-tesla-g27rjs (4f30d12), bin/gcpop from
+tools/build_drift.py, `popscreen.py jobs` with 4 processes, 6000 s each, q8 config,
+shr=0.03. 02:52-04:32 UTC, 4 x 6000 s = 6.7 core hours.
+
+| puzzle | bank | shortest set | 48-reg program | win |
+|---|---|---|---|---|
+| 0112 | 200 | 200 (201 values incl. the 1) | no | 0 |
+| 0856 | 202 | 216 | no | 0 |
+| 0115 | 195 | 200 | yes, 200 | 0 |
+| 0702 | 197 | 207 | no | 0 |
+
+Wins: 0 instructions. By the reading fixed beforehand (0-1) this means one more try
+with longer runs on Kaggle, no more local runs.
