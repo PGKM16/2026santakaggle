@@ -168,6 +168,8 @@ M7 step (b) (from 01:11 UTC, run `m7b`, gifted-mayer's 12 off-bench mixed puzzle
 **Runs although step (a) missed its 1.0 pp mark** (pooled 26 pairs: b10 -0.61 pp, se 0.63; b40 -0.62, se 0.59): the coordination session went past that rule
 knowingly, since (a) could not see 0.6 pp reliably. Rule of (b), fixed before: over seeds 1-4, b10 at least 1.0 pp shorter in programs with t >= 2 = default for
 mixed puzzles; otherwise dropped for good. Raw records -> `data/m7b_seed12.jsonl`.
+M7 step (b) seeds 1-2 result (01:11-03:10 UTC, 48 runs, 8 core-h): b10 vs base, set -0.32 pp (se 0.55), prog -0.05 pp (se 0.50), n 24. gifted-mayer pools seeds 3-4.
+P34 (from 03:10 UTC): share D, long mixed 0819 0725 0342 0751, seed 52, 6000 s, q8: `runs/seed52.sh`. Bank at start 123,653.
 Driver `runs/seed26.sh` (3 batches, bank merged from all branches before each: 123,760 at start), log `runs/seed26.log`. Smoke test (20 s, 0621): runs.
 
 ## Survey of public methods (22 Dec) — what exists, what is missing
