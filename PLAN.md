@@ -170,6 +170,7 @@ knowingly, since (a) could not see 0.6 pp reliably. Rule of (b), fixed before: o
 mixed puzzles; otherwise dropped for good. Raw records -> `data/m7b_seed12.jsonl`.
 M7 step (b) seeds 1-2 result (01:11-03:10 UTC, 48 runs, 8 core-h): b10 vs base, set -0.32 pp (se 0.55), prog -0.05 pp (se 0.50), n 24. gifted-mayer pools seeds 3-4.
 P34 (from 03:10 UTC): share D, long mixed 0819 0725 0342 0751, seed 52, 6000 s, q8: `runs/seed52.sh`. Bank at start 123,653.
+P34 result (03:10-04:51 UTC, 4 x 6000 s = 6.7 core-h): **no win**. 0751 186 and 0725 190 tie, 0342 +4, 0819 +2. Bank 123,653.
 Driver `runs/seed26.sh` (3 batches, bank merged from all branches before each: 123,760 at start), log `runs/seed26.log`. Smoke test (20 s, 0621): runs.
 
 ## Survey of public methods (22 Dec) — what exists, what is missing
