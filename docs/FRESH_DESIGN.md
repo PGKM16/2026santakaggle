@@ -184,9 +184,13 @@ Fresh puzzles, seed 180, same settings, from the bank of 123,544 (6.7 core hours
 0706 at 161 (160), 0571 at 171 (169). So shi 5 at 6000 s now stands at 6 instructions in 12 runs on this machine, 4 of them from 0117.
 These four are read together with four runs on another machine (seed 174).
 
-### gcg from longer, very different starts (25 Dec): running
+### gcg from longer, very different starts (25 Dec): 3 instructions, all on one puzzle
 
 Seed 188, shi 5, 2000 s, 12 mixed puzzles, each started from a stored program 2 or 3 longer than the best one that shares under 10 % of its helper
 values: 0158 0229 0860 0621 0038 0587 0920 0062 0489 0384 0157 0666 (`fresh/s188_starts.json`, chosen by `fresh/pick_starts.py`; 23 puzzles qualified, highest
 ratio first). Rule fixed beforehand by the coordination session, against the bank of 123,527: 3 or more instructions = use such starts everywhere,
 1-2 = undecided, 0 = only starts within 1 of the best are worth it.
+
+**Result (6.7 core hours): 3 instructions, 1 win in 12 runs:** 0157 139 -> 136 (start 142). Level: 0158, 0062. Set sizes against the best for the others: 0621 +1,
+0229 +1, 0920 +1, 0860 +2, 0038 +3, 0587 +3, 0489 +3, 0384 +4, 0666 +4. The rule (3 or more) is just met, but by a single puzzle, so the win rate (1 in 12) is
+much weaker evidence than the instruction count. Bank 123,524, replayed with the second checker.
