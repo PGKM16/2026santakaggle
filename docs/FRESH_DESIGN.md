@@ -165,3 +165,7 @@ Second batch, seed 136, shi 10, 2000 s, 12 mixed puzzles of 150-179 (6.7 core ho
 The batch ran in two parts (4 and 8 puzzles) because I first gave the script a wrong job count; the settings were the same.
 All programs in `data/best.csv` were replayed with a second checker (total 123,575). `fresh/gcg_ends.csv` has the shortest valid end
 program of all 16 runs; `set` can be smaller than `length` where the smaller set did not fit in 48 registers, and 0106 (seed 93) has no valid end program.
+
+Third batch, seed 144, the same 12 puzzles and settings, from the merged bank of 123,566 (6.7 core hours): **1 instruction**, 0935 149 -> 148.
+Level: 0621, 0047. The other nine ended 1 to 6 longer. By the rule fixed beforehand (0-1) these 12 puzzles rest. Both seeds together: 5 instructions in 24 runs,
+13.3 core hours. Bank 123,565, all programs replayed with the second checker; end programs added to `fresh/gcg_ends.csv`.
