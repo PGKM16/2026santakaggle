@@ -13,7 +13,7 @@ def api(path, body=None):
         try: return json.loads(urllib.request.urlopen(q, timeout=120).read())
         except urllib.error.HTTPError as e:
             if e.code != 429 or n == 5: return dict(http=e.code, error=e.read().decode()[:600])
-            w = e.headers.get("Retry-After") or ""; time.sleep(min(120, int(w) if w.isdigit() else 40) + 5)
+            w = e.headers.get("Retry-After") or ""; time.sleep(min(900, int(w) if w.isdigit() else 40) + 5)
 RUN = r'''
 import base64, io, json, lzma, os, re, subprocess, tarfile, threading, time
 T0 = time.time(); D = json.loads(lzma.decompress(base64.b64decode(PAYLOAD))); os.makedirs("/tmp/w", exist_ok=True); os.chdir("/tmp/w")
