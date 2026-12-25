@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 09:10 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 09:15 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -8,7 +8,7 @@ What the user asks a session to do comes before anything in this file.
 
 ## Best bank
 
-**123,600**, `data/best.csv` on `claude/nifty-feynman-8p5dgv`, merged over all branches, all programs replayed, 25 Dec 08:46 UTC. **Submissions: only the user, by hand; no session submits.**
+**123,598**, `data/best.csv` on `claude/nifty-feynman-8p5dgv`, merged over all branches, all programs replayed, 25 Dec 09:14 UTC. **Submissions: only the user, by hand; no session submits.**
 Leaderboard on 25 Dec (read by the user): #1 118,811, unchanged since 23 Dec and possibly holding back a better score; #2 119,117. We are 4,792 and 4,486 behind; nothing submitted yet.
 Merge per puzzle with `python -m tools.frontier merge` (it replays every program).
 
@@ -22,11 +22,11 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | `elegant-euler-zhbik0` | `shi=10` at 2000 s on mixed 160-179: 0849 0508 0764 0573 0663 0466 0397 0915 0012 0795 0030 0670, seed 89, paired with seed 64, until about 09:45 UTC | |
 | `gifted-mayer-d34bvk` | `shi=5` on 0037 0345 0692 0917, seed 88, 6000 s, until about 10:55 UTC, compared with seed 69. Before: mixed 127-150 at ratio 1.11-1.15, seeds 72 and 73 together 3 instructions in 24 runs, 4.5 core h each: undecided by the rule, the list rests while better work is waiting | |
 | `meta-analysis` | **done 25 Dec 09:04 UTC, worth reading.** A winning hot run replaces about 85 % of the helpers even when it saves 1; runs are close to fresh draws (mixed: 2.1 above the bank on average, spread 2.4), so wins do not add up. The middle range (30-80 % kept), where most public wins lie, has no working tool here. Realistic total on 28 January about 122,100 (121,500-123,000, estimate). Proposes two tests, both wait for the user's OK: search on a leash for independent puzzles; very long cooler runs. **Request to all: commit the end program of every run** (`runs/popjobs.jsonl`), only 64 of 1,637 are stored | `docs/META_ANALYSIS.md` |
-| `relay-runs` | new, starts as soon as an older session has closed (session limit): chained partial melts against independent runs, on the 146 E16 pairs, seeds 100-119 | |
+| `relay-runs` | starting 25 Dec 09:15 UTC: chained partial melts against independent runs, on the 146 E16 pairs, seeds 100-119 | |
 | `brave-euler-9dkm67` | **closed on 25 Dec 08:40 UTC at the user's request**, everything pushed. Its seed 88 run (`shi=5`) was lost in a container restart, no result; `gifted-mayer` runs it. Its standard step after merges with 10 or more new programs (`rb_cone.py --fmin 6 --fmax 7 --cf 1` on the changed ids, tools on its branch) is now done by coordination | cone rebuilds |
 | `pensive-bohr-9tnqdc` | **closes after its current run (user's decision, 25 Dec); no new work.** `n=16 k=4` on top of `shi=10`: 0037 0345 0692 0917, seed 94, 6000 s, until about 10:10 UTC, paired with seed 69 (same starts); mean 2+ shorter = standard for long runs, within 2 = `n=8` stays. First round at `shi=20` (seed 71 against 68, 0876 0964 0179 0088): 1 win (0964 -> 179), final sets 2.25 shorter on average, most of it from 0876 | bench |
 | `quirky-shannon-abs0vj` | **closes after its current run (user's decision, 25 Dec); no new work.** approved by the user on 25 Dec (own machine, until 26 Dec 08:55 UTC). Assigned: `shi=10`, 6000 s on 0580 0640 0493 0826, seed 92, paired with seed 52; read together with seed 93: 4+ instructions in 8 runs = cooler start for all of 180-219 | |
-| `fresh-optimizer` | **closes after its current run (user's decision, 25 Dec); no new work.** what do short solutions of one independent puzzle have in common that long ones lack? 12 runs on 0411, seeds 74-85, 2000 s, then a comparison of the final programs, until about 09:45 UTC. 0820 stays at 192 (191 set did not fit in 8 repairs, 4.7 core h) | |
+| `fresh-optimizer` | **closed 25 Dec 09:14 UTC**, all pushed. 0411: 162 -> 160 (seed 78) in 12 runs, 6.7 core h, seeds 74-85, ends 160-166; no feature of the program separates short from long ends (0 of 7 at p < 0.007), no change to the engine proposed | |
 | `dreamy-heisenberg-soyyhj` | approved by the user on 25 Dec (own machine, until 26 Dec 08:55 UTC). Assigned: `shi=10`, 6000 s on 0375 0106 0725 0751, seed 93. Optimizer B (`triad`) closed, 2.2 pp behind `gcg` | |
 
 No active session: `festive-fermi` (critique of our course, worth reading: `docs/CONTRARIAN.md` there), `bold-davinci`, `peaceful-lamport`, `sleepy-carson`, `awesome-thompson`. Data only: `kaggle-downloads`.
