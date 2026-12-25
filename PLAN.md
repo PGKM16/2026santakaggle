@@ -32,6 +32,9 @@ A = three runs from the old program at shi=10, best one kept. B = three legs at 
 So the "hot runs keep 15 %" of the meta-analysis (mostly shi=20, other puzzles) does not hold here. All four have a value limit near 10^18. Caveat for R2: 6 of 8 puzzles of step 1 have that limit, only 3 of 8 in step 2 (0111 0375 0751), which are also shorter (172 against 188 on average);
 if melting depends on this, a setting from step 1 may melt step 2 more. The kept share per leg will show it.
 
+**R1, kept range (11:57 UTC, 16 of 24 runs seen: means 0.77, 0.76, 0.81):** the coordination session reports that the user approved 30-80 % instead of 50-80 % there. Not confirmed in this session, so R1 is evaluated under both ranges;
+if they give the same answer nothing depends on it, otherwise the user is asked before R2.
+
 **R3** (longer relays from today's best programs) only if B passes and the user agrees.
 
 ## State on 23 Dec: read this first (supersedes the recommendations below)
