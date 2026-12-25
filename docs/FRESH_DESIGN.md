@@ -116,3 +116,10 @@ Same engine and call as above, bank = data/best.csv of claude/adoring-maxwell-q6
 
 Wins: 0. 0820 found a value set one shorter than the bank (191) but no
 48-register schedule for it.
+
+## 0820 191-value set: 48-register repair (2026-12-25)
+
+tools/repair_sets.py (beautiful-tesla) with bin/gcpop --finish 1, start = bank of
+claude/nifty-feynman-8p5dgv (123,623; 0820 = 192). Round 1: seeds 1-4 x 1200 s;
+round 2: seeds 11-14 x 3000 s. All 8 runs: "REP tried 1 -> 0", no 48-register
+program for the set. 4.7 core hours. data/best.csv not changed. Stopped.
