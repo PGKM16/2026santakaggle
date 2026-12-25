@@ -158,3 +158,10 @@ This is gcg, not triad. Seed 93, cooler start (shi 10), 6000 s on one core each,
 
 The 179 was replayed with an independent checker; the program is in `fresh/gcg_wins.csv`. One seed per puzzle; the verdict on the
 cooler start needs the four runs with seed 92 on another machine.
+
+Second batch, seed 136, shi 10, 2000 s, 12 mixed puzzles of 150-179 (6.7 core hours): **4 instructions**.
+0621 154 -> 153, 0935 150 -> 149, 0047 155 -> 154, 0964 179 -> 178. Level: 0518, 0117. Longer (set size against the best): 0673 +3, 0662 +7,
+0475 +2, 0979 +2, 0441 +2, 0706 +2. By the rule fixed beforehand (4 or more) these puzzles get a second seed.
+The batch ran in two parts (4 and 8 puzzles) because I first gave the script a wrong job count; the settings were the same.
+All programs in `data/best.csv` were replayed with a second checker (total 123,575). `fresh/gcg_ends.csv` has the shortest valid end
+program of all 16 runs; `set` can be smaller than `length` where the smaller set did not fit in 48 registers, and 0106 (seed 93) has no valid end program.
