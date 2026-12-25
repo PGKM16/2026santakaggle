@@ -9,10 +9,30 @@ Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No 
 **Usable** = a final copy within 3 of the bank that shares under 10 % with it.
 **Reading, fixed by the coordination session:** 3+ usable = step B (`shi=5` from them) if `adoring-maxwell`'s 12 (seed 193) give a win; 2 = step B decides on that result; 0-1 = the supply cannot be made at this price. A win against the bank counts in any case.
 **Supply found so far:** full git history of all branches and all final copies of this session's runs hold such a program only for 0576 (156, bank 150, share .025); none under 20 % for the other ten. The public program files are not in git and this session makes no Kaggle calls; asked the coordination session at 20:47 UTC. Fewer than 6 puzzles with a start in the end = "no supply", not "0 usable" (agreed 20:47 UTC). `elegant-euler` extracts the ten from its local public files (`data/far_starts_indep.json` on its branch).
-Run it: `python3 far/far.py check`, `run`, `report`. Status: **running since 25 Dec 20:47 UTC (0576) and 20:48 (the others), until about 22:35 UTC.**
+Run it: `python3 far/far.py check`, `run`, `report`. Status: **finished 25 Dec 22:31 UTC: 1 of 10 usable = the supply cannot be made at this price.**
 **Starts received (20:48 UTC) for all ten**, extracted by `elegant-euler` from public files of b05204047elias (8) and goodpjw2008 (0033, 0552), `far/starts.json`; bank -> start (share): 0033 197 -> 209 (.02), 0447 206 -> 214 (.05), 0552 204 -> 215 (.01), 0660 158 -> 165 (.00), 0677 209 -> 217 (.03), 0687 211 -> 219 (.03), 0799 215 -> 222 (.01), 0813 203 -> 209 (.04), 0834 200 -> 202 (.03), 0837 209 -> 218 (.02). So 11 of 11 have a start and all run at `shi=10`.
 **Step B does not follow, whatever step A gives** (coordination session, 21:42 UTC): seed 193 (`adoring-maxwell`, 12 independent far starts) brought 0 wins. Step A runs to its end for the price per start and a possible win.
 **Fixed before their runs:** the start of 0834 is itself within 3 of the bank and under 10 %, i.e. usable without any run. It is therefore counted separately: the reading (3+ / 2 / 0-1) uses the other ten.
+
+**Result (11 of 11 runs valid, 6.2 core h; no win against the bank, `data/best.csv` unchanged).** Lengths relative to the bank:
+
+| puzzle | bank | start | shortest end (set) | placed program | end's share with bank | usable |
+|---|---|---|---|---|---|---|
+| 0576 | 150 | +6 | +5 | +5 | .04 | no |
+| 0660 | 158 | +7 | +2 | +2 | .01 | **yes** (7 of 9 copies) |
+| 0033 | 197 | +12 | +14 | +14 | .01 | no |
+| 0813 | 203 | +6 | +9 | +9 | .03 | no |
+| 0552 | 204 | +11 | +9 | +11 | .01 | no |
+| 0447 | 206 | +8 | +10 | +11 | .02 | no |
+| 0677 | 209 | +8 | +12 | +13 | .03 | no |
+| 0837 | 209 | +9 | +12 | +12 | .02 | no |
+| 0687 | 211 | +8 | +11 | +12 | .02 | no |
+| 0799 | 215 | +7 | +9 | +9 | .01 | no |
+| 0834 (apart) | 200 | +2 | +6 | +6 | .04 | given usable, made worse |
+
+* Price: 5.7 core h for one usable start (95 % interval of the rate 0.3-45 %, one seed).
+* Staying far from the bank is easy (every end shares under 5 %); getting shorter is what fails. Of the nine puzzles near 200 long, eight ended longer than their start; only the two of 150-158 and 0552 got shorter sets. `shi=10` for 2000 s is too hot or too short for this length; which of the two was not tested.
+* The one start made (0660, 160 against 158) is kept with all copies in `far/results.jsonl`.
 
 ## Chain: start from a different program of the same length (seed 127), written 25 Dec before any run
 
