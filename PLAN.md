@@ -8,7 +8,7 @@ Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No 
 **Runs.** Mixed 0622 0582 0148 0257, limit about 1e15-3e15, start = bank of `9c3151b` (123,546): 151 152 154 162, ratio now 1.061 1.061 1.059 1.044. `shi=5` -> 0.08, n=8 k=2 seg=24 shr=0.03, 6000 s, seed 177, one run each, 6.7-6.9 core h. `bin/gcrelay`: same search as `gcpop`, also prints every final copy.
 0257 had three long hot runs before (3 instructions saved), the other three none.
 **Reading, fixed by the coordination session, over these 4 and the 4 of seed 173 (`gifted-mayer`: 0965 0287 0293 0349):** 4+ instructions = the other low-limit mixed puzzles get one `shi=5` run each; 2-3 = undecided; 0-1 = the limit alone is not enough, the ratio still decides.
-Run it: `python3 lowlimit/lowlimit.py check`, `run`, `report`. Status: **waiting for the four puzzle rows.**
+Run it: `python3 lowlimit/lowlimit.py check`, `run`, `report`. Status: **running since 25 Dec 16:13 UTC, about 1 h 45 min.** (Rows md5 and replays checked.)
 
 ## Oracle test: is it the choice of the region or the search inside it? (seed 125), written 25 Dec before any run that counts
 
