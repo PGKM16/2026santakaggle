@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 06:22 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 06:25 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -23,7 +23,7 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | `brave-euler-9dkm67` | long runs, third seed on 0876 0964 0179 0088, seed 68, 6000 s, until about 07:15 UTC, same rule as the coordination session's four | cone rebuilds |
 | `pensive-bohr-9tnqdc` | long runs, second seed on share A (0788 0944 0403 0208), seed 63, 6000 s, until about 06:40 UTC; 0 wins again = these four rest | measuring new engines and moves |
 | `quirky-shannon-abs0vj` | seed 28 on long mixed: 0 wins in 12. Free, waits for the user's approval; later judge for optimizer B | |
-| `fresh-optimizer` | long runs, share F: 0119 0820 0527 0235, seed 60, 6000 s, until about 06:20 UTC. Optimizer A closed (7.0 pp behind `gcg`) | |
+| `fresh-optimizer` | repair of a 191 value set for 0820 (bank 192) that has no 48-register program yet, until about 07:30 UTC. Optimizer A closed (7.0 pp behind `gcg`) | |
 | `dreamy-heisenberg-soyyhj` | optimizer B (`triad`) closed: 2.2 pp behind `gcg` on 11 unseen puzzles (se 0.7), 0 of 12 shorter from bank programs, no variant better (many cheap moves 3.4-4.4 pp worse, more rebuilds 3.0-3.5 pp worse). Asks its user before running `gcg` lists | |
 
 No active session: `festive-fermi` (critique of our course, worth reading: `docs/CONTRARIAN.md` there), `bold-davinci`, `peaceful-lamport`, `sleepy-carson`, `awesome-thompson`. Data only: `kaggle-downloads`.
@@ -43,7 +43,7 @@ Share C (0698 0106 0375 0594, seed 52, `adoring-maxwell`): 2 wins, 4 instruction
 Share B (0580 0640 0493 0826, seed 52, `beautiful-tesla`): 0 wins, sets 3-8 above the bank.
 **Second seed on the top group pays again** (seed 57, 0037 0345 0692 0917, coordination): 3 wins, 9 instructions in 4 runs, 0.7 core h each (0037 182 -> 177, 0692 184 -> 181, 0345 182 -> 181).
 Seed 58 (0876 0964 0179 0088, `brave-euler`): 2 wins, 4 instructions (0964 -> 180, 0179 -> 184), 6.7 core h.
-**By ratio: 1.12 or more 26 instructions in 16 runs, 1.0 core h each (13 with the first seed, 13 with the second); below that 4 in 20 runs, 8.4 each. So 6000 s only from about 1.12**; shares F and G (1.055-1.06), already running, are the last check.
+**By ratio: 1.12 or more 26 instructions in 16 runs, 1.0 core h each (13 with the first seed, 13 with the second); below that 4 in 24 runs, 10 each (share F, 0119 0820 0527 0235, seed 60: 0 wins). So 6000 s only from about 1.12**; share G (1.055), already running, is the last check.
 Running: third seeds 66, 68 on the 1.12+ group; Kaggle `k15` with the same 8 (seed 67) from about 06:25 UTC; seed 63 on share A.
 Independent puzzles of 190-210 do not gain from 6000 s either (0112 0856 0115 0702, seed 55, `fresh-optimizer`): 0 wins in 4 runs, sets 0, 14, 5 and 10 longer than the bank, only one fits 48 registers. No more local ones; one try with much longer runs on Kaggle is left.
 Medium independent puzzles (0083 0098 0242 0411, seeds 50, 51, 6000 s, G25): 1 of 8 runs reached the public length, 0411 163 -> 162, which is a new best and shares only 7 of its 131 helper values with the public program; the others end 1-9 above it. Seeds differ by up to 5. 13.3 core h for 1 instruction, so not worth it at this price.
