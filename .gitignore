@@ -8,3 +8,4 @@ __pycache__/
 !/data/best.csv
 !/data/gaps.csv
 !/data/hot_runs_adoring.csv
+!/data/hot_ends_adoring.jsonl
