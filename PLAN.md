@@ -9,7 +9,24 @@ Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No 
 **Reading, fixed by the coordination session:** 2+ instructions = the chain (`shi=20` or 10 to get away, `shi=5` from there) becomes the standard for structured puzzles; 1 = undecided, read with seeds 186/187 of `elegant-euler`; 0 = nothing left there for this engine.
 **Predictions before the runs:** this session 0 instructions, coordination session 1-2.
 Limits: one seed; no matched `shi=5` run from the bank program itself, so a win would not show whether the different start or the cooler second search did it.
-Run it: `python3 chain/chain.py check`, `run`, `report`. Status: **running since 25 Dec 19:37 UTC, about 1 h 10 min.**
+Run it: `python3 chain/chain.py check`, `run`, `report`. Status: **finished 25 Dec 20:44 UTC: 1 instruction = undecided.**
+
+**Result (8 of 8 runs valid, 4.5 core h): 1 win, 0131 87 -> 86 (in `data/best.csv` here).** To be read with seeds 186/187. This session's prediction (0) was wrong, the other one (1-2) right.
+
+| puzzle | share of start with bank | start | shortest end | copies at the shortest (of 9) | end's share with bank |
+|---|---|---|---|---|---|
+| 0039 | .03 | 101 | 102 (+1) | 1 | .01 |
+| 0752 | .03 | 87 | 88 (+1) | 4 | .10 |
+| 0467 | .04 | 85 | 85 | 1 | .07 |
+| 0652 | .05 | 87 | 87 | 5 | .02 |
+| 0131 | .09 | 87 | **86** | 7 | .07 |
+| 0199 | .10 | 88 | 88 | 7 | .03 |
+| 0761 | .11 | 87 | 87 | 1 | .34 |
+| 0723 (control) | .24 | 86 | 86 | 3 | .31 |
+
+* 1 of 7 far starts, 95 % interval 0.4-58 %; the control 0 of 1 says nothing by itself. The three starts that share least did not win.
+* Cost: 4.5 core h for the instruction, 11.1 with the runs of seed 126 that made the starts.
+* `shi=5` does not stay near its start here: 2-24 % of the far starts' helpers are kept (control 55 %). So "a different start" may simply be one more independent try; without `shi=5` runs from the bank program itself this stays open.
 
 ## Uncovered structured puzzles (seed 126), written 25 Dec before any run
 
@@ -46,7 +63,7 @@ Run it: `python3 lowlimit/lowlimit.py check`, `run`, `report`. Status: **finishe
 | 0965 | 173 | 174 | **171 (-3)** | 1.068 | 2 |
 
 * **The eight split cleanly, but not by limit or ratio:** all wins have 2 start values and 162 or more instructions, all misses 4-5 start values and 157 or fewer. Found after the fact (Fisher p 0.03, two-sided), and the two explanations cannot be told apart here.
-* Check on older data (valid mixed runs of 1500 s or more in `data/hot_runs_valid.csv`, these eight puzzles left out): win runs 23 % with 2 start values (101 runs), 15 % with 3 (149), 12 % with 4-5 (185); puzzles won at least once 13 of 33, 11 of 51, 11 of 68. Same direction, much weaker: instructions per run differ little at 160-179 long (0.36 / 0.31 / 0.31), and first long runs at 140-179 show no advantage (2 of 11, 2 of 18, 4 of 20). A hint for the order of the puzzles, no rule.
+* Check on older data (valid mixed runs of 1500 s or more in `data/hot_runs_valid.csv`, these eight puzzles left out): win runs 23 % with 2 start values (101 runs), 15 % with 3 (149), 12 % with 4-5 (185); puzzles won at least once 13 of 33, 11 of 51, 11 of 68. Same direction, much weaker: instructions per run differ little at 160-179 long (0.36 / 0.31 / 0.31), and first long runs at 140-179 show no advantage (2 of 11, 2 of 18, 4 of 20). A hint for the order of the puzzles, no rule. **It did not hold on fresh runs** (seed 183, `gifted-mayer`): 0 of 2 won with 2 start values, 2 of 2 with 3 or 4.
 * The three misses here end exactly 4 above the bank, with most copies within 0-2 of each other: not near misses.
 **Independent puzzles: a low limit shows no sign of paying** (counted by the coordination session, all 247 limits): limit and length cannot be separated, about 1e12 = 69-172 long (87 puzzles), 1e15 = 189-218 (73), 1e17-1e18 = 224-264 (60), the rest short; valid hot runs of 1500 s or more: 2 wins in 54 runs (40 puzzles), 0 in 4, 0 in 8.
 
