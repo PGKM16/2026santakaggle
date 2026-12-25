@@ -1,0 +1,386 @@
+time_utc,commit,branch,puzzle,family,targets,before,after,saved,length_at_run_start,source,method,group,seed,secs,shi,start,start_program_from,ratio_before,confirmed
+2026-12-22 07:36,e15f94f,shared early history,scored_0098,independent,32,174,173,1,174,public,public file,,,,,,public,1.198,log
+2026-12-22 07:36,e15f94f,shared early history,scored_0154,mixed,30,141,140,1,141,public,public file,,,,,,public,1.066,n/a
+2026-12-22 07:36,e15f94f,shared early history,scored_0224,independent,31,168,167,1,168,public,public file,,,,,,public,1.186,n/a
+2026-12-22 07:36,e15f94f,shared early history,scored_0257,mixed,29,171,168,3,171,public,public file,,,,,,public,1.102,n/a
+2026-12-22 07:36,e15f94f,shared early history,scored_0299,independent,14,88,87,1,88,public,public file,,,,,,public,1.183,n/a
+2026-12-22 07:36,e15f94f,shared early history,scored_0502,independent,28,150,149,1,150,public,public file,,,,,,public,1.163,n/a
+2026-12-22 07:36,e15f94f,shared early history,scored_0504,mixed,30,163,162,1,163,public,public file,,,,,,public,1.081,n/a
+2026-12-22 07:36,e15f94f,shared early history,scored_0660,independent,30,161,159,2,161,public,public file,,,,,,public,1.187,n/a
+2026-12-22 07:36,e15f94f,shared early history,scored_0829,independent,30,157,156,1,157,public,public file,,,,,,public,1.152,n/a
+2026-12-22 07:36,e15f94f,shared early history,scored_0839,independent,30,159,158,1,159,public,public file,,,,,,public,1.167,log
+2026-12-22 07:36,e15f94f,shared early history,scored_0860,mixed,28,130,127,3,130,public,public file,,,,,,public,1.171,n/a
+2026-12-22 07:36,e15f94f,shared early history,scored_0875,independent,28,152,151,1,152,public,public file,,,,,,public,1.178,n/a
+2026-12-22 07:36,e15f94f,shared early history,scored_0878,mixed,31,139,138,1,139,public,public file,,,,,,public,1.106,n/a
+2026-12-22 07:36,e15f94f,shared early history,scored_0885,mixed,32,144,143,1,144,public,public file,,,,,,public,1.093,n/a
+2026-12-22 07:36,e15f94f,shared early history,scored_0898,independent,17,74,73,1,74,public,public file,,,,,,public,1.151,n/a
+2026-12-22 07:36,e15f94f,shared early history,scored_0900,mixed,31,147,145,2,147,public,public file,,,,,,public,1.1,log
+2026-12-22 07:36,e15f94f,shared early history,scored_0940,structured,28,112,111,1,112,public,public file,,,,,,public,1.029,n/a
+2026-12-22 07:36,e15f94f,shared early history,scored_0989,independent,12,75,74,1,75,public,public file,,,,,,public,1.161,n/a
+2026-12-22 14:14,68836e9,shared early history,scored_0275,mixed,29,135,132,3,135,own,single hot run,,,,,,public,1.145,log
+2026-12-22 16:12,047866e,adoring-maxwell-q6u3r8,scored_0574,structured,30,92,91,1,92,own,single hot run,,,,,,public,1.114,
+2026-12-22 16:12,047866e,adoring-maxwell-q6u3r8,scored_0757,structured,31,118,117,1,118,own,single hot run,,,,,,public,1.106,log
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0001,independent,32,214,213,1,214,public,public file,,,,,,public,1.198,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0002,independent,28,228,227,1,228,public,public file,,,,,,public,1.194,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0003,mixed,28,181,180,1,181,public,public file,,,,,,public,1.049,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0031,independent,28,233,232,1,233,public,public file,,,,,,public,1.221,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0033,independent,29,199,197,2,199,public,public file,,,,,,public,1.207,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0036,independent,32,215,214,1,215,public,public file,,,,,,public,1.186,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0037,mixed,30,183,182,1,183,public,public file,,,,,,public,1.167,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0047,mixed,29,158,157,1,158,public,public file,,,,,,public,1.118,log
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0049,mixed,30,140,138,2,140,public,public file,,,,,,public,1.099,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0051,independent,32,260,259,1,260,public,public file,,,,,,public,1.212,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0058,independent,31,247,246,1,247,public,public file,,,,,,public,1.194,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0060,independent,29,239,238,1,239,public,public file,,,,,,public,1.206,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0067,independent,30,247,246,1,247,public,public file,,,,,,public,1.218,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0069,independent,32,260,259,1,260,public,public file,,,,,,public,1.221,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0074,independent,29,196,194,2,196,public,public file,,,,,,public,1.198,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0081,structured,29,110,109,1,110,public,public file,,,,,,public,1.086,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0087,independent,28,230,229,1,230,public,public file,,,,,,public,1.205,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0090,mixed,29,163,161,2,163,public,public file,,,,,,public,1.096,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0094,independent,29,234,233,1,234,public,public file,,,,,,public,1.196,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0104,independent,32,216,215,1,216,public,public file,,,,,,public,1.203,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0107,independent,28,230,229,1,230,public,public file,,,,,,public,1.205,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0111,mixed,29,187,185,2,187,public,public file,,,,,,public,1.058,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0119,mixed,29,193,192,1,193,public,public file,,,,,,public,1.069,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0129,independent,32,253,252,1,253,public,public file,,,,,,public,1.196,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0146,independent,30,246,244,2,246,public,public file,,,,,,public,1.218,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0148,mixed,29,156,154,2,156,public,public file,,,,,,public,1.073,log
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0159,mixed,32,201,200,1,201,public,public file,,,,,,public,1.069,log
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0163,independent,29,235,233,2,235,public,public file,,,,,,public,1.201,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0165,independent,28,227,226,1,227,public,public file,,,,,,public,1.198,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0166,independent,28,195,194,1,195,public,public file,,,,,,public,1.197,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0167,independent,29,230,229,1,230,public,public file,,,,,,public,1.179,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0168,independent,31,254,253,1,254,public,public file,,,,,,public,1.215,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0172,mixed,28,146,145,1,146,public,public file,,,,,,public,1.052,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0176,structured,28,97,96,1,97,public,public file,,,,,,public,0.939,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0179,mixed,32,189,188,1,189,public,public file,,,,,,public,1.133,log
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0183,independent,32,265,264,1,265,public,public file,,,,,,public,1.229,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0203,mixed,29,188,187,1,188,public,public file,,,,,,public,1.058,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0204,mixed,30,191,188,3,191,public,public file,,,,,,public,1.087,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0215,independent,28,150,149,1,150,public,public file,,,,,,public,1.157,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0218,independent,32,262,260,2,262,public,public file,,,,,,public,1.215,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0224,independent,31,167,166,1,167,public,public file,,,,,,public,1.179,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0230,independent,29,198,197,1,198,public,public file,,,,,,public,1.201,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0249,independent,30,239,238,1,239,public,public file,,,,,,public,1.191,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0251,mixed,31,191,188,3,191,public,public file,,,,,,public,1.047,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0255,independent,32,256,255,1,256,public,public file,,,,,,public,1.206,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0257,mixed,29,168,167,1,168,public,public file,,,,,,public,1.082,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0258,independent,31,256,255,1,256,public,public file,,,,,,public,1.224,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0265,mixed,29,175,173,2,175,public,public file,,,,,,public,1.042,log
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0268,mixed,29,181,179,2,181,public,public file,,,,,,public,1.04,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0279,independent,30,243,241,2,243,public,public file,,,,,,public,1.203,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0285,independent,29,197,196,1,197,public,public file,,,,,,public,1.195,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0287,mixed,32,172,171,1,172,public,public file,,,,,,public,1.061,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0299,independent,14,87,86,1,87,public,public file,,,,,,public,1.169,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0306,independent,30,244,243,1,244,public,public file,,,,,,public,1.203,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0314,mixed,31,166,165,1,166,public,public file,,,,,,public,1.047,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0319,mixed,31,196,195,1,196,public,public file,,,,,,public,1.053,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0321,independent,32,258,256,2,258,public,public file,,,,,,public,1.211,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0324,mixed,28,153,152,1,153,public,public file,,,,,,public,1.079,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0328,mixed,32,196,195,1,196,public,public file,,,,,,public,1.056,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0334,mixed,31,200,199,1,200,public,public file,,,,,,public,1.078,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0335,mixed,32,172,171,1,172,public,public file,,,,,,public,1.084,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0336,mixed,32,140,138,2,140,public,public file,,,,,,public,1.121,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0349,mixed,30,159,158,1,159,public,public file,,,,,,public,1.064,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0357,independent,32,212,211,1,212,public,public file,,,,,,public,1.191,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0373,mixed,30,193,190,3,193,public,public file,,,,,,public,1.059,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0374,mixed,32,192,191,1,192,public,public file,,,,,,public,1.047,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0375,mixed,32,189,188,1,189,public,public file,,,,,,public,1.123,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0391,mixed,29,180,179,1,180,public,public file,,,,,,public,1.025,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0400,independent,31,208,207,1,208,public,public file,,,,,,public,1.2,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0403,mixed,32,205,203,2,205,public,public file,,,,,,public,1.12,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0424,mixed,31,193,192,1,193,public,public file,,,,,,public,1.055,log
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0438,mixed,28,172,170,2,172,public,public file,,,,,,public,1.046,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0440,mixed,32,166,165,1,166,public,public file,,,,,,public,1.068,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0444,independent,28,228,226,2,228,public,public file,,,,,,public,1.203,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0445,independent,32,215,214,1,215,public,public file,,,,,,public,1.186,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0446,independent,28,231,229,2,231,public,public file,,,,,,public,1.206,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0447,independent,31,207,206,1,207,public,public file,,,,,,public,1.189,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0448,independent,28,193,191,2,193,public,public file,,,,,,public,1.192,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0468,mixed,29,142,141,1,142,public,public file,,,,,,public,1.167,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0470,independent,30,239,237,2,239,public,public file,,,,,,public,1.183,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0493,mixed,32,209,208,1,209,public,public file,,,,,,public,1.099,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0494,mixed,32,199,195,4,199,public,public file,,,,,,public,1.077,log
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0508,mixed,32,178,176,2,178,public,public file,,,,,,public,1.14,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0511,independent,28,228,227,1,228,public,public file,,,,,,public,1.199,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0526,independent,29,197,196,1,197,public,public file,,,,,,public,1.182,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0527,mixed,31,195,192,3,195,public,public file,,,,,,public,1.077,log
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0536,independent,28,230,228,2,230,public,public file,,,,,,public,1.205,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0552,independent,31,206,205,1,206,public,public file,,,,,,public,1.192,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0571,mixed,30,170,169,1,170,public,public file,,,,,,public,1.102,log
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0576,independent,28,151,150,1,151,public,public file,,,,,,public,1.171,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0580,mixed,31,204,203,1,204,public,public file,,,,,,public,1.107,log
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0581,independent,29,237,236,1,237,public,public file,,,,,,public,1.207,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0582,mixed,28,153,152,1,153,public,public file,,,,,,public,1.068,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0594,mixed,30,200,197,3,200,public,public file,,,,,,public,1.108,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0609,mixed,30,137,136,1,137,public,public file,,,,,,public,1.129,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0612,independent,30,243,242,1,243,public,public file,,,,,,public,1.203,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0622,mixed,30,152,151,1,152,public,public file,,,,,,public,1.068,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0629,mixed,31,140,139,1,140,public,public file,,,,,,public,1.084,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0638,independent,31,248,247,1,248,public,public file,,,,,,public,1.195,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0647,independent,28,195,194,1,195,public,public file,,,,,,public,1.197,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0655,independent,30,240,239,1,240,public,public file,,,,,,public,1.192,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0660,independent,30,159,158,1,159,public,public file,,,,,,public,1.173,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0662,mixed,29,152,151,1,152,public,public file,,,,,,public,1.102,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0671,mixed,29,168,167,1,168,public,public file,,,,,,public,1.091,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0672,independent,10,50,48,2,50,public,public file,,,,,,public,1.149,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0677,independent,31,210,209,1,210,public,public file,,,,,,public,1.201,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0680,mixed,28,176,175,1,176,public,public file,,,,,,public,1.078,log
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0682,independent,31,247,245,2,247,public,public file,,,,,,public,1.198,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0687,independent,32,212,211,1,212,public,public file,,,,,,public,1.196,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0690,independent,30,246,245,1,246,public,public file,,,,,,public,1.208,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0698,mixed,31,202,200,2,202,public,public file,,,,,,public,1.103,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0702,independent,28,198,197,1,198,public,public file,,,,,,public,1.215,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0706,mixed,29,163,162,1,163,public,public file,,,,,,public,1.113,log
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0712,mixed,29,165,164,1,165,public,public file,,,,,,public,1.089,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0719,independent,29,236,235,1,236,public,public file,,,,,,public,1.206,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0725,mixed,30,194,191,3,194,public,public file,,,,,,public,1.104,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0728,independent,29,238,237,1,238,public,public file,,,,,,public,1.201,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0729,independent,32,259,256,3,259,public,public file,,,,,,public,1.207,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0742,independent,32,166,165,1,166,public,public file,,,,,,public,1.167,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0744,independent,32,258,257,1,258,public,public file,,,,,,public,1.207,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0751,mixed,29,187,186,1,187,public,public file,,,,,,public,1.085,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0757,structured,31,117,116,1,117,public,public file,,,,,,own,1.097,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0759,mixed,31,166,165,1,166,public,public file,,,,,,public,1.045,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0762,independent,31,249,248,1,249,public,public file,,,,,,public,1.191,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0774,independent,32,257,256,1,257,public,public file,,,,,,public,1.202,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0781,independent,28,227,224,3,227,public,public file,,,,,,public,1.189,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0786,independent,28,226,225,1,226,public,public file,,,,,,public,1.188,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0788,mixed,31,202,200,2,202,public,public file,,,,,,public,1.125,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0790,mixed,30,193,192,1,193,public,public file,,,,,,public,1.056,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0793,mixed,28,187,185,2,187,public,public file,,,,,,public,1.079,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0799,independent,32,216,215,1,216,public,public file,,,,,,public,1.203,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0802,mixed,28,157,156,1,157,public,public file,,,,,,public,1.045,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0808,independent,28,231,230,1,231,public,public file,,,,,,public,1.2,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0813,independent,30,205,203,2,205,public,public file,,,,,,public,1.197,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0815,mixed,29,185,183,2,185,public,public file,,,,,,public,1.036,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0819,mixed,29,196,195,1,196,public,public file,,,,,,public,1.089,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0820,mixed,30,194,193,1,194,public,public file,,,,,,public,1.072,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0821,structured,31,89,88,1,89,public,public file,,,,,,public,1.083,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0826,mixed,28,185,184,1,185,public,public file,,,,,,public,1.099,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0827,mixed,32,166,165,1,166,public,public file,,,,,,public,1.046,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0834,independent,29,201,200,1,201,public,public file,,,,,,public,1.206,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0837,independent,32,210,209,1,210,public,public file,,,,,,public,1.184,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0839,independent,30,158,157,1,158,public,public file,,,,,,public,1.159,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0840,independent,32,214,213,1,214,public,public file,,,,,,public,1.192,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0844,independent,29,241,240,1,241,public,public file,,,,,,public,1.222,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0845,independent,30,202,201,1,202,public,public file,,,,,,public,1.196,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0848,independent,28,234,232,2,234,public,public file,,,,,,public,1.209,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0857,mixed,31,193,190,3,193,public,public file,,,,,,public,1.073,log
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0859,independent,30,206,205,1,206,public,public file,,,,,,public,1.21,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0861,mixed,30,146,145,1,146,public,public file,,,,,,public,1.175,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0865,independent,32,218,217,1,218,public,public file,,,,,,public,1.202,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0870,mixed,30,187,184,3,187,public,public file,,,,,,public,1.064,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0876,mixed,31,185,183,2,185,public,public file,,,,,,public,1.181,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0905,independent,32,216,215,1,216,public,public file,,,,,,public,1.191,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0939,mixed,32,206,205,1,206,public,public file,,,,,,public,1.067,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0944,mixed,29,191,189,2,191,public,public file,,,,,,public,1.12,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0965,mixed,32,177,176,1,177,public,public file,,,,,,public,1.087,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0970,independent,32,216,215,1,216,public,public file,,,,,,public,1.203,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0974,independent,32,214,213,1,214,public,public file,,,,,,public,1.192,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0982,independent,31,253,252,1,253,public,public file,,,,,,public,1.204,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0991,mixed,29,156,155,1,156,public,public file,,,,,,public,1.092,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0992,independent,30,242,239,3,242,public,public file,,,,,,public,1.202,n/a
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0993,mixed,30,193,191,2,193,public,public file,,,,,,public,1.081,log
+2026-12-22 19:23,161ce56,brave-euler-9dkm67,scored_0998,mixed,32,175,174,1,175,public,public file,,,,,,public,1.067,n/a
+2026-12-22 22:25,810f7f7,elegant-euler-zhbik0,scored_0546,mixed,30,136,135,1,136,public,public file,,,,,,public,1.118,log
+2026-12-22 22:25,810f7f7,elegant-euler-zhbik0,scored_0594,mixed,30,197,196,1,197,public,public file,,,,,,public,1.091,log
+2026-12-23 00:32,d0e5003,bold-davinci-qis1qk,scored_0756,mixed,29,138,137,1,138,own,single hot run,,,,,,public,1.145,log
+2026-12-23 00:37,1857b16,peaceful-lamport-oo1kun,scored_0725,mixed,30,191,190,1,191,own,equal-length drift,,,,,,public,1.087,log
+2026-12-23 00:51,c48003e,brave-euler-9dkm67,scored_0349,mixed,30,158,157,1,158,own,drift + cone rebuild,,,,,,public,1.058,
+2026-12-23 01:11,643362e,brave-euler-9dkm67,scored_0552,independent,31,205,204,1,205,own,drift + cone rebuild,,,,,,public,1.186,
+2026-12-23 02:16,67afabd,brave-euler-9dkm67,scored_0058,independent,31,246,245,1,246,own,drift + cone rebuild,,,,,,public,1.19,
+2026-12-23 03:35,be5fe94,adoring-maxwell-q6u3r8,scored_0067,independent,30,246,245,1,246,own,drift + cone rebuild,,,,,,public,1.213,
+2026-12-23 08:29,6c5034e,adoring-maxwell-q6u3r8,scored_0012,mixed,29,166,163,3,166,own,hot run 900-2400 s,,,,,,public,1.139,log
+2026-12-23 10:15,7566e2d,adoring-maxwell-q6u3r8,scored_0382,mixed,29,129,128,1,129,own,hot run 900-2400 s,,,,,,public,1.093,log
+2026-12-23 10:27,7354bf4,beautiful-tesla-g27rjs,scored_0035,structured,30,99,98,1,99,public,public file,,,,,,public,1.024,n/a
+2026-12-23 10:27,7354bf4,beautiful-tesla-g27rjs,scored_0049,mixed,30,138,137,1,140,public,public file,,,,,,public,1.083,n/a
+2026-12-23 10:27,7354bf4,beautiful-tesla-g27rjs,scored_0062,mixed,28,134,133,1,134,public,public file,,,,,,public,1.139,n/a
+2026-12-23 10:27,7354bf4,beautiful-tesla-g27rjs,scored_0193,structured,28,112,111,1,112,public,public file,,,,,,public,1.118,n/a
+2026-12-23 10:27,7354bf4,beautiful-tesla-g27rjs,scored_0242,independent,28,149,148,1,149,public,public file,,,,,,public,1.167,n/a
+2026-12-23 10:27,7354bf4,beautiful-tesla-g27rjs,scored_0336,mixed,32,138,137,1,140,public,public file,,,,,,public,1.105,n/a
+2026-12-23 10:27,7354bf4,beautiful-tesla-g27rjs,scored_0360,structured,32,114,113,1,114,public,public file,,,,,,public,1.068,n/a
+2026-12-23 10:27,7354bf4,beautiful-tesla-g27rjs,scored_0363,mixed,30,141,139,2,141,public,public file,,,,,,public,1.108,n/a
+2026-12-23 10:27,7354bf4,beautiful-tesla-g27rjs,scored_0380,mixed,32,140,138,2,140,public,public file,,,,,,public,1.091,n/a
+2026-12-23 10:27,7354bf4,beautiful-tesla-g27rjs,scored_0426,mixed,28,131,128,3,131,public,public file,,,,,,public,1.148,n/a
+2026-12-23 10:27,7354bf4,beautiful-tesla-g27rjs,scored_0433,structured,32,116,115,1,116,public,public file,,,,,,public,1.057,n/a
+2026-12-23 10:27,7354bf4,beautiful-tesla-g27rjs,scored_0468,mixed,29,141,140,1,142,public,public file,,,,,,public,1.159,n/a
+2026-12-23 10:27,7354bf4,beautiful-tesla-g27rjs,scored_0541,independent,10,49,48,1,49,public,public file,,,,,,public,1.158,n/a
+2026-12-23 10:27,7354bf4,beautiful-tesla-g27rjs,scored_0546,mixed,30,135,134,1,136,public,public file,,,,,,public,1.11,log
+2026-12-23 10:27,7354bf4,beautiful-tesla-g27rjs,scored_0644,mixed,29,131,129,2,131,public,public file,,,,,,public,1.133,n/a
+2026-12-23 10:27,7354bf4,beautiful-tesla-g27rjs,scored_0679,structured,29,102,101,1,102,public,public file,,,,,,public,1.068,n/a
+2026-12-23 10:27,7354bf4,beautiful-tesla-g27rjs,scored_0756,mixed,29,137,135,2,138,public,public file,,,,,,own,1.137,n/a
+2026-12-23 10:27,7354bf4,beautiful-tesla-g27rjs,scored_0838,mixed,28,130,128,2,130,public,public file,,,,,,public,1.146,n/a
+2026-12-23 10:27,7354bf4,beautiful-tesla-g27rjs,scored_0861,mixed,30,145,143,2,146,public,public file,,,,,,public,1.167,log
+2026-12-23 10:27,7354bf4,beautiful-tesla-g27rjs,scored_0878,mixed,31,138,137,1,138,public,public file,,,,,,public,1.098,n/a
+2026-12-23 11:35,5c321d9,adoring-maxwell-q6u3r8,scored_0161,mixed,30,139,137,2,137,own,hot run 900-2400 s,,,,,,public,1.118,log
+2026-12-23 12:56,66ddd99,adoring-maxwell-q6u3r8,scored_0080,mixed,30,135,134,1,135,own,hot run 900-2400 s,,,,,,public,1.117,log
+2026-12-23 13:08,35e0575,beautiful-tesla-g27rjs,scored_0273,independent,32,166,165,1,166,own,reheat of the bank (shi 0.1-1),,,,,,public,1.162,
+2026-12-23 14:16,a8fc7ed,adoring-maxwell-q6u3r8,scored_0608,mixed,28,135,133,2,135,own,hot run 900-2400 s,,,,,,public,1.118,log
+2026-12-23 14:26,0e73a2b,adoring-maxwell-q6u3r8,scored_0073,structured,31,108,107,1,108,public,public file (inferred),,,,,,public,1.024,n/a
+2026-12-23 14:26,0e73a2b,adoring-maxwell-q6u3r8,scored_0083,independent,30,163,162,1,163,public,public file (inferred),,,,,,public,1.182,n/a
+2026-12-23 14:26,0e73a2b,adoring-maxwell-q6u3r8,scored_0458,mixed,30,136,134,2,136,public,public file (inferred),,,,,,public,1.136,n/a
+2026-12-23 15:37,054d22e,adoring-maxwell-q6u3r8,scored_0193,structured,28,111,110,1,111,own,hot run 900-2400 s,exp41-s3,3,2400,20,bank,public,1.108,log
+2026-12-23 22:55,04923b0,adoring-maxwell-q6u3r8,scored_0363,mixed,30,139,138,1,139,own,"hot run, Kaggle",exp42-s5,5,2400,20,bank,public,1.092,log
+2026-12-23 22:55,04923b0,adoring-maxwell-q6u3r8,scored_0468,mixed,29,140,137,3,140,own,"hot run, Kaggle",exp42-s5,5,2400,20,bank,public,1.15,log
+2026-12-23 22:55,04923b0,adoring-maxwell-q6u3r8,scored_0508,mixed,32,176,175,1,176,own,"hot run, Kaggle",exp42-s5,5,2400,20,bank,public,1.127,log
+2026-12-23 22:55,04923b0,adoring-maxwell-q6u3r8,scored_0588,mixed,28,125,123,2,125,own,"hot run, Kaggle",exp42-s5,5,2400,20,bank,public,1.099,log
+2026-12-23 22:55,04923b0,adoring-maxwell-q6u3r8,scored_0605,mixed,31,144,143,1,144,own,"hot run, Kaggle",exp42-s5,5,2400,20,bank,public,1.112,log
+2026-12-23 22:55,04923b0,adoring-maxwell-q6u3r8,scored_0666,mixed,30,136,135,1,136,own,"hot run, Kaggle",exp42-s5,5,2400,20,bank,public,1.125,log
+2026-12-23 22:55,04923b0,adoring-maxwell-q6u3r8,scored_0726,mixed,29,134,133,1,134,own,"hot run, Kaggle",exp42-s5,5,2400,20,bank,public,1.101,log
+2026-12-23 22:55,04923b0,adoring-maxwell-q6u3r8,scored_0739,mixed,30,134,133,1,134,own,"hot run, Kaggle",exp42-s5,5,2400,20,bank,public,1.138,log
+2026-12-23 22:55,04923b0,adoring-maxwell-q6u3r8,scored_0782,mixed,29,137,136,1,137,own,"hot run, Kaggle",exp42-s5,5,2400,20,bank,public,1.125,log
+2026-12-23 22:55,04923b0,adoring-maxwell-q6u3r8,scored_0854,mixed,31,149,148,1,149,own,"hot run, Kaggle",exp42-s5,5,2400,20,bank,public,1.164,log
+2026-12-23 22:55,04923b0,adoring-maxwell-q6u3r8,scored_0903,mixed,30,139,137,2,139,own,"hot run, Kaggle",exp42-s5,5,2400,20,bank,public,1.153,log
+2026-12-23 22:57,c9d13a6,adoring-maxwell-q6u3r8,scored_0038,mixed,28,134,131,3,134,public,public file,,,,,,public,1.151,n/a
+2026-12-23 22:57,c9d13a6,adoring-maxwell-q6u3r8,scored_0054,mixed,29,169,168,1,169,public,public file,,,,,,public,1.113,log
+2026-12-23 22:57,c9d13a6,adoring-maxwell-q6u3r8,scored_0079,structured,32,128,127,1,128,public,public file,,,,,,public,1.003,n/a
+2026-12-23 22:57,c9d13a6,adoring-maxwell-q6u3r8,scored_0089,structured,30,104,103,1,104,public,public file,,,,,,public,1.026,n/a
+2026-12-23 22:57,c9d13a6,adoring-maxwell-q6u3r8,scored_0117,mixed,31,181,176,5,181,public,public file,,,,,,public,1.181,n/a
+2026-12-23 22:57,c9d13a6,adoring-maxwell-q6u3r8,scored_0268,mixed,29,179,178,1,179,public,public file,,,,,,public,1.028,n/a
+2026-12-23 22:57,c9d13a6,adoring-maxwell-q6u3r8,scored_0407,mixed,32,144,143,1,144,public,public file,,,,,,public,1.146,n/a
+2026-12-23 22:57,c9d13a6,adoring-maxwell-q6u3r8,scored_0426,mixed,28,128,127,1,128,public,public file,,,,,,public,1.122,n/a
+2026-12-23 22:57,c9d13a6,adoring-maxwell-q6u3r8,scored_0458,mixed,30,134,133,1,134,public,public file,,,,,,public,1.119,n/a
+2026-12-23 22:57,c9d13a6,adoring-maxwell-q6u3r8,scored_0508,mixed,32,175,174,1,175,public,public file,,,,,,own,1.121,n/a
+2026-12-23 22:57,c9d13a6,adoring-maxwell-q6u3r8,scored_0520,independent,30,162,160,2,162,public,public file,,,,,,public,1.195,n/a
+2026-12-23 22:57,c9d13a6,adoring-maxwell-q6u3r8,scored_0609,mixed,30,136,135,1,136,public,public file,,,,,,public,1.121,log
+2026-12-23 22:57,c9d13a6,adoring-maxwell-q6u3r8,scored_0618,structured,28,97,95,2,97,public,public file,,,,,,public,1.123,log
+2026-12-23 22:57,c9d13a6,adoring-maxwell-q6u3r8,scored_0628,independent,28,196,194,2,196,public,public file,,,,,,public,1.211,n/a
+2026-12-23 22:57,c9d13a6,adoring-maxwell-q6u3r8,scored_0642,structured,31,108,107,1,108,public,public file,,,,,,public,1.085,n/a
+2026-12-23 22:57,c9d13a6,adoring-maxwell-q6u3r8,scored_0644,mixed,29,129,128,1,129,public,public file,,,,,,public,1.116,n/a
+2026-12-23 22:57,c9d13a6,adoring-maxwell-q6u3r8,scored_0673,mixed,32,151,150,1,151,public,public file,,,,,,public,1.15,n/a
+2026-12-23 22:57,c9d13a6,adoring-maxwell-q6u3r8,scored_0825,structured,31,108,107,1,108,public,public file,,,,,,public,1.062,n/a
+2026-12-23 22:57,c9d13a6,adoring-maxwell-q6u3r8,scored_0875,independent,28,151,150,1,151,public,public file,,,,,,public,1.171,n/a
+2026-12-24 01:48,6be44c9,beautiful-tesla-g27rjs,scored_0861,mixed,30,143,141,2,143,own,hot run 900-2400 s,T3-s21,21,1300,20,bank,public,1.15,
+2026-12-24 01:48,6be44c9,beautiful-tesla-g27rjs,scored_0903,mixed,30,137,136,1,137,own,hot run 900-2400 s,T3-s21,21,1300,20,bank,own,1.136,
+2026-12-24 01:48,6be44c9,beautiful-tesla-g27rjs,scored_0935,mixed,31,153,152,1,153,own,hot run 900-2400 s,T3-s21,21,1300,20,bank,public,1.139,
+2026-12-24 02:17,94fa5bc,beautiful-tesla-g27rjs,scored_0275,mixed,29,132,131,1,132,own,"hot run, Kaggle",k3k4,,18000,20,rough,own,1.12,log
+2026-12-24 02:46,405988e,adoring-maxwell-q6u3r8,scored_0078,structured,31,98,96,2,98,own,hot run 900-2400 s,exp41b-e-s3,3,2300,20,bank,public,1.132,log
+2026-12-24 02:46,405988e,adoring-maxwell-q6u3r8,scored_0980,structured,32,115,114,1,115,own,hot run 900-2400 s,exp41b-e-s3,3,2300,20,bank,public,1.068,log
+2026-12-24 03:37,462e98b,beautiful-tesla-g27rjs,scored_0608,mixed,28,133,131,2,133,own,hot run 900-2400 s,T3-s21,21,1300,20,bank,own,1.102,log
+2026-12-24 03:37,462e98b,beautiful-tesla-g27rjs,scored_0609,mixed,30,135,133,2,135,own,hot run 900-2400 s,T3-s21,21,1300,20,bank,public,1.113,
+2026-12-24 04:42,747602a,adoring-maxwell-q6u3r8,scored_0528,structured,30,122,121,1,122,own,hot run 900-2400 s,exp41b-e-s3,3,2300,20,bank,public,1.088,log
+2026-12-24 04:42,747602a,adoring-maxwell-q6u3r8,scored_0879,structured,29,96,94,2,96,own,hot run 900-2400 s,exp41b-e-s3,3,2300,20,bank,public,1.164,log
+2026-12-24 05:26,be04688,beautiful-tesla-g27rjs,scored_0415,mixed,30,140,139,1,140,own,hot run 900-2400 s,T3-s23,23,1300,20,bank,public,1.165,log
+2026-12-24 05:26,be04688,beautiful-tesla-g27rjs,scored_0442,mixed,28,158,157,1,158,own,hot run 900-2400 s,T3-s23,23,1300,20,bank,public,1.103,
+2026-12-24 05:26,be04688,beautiful-tesla-g27rjs,scored_0530,mixed,31,146,144,2,146,own,hot run 900-2400 s,T3-s23,23,1300,20,bank,public,1.176,log
+2026-12-24 05:26,be04688,beautiful-tesla-g27rjs,scored_0854,mixed,31,148,147,1,148,own,hot run 900-2400 s,T3-s23,23,1300,20,bank,own,1.156,log
+2026-12-24 05:26,be04688,beautiful-tesla-g27rjs,scored_0935,mixed,31,152,151,1,152,own,hot run 900-2400 s,T3-s23,23,1300,20,bank,own,1.132,log
+2026-12-24 06:37,1543d38,adoring-maxwell-q6u3r8,scored_0117,mixed,31,176,174,2,176,public,public file,,,,,,public,1.148,log
+2026-12-24 06:37,1543d38,adoring-maxwell-q6u3r8,scored_0217,mixed,32,206,205,1,206,public,public file,,,,,,public,1.046,n/a
+2026-12-24 06:37,1543d38,adoring-maxwell-q6u3r8,scored_0257,mixed,29,167,165,2,167,public,public file,,,,,,public,1.076,n/a
+2026-12-24 06:37,1543d38,adoring-maxwell-q6u3r8,scored_0332,mixed,28,126,125,1,126,public,public file,,,,,,public,1.048,n/a
+2026-12-24 06:37,1543d38,adoring-maxwell-q6u3r8,scored_0336,mixed,32,137,136,1,137,public,public file,,,,,,public,1.097,n/a
+2026-12-24 06:37,1543d38,adoring-maxwell-q6u3r8,scored_0363,mixed,30,138,136,2,138,public,public file,,,,,,own,1.084,n/a
+2026-12-24 06:37,1543d38,adoring-maxwell-q6u3r8,scored_0528,structured,30,121,120,1,121,public,public file,,,,,,own,1.079,n/a
+2026-12-24 06:37,1543d38,adoring-maxwell-q6u3r8,scored_0606,mixed,32,144,143,1,144,public,public file,,,,,,public,1.078,n/a
+2026-12-24 06:37,1543d38,adoring-maxwell-q6u3r8,scored_0710,structured,29,100,99,1,100,public,public file,,,,,,public,0.995,n/a
+2026-12-24 06:37,1543d38,adoring-maxwell-q6u3r8,scored_0871,structured,28,99,97,2,99,own,hot run 900-2400 s,exp41b-e-s3,3,2300,20,bank,public,1.089,log
+2026-12-24 06:37,1543d38,adoring-maxwell-q6u3r8,scored_0991,mixed,29,155,154,1,155,public,public file,,,,,,public,1.085,n/a
+2026-12-24 07:14,68e6416,beautiful-tesla-g27rjs,scored_0105,mixed,30,136,135,1,136,own,hot run 900-2400 s,T3-s23,23,1300,20,bank,public,1.136,
+2026-12-24 07:14,68e6416,beautiful-tesla-g27rjs,scored_0934,mixed,28,130,129,1,130,own,hot run 900-2400 s,T3-s23,23,1300,20,bank,public,1.131,
+2026-12-24 08:24,0510177,beautiful-tesla-g27rjs,scored_0546,mixed,30,134,132,2,134,own,hot run 900-2400 s,T3-s23,23,1300,20,bank,public,1.102,
+2026-12-24 08:47,3343b8c,beautiful-tesla-g27rjs,scored_0739,mixed,30,133,132,1,133,own,hot run 900-2400 s,T3-s23,23,1300,20,bank,own,1.129,log
+2026-12-24 08:51,b5c1281,adoring-maxwell-q6u3r8,scored_0543,structured,30,89,88,1,89,own,hot run 900-2400 s,exp41f-s3,3,900,20,bank,public,1.141,log
+2026-12-24 09:48,fcf7a01,adoring-maxwell-q6u3r8,scored_0716,structured,32,105,104,1,105,public,public file,,,,,,public,1.13,n/a
+2026-12-24 10:11,13163c5,elegant-euler-zhbik0,scored_0986,independent,30,159,158,1,159,own,hot run 900-2400 s,G19-ind-s31,31,2200,20,bank,public,1.167,log
+2026-12-24 10:18,7b13bdf,beautiful-tesla-g27rjs,scored_0080,mixed,30,134,131,3,134,own,hot run 900-2400 s,T3-s23,23,1300,20,bank,own,1.108,
+2026-12-24 10:51,3ee191e,brave-euler-9dkm67,scored_0258,independent,31,255,254,1,255,own,drift + cone rebuild,,,,,,public,1.22,
+2026-12-24 10:52,c55478c,beautiful-tesla-g27rjs,scored_0588,mixed,28,123,122,1,123,own,hot run 900-2400 s,T3-s23,23,1300,20,bank,own,1.082,
+2026-12-24 12:31,e52d930,beautiful-tesla-g27rjs,scored_0516,mixed,31,137,136,1,137,own,hot run 900-2400 s,T3-s23,23,1300,20,bank,public,1.073,
+2026-12-24 12:41,ada89ad,beautiful-tesla-g27rjs,scored_0935,mixed,31,151,150,1,151,own,hot run 900-2400 s,T3-s25,25,1300,20,bank,own,1.124,
+2026-12-24 15:18,8e29076,adoring-maxwell-q6u3r8,scored_0442,mixed,28,157,154,3,157,own,hot run 900-2400 s,exp41h-s7,7,1300,20,bank,own,1.096,log
+2026-12-24 15:18,8e29076,adoring-maxwell-q6u3r8,scored_0468,mixed,29,137,136,1,137,own,hot run 900-2400 s,exp41h-s7,7,1300,20,bank,own,1.126,log
+2026-12-24 15:55,8fb2aa4,gifted-mayer-d34bvk,scored_0047,mixed,29,157,155,2,157,own,hot run 900-2400 s,M3-s24,24,1300,20,bank,public,1.111,
+2026-12-24 16:16,50761f6,pensive-bohr-9tnqdc,scored_0629,mixed,31,139,138,1,139,own,hot run 900-2400 s,P30-s26,26,1300,20,bank,public,1.076,
+2026-12-24 16:17,291b574,elegant-euler-zhbik0,scored_0105,mixed,30,135,134,1,135,own,hot run 900-2400 s,G20-s27,27,1300,20,bank,own,1.128,log
+2026-12-24 16:24,d4dd287,adoring-maxwell-q6u3r8,scored_0621,mixed,32,158,156,2,158,own,hot run 900-2400 s,exp41h-s7,7,1300,20,bank,public,1.18,log
+2026-12-24 17:21,988f26f,adoring-maxwell-q6u3r8,scored_0903,mixed,30,136,135,1,136,own,"hot run, Kaggle",exp42b-s7,7,2300,20,bank,own,1.128,log
+2026-12-24 17:26,8703928,beautiful-tesla-g27rjs,scored_0217,mixed,32,205,204,1,205,own,"hot run, Kaggle",k6-longmix,,4800,20,bank,public,1.041,log
+2026-12-24 17:26,8703928,beautiful-tesla-g27rjs,scored_0375,mixed,32,188,183,5,188,own,"hot run, Kaggle",k5-long,,11400,20,bank,public,1.117,log
+2026-12-24 17:26,8703928,beautiful-tesla-g27rjs,scored_0410,independent,31,168,165,3,168,own,"hot run, Kaggle",k1-ind,,4800,20,bank,public,1.178,log
+2026-12-24 17:26,8703928,beautiful-tesla-g27rjs,scored_0670,mixed,28,160,159,1,160,own,region cooling (T4 pilot),,,,,,public,1.134,log
+2026-12-24 17:26,8703928,beautiful-tesla-g27rjs,scored_0820,mixed,30,193,192,1,193,own,"hot run, Kaggle",k6-longmix,,4800,20,bank,public,1.067,log
+2026-12-24 17:26,8703928,beautiful-tesla-g27rjs,scored_0876,mixed,31,183,182,1,183,own,"hot run, Kaggle",k5-long,,11400,20,bank,public,1.169,log
+2026-12-24 17:26,8703928,beautiful-tesla-g27rjs,scored_0964,mixed,32,184,183,1,184,own,"hot run, Kaggle",k6-longmix,,4800,20,bank,public,1.141,log
+2026-12-24 17:26,648fec3,elegant-euler-zhbik0,scored_0382,mixed,29,128,127,1,128,own,hot run 900-2400 s,G20-s27,27,1300,20,bank,own,1.085,log
+2026-12-24 18:06,a4b56c3,pensive-bohr-9tnqdc,scored_0413,mixed,29,139,136,3,139,own,hot run 900-2400 s,P30-s26,26,1300,20,bank,public,1.132,log
+2026-12-24 18:51,6fd8c2c,adoring-maxwell-q6u3r8,scored_0895,structured,29,106,105,1,106,own,"hot run, Kaggle",exp42b-s7,7,2300,20,bank,public,1.066,log
+2026-12-24 19:55,173717c,brave-euler-9dkm67,scored_0795,mixed,28,167,164,3,167,own,hot run 900-2400 s,s32,32,2000,20,bank,public,1.169,log
+2026-12-24 20:05,85d5837,adoring-maxwell-q6u3r8,scored_0142,structured,28,105,104,1,105,own,"hot run, Kaggle",exp42b-s7,7,2300,20,bank,public,1.098,log
+2026-12-24 20:05,85d5837,adoring-maxwell-q6u3r8,scored_0236,structured,28,100,97,3,100,own,hot run 900-2400 s,exp45-s3,3,2300,20,bank,public,1.16,log
+2026-12-24 20:26,9fa776a,brave-euler-9dkm67,scored_0117,mixed,31,174,173,1,174,own,hot run 900-2400 s,s32,32,2000,20,bank,public,1.135,log
+2026-12-24 20:26,9fa776a,brave-euler-9dkm67,scored_0466,mixed,29,168,167,1,168,own,hot run 900-2400 s,s32,32,2000,20,bank,public,1.115,log
+2026-12-24 20:51,fcefad7,adoring-maxwell-q6u3r8,scored_0601,structured,29,106,105,1,106,own,hot run 900-2400 s,exp45-s3,3,2300,20,bank,public,1.105,log
+2026-12-24 21:25,0f150ae,pensive-bohr-9tnqdc,scored_0838,mixed,28,128,127,1,128,own,hot run 900-2400 s,s36,36,1300,20,bank,public,1.129,
+2026-12-24 21:40,62a841b,gifted-mayer-d34bvk,scored_0397,mixed,30,168,167,1,168,own,hot run 900-2400 s,s35,35,2000,20,bank,public,1.114,
+2026-12-24 21:40,62a841b,gifted-mayer-d34bvk,scored_0764,mixed,30,179,177,2,179,own,hot run 900-2400 s,s35,35,2000,20,bank,public,1.149,
+2026-12-24 21:40,62a841b,gifted-mayer-d34bvk,scored_0915,mixed,29,169,166,3,169,own,hot run 900-2400 s,s35,35,2000,20,bank,public,1.125,
+2026-12-24 21:40,41b2da0,elegant-euler-zhbik0,scored_0012,mixed,29,163,161,2,163,own,hot run 900-2400 s,s32,32,2000,20,bank,own,1.118,log
+2026-12-24 21:40,41b2da0,elegant-euler-zhbik0,scored_0415,mixed,30,139,138,1,139,own,hot run 900-2400 s,s32,32,2000,20,bank,own,1.156,log
+2026-12-24 21:40,41b2da0,elegant-euler-zhbik0,scored_0573,mixed,28,168,165,3,168,own,hot run 900-2400 s,s32,32,2000,20,bank,public,1.151,log
+2026-12-24 21:40,41b2da0,elegant-euler-zhbik0,scored_0587,mixed,30,137,136,1,137,own,hot run 900-2400 s,s32,32,2000,20,bank,public,1.155,log
+2026-12-24 21:42,3eee887,brave-euler-9dkm67,scored_0670,mixed,28,159,156,3,159,own,hot run 900-2400 s,s38,38,2000,20,bank,own,1.127,log
+2026-12-24 22:12,cdcfc7d,brave-euler-9dkm67,scored_0054,mixed,29,168,165,3,168,own,hot run 900-2400 s,s38,38,2000,20,bank,public,1.107,log
+2026-12-24 22:22,fefa99f,beautiful-tesla-g27rjs,scored_0671,mixed,29,167,165,2,167,own,hot run 900-2400 s,s39,39,2000,20,bank,public,1.084,log
+2026-12-24 22:42,5ed8a10,brave-euler-9dkm67,scored_0587,mixed,30,136,134,2,137,own,hot run 900-2400 s,s38,38,2000,20,bank,own,1.147,log
+2026-12-24 22:46,3c593e1,adoring-maxwell-q6u3r8,scored_0141,structured,31,113,112,1,113,own,"hot run, Kaggle",exp42b-s7,7,2300,20,bank,public,1.041,log
+2026-12-24 22:46,3c593e1,adoring-maxwell-q6u3r8,scored_0889,structured,30,97,96,1,97,own,hot run 900-2400 s,exp45-s3,3,2300,20,bank,public,1.096,log
+2026-12-24 22:56,11a28d6,beautiful-tesla-g27rjs,scored_0335,mixed,32,171,170,1,171,own,hot run 900-2400 s,s39,39,2000,20,bank,public,1.078,
+2026-12-24 22:56,11a28d6,beautiful-tesla-g27rjs,scored_0965,mixed,32,176,175,1,176,own,hot run 900-2400 s,s39,39,2000,20,bank,public,1.08,log
+2026-12-24 23:22,56429eb,gifted-mayer-d34bvk,scored_0531,mixed,32,172,168,4,172,own,hot run 900-2400 s,s40,40,2000,20,bank,public,1.109,
+2026-12-24 23:23,92ee346,brave-euler-9dkm67,scored_0706,mixed,29,162,160,2,162,own,hot run 900-2400 s,s42,42,2000,20,bank,public,1.106,log
+2026-12-24 23:37,c4a0699,adoring-maxwell-q6u3r8,scored_0117,mixed,31,173,172,1,173,own,hot run 900-2400 s,exp46-s43,43,2300,20,bank,own,1.129,log
+2026-12-24 23:37,c4a0699,adoring-maxwell-q6u3r8,scored_0518,mixed,29,173,172,1,173,own,hot run 900-2400 s,exp46-s43,43,2300,20,bank,public,1.134,log
+2026-12-25 00:02,a9abde5,beautiful-tesla-g27rjs,scored_0257,mixed,29,165,164,1,165,own,hot run 900-2400 s,s41,41,2000,20,bank,public,1.063,
+2026-12-25 00:43,3f72913,adoring-maxwell-q6u3r8,scored_0071,structured,31,101,100,1,101,public,public file,,,,,,public,1.117,n/a
+2026-12-25 00:43,3f72913,adoring-maxwell-q6u3r8,scored_0083,independent,30,162,160,2,162,public,public file,,,,,,public,1.175,n/a
+2026-12-25 00:43,3f72913,adoring-maxwell-q6u3r8,scored_0098,independent,32,173,172,1,173,public,public file,,,,,,public,1.191,n/a
+2026-12-25 00:43,3f72913,adoring-maxwell-q6u3r8,scored_0217,mixed,32,204,203,1,204,public,public file,,,,,,own,1.036,n/a
+2026-12-25 00:43,3f72913,adoring-maxwell-q6u3r8,scored_0242,independent,28,148,145,3,148,public,public file,,,,,,public,1.159,n/a
+2026-12-25 00:43,3f72913,adoring-maxwell-q6u3r8,scored_0411,independent,31,164,163,1,164,public,public file,,,,,,public,1.15,n/a
+2026-12-25 00:43,3f72913,adoring-maxwell-q6u3r8,scored_0434,structured,29,96,95,1,96,public,public file,,,,,,public,1.111,n/a
+2026-12-25 00:43,3f72913,adoring-maxwell-q6u3r8,scored_0604,structured,31,104,103,1,104,public,public file,,,,,,public,0.739,n/a
+2026-12-25 00:43,3f72913,adoring-maxwell-q6u3r8,scored_0629,mixed,31,138,136,2,138,public,public file,,,,,,own,1.068,n/a
+2026-12-25 00:43,3f72913,adoring-maxwell-q6u3r8,scored_0815,mixed,29,183,182,1,183,public,public file,,,,,,public,1.025,n/a
+2026-12-25 01:43,80e0dc9,beautiful-tesla-g27rjs,scored_0345,mixed,32,184,182,2,184,own,hot run 6000 s,s47-6000,47,6000,20,bank,public,1.168,
+2026-12-25 01:43,80e0dc9,beautiful-tesla-g27rjs,scored_0692,mixed,31,185,184,1,185,own,hot run 6000 s,s47-6000,47,6000,20,bank,public,1.158,
+2026-12-25 01:43,80e0dc9,beautiful-tesla-g27rjs,scored_0876,mixed,31,182,175,7,182,own,hot run 6000 s,s47-6000,47,6000,20,bank,own,1.162,log
+2026-12-25 02:39,9a3d283,adoring-maxwell-q6u3r8,scored_0117,mixed,31,172,170,2,172,own,hot run 900-2400 s,exp47-s49,49,2300,20,bank,own,1.122,log
+2026-12-25 02:39,9a3d283,adoring-maxwell-q6u3r8,scored_0518,mixed,29,172,170,2,172,own,hot run 900-2400 s,exp47-s49,49,2300,20,bank,own,1.127,log
+2026-12-25 03:11,2cdc92b,pensive-bohr-9tnqdc,scored_0573,mixed,28,165,162,3,168,own,single hot run,,,,,,own,1.131,
+2026-12-25 03:24,fde633d,beautiful-tesla-g27rjs,scored_0179,mixed,32,188,186,2,188,own,hot run 6000 s,s47-6000,47,6000,20,bank,public,1.127,log
+2026-12-25 03:24,fde633d,beautiful-tesla-g27rjs,scored_0964,mixed,32,183,182,1,183,own,hot run 6000 s,s47-6000,47,6000,20,bank,own,1.135,log
+2026-12-25 03:48,f72c1d6,brave-euler-9dkm67,scored_0475,mixed,31,173,172,1,173,own,hot run 6000 s,s48-6000,48,6000,20,bank,public,1.102,log
+2026-12-25 03:48,f72c1d6,brave-euler-9dkm67,scored_0530,mixed,31,144,143,1,144,own,hot run 6000 s,s48-6000,48,6000,20,bank,own,1.159,log
+2026-12-25 04:19,9879671,adoring-maxwell-q6u3r8,scored_0106,mixed,32,202,201,1,202,own,hot run 6000 s,exp48-s52,52,6000,20,bank,public,1.088,log
+2026-12-25 04:19,9879671,adoring-maxwell-q6u3r8,scored_0375,mixed,32,183,180,3,183,own,hot run 6000 s,exp48-s52,52,6000,20,bank,own,1.087,log
+2026-12-25 04:41,8dba15b,elegant-euler-zhbik0,scored_0411,independent,31,163,162,1,163,own,hot run 6000 s,s50s51-ind-6000,50,6000,20,old bank,public,1.143,log
+2026-12-25 05:05,e8a3b0e,beautiful-tesla-g27rjs,scored_0508,mixed,32,174,173,1,174,own,"hot run, Kaggle",k9-s31,31,4800,20,bank,public,1.115,log
+2026-12-25 05:07,fe1df6f,nifty-feynman-8p5dgv,scored_0037,mixed,30,182,177,5,182,own,hot run 6000 s,s57-6000,57,6000,20,bank,public,1.161,
+2026-12-25 05:07,fe1df6f,nifty-feynman-8p5dgv,scored_0345,mixed,32,182,181,1,184,own,hot run 6000 s,s57-6000,57,6000,20,bank,own,1.155,
+2026-12-25 05:07,fe1df6f,nifty-feynman-8p5dgv,scored_0692,mixed,31,184,181,3,185,own,hot run 6000 s,s57-6000,57,6000,20,bank,own,1.152,
+2026-12-25 05:29,6b9c7e7,brave-euler-9dkm67,scored_0179,mixed,32,186,184,2,186,own,hot run 6000 s,s58-6000,58,6000,20,bank,own,1.115,log
+2026-12-25 05:29,6b9c7e7,brave-euler-9dkm67,scored_0964,mixed,32,182,180,2,182,own,hot run 6000 s,s58-6000,58,6000,20,bank,own,1.128,log
+2026-12-25 05:30,ac7ab5d,adoring-maxwell-q6u3r8,scored_0531,mixed,32,168,167,1,168,own,hot run 900-2400 s,exp49-s54,54,2300,20,bank,own,1.083,log
+2026-12-25 06:14,97745c2,beautiful-tesla-g27rjs,scored_0573,mixed,28,162,160,2,162,own,hot run 900-2400 s,s65,65,2000,20,bank,own,1.11,
+2026-12-25 06:14,97745c2,beautiful-tesla-g27rjs,scored_0671,mixed,29,165,164,1,165,own,hot run 900-2400 s,s65,65,2000,20,bank,own,1.071,
+2026-12-25 06:15,ef841fd,adoring-maxwell-q6u3r8,scored_0257,mixed,29,164,162,2,164,own,hot run 900-2400 s,exp49-s54,54,2300,20,bank,own,1.057,log
+2026-12-25 06:16,eed9d10,gifted-mayer-d34bvk,scored_0466,mixed,29,167,166,1,167,own,hot run 900-2400 s,s64,64,2000,20,bank,own,1.108,
+2026-12-25 06:48,d0ff49d,nifty-feynman-8p5dgv,scored_0345,mixed,32,181,180,1,181,own,hot run 6000 s,s66-6000,66,6000,20,bank,own,1.148,
+2026-12-25 07:22,06a930e,brave-euler-9dkm67,scored_0531,mixed,32,167,166,1,167,own,drift + cone rebuild,,,,,,own,1.077,
+2026-12-25 07:23,fcf8324,nifty-feynman-8p5dgv,scored_0353,mixed,28,134,133,1,134,own,hot run 900-2400 s,s72,72,2000,20,bank,public,1.146,
+2026-12-25 07:56,e049c4e,adoring-maxwell-q6u3r8,scored_0093,structured,31,96,95,1,96,public,public file,,,,,,public,1.013,n/a
+2026-12-25 07:56,e049c4e,adoring-maxwell-q6u3r8,scored_0224,independent,31,166,164,2,166,public,public file,,,,,,public,1.172,n/a
+2026-12-25 07:56,e049c4e,adoring-maxwell-q6u3r8,scored_0379,structured,32,103,102,1,103,public,public file,,,,,,public,1.084,n/a
+2026-12-25 07:56,e049c4e,adoring-maxwell-q6u3r8,scored_0764,mixed,30,177,175,2,177,own,hot run 6000 s,exp50-s59,59,6000,20,bank,own,1.136,log
+2026-12-25 07:56,e049c4e,adoring-maxwell-q6u3r8,scored_0787,structured,28,89,88,1,89,public,public file,,,,,,public,1.085,n/a
+2026-12-25 08:01,f26cc31,beautiful-tesla-g27rjs,scored_0037,mixed,30,177,176,1,177,own,"hot run 6000 s, shi=10",s69-6000-cool,69,6000,10,bank,own,1.129,
+2026-12-25 08:01,f26cc31,beautiful-tesla-g27rjs,scored_0345,mixed,32,180,177,3,181,own,"hot run 6000 s, shi=10",s69-6000-cool,69,6000,10,bank,own,1.142,
+2026-12-25 08:01,f26cc31,beautiful-tesla-g27rjs,scored_0692,mixed,31,181,178,3,181,own,"hot run 6000 s, shi=10",s69-6000-cool,69,6000,10,bank,own,1.133,
+2026-12-25 08:03,a091f4a,elegant-euler-zhbik0,scored_0335,mixed,32,170,169,1,170,own,hot run 900-2400 s,s70,70,2000,20,bank,own,1.071,log
+2026-12-25 08:03,a091f4a,elegant-euler-zhbik0,scored_0965,mixed,32,175,174,1,175,own,hot run 900-2400 s,s70,70,2000,20,bank,own,1.074,log
+2026-12-25 08:15,27e8a33,pensive-bohr-9tnqdc,scored_0964,mixed,32,180,179,1,180,own,hot run 6000 s,s71-6000-n16,71,6000,20,bank,own,1.116,
+2026-12-25 08:29,371b7da,nifty-feynman-8p5dgv,scored_0291,mixed,31,148,147,1,148,own,hot run 900-2400 s,s72,72,2000,20,bank,public,1.129,
+2026-12-25 08:41,f3405bf,gifted-mayer-d34bvk,scored_0734,mixed,28,129,128,1,129,own,hot run 900-2400 s,s73,73,2000,20,bank,public,1.12,
