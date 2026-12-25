@@ -9,7 +9,7 @@ R = []
 R45 = Path('runs/ratio.txt').read_text().strip().split(',')   # exp 45, 2300 s seed 3; the first 24 are done or running
 rough = {r['id'] for r in csv.DictReader(open('data/raw/slow-cooling/starts.csv'))}
 def add(k, secs, seed, where, status, exp, arm, res='', ends=''):
-    R.append([k, secs, seed, where, status, exp, arm, 'rough' if k in rough and seed != 59 else 'bank', '' if res is None else res, min(ends) if ends else ''])
+    R.append([k, secs, seed, where, status, exp, arm, 'rough' if k in rough and seed not in (59, 86) else 'bank', '' if res is None else res, min(ends) if ends else ''])
 def exp(d):
     s, a, x = d['secs'], d['arm'], d['seed']
     return {900: '41f', 1300: '41h'}.get(s) or ('41g' if s == 2300 and x == 4 else '41b-e' if s == 2300 else '39' if a != 'q8' else None)
@@ -20,14 +20,14 @@ for l in open('runs/pop.jsonl'):
     e = exp(d)
     if e is None: n += 1; e = '40' if n <= 16 else '41'
     if d['secs'] == 2300 and d['seed'] == 3 and d['k'][7:] in R45: e = '45'
-    if d['seed'] in (43, 49, 52, 54, 59): e = {43: '46', 49: '47', 52: '48', 54: '49', 59: '50'}[d['seed']]
+    if d['seed'] in (43, 49, 52, 54, 59, 86): e = {43: '46', 49: '47', 52: '48', 54: '49', 59: "50", 86: "51"}[d['seed']]
     add(d['k'], d['secs'], d['seed'], 'local', 'done', e, d['arm'], d['len'], d['ends'])
 have = {r[0] for r in R if r[5] == '41h'}
 for i in (Path('runs/bm2.txt').read_text().strip() + ',' + Path('runs/bm1.txt').read_text().strip()).split(','):
     if 'scored_' + i not in have: add('scored_' + i, 1300, 7, 'local', 'dropped', '41h', 'q8')
 for j, i in enumerate(R45):
     if not any(r[0] == 'scored_' + i and r[5] == '45' for r in R): add('scored_' + i, 2300, 3, 'local' if i in MINE else 'pensive-bohr' if i in PENSIVE else 'elegant-euler', 'dropped' if i in MINE else 'done', '45', 'q8')
-for sd, ex, sec in ((43, '46', 2300), (49, '47', 2300), (52, '48', 6000), (54, '49', 2300), (59, '50', 6000)):
+for sd, ex, sec in ((43, '46', 2300), (49, '47', 2300), (52, '48', 6000), (54, '49', 2300), (59, "50", 6000), (86, "51", 6000)):
     for i in Path(f'runs/s{sd}.txt').read_text().strip().split(','):
         if not any(r[0] == 'scored_' + i and r[2] == sd for r in R): add('scored_' + i, sec, sd, 'local', 'running', ex, 'q8')
 for l in open('runs/grow_full.jsonl'):
