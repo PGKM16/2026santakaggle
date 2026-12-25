@@ -9,7 +9,9 @@ Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No 
 **Usable** = a final copy within 3 of the bank that shares under 10 % with it.
 **Reading, fixed by the coordination session:** 3+ usable = step B (`shi=5` from them) if `adoring-maxwell`'s 12 (seed 193) give a win; 2 = step B decides on that result; 0-1 = the supply cannot be made at this price. A win against the bank counts in any case.
 **Supply found so far:** full git history of all branches and all final copies of this session's runs hold such a program only for 0576 (156, bank 150, share .025); none under 20 % for the other ten. The public program files are not in git and this session makes no Kaggle calls; asked the coordination session at 20:47 UTC. Fewer than 6 puzzles with a start in the end = "no supply", not "0 usable" (agreed 20:47 UTC). `elegant-euler` extracts the ten from its local public files (`data/far_starts_indep.json` on its branch).
-Run it: `python3 far/far.py check`, `run`, `report`. Status: **0576 running since 25 Dec 20:47 UTC; the others wait for their starts.**
+Run it: `python3 far/far.py check`, `run`, `report`. Status: **running since 25 Dec 20:47 UTC (0576) and 20:48 (the others), until about 22:35 UTC.**
+**Starts received (20:48 UTC) for all ten**, extracted by `elegant-euler` from public files of b05204047elias (8) and goodpjw2008 (0033, 0552), `far/starts.json`; bank -> start (share): 0033 197 -> 209 (.02), 0447 206 -> 214 (.05), 0552 204 -> 215 (.01), 0660 158 -> 165 (.00), 0677 209 -> 217 (.03), 0687 211 -> 219 (.03), 0799 215 -> 222 (.01), 0813 203 -> 209 (.04), 0834 200 -> 202 (.03), 0837 209 -> 218 (.02). So 11 of 11 have a start and all run at `shi=10`.
+**Fixed before their runs:** the start of 0834 is itself within 3 of the bank and under 10 %, i.e. usable without any run. It is therefore counted separately: the reading (3+ / 2 / 0-1) uses the other ten.
 
 ## Chain: start from a different program of the same length (seed 127), written 25 Dec before any run
 

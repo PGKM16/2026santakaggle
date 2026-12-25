@@ -1,6 +1,6 @@
 """Seed 128, step A: make far starts for independent puzzles: hot runs from the shortest stored program that shares under 10 % with the bank. Plan: PLAN.md, section 'Far starts for independent puzzles'.
   python3 far/far.py check | run | report    (chain.py with other starts; shi per puzzle in far/starts.json)"""
-import json, sys
+import json, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'indep')); import indep as I
@@ -12,9 +12,16 @@ def check():
         n = I.replay(P[k], S[k]['prog']); b = I.replay(P[k], A[k]); assert n == len(S[k]['prog']) and round(share(P[k], A[k], S[k]['prog']), 3) == round(S[k]['share'], 3) < .1 and S[k]['shi'] == (20 if n > b + 15 else 10), k; print(k, 'bank', b, 'start', n, 'shares', S[k]['share'], 'shi', S[k]['shi'], 'ok')
     f = I.TMP / 'bank.csv'; I.TMP.mkdir(parents=True, exist_ok=True); f.write_text(I.git('show', f'{REV}:data/best.csv')); I.BESTF = f; return P, A, S
 def done(): return {r['k']: r for r in map(json.loads, open(LOG))} if LOG.exists() else {}
+gate = I.threading.Lock()
+def slot():
+    """wait until fewer than 4 searches run on this machine (another call of this script may still be busy)"""
+    with gate:
+        while int(subprocess.run(['pgrep', '-c', 'gcrelay'], capture_output=True, text=True).stdout) >= 4: time.sleep(5)
+        time.sleep(4)   # let the search start before the next one counts
 def run():
-    P, A, S = check(); D = done()
+    P, A, S = check(); D = {**done(), **{'scored_' + x: 0 for x in sys.argv[2:]}}   # extra arguments: puzzles to leave out, because another call runs them
     def f(k):
+        slot()
         try: r = I.leg(P, k, S[k]['prog'], S[k]['shi'], SEED, SECS)
         except Exception as e: print('FAILED', k, repr(e)[:600], flush=True); return
         r['share_start_bank'] = S[k]['share']; r['share_end_bank'] = round(share(P[k], A[k], r['prog']), 4) if r['prog'] else None
