@@ -205,8 +205,20 @@ Seed 193, shi 5, 2000 s, from the bank of 123,515. Starts are programs unrelated
 sharing 3 % with the best) and 0158 (set of 136 only; the shortest program that fits in 48 registers has 142). Set sizes against the best for the others: 0666 0573 0920 +1,
 0621 0290 +2, 0157 0673 +5. All five starts from a former best program gave nothing. By the rule: undecided. Bank 123,514, replayed with the second checker.
 
-### gcg with a warmer end (25 Dec): running
+### gcg with a warmer end (25 Dec): 3 instructions on one puzzle, but no better on average
 
 Seed 202, shi 5, **slo 0.2 instead of 0.08**, 2000 s, on 0849 0508 0764 0573 0663 0466 0397 0915 0012 0795 0030 0670, from the bank of 123,511. Compared with
 seed 140 (slo 0.08, mean of end minus start +0.5). Start programs unchanged since then for 0508 0663 0466 0397 0012 0030 0670. Rule fixed beforehand:
 3 or more instructions, or a mean of end minus start of 0.0 or less = second batch; otherwise slo stays at 0.08.
+
+**Result (6.7 core hours): 3 instructions, 1 win in 12 runs:** 0849 172 -> 169. End minus start (set sizes), slo 0.2 against seed 140 at 0.08:
+
+| | 0849 | 0508 | 0764 | 0573 | 0663 | 0466 | 0397 | 0915 | 0012 | 0795 | 0030 | 0670 | mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| slo 0.2 | -3 | +1 | 0 | +1 | 0 | 0 | +3 | 0 | 0 | 0 | +4 | +3 | +0.75 |
+| slo 0.08 | +1 | 0 | 0 | 0 | +3 | 0 | +1 | -1 | 0 | 0 | +1 | +1 | +0.50 |
+
+Paired difference +0.25 (se 0.58). The seven puzzles with the same start program: +1.57 against +0.86. Shortest program that fits in 48 registers, minus
+start: +2.25 against +1.42. The instruction mark is met by one puzzle; the averages do not favour the warmer end.
+Not stopped too early as far as visible: mean length of the 8 copies above the start 2.17, 2.24, 2.11, 1.83, 1.85 over the last five steps (s .34 to .20),
+final spread 2.1 (2.6 in seed 193 at slo 0.08, other puzzles). Bank 123,508, replayed with the second checker.
