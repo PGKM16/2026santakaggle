@@ -12,7 +12,8 @@ def api(path, body=None):
     for n in range(6):   # rate limit shared by all sessions: wait as long as Kaggle asks
         try: return json.loads(urllib.request.urlopen(q, timeout=120).read())
         except urllib.error.HTTPError as e:
-            if e.code != 429 or n == 5: return dict(http=e.code, error=e.read().decode()[:600])
+            if e.code != 429 or n == 5 or "output" in path:   # downloads: one attempt, then 45 minutes of quiet (agreed 25 Dec)
+                return dict(http=e.code, error=e.read().decode()[:600])
             w = e.headers.get("Retry-After") or ""; time.sleep(min(900, int(w) if w.isdigit() else 40) + 5)
 RUN = r'''
 import base64, io, json, lzma, os, re, subprocess, tarfile, threading, time
