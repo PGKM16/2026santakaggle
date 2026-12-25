@@ -179,3 +179,7 @@ Second half, seed 167 (6.7 core hours): **1 instruction**, 0764 173 -> 172. Leve
 Both halves: 6 instructions in 8 runs, 13.3 core hours, so the rule (4 or more) is met; 4 of the 6 come from one puzzle (0117), 3 of 8 runs won.
 For comparison, the coordination session reports 5 instructions in 16 runs of the same length at shi 20 in this range (other puzzles, so only a rough comparison).
 Bank 123,549, replayed with the second checker.
+
+Fresh puzzles, seed 180, same settings, from the bank of 123,544 (6.7 core hours): **0 instructions**. 0466 ended at 166 (165), 0244 at 172 (168),
+0706 at 161 (160), 0571 at 171 (169). So shi 5 at 6000 s now stands at 6 instructions in 12 runs on this machine, 4 of them from 0117.
+These four are read together with four runs on another machine (seed 174).
