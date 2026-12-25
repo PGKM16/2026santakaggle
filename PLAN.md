@@ -2,6 +2,20 @@
 
 Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No fixed milestones: build, measure, keep what wins. Before building something new, check `docs/ideas_280/README.md` (280 ideas another competitor tested, compared with ours).
 
+## Independent puzzles: does a cooler start work? (branch `claude/independent-puzzles`, seeds 124-135), written 25 Dec before any run
+
+**Question.** Hot runs (`shi=20`) replace about 85 % of the helpers and end well above the best program on independent puzzles. Does `shi=10` or `shi=4` do better? E17 (`brave-euler`, 0 of 36) used plain cooling, `shi` 0.3 / 1 / 4, only 600 s, no population.
+**Puzzles.** Independent, old program (commit `047866e`, 124,127) 150-220 long, a shorter *public* program found since (`data/improvements.csv` of the meta-analysis): 42 puzzles, order drawn with fixed seed 124, first 12 taken
+(old / best public / today's bank 123,580): 0033 199/197/197, 0083 163/160/160, 0098 173/172/172, 0215 150/149/149, 0411 164/163/160, 0447 207/206/206, 0576 151/150/150, 0628 196/194/194, 0677 210/209/209, 0799 216/215/215, 0837 210/209/209, 0875 151/150/150.
+Known room is only 1 instruction on 8 of the 12, so a miss does not show that nothing shorter exists nearby.
+**Runs.** Start = OLD program. Arms `shi=10` and `shi=4`, one run each per puzzle, seed 124 in both, 24 runs. n=8 k=2 seg=24 slo=0.08 shr=0.03, 2000 s cooling, one thread, at most 4 at a time; plus at most 16 s placing and 75 s repair: at most 13.9 core h.
+Engine `bin/gcrelay` (`tools/build_relay.py`) = `gcpop` with the same search that also prints every final copy; `gcpop` would write the last copy, not the shortest.
+**Recorded** in `indep/results.jsonl`, committed and pushed after every run: shortest final set, all final set sizes, shortest program that replays within 48 registers, share of the start's helpers kept (no starts, no targets), core hours, start and end program.
+**Checks.** Replay of old and today's program before every batch; start length also read from the engine's own output of every run.
+**Pass marks, per arm.** 3 or more of 12 runs with a replayed 48-register program shorter than the old one = pass; 2 = undecided, one repeat of that arm on the same puzzles with seed 125; 0-1 = dropped. A shorter set that does not fit is reported but is no win.
+Also reported: paired difference of the arms (set size, standard error) and distance to today's bank. If an arm passes: proposal of list and hours to the coordination session, no production without its answer.
+**Run it:** `python3 indep/indep.py check`, `run 124 4` (batches of 4 runs, about 35 min), `report`. Status: waiting for the 12 puzzle rows.
+
 ## State on 23 Dec: read this first (supersedes the recommendations below)
 
 * Re-downloading the public files took the bank from 124,132 to 123,877. Refresh `ozertuu/santa-2026-sota-portfolio-programs` regularly.
