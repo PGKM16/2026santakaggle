@@ -2,6 +2,34 @@
 
 Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No fixed milestones: build, measure, keep what wins. Before building something new, check `docs/ideas_280/README.md` (280 ideas another competitor tested, compared with ours).
 
+## Relay runs (R1-R3, branch `claude/relay-runs`, seeds 100-119): plan written 25 Dec, before any run
+
+**Question:** do chained partial melts (each run starts from the last result) beat independent runs at equal total time? Everything is in `relay/`: `relay.py` (runner), `puzzles.json`, `results.jsonl` (one line per run, with
+its start program, best final set and end program). Status: **no run yet; `data/puzzles.csv` is missing on this machine and Kaggle calls are not allowed here.**
+
+**Setup, all runs.** Start = OLD bank, commit `047866e` (124,127, checked by the runner), never today's bank. Engine `bin/gcrelay` (`python3 tools/build_relay.py ENGINE_DIR`) = `gcpop` plus output of every final replica:
+`gcpop` writes the program of the *last* replica, not of the shortest (example: set 202, program written 204), and a relay would start from the wrong one. The search itself is unchanged. n=8 k=2 seg=24 slo=0.08 shr=0.03, one thread.
+One "2000 s run" = 1950 s cooling + at most 25 s placing + at most 25 s repair. The runner checks the start length in the bank, in the replay and in the engine's own output, and commits and pushes after every run.
+
+**Puzzles.** 59 of the 146 E16 pairs are mixed and 150-200 long; order drawn with fixed seed 100: first 8 = step 1, next 8 = step 2, next 8 = the possible repeat.
+Step 1: 0037 0251 0314 0328 0527 0857 0870 0944. Step 2: 0047 0111 0375 0622 0671 0751 0759 0827. Repeat: 0003 0203 0440 0508 0706 0725 0790 0819.
+
+**Measures.** *Kept* = share of the helpers of the start program (no starting values, no targets) that are in the shortest final set. *Set* = shortest final set of the run, placed or not. *Program* = shortest program that replays within 48 registers. Sets and programs are reported separately;
+only a replayed program counts as a win.
+
+**R1, amount of melting** (24 runs, at most 13.4 core h): shi 2.5, 5, 10, one run each on 8 puzzles, seed 100 for all. A setting is chosen if its mean kept share over the 8 puzzles is 50-80 % AND its mean set is the shortest of the three (a difference to the shortest
+of less than one paired standard error counts as equal; if two qualify, the shorter one). If none does both: stop and report. The coordination session asked on 25 Dec to accept 30-50 % as well; not adopted unless the user agrees.
+
+**R2, relay against independent** (48 runs, at most 26.7 core h), seeds 101, 102, 103 in both arms, both arms mixed over the same batches:
+A = three runs from the old program at shi=10, best one kept. B = three legs at the setting from R1.
+* Next leg of B starts from the shortest *program* of the leg before, if it is at most 3 longer than that leg's own start.
+* A set that fits no 48 registers is counted as a set, never used as a start: the leg's shortest program that fits is taken instead. If there is none, or it is more than 3 longer, the next leg starts from the best program of this chain so far (at first the old one).
+* Compared per puzzle: shortest final set of the three runs in A against the three legs in B, difference in % of A.
+
+**Pass mark R2:** B at least 1 % shorter on average AND shorter on at least 5 of 8. Between 0 and 1 %: one repeat (8 new puzzles above, seeds 104-106), then decide. A mean of 1 % or more with fewer than 5 of 8 shorter does not pass: stop. Otherwise stop. Also shown: length and share of the ORIGINAL helpers after each leg of B.
+
+**R3** (longer relays from today's best programs) only if B passes and the user agrees.
+
 ## State on 23 Dec: read this first (supersedes the recommendations below)
 
 * Re-downloading the public files took the bank from 124,132 to 123,877. Refresh `ozertuu/santa-2026-sota-portfolio-programs` regularly.
