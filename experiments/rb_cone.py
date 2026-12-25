@@ -18,6 +18,7 @@ q.add_argument('--peel', type=int, default=2); q.add_argument('--K', type=int, d
 q.add_argument('--tag', default='rbc'); q.add_argument('--store', type=int, default=1)
 q.add_argument('--drift', type=float, default=0, help='>0: also rebuild the new cones of N equal-length variants (bin/gcp drift of this many seconds each)')
 q.add_argument('--cf', type=int, default=0, help='1: also bin/conefast on the jobs with f >= 6 (5+ helpers; together with rb 93 %% of the bank\'s 5-helper constructions, E31)')
+q.add_argument('--rbskip', type=int, default=0, help='1: conefast only'); q.add_argument('--cfmin', type=int, default=6, help='conefast on jobs with f >= this')
 q.add_argument('--ndrift', type=int, default=4); q.add_argument('--seed', type=int, default=1); q.add_argument('--limit', type=float, default=1e9, help='stop starting puzzles after this many wall seconds')
 a = q.parse_args()
 P = load_puzzles('data/puzzles.csv'); B = read_submission(a.bank); ids = Path(a.ids).read_text().replace('\n', ',').strip(',').split(',')
@@ -63,8 +64,8 @@ def one_round(k, prog, rnd, st, seen=None, skip=False):
     st['jobs'] = st.get('jobs', 0) + len(jobs)
     if not jobs: return None
     fj, fo = T / f'{a.tag}_{k}_{rnd}.jobs', T / f'{a.tag}_{k}_{rnd}.out'; fj.write_text(''.join(jobs)); fo.unlink(missing_ok=True)
-    subprocess.run(['bin/rb', str(fj), str(fo), str(a.peel), str(a.K)], capture_output=True)
-    j6 = ''.join(j for j in jobs if int(j.split()[3]) >= 6)
+    if not a.rbskip: subprocess.run(['bin/rb', str(fj), str(fo), str(a.peel), str(a.K)], capture_output=True)
+    j6 = ''.join(j for j in jobs if int(j.split()[3]) >= a.cfmin)
     if a.cf and j6:
         f6, o6 = T / f'{a.tag}_{k}_{rnd}_cf.jobs', T / f'{a.tag}_{k}_{rnd}_cf.out'; f6.write_text(j6); o6.unlink(missing_ok=True)
         subprocess.run(['bin/conefast', str(f6), str(o6), '1.0', '1', '0', '1'], capture_output=True)
