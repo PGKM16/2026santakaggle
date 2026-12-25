@@ -2,7 +2,7 @@
   python3 tools/kaggle_run.py push NAME JOBS.json [--hours 11.3] [--dry] [--rough: the public starting programs instead of the bank]   JOBS: [{"id","cfg","secs","seed","tag"}, ...] in order of priority
   python3 tools/kaggle_run.py fetch NAME                                   referee check, merge into data/best.csv, log in kaggle_runs/results.csv
 Needs runs/gcpop_src (tools/build_drift.py ENGINE_DIR gcpop).   status NAME: state of the run."""
-import time, argparse, base64, csv, io, json, lzma, os, subprocess, sys, tarfile, urllib.request, urllib.error
+import time, argparse, base64, csv, io, json, lzma, os, re, subprocess, sys, tarfile, urllib.request, urllib.error
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from santa.core import load_puzzles, read_submission, replay, write_submission
@@ -45,6 +45,8 @@ def main():
         jobs = json.load(open(a.jobs)); csv.field_size_limit(1 << 30); S = {}
         for r in csv.DictReader(open("data/raw/slow-cooling/starts.csv")): S.setdefault(r["id"], json.loads(r["program"]))
         for j in jobs: j["prog"] = S.get(j["id"]) if a.rough and j["id"] in S else B[j["id"]]   # the bank, unless the rough public starts are asked for
+        for j in jobs: j["start"] = len(j["prog"])
+        print("starts equal to the bank:", sum(j["start"] == len(B[j["id"]]) for j in jobs), "of", len(jobs), "|", " ".join(f"{j['id'][-4:]}:{j['start']}" for j in jobs))
         L = open("data/puzzles.csv").read().split("\n"); ids = {j["id"] for j in jobs}; b = io.BytesIO()
         with tarfile.open(fileobj=b, mode="w") as t:
             for f in sorted(Path("runs/gcpop_src").iterdir()):
@@ -64,7 +66,9 @@ def main():
         log = Path("kaggle_runs/results.csv"); have = {tuple(r[:5]) for r in csv.reader(open(log))} if log.exists() else set(); new = not log.exists(); f = csv.writer(open(log, "a"))
         if new: f.writerow("run,id,tag,secs,seed,bank_then,program,shortest_set,ends".split(","))
         for r in map(json.loads, open(o / "results.jsonl")):
-            i = r["id"]; L = r["out"].split("\n"); h = [[x[0], *map(int, x[1:])] for x in map(str.split, L[1:]) if len(x) == 4 and x[0] in "+-*/"] if L[0].startswith("R ") else None; n0 = len(B[i]); n = -1
+            i = r["id"]; m = re.search(r"start (\d+) end", r["log"]); st = {j["id"]: j.get("start") for j in json.load(open(d / "jobs.json"))}.get(i)
+            if m and st and int(m[1]) != st: print("** WRONG START", i, m[1], "instead of", st)
+            L = r["out"].split("\n"); h = [[x[0], *map(int, x[1:])] for x in map(str.split, L[1:]) if len(x) == 4 and x[0] in "+-*/"] if L[0].startswith("R ") else None; n0 = len(B[i]); n = -1
             if h:
                 try: replay(P[i], h); n = len(h)
                 except ValueError as e: print("invalid", i, e)
