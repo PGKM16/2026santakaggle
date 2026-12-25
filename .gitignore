@@ -8,3 +8,6 @@ __pycache__/
 !/data/best.csv
 !/data/gaps.csv
 !/data/bounds.csv
+!/data/hot_ends_elegant.jsonl
+!/data/hot_coverage.csv
+!/data/hot_runs_valid.csv
