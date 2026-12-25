@@ -20,16 +20,16 @@ for l in open('runs/pop.jsonl'):
     e = exp(d)
     if e is None: n += 1; e = '40' if n <= 16 else '41'
     if d['secs'] == 2300 and d['seed'] == 3 and d['k'][7:] in R45: e = '45'
-    if d['seed'] in (43, 49): e = {43: '46', 49: '47'}[d['seed']]
+    if d['seed'] in (43, 49, 52): e = {43: '46', 49: '47', 52: '48'}[d['seed']]
     add(d['k'], d['secs'], d['seed'], 'local', 'done', e, d['arm'], d['len'], d['ends'])
 have = {r[0] for r in R if r[5] == '41h'}
 for i in (Path('runs/bm2.txt').read_text().strip() + ',' + Path('runs/bm1.txt').read_text().strip()).split(','):
     if 'scored_' + i not in have: add('scored_' + i, 1300, 7, 'local', 'dropped', '41h', 'q8')
 for j, i in enumerate(R45):
     if not any(r[0] == 'scored_' + i and r[5] == '45' for r in R): add('scored_' + i, 2300, 3, 'local' if i in MINE else 'pensive-bohr' if i in PENSIVE else 'elegant-euler', 'dropped' if i in MINE else 'done', '45', 'q8')
-for sd, ex in ((43, '46'), (49, '47')):
+for sd, ex, sec in ((43, '46', 2300), (49, '47', 2300), (52, '48', 6000)):
     for i in Path(f'runs/s{sd}.txt').read_text().strip().split(','):
-        if not any(r[0] == 'scored_' + i and r[2] == sd for r in R): add('scored_' + i, 2300, sd, 'local', 'running', ex, 'q8')
+        if not any(r[0] == 'scored_' + i and r[2] == sd for r in R): add('scored_' + i, sec, sd, 'local', 'running', ex, 'q8')
 for l in open('runs/grow_full.jsonl'):
     d = json.loads(l); add(d['k'], d['secs'], d['seed'], 'local', 'done', '43', d['arm'], d['len'], [d['set']] if d['set'] else '')
     R[-1][7] = 'chain'   # grow_full.py starts from a plain chain of the targets, not from a program
