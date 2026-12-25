@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 13:12 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 13:17 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -8,7 +8,7 @@ What the user asks a session to do comes before anything in this file.
 
 ## Best bank
 
-**123,556**, `data/best.csv` on `claude/nifty-feynman-8p5dgv`, merged over all branches, all programs replayed, 25 Dec 13:06 UTC. **Submissions: only the user, by hand; no session submits.**
+**123,555**, `data/best.csv` on `claude/nifty-feynman-8p5dgv`, merged over all branches, all programs replayed, 25 Dec 13:16 UTC. **Submissions: only the user, by hand; no session submits.**
 Leaderboard on 25 Dec (read by the user): #1 118,811, unchanged since 23 Dec and possibly holding back a better score; #2 119,117. We are 4,792 and 4,486 behind; nothing submitted yet.
 Merge per puzzle with `python -m tools.frontier merge` (it replays every program).
 
@@ -28,7 +28,7 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | `quirky-shannon-abs0vj` | **closed 25 Dec 09:52 UTC**, all pushed. Seed 92 (`shi=10`, 6000 s; 0580 204, 0640 186, 0493 210, 0826 184): 0 wins, but 5 over the bank in total against 23 for seed 52 at `shi=20`, i.e. 4.5 shorter on average | Q26-Q30 |
 | `independent-puzzles` | new, starting 25 Dec 09:53 UTC: `shi=10` and `shi=4`, 2000 s, on 12 independent puzzles from the programs of 21 December (known room); 3+ of 12 beat the start = pass. Seeds 124-135 | |
 | `fresh-optimizer` | **closed 25 Dec 09:14 UTC**, all pushed. 0411: 162 -> 160 (seed 78) in 12 runs, 6.7 core h, seeds 74-85, ends 160-166; no feature of the program separates short from long ends (0 of 7 at p < 0.007), no change to the engine proposed | |
-| `dreamy-heisenberg-soyyhj` | second seed (144) on the 12 mixed puzzles of seed 136 (0621 0673 0935 0518 0117 0047 0475 0662 0979 0706 0441 0964; `shi=10`, 2000 s), until about 13:20 UTC: 3+ instructions = a third seed, 0-1 = they rest. Seed 136: **4 wins, 4 instructions in 12 runs**, 1.7 core h each (0621 153, 0935 149, 0047 154, 0964 178). Seeds 92 and 93 (6000 s, 180-219): 1 instruction in 8 runs. End programs in `fresh/gcg_ends.csv` | optimizer B, closed |
+| `dreamy-heisenberg-soyyhj` | `shi=5`, 6000 s on mixed 160-179: seed 166 on 0518 0117 0475 0849 until about 15:00 UTC, then seed 167 on 0508 0764 0397 0030 until about 16:45; 4+ instructions = long runs at `shi=5` for this range, 0-1 = short runs only. Seeds 136 and 144 (`shi=10`, 2000 s, the same 12 mixed of 150-179): 4, then 1 instruction, 2.7 core h each: **they rest**. End programs in `fresh/gcg_ends.csv` | optimizer B, closed |
 
 No active session: `festive-fermi` (critique of our course, worth reading: `docs/CONTRARIAN.md` there), `bold-davinci`, `peaceful-lamport`, `sleepy-carson`, `awesome-thompson`. Data only: `kaggle-downloads`.
 
@@ -68,7 +68,7 @@ of fleongg's `starts.csv` from rough programs. Take the fixed version from `ador
 From the bank (seed 70, `elegant-euler`), 12 of these puzzles: 2 wins, 2 instructions in 6.7 core h (0335 -> 169, 0965 -> 174), both of 170 or more; the ten of 127-144 gave nothing in 5.6 core h, so the rest of the short ones is not run.
 
 **Seeds in use:** 28, 29 long mixed (2000 s); 31, 33, 37, 44, 45 Kaggle `k9`-`k13`; 53 Kaggle `k14-long` (0932 0334 0939 0263, 36,500 s each, running);
-32, 34-36, 38-43, 46-52, 54-61, 63-66, 68-90, 92-94 local; 67 Kaggle `k15`, 91 unused. 100-119 `relay-runs`. 95, 120, 121, 136-141, 143-148, 161-165 local; 122, 123, 142 Kaggle; 124-135 `independent-puzzles`; 149-160 `meta-analysis`. **Next free seeds: 62, 96-99, then from 166.**
+32, 34-36, 38-43, 46-52, 54-61, 63-66, 68-90, 92-94 local; 67 Kaggle `k15`, 91 unused. 100-119 `relay-runs`. 95, 120, 121, 136-141, 143-148, 161-167 local; 122, 123, 142 Kaggle; 124-135 `independent-puzzles`; 149-160 `meta-analysis`. **Next free seeds: 62, 96-99, then from 168.**
 
 **Which puzzles pay: bank / `random_thr`** (`data/bounds.csv`; found by `adoring-maxwell` for structured puzzles, exp 45). Look back over all long hot runs, bank of 23 Dec 14:30 UTC
 against 123,731, puzzles in quarters by that ratio, instructions gained: structured 0, 0, 2, 17 (last quarter from 1.025); mixed 5, 10, 31, 48 (from 1.07, 1.094, 1.122); it holds
