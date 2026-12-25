@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 06:15 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 06:20 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -8,17 +8,17 @@ What the user asks a session to do comes before anything in this file.
 
 ## Best bank
 
-**123,625**, `data/best.csv` on `claude/nifty-feynman-8p5dgv`, merged over all branches, all programs replayed, 25 Dec 06:15 UTC.
+**123,623**, `data/best.csv` on `claude/nifty-feynman-8p5dgv`, merged over all branches, all programs replayed, 25 Dec 06:20 UTC.
 Merge per puzzle with `python -m tools.frontier merge` (it replays every program).
 
 ## Who does what
 
 | branch | work | please leave to it |
 |---|---|---|
-| `adoring-maxwell-q6u3r8` | seed 54: rerun puzzles right after a win (0531 0706 0335 0965 0257 0838 0415 0518 0117), until about 06:15 UTC, 3+ wins = standard; then 6000 s on 0849 0764 0508 0518 (170-177, ratio 1.11-1.14), seed 59, 3+ instructions = long runs for this group too. Exp 47: fresh public programs as starts brought 0 instructions in 8 runs | structured puzzles, refresh of public files |
+| `adoring-maxwell-q6u3r8` | 6000 s on 0849 0764 0508 0518 (170-177, ratio 1.11-1.14), seed 59, until about 08:00 UTC; 3+ instructions = long runs for this group too, 0-1 = stay at 2000 s. Exp 49 (rerun after a win): 2 wins, 3 instructions in 9 runs, 1.9 core h each, below its mark, so not standard | structured puzzles, refresh of public files |
 | `beautiful-tesla-g27rjs` | do long runs do better with a cooler start (`shi=10` instead of 20)? 0037 0345 0692 0917, seed 69, 6000 s, until about 08:00 UTC, compared with seeds 47, 57, 66. Collects the Kaggle notebooks: `k10-ratio` (seed 33, done, download refused with 429), `k11-ratio160` (37, 07:30), `k12-ratio127` (44, 09:30), `k13-fresh160` (45, 09:40), `k14-long` (53, about 15:00), `k15-top8` (67, the 8 long puzzles at 1.12+, about 17:00). Seed 65 (mixed 127-175 from the real bank, 2000 s): 2 wins, 3 instructions in 8 runs, 1.5 core h each | |
 | `nifty-feynman-8p5dgv` (coordination) | long runs, third seed on 0037 0345 0692 0917, seed 66, 6000 s, until about 06:50 UTC; same rule (3+ instructions = go on, 1-2 undecided, 0 = rests) | |
-| `elegant-euler-zhbik0` | long runs, share G: 0857 0133 0494 0264 (ratio 1.055), seed 61, 6000 s, until about 06:30 UTC | |
+| `elegant-euler-zhbik0` | long runs, share G (0857 0133 0494 0264), seed 61, until about 06:30 UTC; then 12 puzzles that so far started from rough programs, now from the bank: 0860 0756 0045 0105 0275 0076 0161 0608 0080 0294 0335 0965, seed 70, 2000 s, until about 08:15 UTC | |
 | `gifted-mayer-d34bvk` | mixed 160-179 at 1.10+, seed 64, 2000 s, 12 runs (0849 0508 0764 0573 0663 0466 0397 0915 0012 0795 0030 0670), until about 06:40 UTC; 3+ instructions = go on, 0-1 = rests until the Kaggle notebooks are in. M7 (hidden bases in `gcg`) dropped for good: 48 pairs on 12 fresh puzzles, programs 0.13 pp shorter (se 0.32) | changes to `gcg` |
 | `brave-euler-9dkm67` | long runs, third seed on 0876 0964 0179 0088, seed 68, 6000 s, until about 07:15 UTC, same rule as the coordination session's four | cone rebuilds |
 | `pensive-bohr-9tnqdc` | long runs, second seed on share A (0788 0944 0403 0208), seed 63, 6000 s, until about 06:40 UTC; 0 wins again = these four rest | measuring new engines and moves |
@@ -53,8 +53,12 @@ Earlier (24 Dec, Kaggle `k5`/`k6`): 38 runs on this length group, 5 wins, 9 inst
 **Runs that do not count (start error in `tools/kaggle_run.py`, found and fixed by `beautiful-tesla` on 25 Dec):** these started from old rough programs instead of the bank. `k7` 17 of 56 and `k8` 11 of 60 puzzles;
 `k9` 0573 0764 0054 0671 0475 0012 0965; `k10` 0860 0756 0045 0105 0275; `k11` 0573 0764 0012 0475; `k12` 0860 0229 0756 0045; `k13` 0054 0491 0965 0671 0335; `k1` 0576; `k6` 0003. Local runs and `k14` are fine.
 
+**The same flaw in `experiments/pop_cool.py` and `kaggle_pop.py`** (found by `adoring-maxwell`; copies on `beautiful-tesla`, `elegant-euler`, `gifted-mayer`, `fresh-optimizer`): `g = S.get(k) or B[k]` starts the 68 puzzles
+of fleongg's `starts.csv` from rough programs. Take the fixed version from `adoring-maxwell` (bank as default, `--rough 1` for the old way); `popscreen.py jobs` is fine. Mixed puzzles touched: 0003 0012 0045 0054 0059 0076 0080 0105 0148 0154
+0161 0201 0229 0275 0287 0294 0332 0335 0382 0438 0475 0491 0516 0573 0608 0629 0671 0708 0756 0764 0802 0860 0917 0965. **Check in every run that the start length equals the bank.**
+
 **Seeds in use:** 28, 29 long mixed (2000 s); 31, 33, 37, 44, 45 Kaggle `k9`-`k13`; 53 Kaggle `k14-long` (0932 0334 0939 0263, 36,500 s each, running);
-32, 34-36, 38-43, 46-52, 54-61, 63-66, 68, 69 local; 67 Kaggle `k15`. **Next free seeds: 62, then from 70.**
+32, 34-36, 38-43, 46-52, 54-61, 63-66, 68-70 local; 67 Kaggle `k15`. **Next free seeds: 62, then from 71.**
 
 **Which puzzles pay: bank / `random_thr`** (`data/bounds.csv`; found by `adoring-maxwell` for structured puzzles, exp 45). Look back over all long hot runs, bank of 23 Dec 14:30 UTC
 against 123,731, puzzles in quarters by that ratio, instructions gained: structured 0, 0, 2, 17 (last quarter from 1.025); mixed 5, 10, 31, 48 (from 1.07, 1.094, 1.122); it holds
