@@ -113,3 +113,4 @@ results stored from another machine and one seed. The two estimates differ by ab
 * Schedule shapes: mid 0.0 ± .52, warm end −0.28 ± .45, cheap +0.82 ± .73.
 * Reheating the result of a first run, 400 s in total against one fresh 400 s run: −0.36 ± .55, +0.33 ± .58, +0.01 ± .54 (mu .5, 1.5, 4).
 * Choosing pairs of hidden bases: −0.11 ± .55.
+* Larger presence filters (bitmap 2^21-2^23 bits, multi filter 2^18-2^19): speed 0.93-1.00 of the default over 4 puzzles x 2 seeds of 40 s. Default kept.
