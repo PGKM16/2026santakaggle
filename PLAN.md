@@ -2,6 +2,13 @@
 
 Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No fixed milestones: build, measure, keep what wins. Before building something new, check `docs/ideas_280/README.md` (280 ideas another competitor tested, compared with ours).
 
+## Uncovered structured puzzles (seed 126), written 25 Dec before any run
+
+**Question** (coordination session): do structured puzzles that never had a valid run of 1500 s or more pay at ratio 1.11-1.15? For: 5 wins, 9 instructions in 20 long runs at 1.075 or more, but on puzzles already chosen. Against: seed 143, 12 other uncovered ones, 0.
+**Runs.** 0138 0752 0652 0188 0723 0761 0543 0039 0199 0131 0467 0187, 85-101 long, start = bank of `28cb1c4` (123,530). `shi=20` -> 0.08, n=8 k=2 seg=24 shr=0.03, 2000 s, seed 126, one run each, 6.7 core h, engine `bin/gcrelay`.
+**Reading, fixed by the coordination session:** 4+ instructions = the next 24 by ratio; 2-3 = the next 12; 0-1 = uncovered structured puzzles stay closed for good.
+Run it: `python3 structured/structured.py check`, `run`, `report`. Status: **running since 25 Dec 17:55 UTC, about 1 h 45 min.**
+
 ## Low limit: do mixed puzzles with a low `value_limit` pay at ratio 1.04-1.07? (seed 177), written 25 Dec before any run
 
 **Question** (coordination session): low-limit mixed puzzles brought nearly all hot wins at 180-219 instructions (15 wins in 32 runs against 5 in 123). Does that hold at a lower ratio of bank to `random_thr`?
