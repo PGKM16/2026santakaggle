@@ -65,7 +65,7 @@ of fleongg's `starts.csv` from rough programs. Take the fixed version from `ador
 From the bank (seed 70, `elegant-euler`), 12 of these puzzles: 2 wins, 2 instructions in 6.7 core h (0335 -> 169, 0965 -> 174), both of 170 or more; the ten of 127-144 gave nothing in 5.6 core h, so the rest of the short ones is not run.
 
 **Seeds in use:** 28, 29 long mixed (2000 s); 31, 33, 37, 44, 45 Kaggle `k9`-`k13`; 53 Kaggle `k14-long` (0932 0334 0939 0263, 36,500 s each, running);
-32, 34-36, 38-43, 46-52, 54-61, 63-66, 68-90, 92-94 local; 67 Kaggle `k15`, 91 kept for its cooler version. **Next free seeds: 62, then from 95.**
+32, 34-36, 38-43, 46-52, 54-61, 63-66, 68-90, 92-94 local; 67 Kaggle `k15`, 91 kept for its cooler version. 100-119 reserved for a planned session on relay runs (chained partial melts, started by the user). **Next free seeds: 62, 95-99, then from 120.**
 
 **Which puzzles pay: bank / `random_thr`** (`data/bounds.csv`; found by `adoring-maxwell` for structured puzzles, exp 45). Look back over all long hot runs, bank of 23 Dec 14:30 UTC
 against 123,731, puzzles in quarters by that ratio, instructions gained: structured 0, 0, 2, 17 (last quarter from 1.025); mixed 5, 10, 31, 48 (from 1.07, 1.094, 1.122); it holds
