@@ -10,7 +10,7 @@ R = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(R)); csv.field_s
 from santa.core import load_puzzles, read_submission, replay, values_of
 OLD = '047866e'; REP, RPL = 75, 2; TMP = R / 'runs/leash'; PUZ = R / 'data/puzzles.csv'; lock = threading.Lock()
 TEST = ['scored_' + x for x in '0033 0083 0098 0215 0411 0447 0576 0628 0677 0799 0837 0875'.split()]
-FINAL = None   # (options, seconds, first seed), fixed in PLAN.md before the test
+FINAL = ('shi=10 lam=2 lb=40', 2000, 149)   # (options, seconds, first seed), fixed in PLAN.md before the test
 def git(*a): return subprocess.run(['git', '-C', str(R), *a], check=True, capture_output=True, text=True).stdout
 def bank(rev):
     rd = csv.reader(io.StringIO(git('show', f'{rev}:data/best.csv'))); next(rd); return {k: json.loads(p) for k, p in rd}

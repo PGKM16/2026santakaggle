@@ -11,6 +11,7 @@ and is accepted with probability exp(-cost). Bringing helpers back is free. Meas
 **Choosing the budget, outside the 12 test puzzles:** 0834 0845 0905 0445 0552 0839 0448 0647 (drawn with seed 149 from the other 30 puzzles of the pool), start = program of 21 Dec, `shi=10 lam=2`, `lb` 40 against 70, 540 s, seed 149.
 Reason for 40: on the 30 pool puzzles outside the 12 the public steps lost 29-43 helpers (quartiles, median 36).
 **Rule, fixed now:** the budget with the lower mean of (shortest set - start) is used in the test; closer than 0.25 = 40. Wins on these 8 do not count for the pass mark.
+**Result of the choice (12:40 UTC):** `lb` 40: +1.38 over the start (se 0.32), 77 % kept, 0 of 8 wins; `lb` 70: +2.25 (se 0.49), 69 % kept, 0 of 8 wins. **Budget 40 is used.** 2.6 core hours so far.
 **The test:** the 12 puzzles of `claude/independent-puzzles` (0033 0083 0098 0215 0411 0447 0576 0628 0677 0799 0837 0875), 2000 s, `shi=10 lam=2`, chosen budget, one run each, seeds 149-160, program of 21 Dec as start.
 **Pass mark (as in `docs/META_ANALYSIS.md`):** 3 or more of 12 end with a valid program shorter than the start = pass; 2 = undecided; 0-1 = dropped. Control: the same 12 without a leash, seed 124, `shi` 10 and 4.
 **Deviation from the proposal:** 2000 s instead of 3000 s, so that the control fits. This makes a pass harder, by about 0.8 instructions if 0.75 % per doubling holds.
