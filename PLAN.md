@@ -15,6 +15,30 @@ Reason for 40: on the 30 pool puzzles outside the 12 the public steps lost 29-43
 **The test:** the 12 puzzles of `claude/independent-puzzles` (0033 0083 0098 0215 0411 0447 0576 0628 0677 0799 0837 0875), 2000 s, `shi=10 lam=2`, chosen budget, one run each, seeds 149-160, program of 21 Dec as start.
 **Pass mark (as in `docs/META_ANALYSIS.md`):** 3 or more of 12 end with a valid program shorter than the start = pass; 2 = undecided; 0-1 = dropped. Control: the same 12 without a leash, seed 124, `shi` 10 and 4.
 **Deviation from the proposal:** 2000 s instead of 3000 s, so that the control fits. This makes a pass harder, by about 0.8 instructions if 0.75 % per doubling holds.
+**Result (14:30 UTC): 0 of 12 beat the start -> dropped, by the rule above.** 12 runs, none failed, 6.7 core hours; with the tuning 9.2 of the 10 allowed. No program is below today's bank; `data/best.csv` unchanged.
+Shortest final set minus start, share of the start's helpers kept in brackets (every shortest set also fits 48 registers):
+
+| puzzle | start | leash | no leash, `shi=10` | no leash, `shi=4` |
+|---|---:|---|---|---|
+| 0033 | 199 | +2 (0.76) | +3 (0.55) | +2 (0.65) |
+| 0083 | 163 | +2 (0.68) | +6 (0.07) | +4 (0.34) |
+| 0098 | 173 | 0 (0.91) | +1 (0.52) | 0 (0.92) |
+| 0215 | 150 | +1 (0.63) | +2 (0.05) | +1 (0.48) |
+| 0411 | 164 | 0 (0.74) | +3 (0.38) | 0 (0.56) |
+| 0447 | 207 | +1 (0.78) | +4 (0.49) | +2 (0.73) |
+| 0576 | 151 | 0 (0.72) | +2 (0.15) | +1 (0.41) |
+| 0628 | 196 | +2 (0.77) | +3 (0.38) | +4 (0.55) |
+| 0677 | 210 | +1 (0.78) | +9 (0.37) | +1 (0.72) |
+| 0799 | 216 | +1 (0.78) | +6 (0.58) | +2 (0.73) |
+| 0837 | 210 | +3 (0.77) | +5 (0.65) | +6 (0.61) |
+| 0875 | 151 | 0 (0.76) | +1 (0.02) | **-1** (0.37) |
+| **mean** | | **+1.08** (se 0.29), kept 0.76 | +3.75 (se 0.69), kept 0.35 | +1.83 (se 0.58), kept 0.59 |
+| **wins** | | **0** | 0 | 1 |
+
+* The leash worked as built (about 40 helpers lost on average while cooling) and ends closer to the start: 2.7 shorter than `shi=10` (paired, se 0.62), 0.75 shorter than `shi=4` (se 0.33; one seed per arm, seeds differ).
+* Ending closer is not ending below: 4 runs ended exactly at the start's length, none under it. 0 of 12 excludes a win rate above 22 % per run (95 %), not a small one.
+* Limits: known room is only 1 instruction on 8 of the 12 puzzles; 2000 s instead of 3000 s; one budget and one price tested at full length. No repeat is planned: the rule says dropped.
+
 **Run it:** `python3 leash/leash.py try|run|report`; needs rows of `puzzles.csv` (not committed).
 
 ## Where the competition stands (21 Dec)

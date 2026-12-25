@@ -1,6 +1,6 @@
 # How we improve, and why small steps do not become a large one
 
-25 Dec 2026, session `claude/meta-analysis`. All branches up to 08:45 UTC, bank 123,600. No search runs were made. **[M]** measured, **[E]** estimate, **[G]** guess.
+25 Dec 2026, session `claude/meta-analysis`. All branches up to 08:45 UTC, bank 123,600. No search runs were made for parts 1 and 2; the leash test in part 3 was added at 14:40 UTC. **[M]** measured, **[E]** estimate, **[G]** guess.
 Data: `data/improvements.csv` (every improvement), `improvement_anatomy.csv`, `run_groups.csv`, `hot_runs_all.csv`. Scripts: `experiments/meta_*.py`.
 
 ## The answer in half a page
@@ -20,7 +20,7 @@ machines run: per core hour it rose only from about 0.26 (23 and 24 Dec) to abou
 
 **What would have to change:** the *average* result of a run has to move, not the number of runs. Only two levers are known to move it: longer runs (0.75 % per doubling) and probably the cooler
 start. With the present engine and today's compute, first place is out of reach. **Realistic total on 28 January: about 122,100, range 121,500 to 123,000 [E].** Nothing in our data shows a 5+ step on many
-puzzles to be within reach. Part 3 has one cheap test that could change that, and one safe option.
+puzzles to be within reach. The one cheap test meant to change that, the search on a leash, was run on 25 Dec and failed (0 wins in 12, Part 3). One safe option is left.
 
 ## Part 1: how we improve
 
@@ -108,17 +108,20 @@ average start 185.6, 184.0, 182.4; average end 184.8, 183.6, 185.9. The start fe
 **Said plainly: no approach is supported by our data as a 5+ step on many puzzles.** I propose two, not three. I dropped locking the bank's small values during a hot run and rewarding values with
 many recipes: existing data show no link to length for either (correlations -0.08, see *, and -0.03).
 
-**1. Hot search on a leash, independent puzzles first (recommended).** *Mechanism:* full-length annealing with free moves everywhere, plus a price for every helper lost beyond a budget of 40-80; after a win the reference moves along.
+**1. Hot search on a leash, independent puzzles first. Tested on 25 Dec: dropped, 0 wins in 12 runs.** *Mechanism:* full-length annealing with free moves everywhere, plus a price for every helper lost beyond a budget of 40-80; after a win the reference moves along.
 *Why it avoids the obstacle:* 60-80 % of the program survives, so gains could add up, as in the public chains. *Similar, and why different:* drift (stays within 30 helpers), T4b (a fixed region, frozen border: 0 of 48),
 E17 (free reheat, no control: 0 of 36). It is a neighbour of the relay runs, but steers distance directly instead of through temperature. *Test, 10 core hours:* 12 independent puzzles with a known
-shorter public program, started from the bank of 21 Dec, 3000 s each. **Pass: 3 or more beat their start; 0-1 = dropped; 2 = undecided.** *Against it:* 0 wins in the 13 stored runs that kept 56 % or more (all on mixed puzzles, without a leash). *Chance [G]:* about 1 in 5. If it works, steps would still be 1-3, but they could chain; up to 215 puzzles with about 11 each of room.
+shorter public program, started from the bank of 21 Dec, 3000 s each. **Pass: 3 or more beat their start; 0-1 = dropped; 2 = undecided.** *Against it:* 0 wins in the 13 stored runs that kept 56 % or more (all on mixed puzzles, without a leash). *Chance [G], before the test:* about 1 in 5.
+*Result [M]* (2000 s instead of 3000 s, 9.2 core hours with tuning, table in `PLAN.md`): the leash held (76 % of the helpers kept) and runs ended closer to the start, +1.08 (se 0.29) against +3.75 without a leash at `shi=10` and +1.83 at `shi=4` (same 12 puzzles; 0 and 1 wins).
+Four runs ended exactly at the start's length, none below. So staying close makes a run less bad, not better than the program it started from. 0 of 12 rules out more than about 22 % wins per run, not a small rate; known room was only 1 instruction on 8 of the 12.
 
 **2. A few very long, cooler runs instead of many seeds.** *Mechanism:* the only measured lever on the average. If 0.75 % per doubling holds, 30 core hours give 5 per mixed puzzle, so about 1,000 on all 209 for 6,300 core hours.
 *Similar:* 6000 s runs; nobody has tested the law from bank starts beyond about 6000 local seconds. *Test, 10 core hours:* 3 mixed puzzles, 12,000 s, `shi=10`, read together with the 4 runs of `k14-long`, which is running anyway (8,000-11,000 s in local time, `shi=20`).
 **Pass: the 7 ends average at most 0.3 above their starts** (the law predicts about -1, no gain from length about +2; standard error about 1). A pass would confirm the projection above rather than beat it. *Chance [G]:* about 1 in 2 that the law holds.
 
 **What the data imply for the relay runs:** a relay pays only if the melt keeps far more than today's 15 %. But the 13 stored runs that kept 56 % or more won nothing, although about 3 wins would be expected at the rate of the other 50 (weak evidence, p about 0.06).
-So every leg should log the kept share, and the end should be compared with fresh runs at equal total time. The 30-55 % range is almost untested.
+The independent runs of 25 Dec point the same way: 0 wins in the 20 that kept 56 % or more (12 with the leash, 8 without), 1 in the 12 at 30-55 %.
+So every leg should log the kept share, and the end should be compared with fresh runs at equal total time. The 30-55 % range has few runs so far.
 
 **Free of charge:** store the end program of *every* run. The 64 from `brave-euler` made most of part 2 possible.
 
