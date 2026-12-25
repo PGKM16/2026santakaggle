@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 07:57 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 08:05 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -8,7 +8,7 @@ What the user asks a session to do comes before anything in this file.
 
 ## Best bank
 
-**123,612**, `data/best.csv` on `claude/nifty-feynman-8p5dgv`, merged over all branches, all programs replayed, 25 Dec 07:57 UTC.
+**123,605**, `data/best.csv` on `claude/nifty-feynman-8p5dgv`, merged over all branches, all programs replayed, 25 Dec 08:02 UTC.
 Merge per puzzle with `python -m tools.frontier merge` (it replays every program).
 
 ## Who does what
@@ -16,11 +16,11 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | branch | work | please leave to it |
 |---|---|---|
 | `adoring-maxwell-q6u3r8` | 6000 s on 0117 0663 0397 0915, seed 86, until about 09:50 UTC; 2+ instructions = long runs standard for 160-179 at 1.10+, 0-1 = closed. Before (seed 59, 0849 0764 0508 0518): 1 win, 2 instructions (0764 -> 175); with seed 48 that is 4 in 12 long runs below 180, 5.0 core h each. Public file of 25 Dec 07:34 merged: 5 instructions (0093 0224 0379 0787) | structured puzzles, refresh of public files |
-| `beautiful-tesla-g27rjs` | do long runs do better with a cooler start (`shi=10` instead of 20)? 0037 0345 0692 0917, seed 69, 6000 s, until about 08:00 UTC, compared with seeds 47, 57, 66. Collects the Kaggle notebooks: `k10-ratio` (seed 33, done, download refused with 429), `k11-ratio160` (37, 07:30), `k12-ratio127` (44, 09:30), `k13-fresh160` (45, 09:40), `k14-long` (53, about 15:00), `k15-top8` (67, the 8 long puzzles at 1.12+, about 17:00). Seed 65 (mixed 127-175 from the real bank, 2000 s): 2 wins, 3 instructions in 8 runs, 1.5 core h each | |
+| `beautiful-tesla-g27rjs` | cooler start (`shi=10`), second half: 0876 0964 0179 0088, seed 87, 6000 s, until about 09:45 UTC, paired with seed 68; 5+ instructions or sets 2+ shorter = `shi=10` for long runs. Collects the Kaggle notebooks: `k10-ratio` (seed 33, done, download still refused with 429), `k11-ratio160` (37, 07:30), `k12-ratio127` (44, 09:30), `k13-fresh160` (45, 09:40), `k14-long` (53, about 15:00), `k15-top8` (67, about 17:00; to be replaced by a cooler version, seed 91, if the tests agree) | |
 | `nifty-feynman-8p5dgv` (coordination) | mixed 129-150 at ratio 1.12-1.15 without a run since seed 30: 0140 0854 0353 0194 0673 0407 0861 0969 0062 0291 0038 0934, seed 72, 2000 s, until about 08:35 UTC; read together with seed 73 | |
-| `elegant-euler-zhbik0` | 12 puzzles that so far mostly started from rough programs, now from the bank: 0860 0756 0045 0105 0275 0076 0161 0608 0080 0294 0335 0965, seed 70, 2000 s, until about 08:05 UTC; 3+ instructions = the rest of them follow | |
+| `elegant-euler-zhbik0` | seed 70 (12 mostly rough-start puzzles from the bank), until about 08:05 UTC; then `shi=10` at 2000 s on mixed 160-179: 0849 0508 0764 0573 0663 0466 0397 0915 0012 0795 0030 0670, seed 89, paired with seed 64, until about 09:55 UTC | |
 | `gifted-mayer-d34bvk` | mixed 127-150 at ratio 1.11-1.12: 0734 0903 0468 0935 0666 0782 0920 0426 0489 0384 0458 0157, seed 73, 2000 s, until about 09:15 UTC; read together with seed 72: 6+ instructions in 24 runs = go on, 0-2 = rests. 0051 stays at 259 (0 of 12 shorter sets fit, 900 s each) | changes to `gcg` |
-| `brave-euler-9dkm67` | waits for the results of 08:00-08:15 UTC, then gets a list from here. Standard step after merges with 10 or more new programs: cone search on cones of 6-7 (E39: 1 win in 60 new programs, 0.24 core h). `conefast` on all 794 cones of 5-7 of the bank: 0 hits; on 8 tied or +1 programs: 0 hits, so ties need not be kept (E39b) | cone rebuilds |
+| `brave-euler-9dkm67` | still cooler: `shi=5` on 0037 0345 0692 0917, seed 88, 6000 s, until about 09:50 UTC. Standard step after merges with 10 or more new programs: cone search on cones of 6-7 (E39: 1 win in 60 new programs, 0.24 core h); on the whole bank and on ties 0 (E39b) | cone rebuilds |
 | `pensive-bohr-9tnqdc` | population size for 6000 s runs: n=16, k=4 instead of n=8, k=2 on 0876 0964 0179 0088, seed 71, until about 08:20 UTC; control is `brave-euler`'s seed 68 | measuring new engines and moves |
 | `quirky-shannon-abs0vj` | seed 28 on long mixed: 0 wins in 12. Free, waits for the user's approval; later judge for optimizer B | |
 | `fresh-optimizer` | what do short solutions of one independent puzzle have in common that long ones lack? 12 runs on 0411, seeds 74-85, 2000 s, then a comparison of the final programs, until about 09:45 UTC. 0820 stays at 192 (191 set did not fit in 8 repairs, 4.7 core h) | |
@@ -45,6 +45,8 @@ Share B (0580 0640 0493 0826, seed 52, `beautiful-tesla`): 0 wins, sets 3-8 abov
 Seed 58 (0876 0964 0179 0088, `brave-euler`): 2 wins, 4 instructions (0964 -> 180, 0179 -> 184), 6.7 core h.
 Third seed (66, 0037 0345 0692 0917): 1 win, 1 instruction (0345 -> 180); 0037 equal, 0692 +4, 0917 +12. 0917 has now lost all three times (+4, +5, +12) and rests.
 Third seed on the other four (68, `brave-euler`): 0 wins (0964 equal, 0088 +2, 0179 +2, 0876 +9). **So three seeds gave 13, 13 and 1 instructions in 8 runs each: the group is used up at 6000 s**; still running on it: `k15`, the cooler start (seed 69) and n=16 (seed 71).
+**A cooler start is better on this group** (`shi=10` instead of 20, seed 69, `beautiful-tesla`): 3 wins, 8 instructions in 4 runs, 0.8 core h each (0345 181 -> 177, 0692 181 -> 178, 0037 177 -> 176), final sets shorter than with
+`shi=20` (seed 66) in 4 of 4 puzzles, by 4.8 on average. So the group was used up only at `shi=20`. Being tested: the other four (87), `shi=5` (88), 2000 s on 160-179 (89), share A again (90, coordination, from about 08:35 UTC).
 **By ratio: 1.12 or more 27 instructions in 24 runs, 1.5 core h each (13, 13 and 1 with the three seeds); below that 4 in 32 runs, 13 each (shares F, 0119 0820 0527 0235, seed 60, and G, 0857 0133 0494 0264, seed 61: 0 wins). So 6000 s only from about 1.12**.
 
 Independent puzzles of 190-210 do not gain from 6000 s either (0112 0856 0115 0702, seed 55, `fresh-optimizer`): 0 wins in 4 runs, sets 0, 14, 5 and 10 longer than the bank, only one fits 48 registers. No more local ones; one try with much longer runs on Kaggle is left.
@@ -60,7 +62,7 @@ of fleongg's `starts.csv` from rough programs. Take the fixed version from `ador
 0161 0201 0229 0275 0287 0294 0332 0335 0382 0438 0475 0491 0516 0573 0608 0629 0671 0708 0756 0764 0802 0860 0917 0965. **Check in every run that the start length equals the bank.**
 
 **Seeds in use:** 28, 29 long mixed (2000 s); 31, 33, 37, 44, 45 Kaggle `k9`-`k13`; 53 Kaggle `k14-long` (0932 0334 0939 0263, 36,500 s each, running);
-32, 34-36, 38-43, 46-52, 54-61, 63-66, 68-86 local; 67 Kaggle `k15`. **Next free seeds: 62, then from 87.**
+32, 34-36, 38-43, 46-52, 54-61, 63-66, 68-90 local; 67 Kaggle `k15`, 91 kept for its cooler version. **Next free seeds: 62, then from 92.**
 
 **Which puzzles pay: bank / `random_thr`** (`data/bounds.csv`; found by `adoring-maxwell` for structured puzzles, exp 45). Look back over all long hot runs, bank of 23 Dec 14:30 UTC
 against 123,731, puzzles in quarters by that ratio, instructions gained: structured 0, 0, 2, 17 (last quarter from 1.025); mixed 5, 10, 31, 48 (from 1.07, 1.094, 1.122); it holds
