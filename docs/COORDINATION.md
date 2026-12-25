@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 06:50 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 07:15 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -20,7 +20,7 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | `nifty-feynman-8p5dgv` (coordination) | mixed 129-150 at ratio 1.12-1.15 without a run since seed 30: 0140 0854 0353 0194 0673 0407 0861 0969 0062 0291 0038 0934, seed 72, 2000 s, until about 08:35 UTC; 3+ instructions = go on, 0-1 = rests | |
 | `elegant-euler-zhbik0` | 12 puzzles that so far mostly started from rough programs, now from the bank: 0860 0756 0045 0105 0275 0076 0161 0608 0080 0294 0335 0965, seed 70, 2000 s, until about 08:05 UTC; 3+ instructions = the rest of them follow | |
 | `gifted-mayer-d34bvk` | 0051 (bank 259): long repair, 900 s each, of its known 258-value sets that fit no 48 registers yet, until about 07:30 UTC. M7 (hidden bases) dropped for good | changes to `gcg` |
-| `brave-euler-9dkm67` | long runs, third seed on 0876 0964 0179 0088, seed 68, 6000 s, until about 07:15 UTC, same rule as the coordination session's four | cone rebuilds |
+| `brave-euler-9dkm67` | complete cone search only on programs that are new since its last full pass (bank about 123,763), at most 4 core h, until about 08:30 UTC; 2+ instructions = standard step after merges, 0 = closed | cone rebuilds |
 | `pensive-bohr-9tnqdc` | population size for 6000 s runs: n=16, k=4 instead of n=8, k=2 on 0876 0964 0179 0088, seed 71, until about 08:20 UTC; control is `brave-euler`'s seed 68 | measuring new engines and moves |
 | `quirky-shannon-abs0vj` | seed 28 on long mixed: 0 wins in 12. Free, waits for the user's approval; later judge for optimizer B | |
 | `fresh-optimizer` | repair of a 191 value set for 0820 (bank 192) that has no 48-register program yet, until about 07:30 UTC. Optimizer A closed (7.0 pp behind `gcg`) | |
@@ -44,8 +44,9 @@ Share B (0580 0640 0493 0826, seed 52, `beautiful-tesla`): 0 wins, sets 3-8 abov
 **Second seed on the top group pays again** (seed 57, 0037 0345 0692 0917, coordination): 3 wins, 9 instructions in 4 runs, 0.7 core h each (0037 182 -> 177, 0692 184 -> 181, 0345 182 -> 181).
 Seed 58 (0876 0964 0179 0088, `brave-euler`): 2 wins, 4 instructions (0964 -> 180, 0179 -> 184), 6.7 core h.
 Third seed (66, 0037 0345 0692 0917): 1 win, 1 instruction (0345 -> 180); 0037 equal, 0692 +4, 0917 +12. 0917 has now lost all three times (+4, +5, +12) and rests.
-**By ratio: 1.12 or more 27 instructions in 20 runs, 1.2 core h each (13 with the first seed, 13 with the second, 1 so far with the third); below that 4 in 32 runs, 13 each (shares F, 0119 0820 0527 0235, seed 60, and G, 0857 0133 0494 0264, seed 61: 0 wins). So 6000 s only from about 1.12**.
-Running: third seed 68 on the 1.12+ group; Kaggle `k15` with the same 8 (seed 67) from about 06:25 UTC; seed 63 on share A.
+Third seed on the other four (68, `brave-euler`): 0 wins (0964 equal, 0088 +2, 0179 +2, 0876 +9). **So three seeds gave 13, 13 and 1 instructions in 8 runs each: the group is used up at 6000 s**; still running on it: `k15`, the cooler start (seed 69) and n=16 (seed 71).
+**By ratio: 1.12 or more 27 instructions in 24 runs, 1.5 core h each (13, 13 and 1 with the three seeds); below that 4 in 32 runs, 13 each (shares F, 0119 0820 0527 0235, seed 60, and G, 0857 0133 0494 0264, seed 61: 0 wins). So 6000 s only from about 1.12**.
+
 Independent puzzles of 190-210 do not gain from 6000 s either (0112 0856 0115 0702, seed 55, `fresh-optimizer`): 0 wins in 4 runs, sets 0, 14, 5 and 10 longer than the bank, only one fits 48 registers. No more local ones; one try with much longer runs on Kaggle is left.
 Medium independent puzzles (0083 0098 0242 0411, seeds 50, 51, 6000 s, G25): 1 of 8 runs reached the public length, 0411 163 -> 162, which is a new best and shares only 7 of its 131 helper values with the public program; the others end 1-9 above it. Seeds differ by up to 5. 13.3 core h for 1 instruction, so not worth it at this price.
 Mixed puzzles up to 179 that already had many runs do not gain from 6000 s (seed 48: 2 instructions in 13.3 core h), so stay at 2000 s there.
