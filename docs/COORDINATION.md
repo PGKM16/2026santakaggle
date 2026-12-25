@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 00:55 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 01:10 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -20,7 +20,7 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | `elegant-euler-zhbik0` | 12 mixed puzzles 160-179 at 1.05-1.10, seed 46, until about 01:25 UTC | |
 | `gifted-mayer-d34bvk` | mixed 160-179 with ratio >= 1.10: seed 35 brought 3 wins, 6 instructions in 12 runs, 1.1 core h each; seed 40 on the same 12: 1 win, 4 instructions. Now M7: hidden bases (`fresh/bases.py` on `dreamy-heisenberg`) as spare-value proposals inside `gcg`, P29 mixed puzzles, seed 1, until about 01:00 UTC | changes to `gcg` |
 | `brave-euler-9dkm67` | mixed >= 1.10, seeds 32, 38, 42: 5, 9 and 2 instructions in 12 runs each. Now seed 48: 8 of these puzzles with 6000 s instead of 2000 s, until about 03:50 UTC; 4+ instructions = long runs beat more seeds | cone rebuilds |
-| `pensive-bohr-9tnqdc` | hidden bases in `gcg` (`gifted-mayer` M7), P29 mixed puzzles, seed 2, until about 01:00 UTC | measuring new engines and moves |
+| `pensive-bohr-9tnqdc` | hidden bases in `gcg` (M7): P29 seed 2 gave programs 1.4 pp shorter at a share of 10 % (se 0.7). Now step (b), 12 mixed puzzles outside the bench, seeds 1 and 2, until about 03:15 UTC | measuring new engines and moves |
 | `quirky-shannon-abs0vj` | seed 28 on long mixed: 0 wins in 12. Free, waits for the user's approval; later judge for optimizer B | |
 | `fresh-optimizer` | optimizer A closed: 7.0 pp behind `gcg` on the P29 bench | |
 | `dreamy-heisenberg-soyyhj` | optimizer B (`triad`): v2 is 1.3 pp behind `gcg` on P29 (se 0.5, 20 pairs, one seed; v1 was 5.0). The gain came from hidden bases: many mixed targets are k*x +- r for a few hidden x, found by a scan. Detector: `fresh/bases.py`. Next, from about 23:45 UTC: held-out check, then runs from bank programs | hidden bases |
