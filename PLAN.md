@@ -28,6 +28,10 @@ A = three runs from the old program at shi=10, best one kept. B = three legs at 
 
 **Pass mark R2:** B at least 1 % shorter on average AND shorter on at least 5 of 8. Between 0 and 1 %: one repeat (8 new puzzles above, seeds 104-106), then decide. A mean of 1 % or more with fewer than 5 of 8 shorter does not pass: stop. Otherwise stop. Also shown: length and share of the ORIGINAL helpers after each leg of B.
 
+**R1, seen after 4 of 24 runs (09:52 UTC; noted, nothing changed):** at shi=10 the four puzzles of 187-196 keep 0.70, 0.79, 0.85, 0.86 of their helpers, recomputed from the raw sets and alike in all 8 replicas; sets 0, +1, +1, +1 against the start.
+So the "hot runs keep 15 %" of the meta-analysis (mostly shi=20, other puzzles) does not hold here. All four have a value limit near 10^18. Caveat for R2: 6 of 8 puzzles of step 1 have that limit, only 2 of 8 in step 2, which are also shorter;
+if melting depends on this, a setting from step 1 may melt step 2 more. The kept share per leg will show it.
+
 **R3** (longer relays from today's best programs) only if B passes and the user agrees.
 
 ## State on 23 Dec: read this first (supersedes the recommendations below)
