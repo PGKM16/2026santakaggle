@@ -8,7 +8,7 @@ What the user asks a session to do comes before anything in this file.
 
 ## Best bank
 
-**123,623**, `data/best.csv` on `claude/nifty-feynman-8p5dgv`, merged over all branches, all programs replayed, 25 Dec 06:20 UTC.
+**123,622**, `data/best.csv` on `claude/nifty-feynman-8p5dgv`, merged over all branches, all programs replayed, 25 Dec 06:35 UTC.
 Merge per puzzle with `python -m tools.frontier merge` (it replays every program).
 
 ## Who does what
@@ -19,7 +19,7 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | `beautiful-tesla-g27rjs` | do long runs do better with a cooler start (`shi=10` instead of 20)? 0037 0345 0692 0917, seed 69, 6000 s, until about 08:00 UTC, compared with seeds 47, 57, 66. Collects the Kaggle notebooks: `k10-ratio` (seed 33, done, download refused with 429), `k11-ratio160` (37, 07:30), `k12-ratio127` (44, 09:30), `k13-fresh160` (45, 09:40), `k14-long` (53, about 15:00), `k15-top8` (67, the 8 long puzzles at 1.12+, about 17:00). Seed 65 (mixed 127-175 from the real bank, 2000 s): 2 wins, 3 instructions in 8 runs, 1.5 core h each | |
 | `nifty-feynman-8p5dgv` (coordination) | long runs, third seed on 0037 0345 0692 0917, seed 66, 6000 s, until about 06:50 UTC; same rule (3+ instructions = go on, 1-2 undecided, 0 = rests) | |
 | `elegant-euler-zhbik0` | 12 puzzles that so far mostly started from rough programs, now from the bank: 0860 0756 0045 0105 0275 0076 0161 0608 0080 0294 0335 0965, seed 70, 2000 s, until about 08:05 UTC; 3+ instructions = the rest of them follow | |
-| `gifted-mayer-d34bvk` | mixed 160-179 at 1.10+, seed 64, 2000 s, 12 runs (0849 0508 0764 0573 0663 0466 0397 0915 0012 0795 0030 0670), until about 06:40 UTC; 3+ instructions = go on, 0-1 = rests until the Kaggle notebooks are in. M7 (hidden bases in `gcg`) dropped for good: 48 pairs on 12 fresh puzzles, programs 0.13 pp shorter (se 0.32) | changes to `gcg` |
+| `gifted-mayer-d34bvk` | how often do runs end with a value set below the bank that fits no 48 registers, and should `gcg` repair longer? Count over all logs first, 5 % or more = proposal for a change. M7 (hidden bases) dropped for good | changes to `gcg` |
 | `brave-euler-9dkm67` | long runs, third seed on 0876 0964 0179 0088, seed 68, 6000 s, until about 07:15 UTC, same rule as the coordination session's four | cone rebuilds |
 | `pensive-bohr-9tnqdc` | population size for 6000 s runs: n=16, k=4 instead of n=8, k=2 on 0876 0964 0179 0088, seed 71, until about 08:20 UTC; control is `brave-euler`'s seed 68 | measuring new engines and moves |
 | `quirky-shannon-abs0vj` | seed 28 on long mixed: 0 wins in 12. Free, waits for the user's approval; later judge for optimizer B | |
@@ -64,6 +64,7 @@ of fleongg's `starts.csv` from rough programs. Take the fixed version from `ador
 against 123,731, puzzles in quarters by that ratio, instructions gained: structured 0, 0, 2, 17 (last quarter from 1.025); mixed 5, 10, 31, 48 (from 1.07, 1.094, 1.122); it holds
 inside every length group of the mixed puzzles. **Confirmed for mixed puzzles** on fresh runs (seed 32, rule fixed beforehand): 7 wins, 12 instructions in 24 runs, 1.1 core h each (0795, 0117, 0466, 0573, 0012, 0587, 0415). **Not confirmed for structured puzzles:** 48 fresh runs at 1.05 or more (exp 45, `pensive-bohr` P33, `elegant-euler` G23): 3 wins, 5 instructions, 6.1 core h each. **Best group so far: mixed 160-179 at 1.10 or more**: 8 wins, 16 instructions in 29 local runs (seed 32: 0795, 0117, 0466, 0573, 0012; seed 35: 0764, 0915, 0397); second seed on the same puzzles (40): 1 win, 4 instructions in 12 (0531 -4). Seed 38: 3 wins, 9 instructions in 12 runs (0670 -3, 0054 -3 with few earlier runs, 0587 -3 with many), 0.74 core h each. Many earlier runs wear it off: seed 36, 12 mixed at 1.13-1.15 with 6-8 runs before, 1 win, 1 instruction in 4.3 core h. Below the mark: seed 34, 12 mixed 128-155 at 1.095-1.108, 0 wins. On long puzzles 2000 s runs brought nothing even at 1.10 or more; they need 6000 s, see below. Structured on Kaggle, all notebooks: 2 wins in 56 runs at 1.05 or more, 1 in 228 below. 
 Mixed 160-179 at 1.05-1.10 with few earlier runs (seeds 39, 41): 4 wins, 5 instructions in 20 runs, 2.2 core h each, all at 1.063-1.084. Second seed there (46): 0 wins in 12, so the group rests until the notebooks are in.
+Third passes at 160-179, 1.10 or more: seeds 43 and 64 together 4 instructions in 24 runs, 3.3 core h each, so the group rests until the notebooks are in.
 **Choose puzzles by this ratio: mixed from 1.10, mixed 160-179 from 1.05; prefer those with few long runs.** It explains the 24 long mixed puzzles of seed 28 (0 wins in 13.4 core h; median ratio 1.05).
 
 **What never had a long hot run** (`data/hot_coverage.csv` on `beautiful-tesla`; estimated headroom in instructions): independent 180+: 126 puzzles, about 1,810;
