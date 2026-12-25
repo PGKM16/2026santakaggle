@@ -8,7 +8,7 @@ What the user asks a session to do comes before anything in this file.
 
 ## Best bank
 
-**123,601**, `data/best.csv` on `claude/nifty-feynman-8p5dgv`, merged over all branches, all programs replayed, 25 Dec 08:30 UTC. Submission of 123,603 to the competition approved by the user on 25 Dec, waiting for Kaggle's request limit; coordination submits, nobody else.
+**123,600**, `data/best.csv` on `claude/nifty-feynman-8p5dgv`, merged over all branches, all programs replayed, 25 Dec 08:46 UTC. **Submissions: only the user, by hand; no session submits.**
 Leaderboard on 25 Dec (read by the user): #1 118,811, unchanged since 23 Dec and possibly holding back a better score; #2 119,117. We are 4,792 and 4,486 behind; nothing submitted yet.
 Merge per puzzle with `python -m tools.frontier merge` (it replays every program).
 
