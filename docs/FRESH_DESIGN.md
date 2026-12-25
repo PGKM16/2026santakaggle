@@ -204,3 +204,9 @@ Seed 193, shi 5, 2000 s, from the bank of 123,515. Starts are programs unrelated
 **Result (5.6 core hours): 1 instruction, 1 win in 10 runs:** 0062 131 -> 130, from an unrelated program of the same length. Level: 0229 (130, a new program
 sharing 3 % with the best) and 0158 (set of 136 only; the shortest program that fits in 48 registers has 142). Set sizes against the best for the others: 0666 0573 0920 +1,
 0621 0290 +2, 0157 0673 +5. All five starts from a former best program gave nothing. By the rule: undecided. Bank 123,514, replayed with the second checker.
+
+### gcg with a warmer end (25 Dec): running
+
+Seed 202, shi 5, **slo 0.2 instead of 0.08**, 2000 s, on 0849 0508 0764 0573 0663 0466 0397 0915 0012 0795 0030 0670, from the bank of 123,511. Compared with
+seed 140 (slo 0.08, mean of end minus start +0.5). Start programs unchanged since then for 0508 0663 0466 0397 0012 0030 0670. Rule fixed beforehand:
+3 or more instructions, or a mean of end minus start of 0.0 or less = second batch; otherwise slo stays at 0.08.
