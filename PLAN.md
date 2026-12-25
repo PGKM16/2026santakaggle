@@ -2,6 +2,15 @@
 
 Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No fixed milestones: build, measure, keep what wins. Before building something new, check `docs/ideas_280/README.md` (280 ideas another competitor tested, compared with ours).
 
+## Chain: start from a different program of the same length (seed 127), written 25 Dec before any run
+
+**Question** (coordination session): does `shi=5` win from a program that is as long as the bank's but shares few helpers with it? For: seed 178 (`beautiful-tesla`), 3 wins in 12, all three from starts sharing under 10 %, one of them structured (0615 100 -> 98).
+**Runs.** Starts are end programs of seed 126 (`shi=20` from the bank), as long as the bank of `0e4c0da` (123,523) and, where several copies are, the one that shares least. Share of the bank program's helpers: 0752 .03, 0652 .05, 0761 .11, 0039 .03, 0199 .10, 0131 .09, 0467 .04; control 0723 .24. Fixed in `chain/starts.json`. `shi=5` -> 0.08, 2000 s, n=8 k=2 seg=24 shr=0.03, seed 127, `bin/gcrelay`, one run each, 4.5 core h.
+**Reading, fixed by the coordination session:** 2+ instructions = the chain (`shi=20` or 10 to get away, `shi=5` from there) becomes the standard for structured puzzles; 1 = undecided, read with seeds 186/187 of `elegant-euler`; 0 = nothing left there for this engine.
+**Predictions before the runs:** this session 0 instructions, coordination session 1-2.
+Limits: one seed; no matched `shi=5` run from the bank program itself, so a win would not show whether the different start or the cooler second search did it.
+Run it: `python3 chain/chain.py check`, `run`, `report`. Status: **running since 25 Dec 19:37 UTC, about 1 h 10 min.**
+
 ## Uncovered structured puzzles (seed 126), written 25 Dec before any run
 
 **Question** (coordination session): do structured puzzles that never had a valid run of 1500 s or more pay at ratio 1.11-1.15? For: 5 wins, 9 instructions in 20 long runs at 1.075 or more, but on puzzles already chosen. Against: seed 143, 12 other uncovered ones, 0.
