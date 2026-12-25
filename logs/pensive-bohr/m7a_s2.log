@@ -1,0 +1,17 @@
+m7a: 13 puzzles x 1 starts, 600 s, seed 2 (all seeds: experiments/bench_report.py)
+  scored_0059 best 122 {'base': [128], 'b10': [130], 'b40': [129]}
+  scored_0382 best 127 {'base': [135], 'b10': [134], 'b40': [132]}
+  scored_0608 best 131 {'base': [139], 'b10': [137], 'b40': [140]}
+  scored_0080 best 131 {'base': [140], 'b10': [133], 'b40': [138]}
+  scored_0105 best 134 {'base': [142], 'b10': [143], 'b40': [138]}
+  scored_0161 best 137 {'base': [143], 'b10': [144], 'b40': [142]}
+  scored_0629 best 138 {'base': [146], 'b10': [143], 'b40': [145]}
+  scored_0802 best 156 {'base': [171], 'b10': [171], 'b40': [172]}
+  scored_0671 best 167 {'base': [179], 'b10': [176], 'b40': [172]}
+  scored_0438 best 170 {'base': [198], 'b10': [186], 'b40': [188]}
+  scored_0335 best 171 {'base': [176], 'b10': [179], 'b40': [182]}
+  scored_0965 best 176 {'base': [179], 'b10': [177], 'b40': [183]}
+  scored_0003 best 180 {'base': [209], 'b10': [202], 'b40': [206]}
+base     excess +7.26 %  vs base +0.00 pp (se 0.00) better/equal/worse 0/13/0  start values kept 8%  final set +8.62 %  no 48-reg program 0
+b10      excess +5.81 %  vs base -1.45 pp (se 0.74) better/equal/worse 8/1/4  start values kept 9%  final set +7.83 %  no 48-reg program 0
+b40      excess +6.33 %  vs base -0.93 pp (se 0.72) better/equal/worse 8/0/5  start values kept 8%  final set +7.80 %  no 48-reg program 0

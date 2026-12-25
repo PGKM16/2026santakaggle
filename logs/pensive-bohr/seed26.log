@@ -1,0 +1,47 @@
+merged -> data/best.csv: total 123,760
+=== batch 1 start 14:27
+scored_0666 135 bank 135
+scored_0900 145 bank 145
+scored_0049 142 bank 137
+scored_0161 140 bank 137
+scored_0458 138 bank 133
+scored_0546 132 bank 132
+scored_0045 147 bank 144
+scored_0229 135 bank 131
+scored_0349 158 bank 157
+scored_0991 160 bank 154
+scored_0739 133 bank 132
+scored_0860 130 bank 127
+scored_0734 132 bank 129
+scored_0336 140 bank 136
+scored_0148 161 bank 154
+scored_0154 142 bank 140
+scored_0726 136 bank 133
+scored_0644 129 bank 128
+scored_0936 138 bank 135
+scored_0629 138 bank 139
+WIN scored_0629 139 -> 138
+=== batch 1 end 16:15
+merged -> data/best.csv: total 123,753
+=== batch 2 start 16:16
+scored_0621 163 bank 158
+scored_0861 144 bank 141
+scored_0935 151 bank 150
+scored_0468 137 bank 136
+scored_0673 154 bank 150
+scored_0530 147 bank 144
+scored_0854 151 bank 147
+scored_0442 154 bank 154
+scored_0843 135 bank 132
+scored_0441 164 bank 157
+scored_0038 136 bank 131
+scored_0903 136 bank 136
+scored_0802 163 bank 156
+scored_0979 162 bank 155
+scored_0157 141 bank 139
+scored_0291 153 bank 148
+scored_0413 136 bank 139
+WIN scored_0413 139 -> 136
+scored_0756 136 bank 135
+scored_0415 142 bank 139
+scored_0353 134 bank 134

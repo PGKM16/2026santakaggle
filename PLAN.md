@@ -182,6 +182,8 @@ P36 reading (coordination session): against brave-euler's n=8 seed 68 from the s
 
 P37 (from 08:22 UTC): second round of n=16 k=4, now with the cooler start shi=10 (else q8), seed 94, 6000 s, on 0037 0345 0692 0917 from this bank unmerged (177/181/181/192, checked; same starts as beautiful-tesla's seed 69). Control seed 69 (n=8 k=2 shi=10): 176/177/178/196. Fixed before: mean 2+ shorter = n=16 standard for long runs; within 2 = n=8 stays; 2+ longer = dropped. Merge nifty-feynman only after the run. `runs/seed94.sh`.
 
+P37 result (4 x 6000 s = 6.7 core-h): 2 wins, 0345 181->180, 0692 181->179. Final sets against seed 69 (n=8 shi=10, same starts): 0037 177/176 (+1), 0345 180/177 (+3), 0692 179/178 (+1), 0917 195/196 (-1); n=16 mean 1.0 longer. By the fixed reading: within 2, n=8 stays standard. (P36 had 2.25 shorter, mostly 0876; over both rounds the difference is about 0.6 shorter, no effect visible.) Bank after merging all branches: 123,579. Session closed, see docs/CLOSING_pensive-bohr.md.
+
 Driver `runs/seed26.sh` (3 batches, bank merged from all branches before each: 123,760 at start), log `runs/seed26.log`. Smoke test (20 s, 0621): runs.
 
 ## Survey of public methods (22 Dec) — what exists, what is missing

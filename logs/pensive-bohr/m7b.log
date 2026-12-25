@@ -1,0 +1,16 @@
+** NEW BEST scored_0573 168 -> 162 [b10]
+m7b: 12 puzzles x 1 starts, 600 s, seed 1 (all seeds: experiments/bench_report.py)
+  scored_0573 best 162 {'base': [172], 'b10': [170]}
+  scored_0332 best 125 {'base': [131], 'b10': [132]}
+  scored_0045 best 144 {'base': [151], 'b10': [156]}
+  scored_0201 best 132 {'base': [140], 'b10': [138]}
+  scored_0287 best 171 {'base': [192], 'b10': [189]}
+  scored_0516 best 136 {'base': [141], 'b10': [140]}
+  scored_0475 best 173 {'base': [186], 'b10': [185]}
+  scored_0275 best 131 {'base': [133], 'b10': [136]}
+  scored_0294 best 135 {'base': [141], 'b10': [141]}
+  scored_0860 best 127 {'base': [129], 'b10': [136]}
+  scored_0012 best 163 {'base': [173], 'b10': [171]}
+  scored_0491 best 165 {'base': [179], 'b10': [178]}
+base     excess +5.63 %  vs base +0.00 pp (se 0.00) better/equal/worse 0/12/0  start values kept 6%  final set +7.66 %  no 48-reg program 0
+b10      excess +6.00 %  vs base +0.37 pp (se 0.65) better/equal/worse 7/1/4  start values kept 7%  final set +7.42 %  no 48-reg program 0

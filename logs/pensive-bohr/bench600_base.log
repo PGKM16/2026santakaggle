@@ -1,0 +1,26 @@
+bench600: 24 puzzles x 1 starts, 600 s, seed 1 (all seeds: experiments/bench_report.py)
+  scored_0576 best 150 {'base': [161]}
+  scored_0829 best 156 {'base': [168]}
+  scored_0098 best 173 {'base': [182]}
+  scored_0381 best 188 {'base': [202]}
+  scored_0207 best 209 {'base': [223]}
+  scored_0129 best 252 {'base': [273]}
+  scored_0982 best 252 {'base': [288]}
+  scored_0059 best 122 {'base': [126]}
+  scored_0382 best 128 {'base': [133]}
+  scored_0608 best 131 {'base': [138]}
+  scored_0080 best 134 {'base': [137]}
+  scored_0105 best 135 {'base': [139]}
+  scored_0161 best 137 {'base': [139]}
+  scored_0629 best 139 {'base': [143]}
+  scored_0802 best 156 {'base': [179]}
+  scored_0671 best 167 {'base': [171]}
+  scored_0438 best 170 {'base': [184]}
+  scored_0335 best 171 {'base': [182]}
+  scored_0965 best 176 {'base': [181]}
+  scored_0003 best 180 {'base': [209]}
+  scored_0116 best 79 {'base': [80]}
+  scored_0769 best 94 {'base': [95]}
+  scored_0039 best 101 {'base': [102]}
+  scored_0757 best 116 {'base': [119]}
+base     excess +5.66 %  vs base +0.00 pp (se 0.00) better/equal/worse 0/24/0  start values kept 7%  final set +7.55 %  no 48-reg program 4
