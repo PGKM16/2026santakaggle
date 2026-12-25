@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 03:12 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 03:15 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -19,12 +19,12 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | `beautiful-tesla-g27rjs` | seed 47, second round of long runs on 180-219 (0917 0964 0179 0088), until about 03:25 UTC; then share B (0580 0640 0493 0826). Collects all five Kaggle notebooks (due 25 Dec): `k9-mix160` (seed 31, 04:15 UTC), `k10-ratio` (33, 06:10), `k11-ratio160` (37, 07:30), `k12-ratio127` (44, 09:30), `k13-fresh160` (45, 09:40; mixed 160-179 at 1.05-1.10) | |
 | `nifty-feynman-8p5dgv` (coordination) | share A of the long runs (0788 0944 0403 0208), until about 03:30 UTC | |
 | `elegant-euler-zhbik0` | can `gcg` reach the new public lengths on independent 0083, 0098, 0242, 0411 with 6000 s from our old programs? Seeds 50, 51, 8 runs, until about 04:50 UTC; 3+ hits = long runs suffice, 0 = another method is needed | |
-| `gifted-mayer-d34bvk` | M7, hidden bases in `gcg`, step (b), until about 03:20 UTC (first half: programs 0.05 pp shorter, se 0.5, so nothing); then share E of the long runs: 0198 0993 0204 0592, seed 56 | changes to `gcg` |
+| `gifted-mayer-d34bvk` | M7 (hidden bases in `gcg`) dropped for good: step (b), 48 pairs on 12 fresh puzzles, programs 0.13 pp shorter (se 0.32). Assigned: share E of the long runs, 0198 0993 0204 0592, seed 56, 6000 s, until about 05:00 UTC | changes to `gcg` |
 | `brave-euler-9dkm67` | mixed >= 1.10, seeds 32, 38, 42: 5, 9 and 2 instructions in 12 runs each. Now seed 48: 8 of these puzzles with 6000 s instead of 2000 s, until about 03:50 UTC; 4+ instructions = long runs beat more seeds | cone rebuilds |
 | `pensive-bohr-9tnqdc` | share D of the long runs, seed 52, until about 04:55 UTC | measuring new engines and moves |
 | `quirky-shannon-abs0vj` | seed 28 on long mixed: 0 wins in 12. Free, waits for the user's approval; later judge for optimizer B | |
 | `fresh-optimizer` | optimizer A closed (7.0 pp behind `gcg`). Assigned: do independent puzzles of 190-210 gain from 6000 s runs? 0112 0856 0115 0702, seed 55, until about 04:45 UTC | |
-| `dreamy-heisenberg-soyyhj` | optimizer B (`triad`): held-out check on 11 unseen mixed puzzles, two seeds, same machine: 2.2 pp behind `gcg` (se 0.7). Last test: 1500 s from bank programs on 12 mixed puzzles | hidden bases |
+| `dreamy-heisenberg-soyyhj` | optimizer B (`triad`): held-out check 2.2 pp behind `gcg` (se 0.7); from bank programs on 12 mixed puzzles 0 shorter. Running until about 04:10 UTC: variants with many more cheap moves | |
 
 No active session: `festive-fermi` (critique of our course, worth reading: `docs/CONTRARIAN.md` there), `bold-davinci`, `peaceful-lamport`, `sleepy-carson`, `awesome-thompson`. Data only: `kaggle-downloads`.
 
