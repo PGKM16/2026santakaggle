@@ -8,7 +8,7 @@ What the user asks a session to do comes before anything in this file.
 
 ## Best bank
 
-**123,605**, `data/best.csv` on `claude/nifty-feynman-8p5dgv`, merged over all branches, all programs replayed, 25 Dec 08:02 UTC.
+**123,603**, `data/best.csv` on `claude/nifty-feynman-8p5dgv`, merged over all branches, all programs replayed, 25 Dec 08:04 UTC.
 Merge per puzzle with `python -m tools.frontier merge` (it replays every program).
 
 ## Who does what
@@ -18,7 +18,7 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | `adoring-maxwell-q6u3r8` | 6000 s on 0117 0663 0397 0915, seed 86, until about 09:50 UTC; 2+ instructions = long runs standard for 160-179 at 1.10+, 0-1 = closed. Before (seed 59, 0849 0764 0508 0518): 1 win, 2 instructions (0764 -> 175); with seed 48 that is 4 in 12 long runs below 180, 5.0 core h each. Public file of 25 Dec 07:34 merged: 5 instructions (0093 0224 0379 0787) | structured puzzles, refresh of public files |
 | `beautiful-tesla-g27rjs` | cooler start (`shi=10`), second half: 0876 0964 0179 0088, seed 87, 6000 s, until about 09:45 UTC, paired with seed 68; 5+ instructions or sets 2+ shorter = `shi=10` for long runs. Collects the Kaggle notebooks: `k10-ratio` (seed 33, done, download still refused with 429), `k11-ratio160` (37, 07:30), `k12-ratio127` (44, 09:30), `k13-fresh160` (45, 09:40), `k14-long` (53, about 15:00), `k15-top8` (67, about 17:00; to be replaced by a cooler version, seed 91, if the tests agree) | |
 | `nifty-feynman-8p5dgv` (coordination) | mixed 129-150 at ratio 1.12-1.15 without a run since seed 30: 0140 0854 0353 0194 0673 0407 0861 0969 0062 0291 0038 0934, seed 72, 2000 s, until about 08:35 UTC; read together with seed 73 | |
-| `elegant-euler-zhbik0` | seed 70 (12 mostly rough-start puzzles from the bank), until about 08:05 UTC; then `shi=10` at 2000 s on mixed 160-179: 0849 0508 0764 0573 0663 0466 0397 0915 0012 0795 0030 0670, seed 89, paired with seed 64, until about 09:55 UTC | |
+| `elegant-euler-zhbik0` | `shi=10` at 2000 s on mixed 160-179: 0849 0508 0764 0573 0663 0466 0397 0915 0012 0795 0030 0670, seed 89, paired with seed 64, until about 09:45 UTC | |
 | `gifted-mayer-d34bvk` | mixed 127-150 at ratio 1.11-1.12: 0734 0903 0468 0935 0666 0782 0920 0426 0489 0384 0458 0157, seed 73, 2000 s, until about 09:15 UTC; read together with seed 72: 6+ instructions in 24 runs = go on, 0-2 = rests. 0051 stays at 259 (0 of 12 shorter sets fit, 900 s each) | changes to `gcg` |
 | `brave-euler-9dkm67` | still cooler: `shi=5` on 0037 0345 0692 0917, seed 88, 6000 s, until about 09:50 UTC. Standard step after merges with 10 or more new programs: cone search on cones of 6-7 (E39: 1 win in 60 new programs, 0.24 core h); on the whole bank and on ties 0 (E39b) | cone rebuilds |
 | `pensive-bohr-9tnqdc` | population size for 6000 s runs: n=16, k=4 instead of n=8, k=2 on 0876 0964 0179 0088, seed 71, until about 08:20 UTC; control is `brave-euler`'s seed 68 | measuring new engines and moves |
@@ -60,6 +60,8 @@ Earlier (24 Dec, Kaggle `k5`/`k6`): 38 runs on this length group, 5 wins, 9 inst
 **The same flaw in `experiments/pop_cool.py` and `kaggle_pop.py`** (found by `adoring-maxwell`; copies on `beautiful-tesla`, `elegant-euler`, `gifted-mayer`, `fresh-optimizer`): `g = S.get(k) or B[k]` starts the 68 puzzles
 of fleongg's `starts.csv` from rough programs. Take the fixed version from `adoring-maxwell` (bank as default, `--rough 1` for the old way); `popscreen.py jobs` and `gifted-mayer`'s `seed_pass.py` (seeds 24, 29, 35, 40, 56, 64) are fine. The `santa-pop` notebooks: 51 of 441 runs began rough, 0 of them won; without them exp 42 gives 15 instructions in 112 runs (5.0 Kaggle core h each), exp 42b 4 in 278, so its conclusion stands. `kaggle_pop.py` is fixed on `adoring-maxwell`. Mixed puzzles touched: 0003 0012 0045 0054 0059 0076 0080 0105 0148 0154
 0161 0201 0229 0275 0287 0294 0332 0335 0382 0438 0475 0491 0516 0573 0608 0629 0671 0708 0756 0764 0802 0860 0917 0965. **Check in every run that the start length equals the bank.**
+
+From the bank (seed 70, `elegant-euler`), 12 of these puzzles: 2 wins, 2 instructions in 6.7 core h (0335 -> 169, 0965 -> 174), both of 170 or more; the ten of 127-144 gave nothing in 5.6 core h, so the rest of the short ones is not run.
 
 **Seeds in use:** 28, 29 long mixed (2000 s); 31, 33, 37, 44, 45 Kaggle `k9`-`k13`; 53 Kaggle `k14-long` (0932 0334 0939 0263, 36,500 s each, running);
 32, 34-36, 38-43, 46-52, 54-61, 63-66, 68-90 local; 67 Kaggle `k15`, 91 kept for its cooler version. **Next free seeds: 62, then from 92.**
