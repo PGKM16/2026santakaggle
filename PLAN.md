@@ -14,7 +14,34 @@ Engine `bin/gcrelay` (`tools/build_relay.py`) = `gcpop` with the same search tha
 **Checks.** Replay of old and today's program before every batch; start length also read from the engine's own output of every run.
 **Pass marks, per arm.** 3 or more of 12 runs with a replayed 48-register program shorter than the old one = pass; 2 = undecided, one repeat of that arm on the same puzzles with seed 125; 0-1 = dropped. A shorter set that does not fit is reported but is no win.
 Also reported: paired difference of the arms (set size, standard error) and distance to today's bank. If an arm passes: proposal of list and hours to the coordination session, no production without its answer.
-**Run it:** `python3 indep/indep.py check`, `run 124 4` (batches of 4 runs, about 35 min), `report`. Status: **running since 25 Dec 09:58 UTC, about 3.5 h** (12 rows from the coordination session, md5 and replay of the old and today's programs checked; local only, not committed). Also reported, as asked: how far every final set ends above the old program.
+**Run it:** `python3 indep/indep.py check`, `run 124 4` (batches of 4 runs, about 35 min), `report`. Status: **finished 25 Dec 13:19 UTC, both arms dropped by the rule above.** (12 rows from the coordination session, md5 and replays checked; local only.)
+
+**Result (24 runs, 13.4 core h, no failed run; nothing below today's bank, `data/best.csv` unchanged).** Final set minus old program per puzzle, share of the start's helpers kept in brackets:
+
+| puzzle | old / today | `shi=10` | `shi=4` |
+|---|---|---|---|
+| 0033 | 199 / 197 | +3 (0.55) | +2 (0.65) |
+| 0083 | 163 / 160 | +6 (0.07) | +4 (0.34) |
+| 0098 | 173 / 172 | +1 (0.52) | 0 (0.92) |
+| 0215 | 150 / 149 | +2 (0.05) | +1 (0.48) |
+| 0411 | 164 / 160 | +3 (0.38) | 0 (0.56) |
+| 0447 | 207 / 206 | +4 (0.49), program +5 | +2 (0.73) |
+| 0576 | 151 / 150 | +2 (0.15) | +1 (0.41) |
+| 0628 | 196 / 194 | +3 (0.38) | +4 (0.55) |
+| 0677 | 210 / 209 | +9 (0.37), program +10 | +1 (0.72) |
+| 0799 | 216 / 215 | +6 (0.58) | +2 (0.73) |
+| 0837 | 210 / 209 | +5 (0.65) | +6 (0.61) |
+| 0875 | 151 / 150 | +1 (0.02) | **-1** (0.37) |
+| mean (se) | | +3.75 (0.69) | +1.83 (0.58) |
+| to today's bank | | +5.33 | +3.42 |
+| mean kept | | 0.35 | 0.59 |
+| **beat old** | | **0 of 12** | **1 of 12** (0875 -> 150, equal to today) |
+
+* 95 % interval of the win rate: 0-26 % for `shi=10`, 0.2-38 % for `shi=4`. One seed per puzzle, and only 1 instruction of known room on 8 of 12.
+* `shi=4` ends 1.92 shorter than `shi=10` (se 0.69, median 1.5, shorter on 10 of 12). It also stays closer to its start, so this may be less damage rather than better search: no run found more than the known length.
+* Registers are not the obstacle: every set of `shi=4` was placed at full length; on `shi=10` two shortest sets (0447, 0677) did not fit, both still 4 and 9 above the old program.
+* `shi=20` was not run on these puzzles, so the gain over the usual start is not measured.
+* Baseline without a leash for the leashed search: `shi=4` keeps 59 % (0.34-0.92) and wins 1 of 12 in 6.7 core h. Seeds 125-135 unused.
 
 ## State on 23 Dec: read this first (supersedes the recommendations below)
 
