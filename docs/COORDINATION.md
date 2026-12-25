@@ -41,6 +41,10 @@ are split over the free machines; no win = the passes go on as a stopgap, seeds 
 Share A (0788 0944 0403 0208, ratio 1.10-1.11, seed 52, coordination): 0 wins in 4 runs, sets 2-3 longer than the bank, 6.7 core h.
 Running, 6000 s, in order of ratio (down to 1.07): B `beautiful-tesla`, C (0698 0106 0375 0594) `adoring-maxwell`,
 D (0819 0725 0342 0751) `pensive-bohr`, all seed 52; E (0198 0993 0204 0592, seed 56) `gifted-mayer`.
+Earlier (24 Dec, Kaggle `k5`/`k6`): 38 runs on this length group, 5 wins, 9 instructions (5 on 0375), about 1.8 local core h each.
+
+**Seeds in use:** 28, 29 long mixed (2000 s); 31, 33, 37, 44, 45 Kaggle `k9`-`k13`; 53 Kaggle `k14-long` (0932 0334 0939 0263, 36,500 s each, starts when `k9` is done);
+32, 34-36, 38-43, 46-52, 54-57 local. **Next free seed: 58.**
 
 **Which puzzles pay: bank / `random_thr`** (`data/bounds.csv`; found by `adoring-maxwell` for structured puzzles, exp 45). Look back over all long hot runs, bank of 23 Dec 14:30 UTC
 against 123,731, puzzles in quarters by that ratio, instructions gained: structured 0, 0, 2, 17 (last quarter from 1.025); mixed 5, 10, 31, 48 (from 1.07, 1.094, 1.122); it holds
