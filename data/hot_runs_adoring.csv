@@ -360,6 +360,10 @@ scored_0055,2000,193,local,done,58,q8,bank,73,73
 scored_0672,2000,193,local,done,58,q8,bank,48,49
 scored_0541,2000,193,local,done,58,q8,bank,48,48
 scored_0121,2000,193,local,done,58,q8,bank,42,42
+scored_0605,6000,199,local,done,59,q8,bank,143,143
+scored_0606,6000,199,local,done,59,q8,bank,146,146
+scored_0351,6000,199,local,done,59,q8,bank,142,142
+scored_0885,6000,199,local,done,59,q8,bank,148,146
 scored_0426,1300,7,local,dropped,41h,q8,bank,,
 scored_0458,1300,7,local,dropped,41h,q8,bank,,
 scored_0480,1300,7,local,dropped,41h,q8,bank,,
@@ -413,10 +417,6 @@ scored_0297,2300,3,local,dropped,45,q8,bank,,
 scored_0825,2300,3,local,dropped,45,q8,bank,,
 scored_0205,2300,3,local,dropped,45,q8,bank,,
 scored_0077,2300,3,local,dropped,45,q8,bank,,
-scored_0605,6000,199,local,running,59,q8,bank,,
-scored_0351,6000,199,local,running,59,q8,bank,,
-scored_0885,6000,199,local,running,59,q8,bank,,
-scored_0606,6000,199,local,running,59,q8,bank,,
 scored_0724,2300,1,local,done,43,plain,chain,154,154
 scored_0417,2300,1,local,done,43,plain,chain,162,162
 scored_0417,2300,1,local,done,43,grow,chain,163,164
