@@ -101,3 +101,18 @@ shr=0.03. 02:52-04:32 UTC, 4 x 6000 s = 6.7 core hours.
 
 Wins: 0 instructions. By the reading fixed beforehand (0-1) this means one more try
 with longer runs on Kaggle, no more local runs.
+
+## Long-run check, mixed share F, seed 60 (2026-12-25)
+
+Same engine and call as above, bank = data/best.csv of claude/adoring-maxwell-q6u3r8
+(123,644). 04:33-06:18 UTC, 4 x 6000 s = 6.7 core hours.
+
+| puzzle | bank | shortest set | 48-reg program | win |
+|---|---|---|---|---|
+| 0119 | 192 | 196 | yes, 196 | 0 |
+| 0820 | 192 | 191 | no | 0 |
+| 0527 | 192 | 194 | yes, 194 | 0 |
+| 0235 | 183 | 185 | yes, 186 | 0 |
+
+Wins: 0. 0820 found a value set one shorter than the bank (191) but no
+48-register schedule for it.
