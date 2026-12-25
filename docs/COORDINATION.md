@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 07:27 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **25 Dec 2026, about 07:32 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -23,7 +23,7 @@ Merge per puzzle with `python -m tools.frontier merge` (it replays every program
 | `brave-euler-9dkm67` | cone search on the 60 programs that were new since 24 Dec: 1 win (0531 -> 166) for 0.24 core h, now a standard step on cones of 6-7 after each merge (E39). Next, at most 4 core h: `conefast` on cones not yet searched with it, and the same search on programs from runs that tied the bank | cone rebuilds |
 | `pensive-bohr-9tnqdc` | population size for 6000 s runs: n=16, k=4 instead of n=8, k=2 on 0876 0964 0179 0088, seed 71, until about 08:20 UTC; control is `brave-euler`'s seed 68 | measuring new engines and moves |
 | `quirky-shannon-abs0vj` | seed 28 on long mixed: 0 wins in 12. Free, waits for the user's approval; later judge for optimizer B | |
-| `fresh-optimizer` | repair of a 191 value set for 0820 (bank 192) that has no 48-register program yet, until about 07:30 UTC. Optimizer A closed (7.0 pp behind `gcg`) | |
+| `fresh-optimizer` | what do short solutions of one independent puzzle have in common that long ones lack? 12 runs on 0411, seeds 74-85, 2000 s, then a comparison of the final programs, until about 09:45 UTC. 0820 stays at 192 (191 set did not fit in 8 repairs, 4.7 core h) | |
 | `dreamy-heisenberg-soyyhj` | optimizer B (`triad`) closed: 2.2 pp behind `gcg` on 11 unseen puzzles (se 0.7), 0 of 12 shorter from bank programs, no variant better (many cheap moves 3.4-4.4 pp worse, more rebuilds 3.0-3.5 pp worse). Asks its user before running `gcg` lists | |
 
 No active session: `festive-fermi` (critique of our course, worth reading: `docs/CONTRARIAN.md` there), `bold-davinci`, `peaceful-lamport`, `sleepy-carson`, `awesome-thompson`. Data only: `kaggle-downloads`.
@@ -60,7 +60,7 @@ of fleongg's `starts.csv` from rough programs. Take the fixed version from `ador
 0161 0201 0229 0275 0287 0294 0332 0335 0382 0438 0475 0491 0516 0573 0608 0629 0671 0708 0756 0764 0802 0860 0917 0965. **Check in every run that the start length equals the bank.**
 
 **Seeds in use:** 28, 29 long mixed (2000 s); 31, 33, 37, 44, 45 Kaggle `k9`-`k13`; 53 Kaggle `k14-long` (0932 0334 0939 0263, 36,500 s each, running);
-32, 34-36, 38-43, 46-52, 54-61, 63-66, 68-73 local; 67 Kaggle `k15`. **Next free seeds: 62, then from 74.**
+32, 34-36, 38-43, 46-52, 54-61, 63-66, 68-85 local; 67 Kaggle `k15`. **Next free seeds: 62, then from 86.**
 
 **Which puzzles pay: bank / `random_thr`** (`data/bounds.csv`; found by `adoring-maxwell` for structured puzzles, exp 45). Look back over all long hot runs, bank of 23 Dec 14:30 UTC
 against 123,731, puzzles in quarters by that ratio, instructions gained: structured 0, 0, 2, 17 (last quarter from 1.025); mixed 5, 10, 31, 48 (from 1.07, 1.094, 1.122); it holds
@@ -105,7 +105,7 @@ Differences are in points of program length; + = worse. "Not tested" is what the
 | Annealing the instruction list itself, broken programs allowed? | No: 8.7 pp behind `gcg` after 600 s on 4 puzzles and not one instruction saved in 38-52 M moves per puzzle; changes that affect several targets never survive as gains. Not tested: changing a shared value and re-solving all its users at once | Q30 (`quirky-shannon`) |
 | Ruin and recreate of whole targets with a strong target builder? | No: +11.5 % over the bank against +5.2 % for `gcg` on the P29 bench, paired 7.0 pp worse (se 0.9, 20 puzzles); almost all accepted moves have equal cost. Construction alone from nothing: +32 % over the bank, +25 % after 30 s | optimizer A (`fresh-optimizer`, `docs/FRESH_DESIGN.md`) |
 | Does the second optimizer built from scratch (`triad`: deep repairs) beat `gcg`? | No: 2.2 pp longer programs on 11 unseen mixed puzzles (600 s, 2 seeds), nothing from bank programs. Its hidden-base detector `fresh/bases.py` is reusable | `docs/FRESH_DESIGN.md` on `dreamy-heisenberg` |
-| Do we lose much because short value sets fit no 48 registers? | No: 0 of 512 logged runs ended with an unfit set below the bank, all 19 sets below the bank gave a program. Known exceptions: 0820 (191), 0051 (258) | M10 (`gifted-mayer`) |
+| Do we lose much because short value sets fit no 48 registers? | No: 0 of 512 logged runs ended with an unfit set below the bank, all 19 sets below the bank gave a program. Known exceptions 0820 (191) and 0051 (257, 258): long repairs failed, 0 of 8 and 0 of 12 | M10 (`gifted-mayer`) |
 | Melt one region of a long program, the rest frozen (q8)? | No gain at this cost: T4b, 0 wins in 48 runs (24 puzzles of 180-260, regions of 35 and 70 helpers, 6 core h, freeze verified); 26 of 48 end at the start length. E19 and the first T4 pilot do not count, their freeze leaked | `beautiful-tesla` T4b |
 | Second seed on structured puzzles 90-139? | No gain in 12 runs | exp 41g (`adoring-maxwell`) |
 | Short structured puzzles (bank 60-89)? | Dropped: 1 instruction in 48 runs, 12 core h | exp 41f (`adoring-maxwell`) |
