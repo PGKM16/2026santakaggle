@@ -5,7 +5,7 @@ Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No 
 ## Relay runs (R1-R3, branch `claude/relay-runs`, seeds 100-119): plan written 25 Dec, before any run
 
 **Question:** do chained partial melts (each run starts from the last result) beat independent runs at equal total time? Everything is in `relay/`: `relay.py` (runner), `puzzles.json`, `results.jsonl` (one line per run, with
-its start program, best final set and end program). Status: **R1 running since 25 Dec 09:20 UTC, about 3.4 h.** The 16 puzzle rows came from the coordination session (md5 and replay of the old, E16 and today's programs checked; local only, not committed), no Kaggle call.
+its start program, best final set and end program). Status: **R1 done (result below), R2 waits for the user.** The 16 puzzle rows came from the coordination session (md5 and replay of the old, E16 and today's programs checked; local only, not committed), no Kaggle call.
 
 **Setup, all runs.** Start = OLD bank, commit `047866e` (124,127, checked by the runner), never today's bank. Engine `bin/gcrelay` (`python3 tools/build_relay.py ENGINE_DIR`) = `gcpop` plus output of every final replica:
 `gcpop` writes the program of the *last* replica, not of the shortest (example: set 202, program written 204), and a relay would start from the wrong one. The search itself is unchanged. n=8 k=2 seg=24 slo=0.08 shr=0.03, one thread.
@@ -34,6 +34,19 @@ if melting depends on this, a setting from step 1 may melt step 2 more. The kept
 
 **R1, kept range (11:57 UTC, 16 of 24 runs seen: means 0.77, 0.76, 0.81):** the coordination session reports that the user approved 30-80 % instead of 50-80 % there. Not confirmed in this session, so R1 is evaluated under both ranges;
 if they give the same answer nothing depends on it, otherwise the user is asked before R2.
+
+**R1, RESULT (25 Dec 12:36 UTC, 24 of 24 runs, 13.0 core h): by the rule no setting qualifies -> stop, R2 not started, user decides.**
+
+| shi | helpers kept (se) | set against start | runs equal to start / shorter |
+|---:|---:|---:|---:|
+| 2.5 | 80.8 % (2.6) | +0.63 | 4 / 0 |
+| 5 | 78.2 % (2.8) | +1.13 | 2 / 0 |
+| 10 | 76.1 % (3.3) | +1.25 | 2 / 0 |
+
+* shi=2.5 has the shortest sets but keeps 80.8 %, just above 80. shi=5 is in the range but 0.50 longer than shi=2.5 at a paired standard error of exactly 0.50; the rule wanted less than one. shi=10 is 0.63 longer at 0.57. Same answer with the range 30-80 %.
+* So it fails by a hair, with one run per setting and puzzle; the three settings are not reliably different, neither in length nor in the kept share.
+* **0 of 24 runs came out shorter than the old program**, though a program 1-4 shorter is known for all eight. Every set fitted 48 registers (set = program length in all runs).
+* On these puzzles the start temperature between 2.5 and 10 hardly controls how much is melted: the puzzle does (60-80 % on 0037, 79-90 % on 0870).
 
 **R3** (longer relays from today's best programs) only if B passes and the user agrees.
 
