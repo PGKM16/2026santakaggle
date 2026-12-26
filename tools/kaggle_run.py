@@ -26,21 +26,21 @@ Q = list(D["jobs"]); lock = threading.Lock(); OUT = "/kaggle/working/results.jso
 def work():
     while True:
         with lock:
-            left = D["hours"] * 3600 - (time.time() - T0); j = next((q for q in Q if q["secs"] * 1.1 + 60 < left), None)
+            left = D["hours"] * 3600 - (time.time() - T0); j = next((q for q in Q if (q["secs"] + 900 if D.get("long") else q["secs"] * 1.1 + 60) < left), None)
             if j is None: return
             Q.remove(j)
         t = "%s_%s_%d_%d" % (j["id"], j["tag"], j["secs"], j["seed"]); g = j["prog"]; S = str(j["secs"])
         open(t + ".cfg", "w").write(j["tag"] + " deep=1 h=1 M=200 shr=0.03 " + j["cfg"] + "\n")
         open(t + ".jobs", "w").write("J %s %s %d %d\n" % (j["id"], S, j["seed"], len(g)) + "".join("%s %d %d %d\n" % tuple(x) for x in g))
         t1 = time.time(); o = subprocess.run(["./gc", "--puzzles", "p.csv", "--best", "b.csv", "--ref", "1000", "--jobs", t + ".jobs", "--threads", "1", "--secs", S, "--cyc", S, "--repair", str(min(300, max(3, j["secs"] // 20))),
-            "--rb", "0.5", "--cfg", t + ".cfg", "--out", t + ".out"], capture_output=True, text=True).stdout
+            "--rb", "0.5", "--cfg", t + ".cfg", "--out", t + ".out"], capture_output=True, text=True, env=dict(os.environ, **({"GCL_CK": D.get("ck", "/kaggle/working"), "GCL_TAG": str(j["seed"])} if D.get("long") else {}))).stdout
         r = {k: v for k, v in j.items() if k != "prog"}; r.update(wall=round(time.time() - t1), out=open(t + ".out").read() if os.path.exists(t + ".out") else "", log=o[-9000:])
         with lock:
             open(OUT, "a").write(json.dumps(r) + "\n"); print("%6.0f s" % (time.time() - T0), t, "start", len(g), "|", (o.strip().split("\nTOTAL")[0].split("\n") or [""])[-1][:60], "|", r["out"][:40].split("\n")[0], flush=True)
 W = [threading.Thread(target=work) for _ in range(n)]; [w.start() for w in W]; [w.join() for w in W]; print("done, not started:", len(Q))
 '''
 def main():
-    a = argparse.ArgumentParser(); a.add_argument("cmd"); a.add_argument("name"); a.add_argument("jobs", nargs="?"); a.add_argument("--hours", type=float, default=11.3); a.add_argument("--user", default="moritzpaal"); a.add_argument("--dry", action="store_true"); a.add_argument("--rough", action="store_true"); a.add_argument("--fr1", action="store_true", help="engine of tools/build_fr1.py; adds fr1=1 to every job"); a.add_argument("--own", action="store_true", help="start from the program in each job (field prog)"); a = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument("cmd"); a.add_argument("name"); a.add_argument("jobs", nargs="?"); a.add_argument("--hours", type=float, default=11.3); a.add_argument("--user", default="moritzpaal"); a.add_argument("--dry", action="store_true"); a.add_argument("--rough", action="store_true"); a.add_argument("--fr1", action="store_true", help="engine of tools/build_fr1.py; adds fr1=1 to every job"); a.add_argument("--long", action="store_true", help="engine of tools/build_long.py: state and best program of every job go to the output while it runs; one job per core, up to 40000 s"); a.add_argument("--own", action="store_true", help="start from the program in each job (field prog)"); a = a.parse_args(); assert not (a.long and a.fr1), "--long and --fr1 cannot be combined"
     P, B = load_puzzles("data/puzzles.csv"), read_submission("data/best.csv"); d = Path("kaggle_runs") / a.name; ref = f"{a.user}/santa26-{a.name}"
     if a.cmd == "push":
         jobs = json.load(open(a.jobs)); [j.update(cfg=j["cfg"] + " fr1=1") for j in jobs if a.fr1 and "fr1" not in j["cfg"]]; csv.field_size_limit(1 << 30); S = {}
@@ -50,9 +50,9 @@ def main():
         print("starts equal to the bank:", sum(j["start"] == len(B[j["id"]]) for j in jobs), "of", len(jobs), "|", " ".join(f"{j['id'][-4:]}:{j['start']}" for j in jobs))
         L = open("data/puzzles.csv").read().split("\n"); ids = {j["id"] for j in jobs}; b = io.BytesIO()
         with tarfile.open(fileobj=b, mode="w") as t:
-            for f in sorted(Path("runs/gcfr1_src" if a.fr1 else "runs/gcpop_src").iterdir()):
+            for f in sorted(Path("runs/gclong_src" if a.long else "runs/gcfr1_src" if a.fr1 else "runs/gcpop_src").iterdir()):
                 if f.suffix in (".h", ".cpp"): t.add(f, f.name)
-        D = dict(src=base64.b64encode(b.getvalue()).decode(), puzzles="\n".join([L[0]] + [l for l in L[1:] if l.split(",")[0] in ids]) + "\n", jobs=jobs, hours=a.hours)
+        D = dict(src=base64.b64encode(b.getvalue()).decode(), puzzles="\n".join([L[0]] + [l for l in L[1:] if l.split(",")[0] in ids]) + "\n", jobs=jobs, hours=a.hours, long=a.long)
         k = Path("runs/kaggle") / a.name; k.mkdir(parents=True, exist_ok=True)
         code = "PAYLOAD = '" + base64.b64encode(lzma.compress(json.dumps(D).encode())).decode() + "'\n" + RUN; (k / "run.py").write_text(code); print(a.name, len(jobs), "jobs,", len(code) // 1024, "KB")
         d.mkdir(parents=True, exist_ok=True); json.dump([{k: v for k, v in j.items() if k != "prog"} for j in jobs], open(d / "jobs.json", "w"))
