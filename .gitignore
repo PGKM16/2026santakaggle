@@ -10,3 +10,5 @@ __pycache__/
 !/data/bench.csv
 !/data/bench_starts.csv
 !/data/m7b_starts.csv
+!/data/room_bank_cuts.jsonl
+!/data/room_baseline.jsonl
