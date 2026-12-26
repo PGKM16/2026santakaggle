@@ -9,6 +9,18 @@ What the user asks a session to do comes before anything in this file.
 
 **Engine: the value 1 is never removed during the cooling** (`engine.h` setRemM `s != one`; found by `gifted-mayer`, 26 Dec). Real, but **so far without effect on lengths:** with the fix (`fr1=1`, `tools/build_ban.py` on `claude/gifted-mayer-d34bvk`; resumable: `tools/build_long.py` on `claude/adoring-maxwell-q6u3r8`) structured puzzles from scratch +0.06 (se 0.12, 32 pairs, 0 of 32 at the bank), independent cuts +0.09 (se 0.27, 64 pairs). Open: 12 full mixed puzzles, `gifted-mayer` seed 140 (about 10:00 UTC) and `relay-runs` seed 226 with own control (11:20). **The hold on batches is lifted:** new ones may carry `fr1=1` (no harm seen), seeds 221-225 stay on the old engine.
 
+## Shift to new ideas (user's wish, 26 Dec 08:33 UTC)
+Machines move from further annealing runs to developing new methods, one by one as their tests end; nothing running is stopped.
+| from | session | direction |
+|---|---|---|
+| 08:32 | `new-methods` | methods that build a program from nothing (0732 0767) |
+| about 08:50 | `dreamy-heisenberg` | methods that work on several existing scratch solutions to change valley: block transplants, large rebuilds, pooled recipes (0732 0767, never the bank as input) |
+| about 10:00 | `gifted-mayer` | forbidding the helpers of the usual valley (0732 0767) |
+| about 11:20 | `relay-runs` | a different search for 12-digit targets (cuts of 0281 0318 0481 0765) |
+| evening | seeds 221-225 end | the 12 h results decide: long runs pay = some machines stay on them, else they follow |
+
+Kaggle notebooks go on with the annealer: they cost no local machine.
+
 ## Best bank
 
 **123,470**, `data/best.csv` on `claude/nifty-feynman-8p5dgv`, merged over all branches, all programs replayed, 26 Dec 07:57 UTC. **Submissions: only the user, by hand; no session submits.**
