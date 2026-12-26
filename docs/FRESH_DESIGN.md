@@ -396,3 +396,7 @@ large; that does not carry over. Ten of the 16 puzzles stay above the bank with 
 Question from the coordination session: good different starts have run out (k24-far: 3 instructions in 20); can the growth method (`grow/` of `claude/relay-runs`) make them? `fresh/grow_far.py`.
 Phase 1: growth, 1,600 s, one thread, seed 233, stock settings, on 12 mixed 12-digit puzzles: 0843 0158 0140 0415 0860 0194 0530 0407 0353 0861 0038 0587. Phase 2: from each end with a program at most 6
 above the bank: q8 at shi=5, 2,000 s, seed 233. The bank enters neither phase, only that choice and the report. Marks, instructions below the bank: 2+ = many puzzles on Kaggle; 1 = undecided; 0 = closed as a source.
+
+**Phase 1 (21:06 UTC): one growth run already lands below the bank: 0843 130, bank 132, from nothing, 4 % of its helpers shared.** Checked with a second, independent checker. All ends, program length minus bank:
+0843 -2, 0194 +1, 0587 +1, 0140 +2, 0407 +2, 0530 +3, 0038 +3, 0158 +5, 0353 +5, 0861 +5, 0860 +6, 0415 +7 (mean +3.2); shared helpers 0-7 %. Eleven go into phase 2, 0415 (+7) does not.
+The 130 came from the last growth stage (45 s runs: 130 132 132 132), not from the final 1,600 s-scheme cooling (140 there).
