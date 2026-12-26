@@ -8,7 +8,7 @@ if HI: os.environ['HINTS'] = ' '.join(map(str, HI))
 B = 32 if L > 32 * max(t) / 32 else 16; pre = json.load(open(O.pop('start'))) if 'start' in O else []; one = 47; o = pre + [['/', 0, 0, one]]; reg = {1: one}; free = list(range(len(s), 47)) + list(range(len(s))); c = free.pop(0)
 for d in range(2, B + 1): reg[d] = free.pop(0); o.append(['+', reg[d - 1], one, reg[d]])
 if pre:     # values the start program already makes need no chain
-    q = s + [0] * (R - len(s)); have = set()
+    q = s + [0] * (600 - len(s)); have = set()
     for op, i, j, d in pre: a, b = q[i], q[j]; q[d] = a + b if op == '+' else a - b if op == '-' else a * b if op == '*' else a // b; have.add(q[d])
     t = [x for x in t if x not in have]
 ML = {}
@@ -36,6 +36,7 @@ open('p.csv', 'w').write('id,starting_values,targets,value_limit,registers\nX,"%
 exe = {'sp': 'bin/gcsp', 'fl': 'bin/gcfl'}.get(O.pop('exe', ''), 'bin/gcg'); S = max(float(O.pop('min', 5)), secs - float(O.pop('rest', 5))); open('jobs', 'w').write(f'J X {S} {seed} {len(o)}\n' + ''.join('%s %d %d %d\n' % tuple(x) for x in o))
 shi = O.pop('shi', '20'); open('cfg', 'w').write(f'q deep=1 h=1 M=200 shi={shi} slo=0.08 shr=0.03 ' + ' '.join(f'{k}={v}' for k, v in O.items()) + '\n')
 import os
+os.environ['RAWOUT'] = 'raw'
 class Z: stdout = stderr = ''
 r = Z
 try: r = subprocess.run([os.environ.get('GCG', '/home/user/2026santakaggle/' + exe), '--puzzles', 'p.csv', '--best', 'best.csv', '--jobs', 'jobs', '--threads', '1', '--secs', str(S), '--cyc', str(S), '--rb', '0.5', '--repair', str(max(3, S / 20)), '--cfg', 'cfg', '--out', 'out'], timeout=S + max(3, S / 20) + 20, capture_output=True, text=True)
@@ -45,4 +46,6 @@ try:
 except Exception as e:
     print(repr(e), 'no program from the engine', file=sys.stderr)
     if fb: print('P', len(o)); print('\n'.join('%s %d %d %d' % tuple(x) for x in o)); print('E')     # fb=1: hand on the valid start program
+if fb and os.path.exists('raw'):     # smallest value set that has no 48-register program: 'S values'
+    print('S', open('raw').read())
 print(r.stdout[-600:], r.stderr[-1500:], file=sys.stderr)

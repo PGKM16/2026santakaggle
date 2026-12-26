@@ -87,4 +87,7 @@ sub('gcg.cpp', 'double tot = s + nM; if (!nM || rng.u() * tot < s) addOne(); els
 sub('gc_inc.h', 'flB = c.get("bt", 14);', 'flB = c.get("bt", 14); if (const char* f = getenv("CANDW")) { ifstream i(f); double x; cw.clear(); while (i >> x) cw.push_back(x); } oLb = cw.size() == 19 ? c.get("lb", 0) : 0; oLc = c.get("lc", 1);')
 # no set fits the registers: one short last attempt instead of 31 million steps without a time limit
 sub('gcg.cpp', '!w->schedule(endProg, 6, 250000) && !w->schedule(endProg, 30, 1000000)', '!w->schedule(endProg, 2, 200000)')
+# growth: start programs may use up to 600 registers (stages before the last), and the smallest set without a 48-register program is written to the file RAWOUT
+sub('gcg.cpp', 'vector<u64> R(48, 0), S;', 'vector<u64> R(600, 0), S;')
+sub('gcg.cpp', 'w->endBest = w->best; w->finish(repS);', '''w->endBest = w->best; if (const char* rf = getenv("RAWOUT")) { if (!w->raw.empty() && !w->raw.begin()->second.empty()) { FILE* f = fopen(rf, "w"); for (u64 v : w->raw.begin()->second[0]) fprintf(f, "%llu ", v); fclose(f); } } w->finish(repS);''')
 subprocess.run(['g++', '-O3', '-march=native', '-std=c++20', '-pthread', '-w', str(dst / 'gcg.cpp'), '-o', sys.argv[2] if len(sys.argv) > 2 else 'bin/gcsp'], check=True); print('built')

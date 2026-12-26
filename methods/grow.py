@@ -6,9 +6,22 @@ f, seed, secs = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]); O = dict(x.sp
 ROOT = '/home/user/2026santakaggle'; t0 = time.time(); r = random.Random(seed); par = 4 if g('dev', 0) else 1; budget = secs - 5
 L, s, t = [list(map(int, l.split())) for l in open(f).read().strip().split('\n')]; R = L[1]; L = L[0]; s = s[1:]; t = t[1:]
 def vals(prog):
-    q = s + [0] * (R - len(s)); o = []
+    q = s + [0] * (600 - len(s)); o = []
     for op, i, j, d in prog: a, b = q[i], q[j]; q[d] = a + b if op == '+' else a - b if op == '-' else a * b if op == '*' else a // b; o.append(q[d])
     return o
+nraw = [0]; VALID = []
+def order(S):     # value set -> instructions with one register per value (more than 48 allowed; only as start of the next stage)
+    import numpy as np
+    reg = {}; o = []
+    for i, x in enumerate(s): reg.setdefault(x, i)
+    want = {int(x) for x in S if x not in reg}; n = 48; new = True
+    if 1 in want: o.append(['/', 0, 0, n]); reg[1] = n; n += 1; want.discard(1)
+    while want and new:
+        A = np.array(sorted(reg), dtype=np.int64); i, j = np.triu_indices(len(A)); a, b = A[i], A[j]; W = np.array(sorted(want), dtype=np.int64); new = {}
+        for op, z, ok in (('+', a + b, a <= L - b), ('-', b - a, b > a), ('*', a * b, a.astype(float) * b <= 1.01 * L), ('/', b // np.maximum(a, 1), (a > 1) & (b % np.maximum(a, 1) == 0))):
+            for h in np.nonzero(ok & np.isin(z, W))[0]: v = int(z[h]); new.setdefault(v, (op, int(b[h]), int(a[h])))
+        for v, (op, x, y) in new.items(): o.append([op, reg[x], reg[y], n]); reg[v] = n; n += 1; want.discard(v)
+    return None if want else o
 def run(j):
     T2, sd, T, shi, start, hold = j
     with tempfile.TemporaryDirectory() as d:
@@ -18,7 +31,14 @@ def run(j):
             H = sorted(set(vals(start)) - set(t) - set(s) - {0, 1}); X += ['hints=' + ','.join(map(str, H)), 'hrel=' + str(hold)]
         x = subprocess.run([sys.executable, ROOT + '/methods/ref_gcg.py', d + '/p', str(sd), str(T), 'rest=0', 'min=0.3', 'fb=1', 'exe=sp', 'shi=' + str(shi), *X], cwd=d, capture_output=True, text=True); o = x.stdout.split('\n')
     if not o[0].startswith('P'): print(x.stderr[-200:], file=sys.stderr); return None
-    return [[x.split()[0], *map(int, x.split()[1:])] for x in o[1:1 + int(o[0].split()[1])]]
+    P = [[x.split()[0], *map(int, x.split()[1:])] for x in o[1:1 + int(o[0].split()[1])]]
+    if len(T2) == len(t) and all(max(x[1:]) < R for x in P): VALID.append((len(P), P))     # complete and with 48 registers
+    if g('raw', 1):     # a shorter value set without a 48-register program may go on to the next stage
+        for l in o:
+            if l.startswith('S '):
+                U = order([int(v) for v in l.split()[1:]]); nraw[0] += 1
+                if U and len(U) < len(P): return U
+    return P
 ex = ThreadPoolExecutor(par); k = [0]
 def stage(groups, T, shi, start, hold=0):
     J = []
@@ -44,8 +64,8 @@ if W > 1:     # beam=W: W programs with few common helpers (at most the share sh
     p, cur, rand = B[0][:3]
 while rand:
     G = [cur + r.sample(rand, min(q, len(rand))) for _ in range(nr)]; G = [G[0]] * nr if g('same', 0) else G; per = max(0.3, (budget - fin - (time.time() - t0)) / -(-len(rand) // q) / nr * par); p, cur, l = stage(G, per, g('sg', 5), p, g('hold', 0)); rand = [x for x in rand if x not in cur]; log.append(f'{len(cur)}:{l}'); print('%.0fs' % (time.time() - t0), log[-1], 'per run %.1f' % per, file=sys.stderr, flush=True)
-print('P', len(p)); print('\n'.join('%s %d %d %d' % tuple(x) for x in p)); print('E', flush=True)
+def show(p): print('P', len(p)); print('\n'.join('%s %d %d %d' % tuple(x) for x in p)); print('E', flush=True)
+if VALID: show(min(VALID)[1])
 nf = int(g('nf', 1)) * (par if par > 1 else 1); left = (budget - (time.time() - t0)) / nf * par
-b = len(p); p2, _, l = stage([t] * nf, left, g('sf', 5), p, 0)
-if len(p2) <= b: print('P', len(p2)); print('\n'.join('%s %d %d %d' % tuple(x) for x in p2)); print('E', flush=True)
-print('end', min(b, len(p2)), 'per run %.1fs' % per, ' '.join(log), 'final', l, '%.0fs' % (time.time() - t0), file=sys.stderr)
+p2, _, l = stage([t] * nf, left, g('sf', 5), p, 0); b = min(VALID)[0] if VALID else None; b and show(min(VALID)[1])
+print('sets without registers', nraw[0], file=sys.stderr); print('end', b, 'per run %.1fs' % per, ' '.join(log), 'final', l, '%.0fs' % (time.time() - t0), file=sys.stderr)
