@@ -2,6 +2,27 @@
 
 Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No fixed milestones: build, measure, keep what wins. Before building something new, check `docs/ideas_280/README.md` (280 ideas another competitor tested, compared with ours).
 
+## Census: what can the engine not find? (plan written 26 Dec before the runs)
+**R4 note: the fr1=0 arm was stopped by the coordination session on 26 Dec 09:37 UTC, 2 minutes in; it is NOT finished.** fr1=1 stood at +0.33 (se 0.28, n 12) against gifted-mayer's seed 140 (other seed); the paired answer comes from gifted-mayer.
+
+**Step 1, from reading (gcpop source, CPU build; w, u, v = new values, K = present values, S1 = one step from K):**
+
+| move | proposes | needs |
+|---|---|---|
+| add (`addOne`) | any single value, all candidates equally likely | two relations "pair of present values gives w". Self-use (w+w, w*w) is not counted: known gap, fixed by `sp=1` |
+| rebuild, 0-2 new values (`rebuildMove`) | one target or helper X: every formula X = k o (k o S1) and X = S1 o S1 | X has a private helper. NOT: a helper used twice (X = w*(w+k); X = w*w+k) |
+| rebuild, 3-5 new (`deepNear`) | X = P +- rest, P the NEAREST few of S1, S1 o K, S1*S1; plus X = (P +- v) o k (+- k) with P next to y (`h=1`) | at least 3 private helpers. NOT, or only by luck: rest as large as P; X = (w*k +- k)*k; X = S1*S1*k; X = S1*S1/k; w used twice |
+| joint rebuild of 2-3 targets (`deepMove`) | - | runs only with a GPU, so never here; as a CPU patch already tested without gain (26a, 26b) |
+| 6 and more private helpers at once (x*y + z*w, all four new) | - | never |
+
+Not gaps by reading: quotients of large values (covered at 2 new values), values near the limit, reversed differences, products plus products of present values.
+Only a gap that also carries many solutions matters: with n present values S1*S1 has about n^4 formulas, w*(w+k) only about n^3, w*w about n^2.
+
+**Step 2, planting** (`census/plant.py`): 44 base values that are targets themselves + 4 hard targets per plant, each built by one structure with n = 2, 3, 4 or 6 private helpers, neutral start, q8, sp=0, fr1=0.
+Controls: structures of the same n that the reading calls covered. Counted: planted helpers all present in the shortest final set; also the excess over the planted length, which counts an equally short other way as found.
+24 plants (96 targets) per structure, 10 s each. **Gap = found less than half as often as the mean of the controls of the same n, and more excess.** The target sizes are the same within an n (34-44, 44-53, 50-58, 52-59 bits).
+**Step 3** for each gap: use in the bank, smallest patch, self-check (`GC_CHECK=1`), plants, then real puzzles with new seeds against sp=0 fr1=0. Pass mark (set by the coordination session): 0.8 shorter over 64 pairs on the 10-target cuts, or 1.0 over 12 full mixed puzzles; then a repeat by another session.
+
 ## R4: may the value 1 leave during the cooling? (seed 226, plan written 26 Dec before the runs)
 
 Asked for by the coordination session; second, independent sample to `gifted-mayer`'s M25 (seed 140). The engine never removes the value 1 while cooling although it costs an instruction; `fr1=1` allows it. Runner `relay/fr1.py`, engine `bin/gcrban` = `gcban` plus output of all
