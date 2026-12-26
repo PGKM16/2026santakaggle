@@ -100,17 +100,22 @@ For comparison, only about 0.15 of a better *full* start survives a hot run (`do
 
 * **Question.** The bank is 22-36 above the yardstick. Is that the engine or the yardstick? With 30 targets we cannot tell, because no run is ever near its limit. With 10 targets we can.
 * **Test, 2.7 core h.** The four cut-down puzzles of exp 43 with 10 targets, 16 new seeds of 150 s each (`experiments/bridge_size.py` with K = 10). Best so far 67 64 68 70.
-* **Reading, average of the best length / yardstick (now 1.185):**
-  * **1.13 or less** (3-4 instructions shorter): the engine misses a lot even here. Then any new move can be tried on these small puzzles in minutes instead of hours, which none of our failed engine tests could do, and work on a method is worth it.
-  * **1.17 or more:** 16 more seeds agree with the first 10; what looks like room is mostly the yardstick. Then the independent puzzles rest for good, and `docs/BOUNDS.md` is too optimistic for them.
-  * between: undecided.
+* **Yardstick checked before the runs (26 Dec, 01:10 UTC): not fair at this size, first marks withdrawn.** `docs/BOUNDS.md` (`beautiful-tesla`) fits, on 26 small instances with known or nearly certain optimum (thresholds 11-42),
+  optimum = 1.6 + 1.107 * threshold. For our four cuts (0281 0318 0481 0765: 55.9 55.9 56.5 58.7) that is 63.5 63.5 64.1 66.6, a ratio of 1.135. The first mark for "room" (1.13 or less) therefore asked for more than the expected optimum. It is a slight extrapolation, so the fit is only reported, not used as a mark.
+* **New marks, written before the runs: judged by the spread of the seeds.** Best so far 67 64 68 70 (10 runs each of 60-600 s). For each puzzle, *best* = shortest set of old and new runs together.
+  * *floor-like:* 3 or more of the 16 new seeds end at the best, and none is shorter than the old best;
+  * *room-like:* a new seed is shorter than the old best, or at most 1 of the 16 reaches the best;
+  * anything else: undecided.
+  * **Decision: 3 or 4 puzzles room-like = the engine gets trapped even at a third of the size,** and new moves can be tested here in minutes (mark for a move: more seeds at the best in the same time). **3 or 4 floor-like = no sign of missing room, the family rests, A is not run.** Otherwise undecided.
+  * Also noted for each run: when its best was reached (steps of about 6 s).
+  * What "room-like" does *not* show: that much room is left in the full puzzles. 150 s is short, so it can also mean that single runs are too short.
 * Limit: agreement between seeds of *one* engine does not prove an optimum.
 
 **Ready test bed for any new move:** the 12 oracle puzzles have an old and a shorter known program plus the list of changed helpers (`oracle/puzzles.json` on `claude/independent-puzzles`). Mark to beat: 3 of 12 in 2000 s.
 
 **Limit of all of this:** mostly one seed per puzzle and one instruction of known room, so nothing here proves that a floor is reached.
 
-**Order:** B first. If B ends at 1.17 or more, A is not run.
+**Order:** B first. A only if B is room-like.
 
 ### Considered and left out
 
