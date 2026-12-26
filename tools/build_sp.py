@@ -26,4 +26,33 @@ sub('walk.h', '            { PFS(22, "mul2a"); buildClasses();\n', '''          
 sub('deep_inc.h', '    if (lim >= 2) { kind = 4; PFS(27, "deepC2");\n', '''    if (lim >= 2) { kind = 4; PFS(27, "deepC2");
         if (oSp) { size_t j = nl.lb(max<u64>(1, (u64)sqrt((double)X))); auto f = [&](u64 w) { if (w > 1 && w <= L / w) add(w * w, w, 0, 2); }; up(j, 3, f); dn(j, 3, f); if (X > 3) { j = nl.lb(X / 2); auto g = [&](u64 w) { if (w <= L - w) add(2 * w, w, 0, 2); }; up(j, 1, g); dn(j, 1, g); } }
 ''')
+# plan=9: flooding. Restarts of bt seconds from the start program; helpers of earlier ends are forbidden with chance 1 - (1 - fp)^count (fp drawn per restart up to fmax).
+sub('gcg.cpp', "enumerate(w); bool der = w == 1; for (auto& r : rel)", "if (hasPban && pban.has(w)) return false; enumerate(w); bool der = w == 1; for (auto& r : rel)")
+sub('gc_inc.h', '    void runPlan(double secs) {\n', """    double flB = 14, flM = 0.3;
+    void runFlood(double secs) {
+        double t0 = clk(); best = cost(); bestSet = curSetOrdered(); startLen = best; vector<u64> S0 = bestSet; unordered_map<u64, int> cnt; set<u64> tg(P.targets.begin(), P.targets.end()); int gb = 1 << 30;
+        while (clk() - t0 < secs - 0.5 * flB) {
+            double p = cyc ? flM * rng.u() : 0; vector<u64> B; for (auto& k : cnt) if (rng.u() > pow(1 - p, k.second)) B.push_back(k.first);
+            int b = 6; while ((1u << b) < 4 * B.size() + 16) b++; pban.init(b); for (u64 v : B) pban.insert(v); hasPban = !B.empty();
+            loadSet(S0); pRbL = 0; touchR(); double sb = shrBest; coolLoop(clk(), min(flB, secs - (clk() - t0)), shi, slo); hasPban = false; endCycle();
+            vector<u64> C = curSetOrdered(); int c = cost(); gb = min(gb, c); if (c <= gb + 2) for (u64 v : C) if (!tg.count(v) && v > 1) cnt[v]++; fprintf(stderr, "fl p %.2f ban %zu end %d best %d\\n", p, B.size(), c, best); }
+    }
+    void runPlan(double secs) {
+        if (plan == 9) { runFlood(secs); return; }
+""")
+# plan=10: pool merging. First part pf of the time: restarts of bt s; then coolings of bs s from ps, where a share pq of the adds is drawn from the values of all earlier good ends.
+sub('gcg.cpp', "        u64 w = 0;\n        if (oSp > 0) {", """        u64 w = 0;
+        if (poQ > 0 && rng.u() < poQ) { for (int g = 0; g < 100; g++) { u64 c = pool[rng(pool.size())]; if (look(c) < 0 && pt.count(c) >= 1) { w = c; break; } } if (!w) return false; }
+        else if (oSp > 0) {""")
+sub('gcg.cpp', '    bool addOne() {', '    double poQ = 0, poF = 0.6, poC = 4, poS = 5, poP = 0.9; vector<u64> pool;\n    bool addOne() {')
+sub('gc_inc.h', '    double flB = 14,', """    void runPool(double secs) {
+        double t0 = clk(); best = cost(); bestSet = curSetOrdered(); startLen = best; vector<u64> S0 = bestSet; vector<pair<int, vector<u64>>> E; set<u64> tg(P.targets.begin(), P.targets.end()); int gb = 1 << 30;
+        for (int i = 0; clk() - t0 < secs - 1; i++) { bool ph1 = clk() - t0 < poF * secs; double left = secs - (clk() - t0);
+            if (ph1) { poQ = 0; loadSet(S0); pRbL = 0; coolLoop(clk(), min(flB, left), shi, slo); }
+            else { set<u64> U; for (auto& e : E) if (e.first <= gb + 6) for (u64 v : e.second) if (!tg.count(v)) U.insert(v); pool.assign(U.begin(), U.end()); poQ = poP; loadSet(E[rng(E.size())].second); pRbL = 0; coolLoop(clk(), min(poC, left), poS, slo); poQ = 0; }
+            touchR(); endCycle(); int c = cost(); gb = min(gb, c); E.push_back({c, curSetOrdered()}); fprintf(stderr, "%s %d pool %zu best %d\\n", ph1 ? "run" : "merge", c, pool.size(), best); }
+    }
+    double flB = 14,""")
+sub('gc_inc.h', '        if (plan == 9) {', '        if (plan == 10) { runPool(secs); return; }\n        if (plan == 9) {')
+sub('gc_inc.h', 'oSp = (int)c.get("sp", 1);', 'oSp = (int)c.get("sp", 1); flB = c.get("bt", 14); poF = c.get("pf", 0.6); poC = c.get("bs", 4); poS = c.get("ps", 5); poP = c.get("pq", 0.9); flM = c.get("fmax", 0.3);')
 subprocess.run(['g++', '-O3', '-march=native', '-std=c++20', '-pthread', '-w', str(dst / 'gcg.cpp'), '-o', sys.argv[2] if len(sys.argv) > 2 else 'bin/gcsp'], check=True); print('built')
