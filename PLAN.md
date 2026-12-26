@@ -82,6 +82,7 @@ Asked for by the coordination session, 19:48 UTC. **Known:** growth (`grow` of `
 **Power:** scatter 2.3 between seeds gives an error of about 1.1 for 8 pairs, so a true gain of 1.5 can be missed or faked.
 **Expectation of this session:** between -1 and +1: each line gets only half of the tries, and the last cooling at s = 5 starts from one program either way.
 **Checks before the start:** rows by md5; speed of this machine 44,700 50,000 50,700 39,800 additions per second (0849, 60 s, four at once); two 125 s trials per arm on 0849 (not a test puzzle) ran through with 21 runs each.
+**Log:** started 19:54 UTC; container restart at about 20:32 UTC, four runs were finished (0482, 0173), four unfinished ones (0518, 0386) lost after 11 minutes and started again from the beginning at 20:33 with the same seed.
 
 ## One cooling of 12 hours per puzzle: long mixed puzzles, high value limit (seed 225)
 
