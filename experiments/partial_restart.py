@@ -106,4 +106,4 @@ if sys.argv[1] == 'prep': neutral('scored_' + sys.argv[2], sys.argv[3], True)
 elif sys.argv[1] == 'run':
     D = {(r['k'], r['arm']) for r in map(json.loads, LOG.open())} if LOG.exists() else set()
     with ThreadPoolExecutor(4) as e: list(e.map(one, [(k, a) for k in KS for a in ('H25', 'H50', 'C') if (k, a) not in D])); show()
-else: show()
+elif sys.argv[1] == 'show': show()

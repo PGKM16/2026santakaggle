@@ -19,3 +19,4 @@ __pycache__/
 !/data/small_to_large.jsonl
 !/data/plant_digits.jsonl
 !/data/partial_restart.jsonl
+!/data/shi5_long.jsonl
