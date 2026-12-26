@@ -18,3 +18,4 @@ __pycache__/
 !/data/roomfull_*.jsonl
 !/data/small_to_large.jsonl
 !/data/plant_digits.jsonl
+!/data/partial_restart.jsonl
