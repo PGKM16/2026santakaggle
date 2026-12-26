@@ -20,3 +20,4 @@ __pycache__/
 !/data/plant_digits.jsonl
 !/data/partial_restart.jsonl
 !/data/shi5_long.jsonl
+!/data/polish_grown.jsonl
