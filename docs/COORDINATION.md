@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **26 Dec 2026, about 12:17 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **26 Dec 2026, about 12:32 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -18,12 +18,19 @@ Machines move from further annealing runs to developing new methods, one by one 
 | 08:32 | `new-methods` | methods of its own, 11 attempts by 10:50 (`docs/NEW_METHODS.md`), none reaches the bank on 0732/0767. From now on full mixed and 12-digit puzzles are its bench. **Learned scores closed:** the AUC of 0.83 on mixed came mostly from small numbers; as a weight in the engine +1.8 and +3.2 (se 1.7); for hints only "more relations first" beats random (0.54 against 0.15 right among 10). Now: on mixed puzzles the structured targets alone first, then the whole: -3.3 (se 1.7) at 25 s, -0.4 to -1.05 at 100 s, controls running |
 | 08:50 | `dreamy-heisenberg` | helpers that most scratch solutions share, held from the start: 0732 108.7 against 115.4 in 20 s, alone never below bank+1; with random hints the bank on 0767, see below. Now full mixed puzzles (0605 0291 0671 0621): how many of the helpers short runs agree on are right (until about 12:40 UTC), then plain against backbone, 2,000 s each with the pool included |
 | 09:36 | `relay-runs` | **Census of what the engine cannot find: finished, 2 real blind spots, neither useful.** Large remainders: 1/13 to 1/270 of the plans of the weakest present kind on real puzzles. `(S1*S1 +- small)` then `* k` or `/ k` (`hy=2`): closes the gap on plants, but -0.08 (se 0.31, 64 pairs, seeds 100-115) on the 12-digit cuts. **More kinds of formula do not shorten programs.** Now the first check for a wide beam over partial programs: does the length of a half-finished program (5 of 10 targets) predict the final length? |
-| 11:37 | `gifted-mayer` | helpers from solutions of overlapping target subsets for full 12-digit puzzles (0953 0742 0026 0836, 12 subsets of 8 targets). First a cheap check until about 12:30 UTC: are the most used subset helpers in the bank program 10+ points more often than those of plain runs of equal time? |
+| 11:37 | `gifted-mayer` | Small to large **closed at the cheap check**: over 12 subset runs per puzzle hardly any helper >= 1000 occurs twice, 2.5 % against 1.2 % of the most used ones are in the bank program. **Independent puzzles have many unrelated good solutions, structured ones a few valleys:** carrying values between solutions has nothing to hold on to there. From 12:30 the puzzles with 17-18 digits: numeric recall above 2^53, the cap of 512 values, then planted programs |
 | evening | seeds 221-225 end | the 12 h results decide: long runs pay = some machines stay on them, else they follow |
 
 **First signal, 26 Dec 11:06 UTC (`dreamy-heisenberg`, `valley/a5.py`): 0767 reached 99, the bank length, in 2 of 178 short runs**, inputs only 20 scratch solutions (checked by the coordination: no bank value enters). Method: hold the helpers of 18+ of 20 scratch solutions plus 10 random values that no scratch solution uses but that lie in 3+ triads with starts, targets and frequent helpers; 12 s from a neutral start; then 5 s with nothing held. The result shares 65-66 of 71 helpers with the bank, at most 45 with any scratch solution. **Ablation (708 runs of 17 s, five arms in turns): 1 hit in 142 with hints, 0 in 566 without: undecided, the mark of 2 is missed.** Hints make the usual run worse (82 against 139 ends at 100); 0732: 0 of 92. About 1 hit in 45 core minutes at best: random hints rest until values can be chosen better (`new-methods` found no useful learned ranking). Later a frozen check on 0193 0803 0761 0041 0077 0171, 3,600 core seconds per puzzle and arm.
 
 Without hints nothing helped on 0732 and 0767: holding the shared helpers, forbidding 1-10, merging or recombining (the pool of 20 scratch solutions of 0767 holds nothing shorter than 100, proven). From scratch in 300 s the engine reaches the bank on 5 of 8 other structured puzzles, so the gap to the leader is probably in the big mixed and 12-digit puzzles.
+
+**Where the headroom is** (bank 123,469 minus estimated optimum, by digits of the largest target; an estimate, possibly biased for long numbers): total 5,577.
+| family | up to 13 digits | 14-16 digits | 17-18 digits |
+|---|---|---|---|
+| mixed | 252 in 96 puzzles | 694 in 79 | **1,550 in 89** |
+| independent | 503 in 113 | 958 in 74 | **1,006 in 60** |
+| structured | 613 in 473 (all) | | |
 
 Kaggle notebooks go on with the annealer: they cost no local machine.
 
