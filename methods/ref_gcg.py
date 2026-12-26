@@ -1,0 +1,23 @@
+"""Reference, not a new method: the public slow-cooling engine (bin/gcg) from a neutral base-B start."""
+import json, subprocess, sys
+f, seed, secs = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]); O = dict(x.split('=') for x in sys.argv[4:])
+a, s, t = [list(map(int, l.split())) for l in open(f).read().strip().split('\n')]; L, R = a; s = s[1:]; t = [x for x in t[1:] if x not in s]
+B = 32 if L > 32 * max(t) / 32 else 16; one = 47; o = [['/', 0, 0, one]]; reg = {1: one}; free = list(range(len(s), 47)) + list(range(len(s))); c = free.pop(0)
+for d in range(2, B + 1): reg[d] = free.pop(0); o.append(['+', reg[d - 1], one, reg[d]])
+for x in t:
+    h = []
+    while x: h.append(x % B); x //= B
+    y = reg[h[-1]]
+    if len(h) == 1: continue
+    for d in h[-2::-1]:
+        o.append(['*', y, reg[B], c]); y = c
+        if d: o.append(['+', c, reg[d], c])
+open('p.csv', 'w').write('id,starting_values,targets,value_limit,registers\nX,"%s","%s",%d,%d\n' % (json.dumps(s), json.dumps(t), L, R)); open('best.csv', 'w').write('id,program\n')
+S = max(5, secs - float(O.pop('rest', 5))); open('jobs', 'w').write(f'J X {S} {seed} {len(o)}\n' + ''.join('%s %d %d %d\n' % tuple(x) for x in o))
+shi = O.pop('shi', '20'); open('cfg', 'w').write(f'q deep=1 h=1 M=200 shi={shi} slo=0.08 shr=0.03 ' + ' '.join(f'{k}={v}' for k, v in O.items()) + '\n')
+import os
+r = subprocess.run([os.environ.get('GCG', '/home/user/2026santakaggle/bin/gcg'), '--puzzles', 'p.csv', '--best', 'best.csv', '--jobs', 'jobs', '--threads', '1', '--secs', str(S), '--cyc', str(S), '--rb', '0.5', '--cfg', 'cfg', '--out', 'out'], capture_output=True, text=True)
+try:
+    l = open('out').read().split('\n'); i = [k for k, x in enumerate(l) if x.startswith('R ')][-1]; n = int(l[i].split()[3]); print('P', n); print('\n'.join(l[i + 1:i + 1 + n])); print('E')
+except Exception as e: print(repr(e), file=sys.stderr)
+print(r.stdout[-600:], r.stderr[-300:], file=sys.stderr)

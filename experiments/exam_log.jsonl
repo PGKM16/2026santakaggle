@@ -1,0 +1,4 @@
+{"method": "ref_gcg", "idea": "reference: public slow-cooling engine", "parent": "", "src": "methods/ref_gcg.py", "opt": "", "puzzle": "0732", "seed": 2, "limit": 55.0, "secs": 50.0, "len": 109, "over": 3}
+{"method": "ref_gcg", "idea": "reference: public slow-cooling engine", "parent": "", "src": "methods/ref_gcg.py", "opt": "", "puzzle": "0767", "seed": 2, "limit": 55.0, "secs": 50.1, "len": 100, "over": 1}
+{"method": "ref_gcg", "idea": "reference: public slow-cooling engine", "parent": "", "src": "methods/ref_gcg.py", "opt": "", "puzzle": "0767", "seed": 1, "limit": 55.0, "secs": 50.1, "len": 100, "over": 1}
+{"method": "ref_gcg", "idea": "reference: public slow-cooling engine", "parent": "", "src": "methods/ref_gcg.py", "opt": "", "puzzle": "0732", "seed": 1, "limit": 55.0, "secs": 50.1, "len": 107, "over": 1}
