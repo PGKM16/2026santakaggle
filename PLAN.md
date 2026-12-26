@@ -38,6 +38,18 @@ Known against W: a bent schedule brought nothing on full puzzles (O9) and 15 set
 **Order after W, set by the coordination session at 03:30 UTC (20 of 64 W runs done, none evaluated):** if W passes, W at 20 targets (same puzzles, 300 s, 8 seeds, with control) before M1; else M1 directly.
 **Check of `bin/gcmoves`** (30 s each, one cut): time shares per step as planned, joint rebuilds complete and are accepted (5,626 of 30,341 freed groups), incremental structures compared with their definition 3,451 times, 0 differences.
 
+**Result W (26 Dec 04:07 UTC, 64 runs, 2.7 core h, all programs replayed): mark not met.** Mean 68.58 against 69.13, paired -0.55 (se 0.31); 16 of 64 at the best known length against 10 (20 needed).
+
+| cut | control mean / shortest | W mean / shortest | W - control (se) | at best known: control, W |
+|---|---|---|---|---|
+| 0281 | 67.94 / 64 | 67.00 / 64 | -0.94 (0.72) | 1, 5 |
+| 0318 | 68.19 / 63 | 67.75 / 64 | -0.44 (0.53) | 1, 1 |
+| 0481 | 68.69 / 67 | 68.69 / 66 | 0.00 (0.56) | 4, 3 |
+| 0765 | 71.69 / 69 | 70.88 / 67 | -0.81 (0.65) | 4, 7 |
+
+* By the rule W does not go on to full puzzles by itself. The 95 % interval, -1.2 to +0.1, holds both the mark and no effect, so a gain of about half an instruction (half a doubling of time) is possible but not shown.
+* W has the lower mean, so M1 runs with it. **Fixed before M1 runs:** M1 = `jp=0.3 wa=0.10 wb=0.75`, same seeds. The mark counts against the control, as set. Whether the joint rebuild itself does anything is read only from M1 minus W, since a pass against the control could come from W.
+
 ## Cooler and longer on independent puzzles (seed 129), written 25 Dec before any run
 
 **Question** (coordination session): `shi=5`, 2000 s ended 2.9 above the start on average on 12 independent puzzles (seed 161, `gifted-mayer`; +1 +5 +6 +3 on these four). Does `shi=2.5` with 6000 s reach or beat the start?
