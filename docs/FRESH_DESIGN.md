@@ -292,3 +292,10 @@ Facts first (20 scratch solutions of gifted-mayer per puzzle):
 | Attempt | What | Result |
 |---|---|---|
 | 1 | 20 s from a neutral start, 13 seeds: plain / backbone (helpers in 18+ of 20) frozen / also half of the middle ones forbidden / only forbidden | 0732 mean 115.4 / **108.7** / 113.3 / 118.2; 0767 100.5 / 100.1 / 102.2 / 102.8. Freezing makes the run much faster, but nothing reaches the bank |
+| 2 | 12 s (0767) and 40 s (0732) runs, backbone frozen, 2, 4 or 8 random middle helpers forbidden | 0767, 180 runs: 80 at 100, none lower; 120 of 244 solutions kept have length 100, all different. 0732, 112 runs (stopped): 3 at 107, none lower |
+| – | `poolcool.cpp`: annealing inside the finite set of all pool values, with or without one-step values in 3+ triads | worse than the engine (0767 103-108 with the pool alone, 126+ with extra values), dropped |
+| 3 | 0767, 14 s, one of the 63 helpers present in 10+ of 20 forbidden, 2 seeds each | best 100 for 27, 101 for 28, more for 8; none lower. Leaving a common helper out usually costs 0 or 1 |
+
+**Correction of the rule (26 Dec, 09:26 UTC):** the coordination session does not want the bank programs looked at, not even for diagnosis. I had already done that for
+0732 0767 0801 0144 (facts above, and the lists of missing helpers). No bank value entered a run or a pool, except in a diagnosis run (`oracle.py`) that was stopped in its
+first minute and is not used. These four puzzles are no longer blind; a success needs confirmation on puzzles whose bank programs I have not opened.
