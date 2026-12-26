@@ -50,8 +50,11 @@ D = int(O.get('digits', Counter(len(str(x)) for x in t).most_common(1)[0][0]))  
 rand = [x for x in t if len(str(x)) == D]; cur = [x for x in t if len(str(x)) != D]
 if not cur or not rand: r.shuffle(t); cur, rand = t[:len(t) // 4], t[len(t) // 4:]
 q = int(g('q', 4)); nr = int(g('nr', 4)); n0 = int(g('n0', 4)); fin = g('fin', 0.35) * budget; st = -(-len(rand) // q); a0 = g('a0', 0.2) * budget; per = (budget - fin - a0) / st / nr * par
+FROM = O.get('from')     # a complete program instead of the growth
+if FROM: p = [[x.split()[0], *map(int, x.split()[1:])] for x in open(FROM) if x.strip()]; cur = list(t); rand = []; VALID.append((len(p), p)); fin = 0
 M = int(g('lines', 1)); log = []
-if M > 1:     # tournament: M independent lines through the first up random targets (one common order), share fl of the time; the shortest line goes on
+if FROM: log = [f'from {len(p)}']
+elif M > 1:     # tournament: M independent lines through the first up random targets (one common order), share fl of the time; the shortest line goes on
     order_ = r.sample(rand, min(int(g('up', 6)), len(rand))); ql = int(g('ql', 2)); steps = [cur] + [cur + order_[:i + ql] for i in range(0, len(order_), ql)]; Tl = g('fl', 0.35) * budget / M / (len(steps) + 1) * par
     def line(i):
         x = None; h = []
@@ -76,6 +79,36 @@ while rand:
     G = [cur + r.sample(rand, min(q, len(rand))) for _ in range(nr)]; G = [G[0]] * nr if g('same', 0) else G; per = max(0.3, (budget - fin - (time.time() - t0)) / -(-len(rand) // q) / nr * par); p, cur, l = stage(G, per, g('sg', 5), p, g('hold', 0)); rand = [x for x in rand if x not in cur]; log.append(f'{len(cur)}:{l}'); print('%.0fs' % (time.time() - t0), log[-1], 'per run %.1f' % per, file=sys.stderr, flush=True)
 def show(p): print('P', len(p)); print('\n'.join('%s %d %d %d' % tuple(x) for x in p)); print('E', flush=True)
 if VALID: show(min(VALID)[1])
+def cones(p):     # target -> number of instructions that only this target needs; and the instructions needed for a set of targets
+    reg = {}; dep = []; at = {}
+    for i, (x, v) in enumerate(zip(p, vals(p))): dep.append([reg[y] for y in x[1:3] if y in reg]); reg[x[3]] = i; at.setdefault(v, i)
+    def need(T):
+        S = set(); Q = [at[x] for x in T if x in at]
+        while Q:
+            i = Q.pop()
+            if i not in S: S.add(i); Q += dep[i]
+        return S
+    C = {x: need([x]) for x in t}; c = Counter(i for x in t for i in C[x]); return {x: sum(c[i] == 1 for i in C[x]) for x in t}, need
+# rg=N: drop N targets of a complete program (dk=1: more likely the more private instructions they have, 0: at random), grow them back in groups of q; rg=0 with cy: only reheats, the control
+cy = g('cy', 0)     # seconds per cycle
+if cy:
+    pr = int(g('rg', 8)); RT = [x for x in t if len(str(x)) == D]; best = p; hist = []; dr = []
+    while time.time() - t0 < budget - (0 if FROM else fin) - 0.6 * cy:
+        S = min(cy, budget - (0 if FROM else fin) - (time.time() - t0))
+        if not pr: x, _, l = stage([t] * int(g('rn', 3)), S / int(g('rn', 3)) * par, g('sg', 5), p)
+        else:
+            c, need = cones(p); w = {x: (c[x] + 0.1) ** g('dk', 1) for x in RT}; out = []
+            while len(out) < min(pr, len(RT) - 2): v = r.choices(list(w), list(w.values()))[0]; out.append(v); del w[v]
+            cur = [x for x in t if x not in out]; N = need(cur); V = vals(p); x = order([V[i] for i in sorted(N)]); n1 = x and len(x); ns = -(-len(out) // q); rr = int(g('rn', 3)); x = x or p
+            while out:
+                G = [cur + r.sample(out, min(q, len(out))) for _ in range(rr)]; x, cur, l = stage(G, S / ns / rr * par, g('sg', 5), x); out = [v for v in out if v not in cur]
+            dr.append(n1)
+        n = len(x); hist.append(n)
+        if n <= len(p) + g('tol', 0): p = x
+        if n < len(best): best = x
+    p = best; print('cycles', len(hist), hist, 'after drop', dr, 'start', log[-1], 'best', len(best), file=sys.stderr); log.append(f'rg{hist} drop{dr}')
+if FROM:
+    b = min(VALID)[0]; show(min(VALID)[1]); print('end', b, ' '.join(log), '%.0fs' % (time.time() - t0), file=sys.stderr); sys.exit()
 nf = int(g('nf', 1)) * (par if par > 1 else 1); left = (budget - (time.time() - t0)) / nf * par
 p2, _, l = stage([t] * nf, left, g('sf', 5), p, 0); b = min(VALID)[0] if VALID else None; b and show(min(VALID)[1])
 print('sets without registers', nraw[0], file=sys.stderr); print('end', b, 'per run %.1fs' % per, ' '.join(log), 'final', l, '%.0fs' % (time.time() - t0), file=sys.stderr)
