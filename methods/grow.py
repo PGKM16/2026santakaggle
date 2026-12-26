@@ -16,7 +16,7 @@ def run(j):
         if start: json.dump(start, open(d + '/start.json', 'w')); X = ['start=' + d + '/start.json']
         if start and hold:
             H = sorted(set(vals(start)) - set(t) - set(s) - {0, 1}); X += ['hints=' + ','.join(map(str, H)), 'hrel=' + str(hold)]
-        x = subprocess.run([sys.executable, ROOT + '/methods/ref_gcg.py', d + '/p', str(sd), str(T), 'rest=0', 'min=0.3', 'exe=sp', 'shi=' + str(shi), *X], cwd=d, capture_output=True, text=True); o = x.stdout.split('\n')
+        x = subprocess.run([sys.executable, ROOT + '/methods/ref_gcg.py', d + '/p', str(sd), str(T), 'rest=0', 'min=0.3', 'fb=1', 'exe=sp', 'shi=' + str(shi), *X], cwd=d, capture_output=True, text=True); o = x.stdout.split('\n')
     if not o[0].startswith('P'): print(x.stderr[-200:], file=sys.stderr); return None
     return [[x.split()[0], *map(int, x.split()[1:])] for x in o[1:1 + int(o[0].split()[1])]]
 ex = ThreadPoolExecutor(par); k = [0]
@@ -31,7 +31,7 @@ if not cur or not rand: r.shuffle(t); cur, rand = t[:len(t) // 4], t[len(t) // 4
 q = int(g('q', 4)); nr = int(g('nr', 4)); n0 = int(g('n0', 4)); fin = g('fin', 0.35) * budget; st = -(-len(rand) // q); a0 = g('a0', 0.2) * budget; per = (budget - fin - a0) / st / nr * par
 p, _, l = stage([cur] * n0, a0 / n0 * par, 20, None); log = [f'{len(cur)}:{l}']
 while rand:
-    G = [cur + r.sample(rand, min(q, len(rand))) for _ in range(nr)]; G = [G[0]] * nr if g('same', 0) else G; p, cur, l = stage(G, per, g('sg', 5), p, g('hold', 0)); rand = [x for x in rand if x not in cur]; log.append(f'{len(cur)}:{l}')
+    G = [cur + r.sample(rand, min(q, len(rand))) for _ in range(nr)]; G = [G[0]] * nr if g('same', 0) else G; per = max(0.3, (budget - fin - (time.time() - t0)) / -(-len(rand) // q) / nr * par); p, cur, l = stage(G, per, g('sg', 5), p, g('hold', 0)); rand = [x for x in rand if x not in cur]; log.append(f'{len(cur)}:{l}'); print('%.0fs' % (time.time() - t0), log[-1], 'per run %.1f' % per, file=sys.stderr, flush=True)
 print('P', len(p)); print('\n'.join('%s %d %d %d' % tuple(x) for x in p)); print('E', flush=True)
 nf = int(g('nf', 1)) * (par if par > 1 else 1); left = (budget - (time.time() - t0)) / nf * par
 b = len(p); p2, _, l = stage([t] * nf, left, g('sf', 5), p, 0)
