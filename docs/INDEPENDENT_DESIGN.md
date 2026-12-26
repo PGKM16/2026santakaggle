@@ -5,7 +5,8 @@ profile of the engine. **[M]** measured, **[E]** estimate, **[G]** guess. Bank 1
 
 ## Short answer
 
-* **No method survives that I would expect to save several instructions on many puzzles.** Every obvious family is closed by at least one test.
+* **No method survives that I would expect to save several instructions on many puzzles.** Every obvious family is closed by at least one test,
+  the last one tonight (`shi=2.5` for 6000 s: 0 of 8). The present engine is closed for this family.
 * **One untested combination is worth one test:** growing the target set *with selection at every size* (part 3, A). Honest expectation: 0 to 2
   instructions per puzzle better than a plain run of the same length, which would not reach the bank on most puzzles. Chance of passing its mark: about 1 in 6 [G].
 * **More useful is a decision test (part 3, B):** is there room at all? On 10 of the 30 targets the engine needs a few minutes, so many seeds are cheap.
@@ -20,7 +21,7 @@ profile of the engine. **[M]** measured, **[E]** estimate, **[G]** guess. Bank 1
 | 6000 s | 1 of 8 reached a known shorter length (0411); 0 of 4 at 190-210 | seeds differ by up to 5; ends 0-14 above | G25, seed 55 |
 | `shi=10` / `shi=4`, 2000 s, from old programs with known room | 0 of 12 / 1 of 12 | the less is melted, the closer to the start, never past it | seed 124 |
 | `shi=5` from the bank, first runs | 0 of 12, sets 2.9 above | same | M15, seed 161 |
-| **`shi=2.5`, 6000 s, from the bank** | running, due about 01:10 UTC on 26 Dec | | G36, seeds 210 and 129 |
+| **`shi=2.5`, 6000 s, from the bank** | **0 of 8**, sets 2.6 above the start (se 0.5); four of them kept 58-67 % of the bank's helpers | three times the time at half the temperature gives no gain over `shi=5`, 2000 s; the best set fits 48 registers in all eight, so placement is not the obstacle | G36, seeds 210 and 129 |
 | Leash (price for lost helpers) | 0 of 12, +1.1 | holds 76 % of the program, comes back to the start | `meta-analysis` |
 | One region melted, rest frozen | 0 of 48 (24 puzzles, 12 of them independent) | returns to the start length | T4b |
 | Oracle: the region of the known better program is given | 3 of 12; 9 miss a length that was in reach | so choosing a region better does not help either | `independent-puzzles`, seed 125 |
