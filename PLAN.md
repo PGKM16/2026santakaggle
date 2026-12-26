@@ -47,6 +47,12 @@ Half = value set for 5 of the 10 targets of a cut (first five of the shuffle), c
 **Reading, fixed before:** (1) r(half length, total) inside a puzzle at least 0.5, or true differences between halves of equal length with sd at least 1 (then a better score than length could exist); and
 (2) the best total of a puzzle's 12 halves is at most the mean of a normal 150 s run (68.6 68.4 68.2 71.6) on at least 3 of 4 puzzles. Both needed; otherwise the beam is closed.
 
+**Result (48 halves, 96 completions, 1.3 core h): the rank predicts very well, but condition 2 fails, CLOSED by the rule.**
+(1) passed: r(half length, total) +0.90 (se 0.03), slope +0.93: an instruction saved in the half is still saved at the end. Halves of equal length differ only by sd 0.55 beyond the noise, so a score finer than length has little to choose from.
+(2) failed, 1 of 4 puzzles: best total 69 68 69 74 against 68.6 68.4 68.2 71.6 for the mean normal run. The rest costs about 30.6 whatever the half looks like (30.4 30.5 31.5 30.2).
+Read afterwards, not planned: taking the shortest of 12 halves and finishing it (280 s) gives 70.7 on average, a normal 150 s run 69.2. Fixing half of the program costs more than the selection wins back.
+Limits: only a cut in the middle with 5 + 5 targets, halves of 20 s, engine completions instead of exact ones; a beam with thousands of halves or small steps of one target was not tested.
+
 ## R4: may the value 1 leave during the cooling? (seed 226, plan written 26 Dec before the runs)
 
 Asked for by the coordination session; second, independent sample to `gifted-mayer`'s M25 (seed 140). The engine never removes the value 1 while cooling although it costs an instruction; `fr1=1` allows it. Runner `relay/fr1.py`, engine `bin/gcrban` = `gcban` plus output of all
