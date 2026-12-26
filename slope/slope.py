@@ -58,8 +58,8 @@ def run():
     def f(x):
         s, z, k = x; tag = f'sl{s}_{z}_{k}'
         if tag in D: return
-        d = r.leg(P, k, A[k], 20, z, tag, cool=s, exe=r.R / 'bin/gcrban', extra=' fr1=0', rep=REP); o = (r.TMP / f'{tag}.log').read_text()
-        d.update(low=[min(int(y.split('/')[0]) for y in l.split('len')[1].split()) for l in o.split('\n') if 'POP s' in l], stat=[l for l in o.split('\n') if l.startswith('  RB') or ' adds ' in l][:4]); d.pop('startprog'); r.save(P, d, LOG)
+        d = r.leg(P, k, A[k], 20, z, tag, cool=s, exe=r.R / 'bin/gcstep', extra=' fr1=0', rep=REP); o = (r.TMP / f'{tag}.log').read_text()
+        d.update(low=[min(int(y.split('/')[0]) for y in l.split('len')[1].split()) for l in o.split('\n') if 'POP s' in l], stat=[l for l in o.split('\n') if l.startswith(('  RB', 'CFG', '  LAST'))][:4]); d.pop('startprog'); r.save(P, d, LOG)
     J = [(s, z, k) for z in SEEDS for s in SECS for q in zip(LONG, MID) for k in q]
     with ThreadPoolExecutor(4) as e: list(e.map(f, J))
 def report():

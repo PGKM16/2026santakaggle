@@ -55,12 +55,14 @@ Limits: only a cut in the middle with 5 + 5 targets, halves of 20 s, engine comp
 
 ## Slope: does computing time pay more on long numbers? (seeds 118, 119, plan written 26 Dec before the runs)
 149 mixed and independent puzzles with 17-18 digit targets hold an estimated 2,560 of the 5,577 instructions still possible; most tests used 12-15 digits. Long (18 digits): 0494 0899 0476 0254 (bank 195 193 187 194). Middle (15 digits):
-0849 0508 0397 0012 (bank 169 171 167 159). `slope/slope.py`, engine gcrban with fr1=0, q8, shi=20, 400 s and 1600 s, 2 seeds, 32 runs, 8.9 core h.
+0849 0508 0397 0012 (bank 169 171 167 159). `slope/slope.py`, engine gcstep (gcrban, fr1=0, with the correction below), q8, shi=20, 400 s and 1600 s, 2 seeds, 32 runs, 8.9 core h.
 **Start** (same kind in both classes, nothing from a known program): 43 shared small values, every target taken apart backwards as t = q*m +- r. Starts 367 373 368 377 (long) and 309 317 304 291 (middle); base 32 would need over 512 values.
 **Measure:** shortest final set. Slope = (L400 - L1600) / 2 / L400 per doubling, mean of 2 seeds per puzzle, error over the 4 puzzles of a class. Distance to the bank at 1600 s. Adds and rebuilds that succeed per second.
 **Reading, fixed before:** slope of the long class at least 1.3 times the middle one = computing time goes there first; about equal = nothing special; smaller and a larger distance = stuck, a case for a new move. With 4 puzzles per class the error is large: a ratio is
 only called shown if the difference of the slopes is at least 2 errors. Also: which targets cost most in the bank programs of the long four.
-(Trap found on the way: runs of 24-60 s hang on these sets, the last cooling step gets no time left. Not seen at 2000 s; checked in the first 400 s round.)
+**Fault in the engine's population cooling, found here:** at the end of the last temperature step every copy that has no 48-register program yet is tried for 1 s, and that time was taken from the copies still to come. With 8 unplaceable copies a
+run under about 520 s (last step = 1/24 of it) gets a negative time and never ends: seen at 24, 60 and 400 s on 18 digits. Longer runs do not hang, but their last copies cool the coldest step for less time (2000 s: about 7.7 instead of 10.4 s for the 8th).
+Corrected in `tools/build_step.py` -> `bin/gcstep`, used for all 32 runs. The first two runs (400 s, seed 118: 0849 181, 0508 202, old build) were dropped and are repeated.
 
 ## R4: may the value 1 leave during the cooling? (seed 226, plan written 26 Dec before the runs)
 
