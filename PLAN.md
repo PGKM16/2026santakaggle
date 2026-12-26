@@ -10,6 +10,16 @@ First all 12 with `fr1=1`, then the same 12 with `fr1=0`, same engine file and s
 **Reading fixed beforehand (final sets, paired by puzzle):** `fr1=1` shorter by 1.0 or more = standard setting for mixed; 0.3 or less = no use; between = read together with `gifted-mayer`'s 12. Also: final sets that contain a 1 per arm; interim comparison of the first arm with
 the seed-140 sets of M14 (another seed, so weaker than the paired arm).
 
+## Notes: unused directions for 12-digit targets, not the annealer (26 Dec, reading only, nothing computed; all judgements are guesses)
+
+Read: `docs/INDEPENDENT_DESIGN.md` (`adoring-maxwell`), step 1 of the move diagnosis (`independent-puzzles`, 1b9b458), the table of the coordination file.
+Frame: on the cuts to 10 targets the best programs (63 63 64 67) already sit within 0.5 of the length expected as optimum (63.5 63.5 64.1 66.6). So a new search can only win there by getting to 63-67 *faster* than 1500 s per run, not by going far below.
+
+* **Wide beam over whole programs, target by target.** Keep thousands of partial programs; finish the next target exactly by meet in the middle (2-4 new values) and rank the many equally short completions by how close they bring the *other* targets. Found no trial: optimizer A built targets with one program at a time,
+  exp 43 grew one program with the annealer, Q29 judged the early values only. Against it: Q29 found the ranking of early values by a weak completion no better than chance, and one completion took 1.38 s; the ranking function decides everything. First check would be: does the rank of a half-finished program predict its final length?
+* **Exact joint completion of the last targets.** Given the shared values of a good program, solve the last 2-3 targets together, allowing new values that serve both. Close to E22-E31 (from finished programs, 0-1 hits in 2,300), so weak on its own; perhaps useful as the last step of a beam.
+* **Not really unused:** backward splitting, genetic mixing, exact choice over a pool, dictionary first, ruin and recreate, instruction-list annealing: all have a negative test.
+
 ## Relay runs (R1-R3, branch `claude/relay-runs`, seeds 100-119): plan written 25 Dec, before any run
 
 **Question:** do chained partial melts (each run starts from the last result) beat independent runs at equal total time? Everything is in `relay/`: `relay.py` (runner), `puzzles.json`, `results.jsonl` (one line per run, with
