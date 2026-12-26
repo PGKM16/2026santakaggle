@@ -1,4 +1,4 @@
-"""Controls for the growth method: single coolings through the same grow/ref_gcg.py (plan in PLAN.md).  P1 = one of 1600 s, P2 = the better of two of 800 s; compact start of slope/, shi 20, seed 118.   python3 grow/plain.py run | report"""
+"""Controls for the growth method: single coolings through the same grow/ref_gcg.py (plan in PLAN.md).  P1 = one of 1600 s, P2 = the better of two of 800 s; compact start of slope/, shi 20.   python3 grow/plain.py run [SEED=118] | report"""
 import json, os, re, statistics as st, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 import run as g
@@ -13,7 +13,7 @@ def cool(p, start, seed, secs):
     return dict(start=int(re.search(r'start (\d+)', c)[1]), set=min([*map(int, re.search(r'ends ([\d ]+)', c)[1].split())] + ([len(b)] if b else [])), prog=b, add=int(re.search(r'add (\d+)', c)[1]))
 def done(): return {x['tag']: x for x in map(json.loads, open(LOG))} if LOG.exists() else {}
 def run(secs=1600):
-    P, A = all_starts(); D = done()
+    global Z; Z = int(sys.argv[2]) if len(sys.argv) > 2 else Z; P, A = all_starts(); D = done()
     def f(j):
         k, a = j; t = time.time()
         try:
