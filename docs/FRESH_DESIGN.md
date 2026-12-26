@@ -223,7 +223,12 @@ start: +2.25 against +1.42. The instruction mark is met by one puzzle; the avera
 Not stopped too early as far as visible: mean length of the 8 copies above the start 2.17, 2.24, 2.11, 1.83, 1.85 over the last five steps (s .34 to .20),
 final spread 2.1 (2.6 in seed 193 at slo 0.08, other puzzles). Bank 123,508, replayed with the second checker.
 
-### Warmer end, paired test (from 25 Dec, 23:26 UTC): running
+### Warmer end, paired test (26 Dec): no difference, slo stays at 0.08
 
 Seed 211, shi 5, 2000 s, slo 0.2 and slo 0.08 side by side from the same start and seed on 0605 0140 0291 0148 0349 0172, bank 123,495. Rule fixed beforehand:
 0.2 replaces 0.08 only if its mean is at least 0.5 shorter and it wins no fewer instructions; otherwise 0.08 stays and the question is closed.
+
+**Result (6.7 core hours):** end minus start (set sizes), slo 0.2 / 0.08: 0605 +2/+2, 0140 +2/+1, 0291 **-2**/+1, 0148 +5/+3, 0349 +2/+4, 0172 +5/+4.
+Means +2.33 / +2.50, paired difference -0.17 (se 0.79); shortest fitting programs +3.67 / +3.50. 0.2 won 2 instructions (0291 147 -> 145), 0.08 none, but the
+required 0.5 is missed, so slo stays at 0.08 and the question is closed. With the 12 pairs of seeds 202/140 the mean difference over 18 pairs is +0.11.
+Bank 123,493, replayed with the second checker.
