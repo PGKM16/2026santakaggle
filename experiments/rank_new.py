@@ -3,11 +3,12 @@ right = helper of the bank program. Compared: random choice, number of relations
 import json, sys; sys.path[:0] = ['.', 'experiments']
 import numpy as np; from collections import defaultdict, Counter
 from cand_model import table, fit, auc, F; from exam import puzzle; from santa.core import *
+import os; FREQ = float(os.environ.get("FREQ", 0.5))
 if __name__ == '__main__':
     B = read_submission(sys.argv[1]); G = defaultdict(list); [G[r['k']].append(set(r['vals'])) for f in sys.argv[2:] for r in map(json.loads, open(f))]; D = {}
     for k, E in G.items():
         p = puzzle(k); T = set(p.targets); st = set(p.starts); b = set(values_of(p, B['scored_' + k])); U = set().union(*E) | T | st; c = Counter(v for e in E for v in e)
-        S = {v for v in U if c[v] >= 2} | T | st; u, X = table(S, T, p.limit); n = np.expm1(X[:, [4, 6, 8, 10]]).sum(1); ok = (n >= 2.5) & ~np.isin(u, sorted(U | {1})); D[k] = u[ok], X[ok], np.isin(u[ok], sorted(b)), n[ok]
+        S = {v for v in U if c[v] >= FREQ * len(E)} | T | st; u, X = table(S, T, p.limit); n = np.expm1(X[:, [4, 6, 8, 10]]).sum(1); ok = (n >= 2.5) & ~np.isin(u, sorted(U | {1})); D[k] = u[ok], X[ok], np.isin(u[ok], sorted(b)), n[ok]
     tot = defaultdict(list); W = {}
     for k in D:
         w = W[k] = fit(np.vstack([D[q][1] for q in D if q != k]), np.concatenate([D[q][2] for q in D if q != k]).astype(float)); u, X, y, n = D[k]
