@@ -55,4 +55,13 @@ sub('gc_inc.h', '    double flB = 14,', """    void runPool(double secs) {
     double flB = 14,""")
 sub('gc_inc.h', '        if (plan == 9) {', '        if (plan == 10) { runPool(secs); return; }\n        if (plan == 9) {')
 sub('gc_inc.h', 'oSp = (int)c.get("sp", 1);', 'oSp = (int)c.get("sp", 1); flB = c.get("bt", 14); poF = c.get("pf", 0.6); poC = c.get("bs", 4); poS = c.get("ps", 5); poP = c.get("pq", 0.9); flM = c.get("fmax", 0.3);')
+# hints: values (environment HINTS) that count as targets while s > hrel, then ordinary spares
+sub('gcg.cpp', '    void coolLoop(double c0, double T, double hi, double lo) {\n', """    vector<u64> hints; double hRel = 1; bool hintOn = false;
+    void setHints(bool on) { for (u64 v : hints) { int x = look(v); if (x < 0 || isS[x]) continue; bool t = false; for (u64 q : P.targets) t |= q == v; if (t) continue; isT[x] = on; setRemM(x); } hintOn = on; if (Rok) calcM(); }
+    void coolLoop(double c0, double T, double hi, double lo) {
+        if (!hints.empty()) setHints(hi > hRel);
+""")
+sub('gcg.cpp', 'sNow = s; gcUp', 'sNow = s; if (hintOn && s <= hRel) setHints(false); gcUp')
+sub('gcg.cpp', 'if (det) { double t = nowSec() - c0;', 'if (hintOn) setHints(false);\n        if (det) { double t = nowSec() - c0;')
+sub('gcg.cpp', 'w->trPath = trP.empty()', 'if (const char* h = getenv("HINTS")) { istringstream is(h); u64 v; while (is >> v) w->hints.push_back(v); } w->hRel = C.get("hrel", 1); w->trPath = trP.empty()')
 subprocess.run(['g++', '-O3', '-march=native', '-std=c++20', '-pthread', '-w', str(dst / 'gcg.cpp'), '-o', sys.argv[2] if len(sys.argv) > 2 else 'bin/gcsp'], check=True); print('built')

@@ -2,8 +2,15 @@
 import json, subprocess, sys
 f, seed, secs = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]); O = dict(x.split('=') for x in sys.argv[4:])
 a, s, t = [list(map(int, l.split())) for l in open(f).read().strip().split('\n')]; L, R = a; s = s[1:]; t = [x for x in t[1:] if x not in s]
-B = 32 if L > 32 * max(t) / 32 else 16; one = 47; o = [['/', 0, 0, one]]; reg = {1: one}; free = list(range(len(s), 47)) + list(range(len(s))); c = free.pop(0)
+import os
+HI = [int(x) for x in O.pop('hints', '').split(',') if x]; tt = t; t = t + [x for x in HI if x not in t and x not in s]   # hints: extra values in the start program, held while hot
+if HI: os.environ['HINTS'] = ' '.join(map(str, HI))
+B = 32 if L > 32 * max(t) / 32 else 16; pre = json.load(open(O.pop('start'))) if 'start' in O else []; one = 47; o = pre + [['/', 0, 0, one]]; reg = {1: one}; free = list(range(len(s), 47)) + list(range(len(s))); c = free.pop(0)
 for d in range(2, B + 1): reg[d] = free.pop(0); o.append(['+', reg[d - 1], one, reg[d]])
+if pre:     # values the start program already makes need no chain
+    q = s + [0] * (R - len(s)); have = set()
+    for op, i, j, d in pre: a, b = q[i], q[j]; q[d] = a + b if op == '+' else a - b if op == '-' else a * b if op == '*' else a // b; have.add(q[d])
+    t = [x for x in t if x not in have]
 for x in t:
     h = []
     while x: h.append(x % B); x //= B
@@ -12,7 +19,7 @@ for x in t:
     for d in h[-2::-1]:
         o.append(['*', y, reg[B], c]); y = c
         if d: o.append(['+', c, reg[d], c])
-open('p.csv', 'w').write('id,starting_values,targets,value_limit,registers\nX,"%s","%s",%d,%d\n' % (json.dumps(s), json.dumps(t), L, R)); open('best.csv', 'w').write('id,program\n')
+open('p.csv', 'w').write('id,starting_values,targets,value_limit,registers\nX,"%s","%s",%d,%d\n' % (json.dumps(s), json.dumps(tt), L, R)); open('best.csv', 'w').write('id,program\n')
 exe = {'sp': 'bin/gcsp', 'fl': 'bin/gcfl'}.get(O.pop('exe', ''), 'bin/gcg'); S = max(5, secs - float(O.pop('rest', 5))); open('jobs', 'w').write(f'J X {S} {seed} {len(o)}\n' + ''.join('%s %d %d %d\n' % tuple(x) for x in o))
 shi = O.pop('shi', '20'); open('cfg', 'w').write(f'q deep=1 h=1 M=200 shi={shi} slo=0.08 shr=0.03 ' + ' '.join(f'{k}={v}' for k, v in O.items()) + '\n')
 import os
