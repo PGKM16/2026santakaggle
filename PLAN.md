@@ -85,6 +85,9 @@ Of the plans that became the best of their call, the share by position in the ke
 **Reading:** time, not the candidates kept. The far end of the list yields almost nothing, so M=600 mostly buys candidates that are rarely used. Kinds 4 and 5 take 16-26 % of the time and give 17-26 % of the accepted rebuilds; kind 7 gives the most per time among 4, 5 and 7 (about 2,000 accepted per 10^9 cycles against 750-1,100 and 200-600). If anything is built, a cheaper kind 4 and 5 is the candidate. The clock reads and the sorting of the lists cost these runs a little time.
 **Strength of t3:** the source has no default other than off; the only value ever used is 2 (T1, a tie). At 2 it takes 0.3-0.4 % of the time and gives 80 accepted rebuilds per run (one run), too few to show in 64 pairs. Set to **t3=32**, about 5 % of the time. Its yield, 50-110 accepted per 10^9 cycles, is the lowest of all kinds.
 **Expectation of this session:** both arms closed (less than 0.4 shorter), t3 rather slightly worse.
+**Changed by the coordination session, 04:42 UTC (M=600 just started):** t3 is dropped on its yield, not run. In its place **rb=0.85** (share of the time in rebuilds, now 0.5), same seeds, same marks; `adoring-maxwell` runs rb=0.7. rb changes the ratio of additions to rebuilds, not the cost per rebuild, so accepted rebuilds per run are reported too.
+Correction to "all else" above: with rb=0.5 half of the time goes to rebuild calls by design, so "all else" is about 50 % additions and removals and the rest, 11-22 %, the preparation of rebuilds (choice of the value, what it frees, the values left).
+**Expectation for rb=0.85, before the run:** worse or no difference; T1 found nothing for rb 0.7 against 0.5 (-0.17 points, se 0.32-0.42), and with few additions the live set is renewed more slowly.
 
 ## Cooler and longer on independent puzzles (seed 129), written 25 Dec before any run
 
