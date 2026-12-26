@@ -1,20 +1,14 @@
-"""Diagnosis on mixed TRAINING puzzles: does a short run with 30 hubs held rank hub sets? Hubs = most used helpers of the bank program; x of them replaced by the most used helpers of a plain end
-that are not in the bank program. argv: bank csv, ends jsonl, out, puzzles..."""
-import json, random, sys, subprocess, tempfile, os; sys.path[:0] = ['.', 'experiments']
-from collections import Counter; from concurrent.futures import ThreadPoolExecutor
+"""Diagnosis on mixed TRAINING puzzles: does a short run with 30 helpers held rank sets of helpers? 30 random helpers of the bank program, x of them replaced by wrong helpers of like size from a plain end. argv: bank csv, ends jsonl, out, puzzles..."""
+import json, math, random, sys, subprocess, tempfile, os; sys.path[:0] = ['.', 'experiments']
+from concurrent.futures import ThreadPoolExecutor
 from exam import puzzle, parse; from santa.core import *
 bank, ends, out, *ks = sys.argv[1:]; B = read_submission(bank); R = os.getcwd() + '/'; E = {}
 for r in map(json.loads, open(ends)): E.setdefault(r['k'], []).append(r['vals'])
-def uses(V):     # number of relations inside the set, large helpers only
-    V = sorted(V); S = set(V); c = Counter()
-    for i, a in enumerate(V):
-        for b in V[i:]:
-            for z in {a + b, a * b}:
-                if z in S and a > 1: c[a] += 1; c[b] += 1; c[z] += 1
-    return c
-def sets(k, x, i):
-    p = puzzle(k); io = set(p.targets) | set(p.starts); b = set(values_of(p, B['scored_' + k])) | io; c = uses(b); H = [v for v, _ in c.most_common() if v not in io and v > 32][:30]
-    w = set(E[k][i % len(E[k])]) | io; cw = uses(w); X = [v for v, _ in cw.most_common() if v not in b and v > 32][:30]; r = random.Random(f'{k}{x}{i}'); return r.sample(H, 30 - x) + r.sample(X, x)
+def sets(k, x, i):     # 30 random right helpers, x of them replaced by the wrong helper of a plain end that is nearest in size
+    p = puzzle(k); io = set(p.targets) | set(p.starts); b = set(values_of(p, B['scored_' + k])) - io; r = random.Random(f'{k}{i}'); H = r.sample(sorted(v for v in b if v > 32), 30)
+    X = [v for v in E[k][i % len(E[k])] if v not in b and v > 32]
+    for j in range(x): w = min(X, key=lambda v: abs(math.log(v / H[j]))); X.remove(w); H[j] = w
+    return H
 def go(j):
     T, k, x, i = j; h = sets(k, x, i)
     with tempfile.TemporaryDirectory() as d: o = parse(subprocess.run([sys.executable, R + 'methods/ref_gcg.py', R + f'runs/tmp/{k}.txt', str(i + 1), str(T), 'rest=0', 'exe=sp', 'hrel=0.01', 'hints=' + ','.join(map(str, h))], cwd=d, capture_output=True, text=True).stdout)
