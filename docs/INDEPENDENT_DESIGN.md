@@ -144,3 +144,20 @@ The plain runs it is compared with end 4.3 above the bank, so it would not produ
 * *Reward for shared helpers in the annealing weight.* Never tested as such, but choosing candidates by their number of recipes (`wsel`, T1) gave no gain, and end programs show no link between recipes per value and length (correlation -0.03).
 * *Tuning on cut-down puzzles.* T1 says less than 0.7 points per setting. Comes back into play only if B passes.
 * *More compute.* About 280 core hours per puzzle for 5 instructions (`docs/META_ANALYSIS.md`).
+
+## 4. Using the test bench, and what the engine already does
+
+`python3 experiments/bench_cuts.py run --exe bin/NEW --name NEW --opt "newoption=1"` (seeds 31-46 of 150 s on four cuts, 42 min on 4 cores), then `show`. It rebuilds the cut puzzles from `data/puzzles.csv` and checks them by md5
+(puzzle data itself stays out of the repository). Baseline: 64 runs in `data/roomtest_adoring.jsonl`; standard error of a full arm against it about 0.27 instructions. On another machine run a few seeds of the unchanged engine first: runs are timed by the clock.
+
+Moves already in `gcpop` (read from the source, do not build again):
+
+* **Add one value** that has at least 2 recipes with the present set (uniform choice; choosing by number of recipes = `wsel`, no gain). **Remove one value** that is not needed any more. Additions come at rate `s`, `s` falls from `shi` to `slo`.
+* **Rebuild move** (half of the time): take a random value X, remove X's private cone (up to 9 values), make X again with fewer new values:
+  * 0-2 new values, close to complete: X = k o w, X = k o (k' o w1), X = w1 o w2, four-term sums, product or quotient plus a remainder;
+  * up to 3-4 new values, only the nearest candidates: X = P +- v with P next to X, X = y * d +- k, X = y / d (kinds 3, 4, 5, 7; kind 6 with factor k2 is off, `t3=0`).
+  * A plan of equal cost is accepted, one that is 1 longer with a small probability that follows `s`.
+* Population steps: after each of 24 steps the 2 longest of 8 copies are replaced by the 2 shortest.
+
+**Not in the engine:** any move that removes the cones of *two or more* targets together, any move that knows which targets a value serves, any move that replaces a *shared* value by another one and repairs all its users at once.
+The first was tried from finished programs (E22-E31, no gain), not inside the hot phase; I found no trial of the third.
