@@ -15,3 +15,8 @@ Session `claude/new-methods`, 26-28 Dec 2026. Examiner: `experiments/exam.py`, l
 | 7 | backbone | helpers common to quick ends become extra targets, short coolings of the rest | 0767, 39 of 72 helpers fixed: 100 in 32 of 32 runs of 2 s (free runs of 14 s: 100-103); 0732, 22 fixed, 5 s: 107-114. The backbone came from 72 earlier runs of 14 s, so this is not a fair 300 s examination | much faster, but the same wall: never below bank+1 |
 
 Attempts 2, 3, 5 and 6 were development runs outside the examiner log. The hold-outs 0144 and 0801 were used for the pairs of attempt 4, not for tuning; 0144 also served in the settings scan of attempts 2 and 3.
+
+**Second blind spot of the engine: t = w*w + c with a deep helper w.** `experiments/plant_battery.py` (10 structure types, helpers of 5 steps, 8 s): planted 32-33 instructions,
+engine with the self-pair fix 40-56 in 6 of 6 cases. Products, sums, differences of products and shared hubs are mostly found at or below the planted length (exceptions: 1 of 6 products, 3 of 6 products + c).
+Deep squares occur in many bank programs of the training puzzles. A near-square target (remainder small against the root) is a hint computed from the targets alone.
+On 0767 the two near-squares do not help (required as extra targets: 101-103); test on mixed training puzzles under way.
