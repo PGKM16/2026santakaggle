@@ -110,6 +110,7 @@ Growth at 1600 s, the same eight puzzles, one change per arm, controls = the sto
 * **A, choice off:** nr=1 and n0=1: every stage, the first one too, is one run with the time of its four tries (180 s, first 320 s).
 * **C, hotter restarts:** sg=10 instead of 5 in the stages, the last run still from s = 5.
 **Marks per arm, 8 pairs, against stock growth:** 2 or more shorter = new standard, then a second seed; 2 or more longer = that part is what works; between = does not matter. No tuning on these eight beyond this; a winner is confirmed on fresh puzzles.
+Later, asked for at 20:04 UTC while the first runs were going: **arm D**, the current grow.py of new-methods, which hands on the shortest value set without the register limit and repairs only at the end. Starts after A, B, C.
 With growth's scatter of 2.3 between seeds the error of 8 pairs is about 1.1, so a difference of 2 is just under 2 errors.
 
 ## R4: may the value 1 leave during the cooling? (seed 226, plan written 26 Dec before the runs)
