@@ -59,4 +59,14 @@ Mean above the bank after 60 s: 1.8, 5.1, 8.0, 18.9; after 15 s: 3.2, 8.6, 12.2,
 
 At 18 digits growth pays about the same for every target and falls behind the best program from about 20 targets on; at 12 digits it stays ahead almost to the end. **The crossing alone proves nothing:** a program cut down from a good complete one is naturally longer for 8 targets than one built for those 8.
 
-Direct check on finished programs (`experiments/core_count.py`): helpers that serve more than a third of the targets, minus the best known program. 12 digits: growth on 12 mixed puzzles -3.8 (se 1.3) of about 40, plain cooling on 3 independent ones +5.5 (2.8) although it is longer. So at 12 digits a missing core does not explain the gap. Long numbers: to be done with the runs of attempt 19.
+Direct check on finished programs (`experiments/core_count.py`): helpers that serve more than a third of the targets, minus the best known program. 12 digits: growth on 12 mixed puzzles -3.8 (se 1.3) of about 40, plain cooling on 3 independent ones +5.5 (2.8) although it is longer. So at 12 digits a missing core does not explain the gap. Long numbers, counted by the coordination session on growth programs of 1,600-6,400 s: 15 digits (12 puzzles) +3.7 (2.7) common helpers at +7.7 length, 18 digits (4 puzzles) +6.2 (4.4) at +23.6, and there +23.7 (5.0) helpers that serve ONE target only. So no missing core; at 18 digits the excess is as large as the excess of private helpers.
+
+**Would a search for shorter endings of one target help?** (`experiments/ending_len.py`, estimate by counting, not a proof.) From n fixed values, k instructions reach a random target in about n^(k+1) x (tree shapes) x 1.5^k / size ways:
+
+| digits, values | k=3 | k=4 | k=5 | k=6 | k=7 |
+|---|---|---|---|---|---|
+| 12, 140 | 2e-4 | 0.14 | 87 | | |
+| 15, 180 | 5e-7 | 4e-4 | 0.3 | 270 | |
+| 18, 220 | 1e-9 | 9e-7 | 9e-4 | 0.9 | 970 |
+
+Finished 12-digit programs use 1.9 to 2.4 private instructions per random target (itself included), never more than 5. So the short endings exist only because the shared helpers were built with the targets in mind; over FIXED values an exact search can gain only on targets with at least 6 (15 digits: 7, 18 digits: 7 to 8) private instructions, or by luck. Whether 18-digit programs have such targets is to be counted.
