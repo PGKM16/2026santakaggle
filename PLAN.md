@@ -35,6 +35,18 @@ the meter: closed if valid plans per Gcycle are under a tenth of the S1*S1 kind;
 **Test (fixed before the runs):** 64 pairs on the 10-target cuts, seeds 100-115, 150 s, same engine file with hy=2 and hy=0, alternating seed by seed on this machine, so the loss of speed is included. Measure: length of the shortest
 final set. Mark 0.8 shorter; under 0.3: no use; between: 12 full mixed puzzles decide (mark 1.0). `experiments/bench_cuts.py`, `census/pairs.py hy2 hy0`.
 
+**Result: 0 of 0.8, CLOSED** (64 pairs, 5.3 core h + 1.4 on plants). Shortest final set hy=2 - hy=0: -0.08 (se 0.31), 33 shorter, 8 equal, 23 longer; programs -0.03 (se 0.30). Per puzzle -0.31, -1.44, +0.25, +1.19. No new best
+(0318 reaches the known 63 once). On plants the patch closes the gap completely: excess g4quot +0.76 -> -0.28, g4mul +0.59 -> -0.11, g5mulr +1.15 -> -0.17, g4prodr +0.98 -> +0.28, controls unchanged.
+**Census in one line:** the engine has two real blind spots; both can be opened, neither shortens real programs. More kinds of formulas alone do not help.
+
+**Free by-product** (`census/predict.py`, the 128 finished runs, nothing new computed): inside a puzzle the length after step 7 of 24 already correlates 0.46 with the final length, step 12: 0.61, step 16: 0.79. But stopping bad
+runs early does not pay at equal total time: 14 stopping rules replayed against best of 4 full runs give -0.17 to +0.81 (best rule: start 6, stop 3 after step 7), no rule picked in advance, so nothing shown. Fits B1.
+
+## Wide beam, first check: does the rank of a half-finished program predict its final length? (plan written 26 Dec before the runs)
+Half = value set for 5 of the 10 targets of a cut (first five of the shuffle), cooled 20 s. Then frozen (all its values become targets) and the other five targets are finished, 40 s, two seeds. 4 puzzles x 12 halves, seeds 100-111, 1.3 core h.
+**Reading, fixed before:** (1) r(half length, total) inside a puzzle at least 0.5, or true differences between halves of equal length with sd at least 1 (then a better score than length could exist); and
+(2) the best total of a puzzle's 12 halves is at most the mean of a normal 150 s run (68.6 68.4 68.2 71.6) on at least 3 of 4 puzzles. Both needed; otherwise the beam is closed.
+
 ## R4: may the value 1 leave during the cooling? (seed 226, plan written 26 Dec before the runs)
 
 Asked for by the coordination session; second, independent sample to `gifted-mayer`'s M25 (seed 140). The engine never removes the value 1 while cooling although it costs an instruction; `fr1=1` allows it. Runner `relay/fr1.py`, engine `bin/gcrban` = `gcban` plus output of all
