@@ -12,5 +12,6 @@ __pycache__/
 !/data/next_win_pred.csv
 !/data/far*_jobs.json
 !/data/roomtest_adoring.jsonl
+!/data/bench_*_adoring.jsonl
 !/data/roomtest_long_adoring.jsonl
 !/data/roomtest_old_bests.jsonl

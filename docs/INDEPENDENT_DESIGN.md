@@ -175,5 +175,7 @@ Moves already in `gcpop` (read from the source, do not build again):
   * A plan of equal cost is accepted, one that is 1 longer with a small probability that follows `s`.
 * Population steps: after each of 24 steps the 2 longest of 8 copies are replaced by the 2 shortest.
 
+**Which part matters (exp 64):** without the near-miss search (kinds 3-7) above `s` = 1 the cuts end 3.8 longer (se 0.3), more than a run of a tenth of the time costs. It is the most valuable part of the hot phase.
+
 **Not in the engine:** any move that removes the cones of *two or more* targets together, any move that knows which targets a value serves, any move that replaces a *shared* value by another one and repairs all its users at once.
 The first was tried from finished programs (E22-E31, no gain), not inside the hot phase; I found no trial of the third.
