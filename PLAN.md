@@ -76,6 +76,14 @@ explains some 3-4 of the 10 points; the rest is open. Both slopes are far above 
 Even at a constant 2.2 % per doubling a long puzzle would need about 8 doublings (some 110 h) from this start to reach the bank: a neutral start is no way to new bests on 18 digits.
 **Bank programs of the long four** (`slope/anatomy.py`): shared helpers 54 %, block of 17-18 digits 33 % (3.4-4.1 each), the 15-16 smaller targets 13 %. Middle four: 55 / 33 (14-16 digits, 2.9-3.4 each) / 13 %. No special expensive group.
 
+## Growth method (`grow` of new-methods) at 1600 s on big puzzles (seeds 118, 119, plan written 26 Dec before the runs)
+Known: 1.60 shorter (se 0.62, 20 pairs) at 200 s on mixed puzzles of 100-140. Question: does it hold at longer time on big puzzles? The eight puzzles of "Slope"; controls = the stored 1600 s sets (population cooling from the compact start, same seeds).
+`grow/grow.py` + `grow/ref_gcg.py` are its files from claude/new-methods, method and settings unchanged. Changed: (1) "random targets" = targets with the most common number of digits (18 or 15; the original has 12 fixed); (2) engine bin/gcstep, sp=0,
+instead of gcsp: gcsp was 14 % slower in adds per second (0849, one 80 s pair) and has the self-pair option, which the controls do not have; (3) register repair limited to 1/20 of a run (at least 3 s): by default it goes on for minutes when a set does not fit.
+**Split of the 1600 s, one thread, all discarded tries included** (its own shares, scaled): 20 % = 320 s for 4 runs on the structured targets alone; 45 % = 720 s for the stages, each adding 4 random targets with 4 runs of 720 / stages / 4 s (4 stages: 45 s each),
+start temperature 5; the rest, about 560 s less the repair time used, for the last run on all targets from s = 5. No tuning afterwards.
+**Measure:** shortest final set, paired by puzzle and seed; programs separately. **Marks (coordination session), 16 pairs:** 3 or more shorter = holds and grows; 1-3 = second dozen; under 1 = no use at real length. By class.
+
 ## R4: may the value 1 leave during the cooling? (seed 226, plan written 26 Dec before the runs)
 
 Asked for by the coordination session; second, independent sample to `gifted-mayer`'s M25 (seed 140). The engine never removes the value 1 while cooling although it costs an instruction; `fr1=1` allows it. Runner `relay/fr1.py`, engine `bin/gcrban` = `gcban` plus output of all
