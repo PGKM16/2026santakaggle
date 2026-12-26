@@ -111,6 +111,17 @@ Per run 395,000 searched and 229,000 accepted rebuilds against 455,000 and 266,0
 Notes: the search code of `gcpop` and `gcrelay` is identical (only the printing at the end differs), so a difference in speed would be the machine's. `gcpop` prints no final sets: the length read is the shortest of its 8 final copies and its best shrink, the same measure as before, but the program it writes, which is replayed, can be longer; such runs are counted.
 **Expectation of this session:** closed; about -0.2 in the new pairs.
 
+**Result of the repeat (26 Dec 07:23 UTC, 128 runs, 5.3 core h, all programs replayed at the length read): rb=0.85 closed, both conditions missed.** New 64 pairs: 68.64 against 68.41, **+0.23** (se 0.31). Pooled 128 pairs: **-0.27** (se 0.22). At the best known length 11 of 64 against 21 for rb=0.5.
+
+| cut | new pairs, minus rb=0.5 (se) | pooled 32 pairs (se) | shortest rb=0.5 / 0.85 |
+|---|---|---|---|
+| 0281 | +1.62 (0.61) | +0.38 (0.43) | 64 / 64 |
+| 0318 | -1.19 (0.60) | -1.06 (0.50) | 66 / 62 |
+| 0481 | +0.69 (0.51) | -0.09 (0.38) | 66 / 65 |
+| 0765 | -0.19 (0.55) | -0.31 (0.41) | 69 / 69 |
+
+Per run 479,000 accepted rebuilds against 291,000, additions 6.6 against 25.1 million: 65 % more accepted rebuilds do not make shorter programs. 0318 was shorter in both sets, but it is one of four cuts picked out afterwards, so it is not followed up. The equal split stays; no further arms on this bench. All arms since the diagnosis (W, M1, M=600, rb=0.85) are closed.
+
 ## Cooler and longer on independent puzzles (seed 129), written 25 Dec before any run
 
 **Question** (coordination session): `shi=5`, 2000 s ended 2.9 above the start on average on 12 independent puzzles (seed 161, `gifted-mayer`; +1 +5 +6 +3 on these four). Does `shi=2.5` with 6000 s reach or beat the start?
