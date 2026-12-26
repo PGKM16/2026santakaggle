@@ -12,3 +12,5 @@ __pycache__/
 !/data/m7b_starts.csv
 !/data/room_bank_cuts.jsonl
 !/data/room_baseline.jsonl
+!/data/room20_cuts.jsonl
+!/data/room20_baseline.jsonl
