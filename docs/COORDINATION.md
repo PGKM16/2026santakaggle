@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **26 Dec 2026, about 08:51 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **26 Dec 2026, about 09:13 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -8,6 +8,8 @@ What the user asks a session to do comes before anything in this file.
 
 
 **Engine: the value 1 is never removed during the cooling** (`engine.h` setRemM `s != one`; found by `gifted-mayer`, 26 Dec). Real, but **so far without effect on lengths:** with the fix (`fr1=1`, `tools/build_ban.py` on `claude/gifted-mayer-d34bvk`; resumable: `tools/build_long.py` on `claude/adoring-maxwell-q6u3r8`) structured puzzles from scratch +0.06 (se 0.12, 32 pairs, 0 of 32 at the bank), on 8 further ones (`dreamy-heisenberg`) +0.08 (se 0.22, 24 pairs), independent cuts +0.09 (se 0.27, 64 pairs). Open: 12 full mixed puzzles, `gifted-mayer` seed 140 (about 10:00 UTC) and `relay-runs` seed 226 with own control (11:20). **The hold on batches is lifted:** new ones may carry `fr1=1` (no harm seen), seeds 221-225 stay on the old engine.
+
+**Second gap, found by `new-methods`, 26 Dec 09:09 UTC: a helper used only as `w*w` or `w+w` is practically never proposed** (one pair relation; the add step needs two, the rebuild step never tries it). Our builds have it too; 145 bank programs hold such a helper anyway (132 doublings, 32 squares). Fix: `tools/build_sp.py` on `claude/new-methods`, also works on the `gcpop` source, cfg `sp=1`. 14 s runs on 0732 0144 0801: -0.86 (se 0.45), unproven. Under test: 12-digit cuts (coordination, seeds 59-74, about 09:52; seed 222 paused meanwhile), 12 full mixed puzzles (`gifted-mayer`, seed 140, from about 10:00, before the block test), 0732 0767 for 300 s (`new-methods`). No other session needs to test it.
 
 ## Shift to new ideas (user's wish, 26 Dec 08:33 UTC)
 Machines move from further annealing runs to developing new methods, one by one as their tests end; nothing running is stopped.
