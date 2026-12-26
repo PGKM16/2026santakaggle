@@ -82,6 +82,21 @@ Asked for by the coordination session, 26 Dec 07:24 UTC. Settings and small move
 **Check of the tool here:** four 90 s runs, stopped at 50 s and continued, went on from the saved step and finished; the test files are removed.
 **Log:** started 07:28 UTC; container restart at about 09:43 UTC, continued at 09:44 from the states of 09:41 (7,875 s), a few minutes lost. Second restart about 10:26 UTC, continued at 10:27 from the states of 10:25 (10,350 s).
 
+**Result (26 Dec 19:47 UTC, 48 core h, all four finished their 43,200 s): 0 wins, 0 instructions.**
+
+| puzzle | bank = start | set, 6000 s (seed 164) | set, 43,200 s | helpers of the start still used at the end |
+|---|---|---|---|---|
+| 0788 | 200 | 200 | 200 | 86-91 % |
+| 0944 | 189 | 191 | 192 | 43-45 % |
+| 0403 | 202 | 202 | 202 | 85-90 % |
+| 0208 | 201 | 202 | 203 | 43-45 % |
+
+* Mean set 199.25 against 198.75 at 6000 s: **0.5 longer with 7.2 times the time**; the slope of 0.75 % per doubling predicted about 4 shorter. My expectation (1-2 won per puzzle) was wrong as well.
+* The best length of each run was reached early: 0788 (200) by 17,100 s, 0944 (192; 191 was seen at 17,100 s) by 23,850 s, 0208 (203) by 23,850 s, 0403 (202) by 37,350 s. The last hours changed almost nothing, and all copies end within 0-2 of each other.
+* 0788 and 0403 stayed in the neighbourhood of the start: `shi=5` does not leave a 200-instruction bank program there. 0944 and 0208 left it and ended 2-3 above. So more time at this setting is spent in one area; a hotter start or a different start is a separate question that these runs do not answer.
+* Caution: one run per puzzle, a different seed and possibly a different machine speed from seed 164.
+* Replayed programs: 0944 192, 0208 204 (its 203 set has no 48-register program); 0788 and 0403 returned nothing shorter than the start. `data/best.csv` unchanged.
+
 ## More of the deep near-miss search? (cuts, seeds 100-115), written 26 Dec 04:45 UTC before both arms
 
 **Question** (coordination session): with the deep search off above `s` = 1 the runs of `adoring-maxwell` got 3.83 worse (se 0.28, 64 pairs). Does more of it help? Two arms on the bench above, engine `bin/gcrelay`, same seeds as the control, 150 s, 2.7 core h each: **M=600** (candidates kept, now 200) and **t3 on** (kind 6). Running elsewhere: `rb=0.7`, `dmin=2`.
