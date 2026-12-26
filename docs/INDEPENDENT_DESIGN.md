@@ -9,7 +9,7 @@ profile of the engine. **[M]** measured, **[E]** estimate, **[G]** guess. Bank 1
   the last one tonight (`shi=2.5` for 6000 s: 0 of 8). The present engine is closed for this family.
 * **One untested combination is worth one test:** growing the target set *with selection at every size* (part 3, A). Honest expectation: 0 to 2
   instructions per puzzle better than a plain run of the same length, which would not reach the bank on most puzzles. Chance of passing its mark: about 1 in 6 [G].
-* **Update 01:50 UTC: the decision test (B) was run. The engine gets trapped even with 10 targets (4 of 4 puzzles), so a fast test bench for new moves exists; a method to use it does not. A is not worth running as designed (end of part 3).**
+* **Update 01:50 UTC: the decision test (B) was run. The engine gets trapped even with 10 targets (4 of 4 puzzles), so a fast test bench for new moves exists; a method to use it does not. Update 03:30 UTC: ten times the time solves it at this size (part 3, C), so the cooling is too fast rather than a move missing. A is not worth running as designed (end of part 3).**
 * **More useful is a decision test (part 3, B):** is there room at all? On 10 of the 30 targets the engine needs a few minutes, so many seeds are cheap.
   If 16 more seeds do not get clearly shorter than the first 10 did, the "room" of the independent puzzles is mostly an error of the yardstick, and the family should be left.
 * Both together: 6.5 core hours.
@@ -135,6 +135,21 @@ Same four cuts and settings as B, 1500 s instead of 150 s, seeds 19-22, 16 runs,
 * **Time:** mean end at least 2.0 shorter than the 150 s means (68.2 68.3 68.9 72.9, average 69.6) *and* a new shortest length (below 65 64 67 70) on 2 or more puzzles. Then the cooling is just too fast.
 * **Trap:** mean less than 1.0 shorter. Then only new moves help. Between: undecided.
 * For a fair comparison also reported: best of ten 150 s runs, which cost the same time as one 1500 s run.
+
+**RESULT (26 Dec, 03:29 UTC, `data/roomtest_long_adoring.jsonl`): time, clearly by both marks.**
+
+| puzzle, 10 targets | 150 s, mean set (16 seeds) | 1500 s, the four sets | mean | best of ten 150 s runs | shortest valid program now (before) | expected optimum (fit) |
+|---|---:|---|---:|---:|---:|---:|
+| 0281 | 68.2 | 63 65 66 67 | 65.2 | 65.4 | **63** (65) | 63.5 |
+| 0318 | 68.3 | 63 64 65 66 | 64.5 | 66.4 | **63** (64) | 63.5 |
+| 0481 | 68.9 | 64 67 68 68 | 66.8 | 67.1 | **64** (67) | 64.1 |
+| 0765 | 72.9 | 68 69 69 71 | 69.2 | 70.4 | **67** (70) | 66.6 |
+
+* Ten times the time: **3.2 shorter (se 0.4)**, new shortest length on 4 of 4. That is about 1 instruction, or 1.4 %, per doubling.
+* For the same computing time one long run is on average 0.9 shorter than the best of ten short ones (four long seeds per puzzle, so roughly).
+* The shortest programs now agree with the optimum expected from the `BOUNDS.md` fit within 0.5 on all four. That supports both: the fit holds at this size, and the engine can get there with 10 targets.
+* **So B has to be read again:** the seeds are not caught by a missing kind of move, they are cooled too fast. A new move is useful if it does the same in less time.
+* **For the full puzzles this is no way out yet [E]:** there we measured about 0.75 % per doubling, plain runs of 2300 s end 4.3 above the bank, so about 8 core hours only to reach the bank and roughly 100 or more for 5 below it, per puzzle. It does say *where* to look: fewer steps wasted per unit of cooling, not cleverer end repairs.
 
 **After B: A meets its condition but I advise against running it as designed.** With the spread measured in B, the best of 12 small runs is about 2-3 shorter than an average one; with the carry-over factors above (about 1, then 0.24-0.45) roughly **1 instruction** reaches the full puzzle.
 The plain runs it is compared with end 4.3 above the bank, so it would not produce wins, and with six puzzles (standard error about 1.6) the test could not see an effect of 1 anyway. Better use of the result: B as the test bench for a new move.

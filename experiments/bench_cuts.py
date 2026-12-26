@@ -9,7 +9,7 @@ from dataclasses import replace
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from santa.core import load_puzzles, is_valid
-KNOWN = {'scored_0281': 65, 'scored_0318': 64, 'scored_0481': 67, 'scored_0765': 70}   # shortest seen up to 26 Dec 01:47 UTC
+KNOWN = {'scored_0281': 63, 'scored_0318': 63, 'scored_0481': 64, 'scored_0765': 67}   # shortest valid programs, 26 Dec 03:29 UTC (runs of 1500 s; before that 65 64 67 70)
 MD5 = {'scored_0281': ['77c7d8dfbab0', 'c2a681ca2b54'], 'scored_0318': ['e4bb78675e29', 'd59d5885576d'], 'scored_0481': ['83834f4ff43f', '013c790f97e6'], 'scored_0765': ['4643c83e0b85', 'a137c9c24f7f']}   # first 12 digits: puzzle file, start program
 q = argparse.ArgumentParser(); q.add_argument('cmd', choices=['files', 'run', 'show']); q.add_argument('--exe', default='bin/gcpop'); q.add_argument('--name', default='plain'); q.add_argument('--opt', default=''); q.add_argument('--seeds', default='31-46'); q.add_argument('--secs', type=int, default=150); q.add_argument('--jobs', type=int, default=4); a = q.parse_args()
 P = load_puzzles('data/puzzles.csv'); W = Path('runs/bench'); W.mkdir(parents=True, exist_ok=True); LOG = W / 'log.jsonl'; lock = threading.Lock()
