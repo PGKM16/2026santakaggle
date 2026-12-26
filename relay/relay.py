@@ -22,12 +22,12 @@ def pick():
     q = pairs(); ids = sorted(q); random.Random(100).shuffle(ids)
     json.dump({n: {k: q[k] for k in sorted(ids[a:a + 8])} for n, a in (('step1', 0), ('step2', 8), ('repeat', 16))}, open(R / 'relay/puzzles.json', 'w'), indent=1)
 def helpers(p, vals): return set(vals) - set(p.starts) - set(p.targets)
-def leg(P, k, prog, shi, seed, tag, cool=COOL, puz=PUZ):
+def leg(P, k, prog, shi, seed, tag, cool=COOL, puz=PUZ, exe=BIN, extra='', rep=REP):
     TMP.mkdir(parents=True, exist_ok=True); t = f'{TMP}/{tag}'; n = replay(P[k], prog)
-    Path(t + '.cfg').write_text(f'a deep=1 h=1 M=200 shr=0.03 shi={shi} slo=0.08 plan=7 seg=24 n=8 k=2 rlim=3 rpl=3\n')
+    Path(t + '.cfg').write_text(f'a deep=1 h=1 M=200 shr=0.03 shi={shi} slo=0.08 plan=7 seg=24 n=8 k=2 rlim=3 rpl=3{extra}\n')
     Path(t + '.jobs').write_text(f'J {k} {cool} {seed} {n}\n' + ''.join('%s %d %d %d\n' % tuple(x) for x in prog)); Path(t + '.out').unlink(missing_ok=True); t0 = time.time()
-    o = subprocess.run([str(BIN), '--puzzles', str(puz), '--best', str(R / 'data/best.csv'), '--ref', '1000', '--jobs', t + '.jobs', '--threads', '1', '--secs', str(cool), '--cyc', str(cool),
-                        '--repair', str(REP), '--cpu', '1', '--rb', '0.5', '--cfg', t + '.cfg', '--out', t + '.out'], capture_output=True, text=True).stdout
+    o = subprocess.run([str(exe), '--puzzles', str(puz), '--best', str(R / 'data/best.csv'), '--ref', '1000', '--jobs', t + '.jobs', '--threads', '1', '--secs', str(cool), '--cyc', str(cool),
+                        '--repair', str(rep), '--cpu', '1', '--rb', '0.5', '--cfg', t + '.cfg', '--out', t + '.out'], capture_output=True, text=True).stdout
     Path(t + '.log').write_text(o); assert re.search(rf'start {n} ', o), (tag, 'engine started from another length', o[-500:])
     sets = [list(map(int, l.split()[2:])) for l in o.splitlines() if l.startswith('FSET')]; assert sets, (tag, o[-500:])
     raw = [int(x) for x in re.findall(r'REP unfit [1-9]\d* min (\d+)', o) if int(x)]; best = min(sets, key=len); cand = []
@@ -46,20 +46,20 @@ def leg(P, k, prog, shi, seed, tag, cool=COOL, puz=PUZ):
         except (ValueError, TypeError): print('INVALID', tag, len(c), flush=True)
     ok.sort(key=len); end = ok[0] if ok else None; hs = helpers(P[k], values_of(P[k], prog)); h = lambda S: len(hs & helpers(P[k], S)) / len(hs)
     return dict(k=k, tag=tag, shi=shi, seed=seed, start=n, set=min([len(best)] + raw), setvals=best, ends=[len(s) for s in sets], prog=end, proglen=len(end) if end else None,
-                kept_set=h(best), kept_prog=h(values_of(P[k], end)) if end else None, cpu=COOL if cool == COOL else cool, wall=round(time.time() - t0), startprog=prog)
+                kept_set=h(best), kept_prog=h(values_of(P[k], end)) if end else None, cpu=cool, wall=round(time.time() - t0), startprog=prog)
 def put_best(k, prog):
     """replace one line of data/best.csv; the local puzzles.csv may hold only our puzzles, so write_submission would drop all others. prog was replayed in leg()."""
     f = R / 'data/best.csv'; L = f.read_text().splitlines(); i = [i for i, l in enumerate(L) if l.startswith(k + ',')]; assert len(i) == 1 and len(L) == 1001
     L[i[0]] = k + ',"' + json.dumps(prog, separators=(',', ':')).replace('"', '""') + '"'; g = f.with_suffix('.tmp'); g.write_text('\n'.join(L) + '\n'); assert len(read_submission(g)) == 1000; g.replace(f)
 def done(): return {r['tag']: r for r in map(json.loads, open(LOG))} if LOG.exists() else {}
-def save(P, r):
+def save(P, r, log=LOG):
     with lock:
-        with open(LOG, 'a') as f: f.write(json.dumps(r) + '\n')
+        with open(log, 'a') as f: f.write(json.dumps(r) + '\n')
         B = read_submission(R / 'data/best.csv'); k = r['k']
         if r['prog'] and len(r['prog']) < len(B[k]): print('NEW BEST', k, len(B[k]), '->', len(r['prog']), flush=True); B[k] = r['prog']; put_best(k, r['prog'])
         print(r['tag'], 'start', r['start'], 'set', r['set'], 'prog', r['proglen'], 'kept %.2f' % r['kept_set'], flush=True)
         try:   # the result line is already on disk; a git problem must not stop the queue, the next save commits it
-            git('add', 'relay', 'data/best.csv'); git('commit', '-m', f"Relay runs: {r['tag']} {r['start']} -> set {r['set']}\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01RJ5rxQsdUa6bTCUC3K2k6p")
+            git('add', 'relay', 'data/best.csv'); git('commit', '-m', f"Runs: {r['tag']} {r['start']} -> set {r['set']}\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01RJ5rxQsdUa6bTCUC3K2k6p")
             subprocess.run(['git', '-C', str(R), 'push', '-q', 'origin', 'claude/relay-runs'])
         except subprocess.CalledProcessError as e: print('GIT', e.stderr[-300:], flush=True)
 def step1():

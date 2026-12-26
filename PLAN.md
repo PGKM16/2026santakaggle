@@ -2,10 +2,18 @@
 
 Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No fixed milestones: build, measure, keep what wins. Before building something new, check `docs/ideas_280/README.md` (280 ideas another competitor tested, compared with ours).
 
+## R4: may the value 1 leave during the cooling? (seed 226, plan written 26 Dec before the runs)
+
+Asked for by the coordination session; second, independent sample to `gifted-mayer`'s M25 (seed 140). The engine never removes the value 1 while cooling although it costs an instruction; `fr1=1` allows it. Runner `relay/fr1.py`, engine `bin/gcrban` = `gcban` plus output of all
+replicas (`python3 tools/build_relay.py ENGINE_DIR ban`), log `relay/fr1.jsonl`. The 12 mixed puzzles of M14 (0849 0508 0764 0573 0663 0466 0397 0915 0012 0795 0030 0670) from the same starts (bank of commit `1bcfd83`, 123,588), q8 with `shi=5`, 2000 s, repair 100 s, one thread.
+First all 12 with `fr1=1`, then the same 12 with `fr1=0`, same engine file and seed. At most 13.3 core h plus repairs.
+**Reading fixed beforehand (final sets, paired by puzzle):** `fr1=1` shorter by 1.0 or more = standard setting for mixed; 0.3 or less = no use; between = read together with `gifted-mayer`'s 12. Also: final sets that contain a 1 per arm; interim comparison of the first arm with
+the seed-140 sets of M14 (another seed, so weaker than the paired arm).
+
 ## Relay runs (R1-R3, branch `claude/relay-runs`, seeds 100-119): plan written 25 Dec, before any run
 
 **Question:** do chained partial melts (each run starts from the last result) beat independent runs at equal total time? Everything is in `relay/`: `relay.py` (runner), `puzzles.json`, `results.jsonl` (one line per run, with
-its start program, best final set and end program). Status: **R1 done (result below), R2 waits for the user.** The 16 puzzle rows came from the coordination session (md5 and replay of the old, E16 and today's programs checked; local only, not committed), no Kaggle call.
+its start program, best final set and end program). Status: **closed after R1 (result below).** The 16 puzzle rows came from the coordination session (md5 and replay of the old, E16 and today's programs checked; local only, not committed), no Kaggle call.
 
 **Setup, all runs.** Start = OLD bank, commit `047866e` (124,127, checked by the runner), never today's bank. Engine `bin/gcrelay` (`python3 tools/build_relay.py ENGINE_DIR`) = `gcpop` plus output of every final replica:
 `gcpop` writes the program of the *last* replica, not of the shortest (example: set 202, program written 204), and a relay would start from the wrong one. The search itself is unchanged. n=8 k=2 seg=24 slo=0.08 shr=0.03, one thread.
@@ -34,6 +42,8 @@ if melting depends on this, a setting from step 1 may melt step 2 more. The kept
 
 **R1, kept range (11:57 UTC, 16 of 24 runs seen: means 0.77, 0.76, 0.81):** the coordination session reports that the user approved 30-80 % instead of 50-80 % there. Not confirmed in this session, so R1 is evaluated under both ranges;
 if they give the same answer nothing depends on it, otherwise the user is asked before R2.
+
+**CLOSED after step 1 (26 Dec 07:51 UTC, the user's decision, passed on by the coordination session): 0 wins in 24 runs; R2 and R3 are not run.** The question "relay or independent runs" itself stays unanswered.
 
 **R1, RESULT (25 Dec 12:36 UTC, 24 of 24 runs, 13.0 core h): by the rule no setting qualifies -> stop, R2 not started, user decides.**
 
