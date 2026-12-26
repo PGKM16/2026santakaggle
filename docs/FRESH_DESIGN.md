@@ -320,3 +320,18 @@ Held = helpers in at least that many of the 8 runs, right = also in the bank pro
 
 Structured puzzles for comparison: 33 of 35 right on 0767 with 16+ of 20. On mixed puzzles the runs agree on 4-12 helpers of more than 110, and only about half of those are right.
 Three 60 s runs on 0671 hung for an hour (end-step bug of plan=7, fix from relay-runs, `bin/gcstep`, used from here on).
+
+### Ceiling test: what would correct held helpers be worth on mixed puzzles? (26 Dec): the 30 most used are almost everything
+
+`valley/oracle_mixed.py`, diagnosis with the bank on 0605 0291 0671 0621, neutral start, 250 s, seeds 1-3, against the plain 250 s runs of the same seeds. 60 runs planned,
+45 ran: **all 12 runs with 30 random bank helpers and the 3 runs of U30 on 0671 did not start** (the neutral start exceeds the engine's 512 values). Distance to the bank, plain -> arm:
+
+| Held | 0605 | 0291 | 0671 | 0621 | share of the gap closed |
+|---|---|---|---|---|---|
+| V: 3+ of 8 votes (6-18 helpers, blind) | 12.3 -> 10.0 | 10.7 -> 11.7 | 29.0 -> 27.3 | 17.0 -> 15.7 | 6 % |
+| R: the right ones of V (0-9) | 12.3 -> 8.3 | 10.7 -> 10.0 | 29.0 -> 26.0 | 17.0 -> 17.0 | 12 % |
+| U10: 10 most used bank helpers | 12.3 -> 10.7 | 10.7 -> 11.0 | 29.0 -> 15.7 | 17.0 -> 14.3 | 18 % |
+| U30: 30 most used bank helpers | 12.3 -> 0.7 | 10.7 -> 0.0 | did not start | 17.0 -> 0.0 | **98 %** (3 puzzles) |
+
+**Voted backbone on mixed puzzles: closed** (6 %, even without its wrong helpers only 12 %). The 30 most used of 111-119 helpers fix almost the whole solution: the engine finds the other
+80-90 in 250 s. So the hard part of a mixed puzzle is its set of hubs. Whether use matters or only the number of correct helpers: second part, 20 most used against 20 random (running).
