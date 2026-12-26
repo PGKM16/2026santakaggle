@@ -31,6 +31,10 @@ Gcycle, far / weakest present kind S1*S1): cuts 47/1752, 100/1580, 52/1338, 16/1
 **Gap B, S1*S1 +- small, then * k or / k (g4quot +0.76 (0.27) / +0.58 (0.29), found 9 % against 22 % in the control).** Patch: same file, cfg `hy=<n>`: the nearest-product sweep around y = X/k, (X+-k')/k, X*k. Fixed before
 the meter: closed if valid plans per Gcycle are under a tenth of the S1*S1 kind; otherwise 64 pairs on the cuts at equal time (loss of speed included), mark 0.8 shorter. (S1*S1 +- k +- k: +0.98 / +0.25, not a gap by the rule, closes with time.)
 
+**Gap B, meter (8 real puzzles, valid plans per Gcycle, new kind / S1*S1 kind): PASSED.** Cuts 0281 2045/1591, 0318 4978/1864, 0481 4097/1561, 0765 2042/1407; mixed 0397 425/331, 0573 586/1056, 0849 86/272, 0915 225/419.
+**Test (fixed before the runs):** 64 pairs on the 10-target cuts, seeds 100-115, 150 s, same engine file with hy=2 and hy=0, alternating seed by seed on this machine, so the loss of speed is included. Measure: length of the shortest
+final set. Mark 0.8 shorter; under 0.3: no use; between: 12 full mixed puzzles decide (mark 1.0). `experiments/bench_cuts.py`, `census/pairs.py hy2 hy0`.
+
 ## R4: may the value 1 leave during the cooling? (seed 226, plan written 26 Dec before the runs)
 
 Asked for by the coordination session; second, independent sample to `gifted-mayer`'s M25 (seed 140). The engine never removes the value 1 while cooling although it costs an instruction; `fr1=1` allows it. Runner `relay/fr1.py`, engine `bin/gcrban` = `gcban` plus output of all
