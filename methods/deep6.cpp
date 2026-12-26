@@ -2,7 +2,8 @@
 // Meet in the middle at a helper y that is itself made with 3 instructions: y in F3 (3 steps from V) and y in B3 (t is 3 steps from y).
 // F3 is enumerated (about 1e10) against B3 (sorted, about 1e8) in value ranges that fit the cache.
 // Then the trees without a subtree of 3 operations: y in F2 (2 steps) and t = 4 steps from y through a one-step value (y o x in B2, x in F1) or another two-step value (y o x in B1, x in F2).
-// Covered: all trees of 6 operations; helpers used twice only as x+x, x*x. depth=5: y in F2 against B3.
+// Covered: all trees of 6 operations; helpers used twice only as x+x, x*x. Not covered: a quotient of two new helpers where neither step is found from the other side.
+// depth=5: y in F2 against B3 and y in F3 against B2, all trees of 5 operations.
 // stdin: L n v1..vn t ; argv: threads depth(6|5) maxhits ; output "HIT y : new values ... " lines, "DONE" with counts and seconds
 #include <bits/stdc++.h>
 #include <parallel/algorithm>
@@ -41,9 +42,8 @@ int main(int argc, char** argv) {
     auto join = [&](V64 a, V64 b) { V64 c(a.size() + b.size()); __gnu_parallel::merge(a.begin(), a.end(), b.begin(), b.end(), c.begin()); c.erase(unique(c.begin(), c.end()), c.end()); return c; };
     V64 B2 = join(lift(B1, V), lift({t}, F1)); V64 B3 = join(join(lift(B2, V), lift(B1, F1)), lift({t}, F2));
     double t1 = now(); fprintf(stderr, "values %zu F1 %zu (sums %zu) F2 %zu B1 %zu B2 %zu B3 %zu, %.1f s\n", n, F1.size(), S.size(), F2.size(), B1.size(), B2.size(), B3.size(), t1 - t0);
-    vector<u64> hit, hitA, hitB; u64 tests = 0; double t15 = now(); const bool full = argc <= 4 || atoi(argv[4]);
-    if (D == 5) set_intersection(F2.begin(), F2.end(), B3.begin(), B3.end(), back_inserter(hit));
-    else {
+    vector<u64> hit, hitA, hitB, hit5; u64 tests = 0; double t15 = now(); const bool full = argc <= 4 || atoi(argv[4]);
+    {
         const int BB = 21, HB = 16; const u64 K = 0x9E3779B97F4A7C15ull; const size_t C = 1 << 14;
         auto walk = [&](const V64& G, vector<u64>& hit, auto body) {   // body(lo, hi, sums, prods) enumerates candidates in [lo, hi]; those in G are hits
 #pragma omp parallel reduction(+ : tests)
@@ -63,12 +63,13 @@ int main(int argc, char** argv) {
           }
 #pragma omp critical
           hit.insert(hit.end(), my.begin(), my.end()); } };
-        walk(B3, hit, [&](u64 lo, u64 hi, auto& rng, auto& test, auto& sums, auto& prods, u64& tests) {
+        auto f3 = [&](u64 lo, u64 hi, auto& rng, auto& test, auto& sums, auto& prods, u64& tests) {
             for (u64 v : V) { sums(F2, v); if (v > 1) prods(F2, v); if (v > 1 && v <= 4096 && lo <= L / v) { auto r = rng(F2, lo * v, hi > L / v ? L : hi * v); for (auto p = r.first; p < r.second; p++) if (*p % v == 0) test(*p / v); tests += r.second - r.first; } }
             for (u64 x : P) sums(P, x);                    // P+-P, S*S, S*P: the pairs of one-step values that are not already F2 o V
-            for (u64 x : S) { if (x > hi / x + 1) break; prods(S, x); } });   // smaller factor first
-        t15 = now();
-        if (full) {
+            for (u64 x : S) { if (x > hi / x + 1) break; prods(S, x); } };   // smaller factor first
+        if (D == 5) { walk(B2, hit, f3); t15 = now(); set_intersection(F2.begin(), F2.end(), B3.begin(), B3.end(), back_inserter(hit5)); }
+        else { walk(B3, hit, f3); t15 = now(); }
+        if (full && D == 6) {
             walk(F2, hitA, [&](u64 lo, u64 hi, auto& rng, auto& test, auto& sums, auto& prods, u64& tests) { for (u64 x : P) sums(B2, x); for (u64 x : F1) { if (x > hi) break; if (x > 1) prods(B2, x); } });
             walk(F2, hitB, [&](u64 lo, u64 hi, auto& rng, auto& test, auto& sums, auto& prods, u64& tests) { for (u64 b : B1) { sums(F2, b); if (b > 1) prods(F2, b); } });
             // y = b / x: exact division tested by multiplying with the inverse of the odd part of x
@@ -86,7 +87,7 @@ int main(int argc, char** argv) {
             divs(F1, B2, hitA); divs(F2, B1, hitB);
         }
     }
-    uniq(hit); uniq(hitA); uniq(hitB); double t2 = now(); size_t k = 0, n3 = hit.size(), nA = hitA.size(); hit.insert(hit.end(), hitA.begin(), hitA.end()); hit.insert(hit.end(), hitB.begin(), hitB.end());
+    hit.insert(hit.end(), hit5.begin(), hit5.end()); uniq(hit); uniq(hitA); uniq(hitB); double t2 = now(); size_t k = 0, n3 = hit.size(), nA = hitA.size(); hit.insert(hit.end(), hitA.begin(), hitA.end()); hit.insert(hit.end(), hitB.begin(), hitB.end());
     vector<size_t> pick; for (size_t i = 0; i < hit.size(); i++) if (i < mh || (i >= n3 && i < n3 + mh) || (i >= n3 + nA && i < n3 + nA + mh)) pick.push_back(i);
     vector<V64> R(hit.size());
 #pragma omp parallel
