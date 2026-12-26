@@ -18,4 +18,10 @@ sub('deep_inc.h', '    if (oH && bestC > 2 - f) { kind = 7;', '''    if (oFar &&
 sub('deep_inc.h', 'int oH = 0;', 'int oH = 0; int oFar = 0, farB = 11; ll nFarL = 0, nFarS = 0;')
 sub('gc_inc.h', 'oH = (int)c.get("h", 0);', 'oH = (int)c.get("h", 0); oFar = (int)c.get("far", 0); farB = (int)c.get("far_b", 11);')
 sub('gc_inc.h', 'for (int k = 1; k < 8; k++) printf(" %d:%lld/%lld/%lld"', 'printf(" far lookups %lld solutions %lld", nFarL, nFarS); for (int k = 1; k < 9; k++) printf(" %d:%lld/%lld/%lld"')
+# meter: time and valid plans (affordable, not the old way) per kind of deep rebuild
+sub('deep_inc.h', 'int oH = 0; int oFar', 'int oH = 0; u64 kT[10] = {}, kLast = 0; ll kOff[10] = {}; int kNow = 0; void kt(int k) { u64 t = __rdtsc(); kT[kNow] += t - kLast; kLast = t; kNow = k; } struct KG { Walker& w; ~KG() { w.kt(0); } }; int oFar')
+sub('deep_inc.h', '    nc.clear(); kind = 3; {', '    kLast = __rdtsc(); kNow = 3; KG kg{*this}; nc.clear(); kind = 3; {')
+for k in (4, 5, 7, 8): sub('deep_inc.h', f'kind = {k};', f'kind = {k}; kt({k});')
+sub('walk.h', '// too expensive, or the old way', '\n            kOff[kind]++;')
+sub('gc_inc.h', 'printf(" far lookups', 'printf(" valid/Mcycles"); for (int k = 3; k < 9; k++) printf(" %d:%lld/%.0f", k, kOff[k], kT[k] / 1e6); printf(" far lookups')
 subprocess.run(['g++', '-O3', '-march=x86-64-v4', '-std=c++20', '-pthread', '-w', str(D / 'gcg.cpp'), '-o', 'bin/gcfar'], check=True); print('built gcfar')
