@@ -4,7 +4,8 @@ import json, os, re, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 R = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(R))
-from santa.core import load_puzzles, read_submission, replay, write_submission
+from santa.core import load_puzzles, read_submission, replay
+from santa.bank import save_program
 G, Z, SECS = 243, 250, 2000; LOG = R / 'grow/polish_log.jsonl'; T = R / 'runs/polish'; T.mkdir(parents=True, exist_ok=True)
 P = load_puzzles(R / 'data/puzzles.csv'); B = {k: len(p) for k, p in read_submission(os.environ['BANK']).items()}
 S = {x['k']: x for x in map(json.loads, open(R / 'grow/lines_log.jsonl')) if x['seed'] == G and x['lines'] == 1}; done = lambda: {x['k']: x for x in map(json.loads, open(LOG))} if LOG.exists() else {}
@@ -34,7 +35,7 @@ def one(k):
             try: replay(P['scored_' + k], p); V.append(p)
             except (ValueError, TypeError, IndexError): pass
         b = min(V, key=len); x = dict(k=k, seed=Z, start=len(s), set=min([a for a in v if a > 0], default=0), prog=b, proglen=len(b), wall=round(time.time() - t0)); open(LOG, 'a').write(json.dumps(x) + '\n'); print(k, 'start', len(s), 'set', x['set'], 'program', len(b), 'bank', B['scored_' + k], 'wall', x['wall'], flush=True)
-        if len(b) < B['scored_' + k]: A = read_submission(R / 'data/best.csv'); print('NEW BEST', k, B['scored_' + k], '->', len(b), flush=True); A['scored_' + k] = b; write_submission(R / 'data/best.csv', P, A)
+        if len(b) < B['scored_' + k]: print('NEW BEST', k, B['scored_' + k], '->', len(b), flush=True); save_program(R / 'data/best.csv', P['scored_' + k], 'scored_' + k, b)
     except Exception as e: print('FAILED', k, repr(e)[-500:], flush=True)
 def show():
     D = done(); w = []

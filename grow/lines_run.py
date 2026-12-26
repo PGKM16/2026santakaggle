@@ -3,7 +3,8 @@ import json, os, re, statistics as st, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 R = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(R))
-from santa.core import load_puzzles, read_submission, replay, write_submission
+from santa.core import load_puzzles, read_submission, replay
+from santa.bank import save_program
 LOG = R / 'grow/lines_log.jsonl'; W = R / 'runs/grow'; W.mkdir(parents=True, exist_ok=True); IDS = '0482 0173 0518 0386 0172 0998 0375 0915'.split()
 write = lambda p, f: Path(f).write_text(f'{p.limit} {p.registers}\n{len(p.starts)} {" ".join(map(str, p.starts))}\n{len(p.targets)} {" ".join(map(str, p.targets))}\n')
 def cfg(l): c = json.loads(l); x = c.pop('cfg'); c.update(start=int(re.search(r'start (\d+)', x)[1]), set=min(map(int, re.search(r'ends ([\d ]+)', x)[1].split())), add=int(re.search(r'add (\d+)', x)[1])); return c
@@ -21,7 +22,7 @@ def run(z='235', secs='1605', ids='', arms='12'):
         try:
             x = one(P, j[0], z, secs, j[1]); open(LOG, 'a').write(json.dumps(x) + '\n'); print(j, 'set', x['set'], 'program', x['proglen'], 'wall', x['wall'], flush=True)
             B = read_submission(R / 'data/best.csv'); n = min(len(B['scored_' + j[0]]), len(read_submission(os.environ['BANK'])['scored_' + j[0]]) if 'BANK' in os.environ else 999)
-            if x['proglen'] < n: print('NEW BEST', j[0], n, '->', x['proglen'], flush=True); B['scored_' + j[0]] = x['prog']; write_submission(R / 'data/best.csv', P, B)
+            if x['proglen'] < n: print('NEW BEST', j[0], n, '->', x['proglen'], flush=True); save_program(R / 'data/best.csv', P['scored_' + j[0]], 'scored_' + j[0], x['prog'])
         except Exception as e: print('FAILED', j, repr(e)[-600:], flush=True)
     with ThreadPoolExecutor(4) as e: list(e.map(f, [(k, l) for i, k in enumerate(ids.split() or IDS) for l in ((1, 2) if i % 4 < 2 else (2, 1)) if str(l) in arms and (k, z, l, secs) not in D]))
 def report(z='235', secs='1605'):

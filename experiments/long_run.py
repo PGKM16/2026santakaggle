@@ -6,7 +6,8 @@ import json, os, re, shutil, subprocess, sys, threading, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1])); sys.path.insert(0, str(Path(__file__).resolve().parent))
 from popscreen import progs
-from santa.core import load_puzzles, read_submission, replay, write_submission
+from santa.core import load_puzzles, read_submission, replay
+from santa.bank import save_program
 D, G = Path('runs/long'), Path('data/long'); D.mkdir(parents=True, exist_ok=True); G.mkdir(parents=True, exist_ok=True); lock = threading.Lock()
 def name(j): return f"{j['id']}_{j['seed']}"
 def state(j):
@@ -18,7 +19,7 @@ def win(P, k, p):
         B = read_submission('data/best.csv')
         try: replay(P[k], p)
         except (ValueError, TypeError, IndexError): return
-        if len(p) < len(B[k]): print('WIN', k, len(B[k]), '->', len(p), flush=True); B[k] = p; write_submission('data/best.csv', P, B)
+        if len(p) < len(B[k]): print('WIN', k, len(B[k]), '->', len(p), flush=True); save_program('data/best.csv', P[k], k, p)
 def run(P, j, end):
     k, t = j['id'], D / name(j); fin = Path(f'{t}.done')
     if fin.exists(): return
