@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **26 Dec 2026, about 12:10 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **26 Dec 2026, about 12:17 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -17,7 +17,7 @@ Machines move from further annealing runs to developing new methods, one by one 
 |---|---|---|
 | 08:32 | `new-methods` | methods of its own, 11 attempts by 10:50 (`docs/NEW_METHODS.md`), none reaches the bank on 0732/0767. From now on full mixed and 12-digit puzzles are its bench. **Learned scores closed:** the AUC of 0.83 on mixed came mostly from small numbers; as a weight in the engine +1.8 and +3.2 (se 1.7); for hints only "more relations first" beats random (0.54 against 0.15 right among 10). Now: on mixed puzzles the structured targets alone first, then the whole: -3.3 (se 1.7) at 25 s, -0.4 to -1.05 at 100 s, controls running |
 | 08:50 | `dreamy-heisenberg` | helpers that most scratch solutions share, held from the start: 0732 108.7 against 115.4 in 20 s, alone never below bank+1; with random hints the bank on 0767, see below. Now full mixed puzzles (0605 0291 0671 0621): how many of the helpers short runs agree on are right (until about 12:40 UTC), then plain against backbone, 2,000 s each with the pool included |
-| 09:36 | `relay-runs` | census of what the engine cannot find: every kind of step by reading and by planting, for mixed and 12-digit puzzles; a patch per real gap. **So far:** all forms with two new helpers are found. Large remainders (`S1*S1 +- S1`, `w*k +- S1`) are missed on plants (+2.5 per target at 10 s), but on 8 real puzzles a far lookup yields 1/13 to 1/270 of the plans of the weakest present kind: closed, not worth the time. Second gap, `(S1*S1 +- small)` then `* k` or `/ k` (`hy=2`): 0.3-2.7 times the plans of the present kind on 8 real puzzles, so 64 pairs on the cuts run, seeds 100-115, about 12:30 UTC |
+| 09:36 | `relay-runs` | **Census of what the engine cannot find: finished, 2 real blind spots, neither useful.** Large remainders: 1/13 to 1/270 of the plans of the weakest present kind on real puzzles. `(S1*S1 +- small)` then `* k` or `/ k` (`hy=2`): closes the gap on plants, but -0.08 (se 0.31, 64 pairs, seeds 100-115) on the 12-digit cuts. **More kinds of formula do not shorten programs.** Now the first check for a wide beam over partial programs: does the length of a half-finished program (5 of 10 targets) predict the final length? |
 | 11:37 | `gifted-mayer` | helpers from solutions of overlapping target subsets for full 12-digit puzzles (0953 0742 0026 0836, 12 subsets of 8 targets). First a cheap check until about 12:30 UTC: are the most used subset helpers in the bank program 10+ points more often than those of plain runs of equal time? |
 | evening | seeds 221-225 end | the 12 h results decide: long runs pay = some machines stay on them, else they follow |
 
