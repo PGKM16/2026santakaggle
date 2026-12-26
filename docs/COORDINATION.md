@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **26 Dec 2026, about 15:35 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **26 Dec 2026, about 15:50 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -99,7 +99,7 @@ of fleongg's `starts.csv` from rough programs. Take the fixed version from `ador
 From the bank (seed 70, `elegant-euler`), 12 of these puzzles: 2 wins, 2 instructions in 6.7 core h (0335 -> 169, 0965 -> 174), both of 170 or more; the ten of 127-144 gave nothing in 5.6 core h, so the rest of the short ones is not run.
 
 **Seeds in use:** 28, 29 long mixed (2000 s); 31, 33, 37, 44, 45 Kaggle `k9`-`k13`; 53 Kaggle `k14-long` (0932 0334 0939 0263, 36,500 s each, running);
-32, 34-36, 38-43, 46-52, 54-61, 63-66, 68-90, 92-94 local; 67 Kaggle `k15`, 91 unused. 100-119 `relay-runs`. 95, 120, 121, 136-141, 143-148, 161-174, 176-181, 183-202, 204, 205, 207-226 local; 122, 123, 142, 175, 182, 203, 206, 215 (also local), 227 Kaggle; 124-135 `independent-puzzles`; 149-160 `meta-analysis`. **Next free seeds: 62, 96-99, then from 228.**
+32, 34-36, 38-43, 46-52, 54-61, 63-66, 68-90, 92-94 local; 67 Kaggle `k15`, 91 unused. 100-119 `relay-runs`. 95, 120, 121, 136-141, 143-148, 161-174, 176-181, 183-202, 204, 205, 207-226 local; 122, 123, 142, 175, 182, 203, 206, 215 (also local), 227 Kaggle; 124-135 `independent-puzzles`; 149-160 `meta-analysis`. **Next free seeds: 62, 96-99, then from 230** (228 kept for `beautiful-tesla`, 229 = `k25-second`).
 
 **Which mixed puzzles pay: look at `value_limit` first** (coordination, 25 Dec 16:00 UTC, `data/hot_runs_valid.csv` of `elegant-euler`, valid runs of 1500 s or more). Limit near 10^18 (8e17 or more), 180-219 instructions: 5 wins, 11 instructions in 123 runs.
 Limit below that: 15 wins, 35 instructions in 32 runs. At the same ratio (1.12 or more): 0 wins in 13 runs against 13 in 25. All eight puzzles won at `shi=5` have a low limit, none of the ten with a high one won. Caution: found after the fact, and few puzzles (6 low ones at 180-219).
@@ -119,7 +119,7 @@ mixed 180-219: 24, about 400; everything else together about 120. First-pass cos
 structured 90-139 3.9, mixed 160-179 15, independent 140-179 36. The 160-179 figure
 comes from half-length runs: a Kaggle core does only 0.22-0.32 of the work of a local one, so 2400 s there are about 650 s here.
 
-**Kaggle:** one account for all sessions, 5 CPU notebooks at once. **`k20-ties` (seed 182; file brought by the user, `logs/coordination/k20_results.jsonl`): 5 wins, 5 instructions in 20 runs** from a different start (0045 143, 0105 133, 0692 177, 0739 131, 0782 135; shared 5 18 8 35 8 %): 3 wins in the 10 starts under 10 % shared, 2 in the other 10. Mark of 5 met: a different start is the standard second run on every mixed puzzle that has one, those under 10 % first (seed 220 had 0 wins in 8 above 9 %). Next: `k24` (seed 227, `fr1=1`, 20 more mixed puzzles sharing 1-31 %): 5+ = the last 13 follow, 0-1 = used up. `adoring-maxwell`'s queue is finished; free slots are planned by the coordination session.
+**Kaggle:** one account for all sessions, 5 CPU notebooks at once. **`k21-second` (seed 203, collected 26 Dec 15:40): 4 instructions in 20 runs against the bank at its start (0345 175, 0764 171, 0965 169), 0 against today's, because seeds 195, 205 and 224 found the same lengths; 0764 and 0965 had been handed out twice by this session. The rule did not say which bank counts; read as the bank at the start, like k20 and seeds 222-225, the mark of 4 is just met: one more notebook, `k25-second` (seed 229, mixed 150-181), rule against the bank at its start: 4+ goes on, 2-3 undecided, 0-1 closed. `k22-cooler` (seed 206, shi=2.5): 1 (0671 163, bank now 162), `shi=5` stays.** `k23-rest` next try 17:40. **`k20-ties` (seed 182; file brought by the user, `logs/coordination/k20_results.jsonl`): 5 wins, 5 instructions in 20 runs** from a different start (0045 143, 0105 133, 0692 177, 0739 131, 0782 135; shared 5 18 8 35 8 %): 3 wins in the 10 starts under 10 % shared, 2 in the other 10. Mark of 5 met: a different start is the standard second run on every mixed puzzle that has one, those under 10 % first (seed 220 had 0 wins in 8 above 9 %). Next: `k24` (seed 227, `fr1=1`, 20 more mixed puzzles sharing 1-31 %): 5+ = the last 13 follow, 0-1 = used up. `adoring-maxwell`'s queue is finished; free slots are planned by the coordination session.
 On 24 Dec the user allowed the
 coordination session to start new private notebooks on its own: send it proposals (puzzles, seed, expected yield) instead of starting your own.
 Submissions to the competition still need the user's explicit OK. The API is rate-limited: few calls.
