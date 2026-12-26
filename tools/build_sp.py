@@ -69,4 +69,20 @@ sub('gcg.cpp', 'if (!der || rel.size() < 2) return false;', '''if (!der || rel.s
         if (oGa < 1 && sNow > oGz) { int c = 0; for (auto& r : rel) if (r.m) c = max(c, r.a == -1 ? 2 : 1); if (c < 2 && rng.u() >= (c ? oGb : oGa)) return false; }''')
 sub('walk.h', '    int oSp = 1; ll nSp = 0;', '    int oSp = 1; ll nSp = 0; double oGa = 1, oGb = 1, oGz = 0;')
 sub('gc_inc.h', 'flB = c.get("bt", 14);', 'flB = c.get("bt", 14); oGa = c.get("ga", 1); oGb = c.get("gb", sqrt(oGa)); oGz = c.get("gz", 0);')
+# snapshots of the hot set (environment DUMP = file) for training a preference
+sub('gcg.cpp', 'gNow = gHot >= 1', '''if (dumpF) { static const double ds[] = {15, 10, 6, 4, 2.5, 1.5, 1, 0.5}; while (dumpI < 8 && s <= ds[dumpI]) { FILE* f = fopen(dumpF, "a"); fprintf(f, "%g", ds[dumpI++]); for (u64 v : curSetOrdered()) fprintf(f, " %llu", v); fprintf(f, "\\n"); fclose(f); } }
+                gNow = gHot >= 1''')
+sub('gc_inc.h', '    double gHot = 1, gNow = 1;', '    const char* dumpF = getenv("DUMP"); int dumpI = 0; double gHot = 1, gNow = 1;')
+# learned weight of additions: environment CANDW = file with the 19 weights of experiments/cand_model.py, lb = strength, lc = headroom (rate times lc, accepted with exp(lb*z)/(lc*mean))
+sub('gcg.cpp', '    bool addOne() { PFS(18, "addOne");', '''    double oLb = 0, oLc = 1, lMean = 0; ll lN = 0; vector<double> cw;
+    double score(u64 w) {
+        double n[4] = {}, t[4] = {}, self = 0; bool sm = false;
+        for (auto& r : rel) { if (r.c == -1) { int k = r.m ? 3 : 1; n[k]++; t[k] += isT[r.a] || isT[r.b]; } else { int k = r.m ? 2 : 0; n[k]++; t[k] += isT[r.c]; if (r.b == -1) self++; else if (r.m && val[r.b] <= 1024) sm = true; } }
+        double lg = log2((double)w), x[19] = {1, lg / 10, double(lg >= 14), double(lg >= 28), log1p(n[0]), log1p(t[0]), log1p(n[1]), log1p(t[1]), log1p(n[2]), log1p(t[2]), log1p(n[3]), log1p(t[3]), log1p(self), log1p(t[0] + t[2]), double(n[2] + n[3] > 0), double(t[2] > 0), double(n[1] + n[3] > 0), double(sm), double(rel.size() == 2)};
+        double z = 0; for (int i = 0; i < 19; i++) z += cw[i] * x[i]; return z; }
+    bool addOne() { PFS(18, "addOne");''')
+sub('gcg.cpp', '        int s = addFull(w);', '''        if (oLc > 1) { double e = oLb > 0 ? exp(oLb * score(w)) : 1; lN++; lMean += (e - lMean) / min<double>(lN, 3000); if (rng.u() * oLc * lMean >= e) return false; }
+        int s = addFull(w);''')
+sub('gcg.cpp', 'double tot = s + nM; if (!nM || rng.u() * tot < s) addOne(); else evRemove(); }', 'double sa = s * oLc, tot = sa + nM; if (!nM || rng.u() * tot < sa) addOne(); else evRemove(); }')
+sub('gc_inc.h', 'flB = c.get("bt", 14);', 'flB = c.get("bt", 14); if (const char* f = getenv("CANDW")) { ifstream i(f); double x; cw.clear(); while (i >> x) cw.push_back(x); } oLb = cw.size() == 19 ? c.get("lb", 0) : 0; oLc = c.get("lc", 1);')
 subprocess.run(['g++', '-O3', '-march=native', '-std=c++20', '-pthread', '-w', str(dst / 'gcg.cpp'), '-o', sys.argv[2] if len(sys.argv) > 2 else 'bin/gcsp'], check=True); print('built')
