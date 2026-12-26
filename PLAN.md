@@ -116,6 +116,18 @@ Later, asked for at 20:04 UTC while the first runs were going: **arm D**, the cu
 the program handed on was at most as long as the best final set (0 to 4 shorter), so the register limit costs nothing at 45 s per try.
 With growth's scatter of 2.3 between seeds the error of 8 pairs is about 1.1, so a difference of 2 is just under 2 errors.
 
+**Result (26 Dec 22:47 UTC, 24 full runs + 3 stopped early, 11.6 core h; final SETS minus stock growth, 8 pairs each): all three arms fall between the marks.**
+
+| puzzle | 0494 | 0899 | 0476 | 0254 | 0849 | 0508 | 0397 | 0012 | mean (se) | shorter / longer |
+|---|---|---|---|---|---|---|---|---|---|---|
+| stock | 221 | 220 | 213 | 221 | 176 | 180 | 175 | 166 | | |
+| B, no long final | 217 | 230* | 218 | 214 | 180 | 179 | 171 | 173 | +1.25 (2.15) | 4 / 4 |
+| A, choice off | 221 | 221 | 213 | 218 | 179 | 181 | 171 | 174 | +0.75 (1.31) | 2 / 4 |
+| C, hotter restarts | 214 | 230* | 214 | 226* | 178 | 176 | 171 | 176 | +1.62 (2.28) | 3 / 5 |
+
+`*` = no 48-register program from this set (B 1, C 2, A 0 of 8). No new best. By the marks: none of the three parts matters, stock settings stay, no second seed. **But the test was weaker than planned:** the differences scatter by 4 to 6 per pair, not 3, so the error is 1.3 to 2.3 instead of 1.1.
+It excludes none of the arms being 2 longer or, for B and C, 2 shorter. What it does say: no single part carries the whole gain of growth over q8 (-7.3); by exclusion that points to adding the targets in groups itself, which was not tested alone.
+
 ## Growth for the score (seed 242, plan written 26 Dec before the runs)
 Stock growth with the fallback for stages without a program, 1600 s, one core each, 25 mixed puzzles with 12-digit targets (`grow/score.py`; 40 more run elsewhere). Bank: nifty-feynman of 26 Dec 21:45 UTC (123,454). All tries of the stage with all targets and the
 final cooling count, only valid 48-register programs. 11.1 core h. **Reading over all 65 puzzles (coordination session):** at most 3 core h per instruction saved = more seeds; 3-6 = idle cores only; more = closed.
