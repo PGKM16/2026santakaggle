@@ -39,7 +39,7 @@ import os
 os.environ['RAWOUT'] = 'raw'
 class Z: stdout = stderr = ''
 r = Z
-try: r = subprocess.run([os.environ.get('GCG', '/home/user/2026santakaggle/' + exe), '--puzzles', 'p.csv', '--best', 'best.csv', '--jobs', 'jobs', '--threads', '1', '--secs', str(S), '--cyc', str(S), '--rb', '0.5', '--repair', str(RP), '--cfg', 'cfg', '--out', 'out'], timeout=S + RP + 20, capture_output=True, text=True)
+try: r = subprocess.run([os.environ.get('GCG', os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/' + exe), '--puzzles', 'p.csv', '--best', 'best.csv', '--jobs', 'jobs', '--threads', '1', '--secs', str(S), '--cyc', str(S), '--rb', '0.5', '--repair', str(RP), '--cfg', 'cfg', '--out', 'out'], timeout=S + RP + 20, capture_output=True, text=True)
 except subprocess.TimeoutExpired: print('engine stopped by the time limit', file=sys.stderr)
 try:
     l = open('out').read().split('\n'); i = [k for k, x in enumerate(l) if x.startswith('R ')][-1]; n = int(l[i].split()[3]); print('P', n); print('\n'.join(l[i + 1:i + 1 + n])); print('E')
