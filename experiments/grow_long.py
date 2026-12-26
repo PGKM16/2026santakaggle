@@ -16,8 +16,8 @@ if sys.argv[1] == 'run':
         try: x = g.one(P, k, 118, S + 5); x.update(tag=f'grow{S}_118_{k}', secs=S); g.r.save(P, x, LOG)
         except Exception as e: print('FAILED', k, repr(e)[-600:], flush=True)
     with ThreadPoolExecutor(4) as e: list(e.map(f, K))
-d = []
-for r in map(json.loads, open(LOG)):
-    if r['secs'] == 6400: d.append(100 * (REF[r['k']] - r['set']) / REF[r['k']])
-    print(r['k'], r['secs'], 's: set', r['set'], 'program', r['proglen'], '| 1600 s', REF[r['k']], '| stages', stages(r), '| wall', r['wall'], 'adds per s last stage %d' % (r['steps'][-1]['add'] / r['steps'][-1]['secs']))
-if len(d) > 1: print('shorter from 1600 to 6400 s: %.2f %% (se %.2f)' % (st.mean(d), st.stdev(d) / len(d) ** .5))
+D = {(r['k'], r['secs']): r for r in map(json.loads, open(LOG))}; d = []
+for (k, S), r in sorted(D.items()): print(k, S, 's: set', r['set'], 'program', r['proglen'], '| relay-runs 1600 s', REF[k], '| stages', stages(r), '| wall', r['wall'], 'million adds', sum(x['add'] for x in r['steps']) // 10**6)
+for k in K:
+    if (k, 1600) in D and (k, 6400) in D: a = D[k, 1600]['set']; d.append(100 * (a - D[k, 6400]['set']) / a)
+if len(d) > 1: print('this machine, shorter from 1600 to 6400 s: %.2f %% (se %.2f, %d puzzles)' % (st.mean(d), st.stdev(d) / len(d) ** .5, len(d)))
