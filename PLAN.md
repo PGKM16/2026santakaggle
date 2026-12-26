@@ -23,7 +23,7 @@ Controls: structures of the same n that the reading calls covered. Counted: plan
 24 plants (96 targets) per structure, 10 s each. **Gap = found less than half as often as the mean of the controls of the same n, and more excess.** The target sizes are the same within an n (34-44, 44-53, 50-58, 52-59 bits).
 **Step 3** for each gap: use in the bank, smallest patch, self-check (`GC_CHECK=1`), plants, then real puzzles with new seeds against sp=0 fr1=0. Pass mark (set by the coordination session): 0.8 shorter over 64 pairs on the 10-target cuts, or 1.0 over 12 full mixed puzzles; then a repeat by another session.
 
-**Result of step 2, gap A "large remainder" (26 Dec, 2.6 core h): real on plants, useless on real puzzles, CLOSED.** Excess per hard target at 10 s / 40 s: S1*S1 +- large S1 +2.51 (se 0.33) / +1.69 (0.28);
+**Result of step 2, gap A "large remainder" (26 Dec, 3.6 core h): real on plants, useless on real puzzles, CLOSED.** Excess per hard target at 10 s / 40 s: S1*S1 +- large S1 +2.51 (se 0.33) / +1.69 (0.28);
 w1*k + w2*k' +2.07 (0.33) / +1.27 (0.29); x*y+z*w all new +1.64 (0.27) / +0.58 (0.38); w*k +- large S1 +0.64 (0.22) / +0.42 (0.27). Controls of the same size -0.46 to -0.02.
 All structures with 2 helpers, w*(w+k), w*w+-k, (w*k+-k)*k, S1*S1*k and S1*S1/k are no gaps (excess at most +0.12).
 Patch `tools/build_far.py` cfg `far=4` (self-check miss 0) helps on plants (+2.51 -> +1.56 (0.34), +0.64 -> +0.05 (0.10); the other two unchanged). Meter on 8 real puzzles (`census/meter.py`, valid plans per
