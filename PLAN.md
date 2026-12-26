@@ -106,6 +106,11 @@ Per run 395,000 searched and 229,000 accepted rebuilds against 455,000 and 266,0
 * 0318 at 62 is a new shortest program for this cut (63 before), in `moves/runs.jsonl`.
 * The expectation written before the run (worse or no difference) was not met here. Not repeated on this machine; the next step is the coordination session's.
 
+**Repeat of rb=0.85, fixed 26 Dec 06:05 UTC before it runs** (coordination session; the other machine is taken until 18:40 UTC). Fresh runs on both sides, rb=0.85 and rb=0.5, both with `bin/gcpop`, the engine of the long runs; seeds 200-215, four cuts, 150 s, in turns of 4 seeds, the arm that goes first alternates (`moves/rb_repeat.sh`); 128 runs, 5.3 core h.
+**Reading on the pooled 128 pairs** (seeds 100-115 and these): 0.5 or more shorter AND the new 64 pairs alone 0.3 or more shorter = 20 targets; otherwise closed. After that no further arms on this bench: more than ten have been read, and the best of ten looks good by chance.
+Notes: the search code of `gcpop` and `gcrelay` is identical (only the printing at the end differs), so a difference in speed would be the machine's. `gcpop` prints no final sets: the length read is the shortest of its 8 final copies and its best shrink, the same measure as before, but the program it writes, which is replayed, can be longer; such runs are counted.
+**Expectation of this session:** closed; about -0.2 in the new pairs.
+
 ## Cooler and longer on independent puzzles (seed 129), written 25 Dec before any run
 
 **Question** (coordination session): `shi=5`, 2000 s ended 2.9 above the start on average on 12 independent puzzles (seed 161, `gifted-mayer`; +1 +5 +6 +3 on these four). Does `shi=2.5` with 6000 s reach or beat the start?

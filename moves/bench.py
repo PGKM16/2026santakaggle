@@ -2,7 +2,7 @@
   python3 moves/bench.py run  --ids 0281,0318 --seeds 100-115 --secs 150 --exe bin/gcrelay --cfg "" --arm control [--K 10] [--jobs 4]
   python3 moves/bench.py show ARM1 ARM2 ...
 Final sets go to runs/moves/sets.jsonl (local, they contain the targets); the shortest program is replayed with santa.core before it counts. Log: moves/runs.jsonl, finished runs are skipped."""
-import argparse, csv, json, os, random, statistics as st, subprocess, sys, threading, time
+import argparse, csv, json, os, random, re, statistics as st, subprocess, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from pathlib import Path
@@ -35,7 +35,8 @@ def one(p, seed, secs, exe, cfg, arm, prog=None, env=None):
     try: n = replay(p, h) if h else None
     except (ValueError, TypeError): n = None; print('INVALID', t, flush=True)
     low = [[int(x.split('/')[0]) for x in l.split('len')[1].split()] for l in o.splitlines() if 'POP s' in l]
-    return dict(arm=arm, k=p.id, seed=seed, secs=secs, cfg=cfg, start=len(g), set=min(map(len, sets)) if sets else None, len=n, low=[min(x) for x in low], ends=low[-1] if low else None, wall=round(time.time() - t0, 1), sets=sorted(sets, key=len), prog=h)
+    shr = [int(x) for x in re.findall(r'SHR n \d+ end \d+ shrink (\d+)', o)]; short = min(map(len, sets)) if sets else min([min(low[-1])] + shr) if low else None   # bin/gcpop prints no sets: lengths of the final copies and of the best shrink
+    return dict(arm=arm, k=p.id, seed=seed, secs=secs, cfg=cfg, start=len(g), set=short, len=n, low=[min(x) for x in low], ends=low[-1] if low else None, wall=round(time.time() - t0, 1), sets=sorted(sets, key=len), prog=h)
 def seeds(s): return [i for x in s.split(',') for i in (range(int(x.split('-')[0]), int(x.split('-')[-1]) + 1))]
 def load(): return [json.loads(l) for l in open(LOG)] if LOG.exists() else []
 if __name__ == '__main__':
