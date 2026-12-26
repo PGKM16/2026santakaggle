@@ -64,4 +64,9 @@ sub('gcg.cpp', '    void coolLoop(double c0, double T, double hi, double lo) {\n
 sub('gcg.cpp', 'sNow = s; gcUp', 'sNow = s; if (hintOn && s <= hRel) setHints(false); gcUp')
 sub('gcg.cpp', 'if (det) { double t = nowSec() - c0;', 'if (hintOn) setHints(false);\n        if (det) { double t = nowSec() - c0;')
 sub('gcg.cpp', 'w->trPath = trP.empty()', 'if (const char* h = getenv("HINTS")) { istringstream is(h); u64 v; while (is >> v) w->hints.push_back(v); } w->hRel = C.get("hrel", 1); w->trPath = trP.empty()')
+# learned preference (experiments/prior_check.py): values held only by sums are added with chance ga, product results with gb, factors always; off below s = gz
+sub('gcg.cpp', 'if (!der || rel.size() < 2) return false;', '''if (!der || rel.size() < 2) return false;
+        if (oGa < 1 && sNow > oGz) { int c = 0; for (auto& r : rel) if (r.m) c = max(c, r.a == -1 ? 2 : 1); if (c < 2 && rng.u() >= (c ? oGb : oGa)) return false; }''')
+sub('walk.h', '    int oSp = 1; ll nSp = 0;', '    int oSp = 1; ll nSp = 0; double oGa = 1, oGb = 1, oGz = 0;')
+sub('gc_inc.h', 'flB = c.get("bt", 14);', 'flB = c.get("bt", 14); oGa = c.get("ga", 1); oGb = c.get("gb", sqrt(oGa)); oGz = c.get("gz", 0);')
 subprocess.run(['g++', '-O3', '-march=native', '-std=c++20', '-pthread', '-w', str(dst / 'gcg.cpp'), '-o', sys.argv[2] if len(sys.argv) > 2 else 'bin/gcsp'], check=True); print('built')
