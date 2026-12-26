@@ -93,6 +93,17 @@ All 16 programs fit 48 registers (controls 10 of 16). No new best. Not yet a pro
 Seed 119 of P1 and P2 runs on the machine of `beautiful-tesla`, which is slower (adds per second 0.84 of this one, 4 runs). Fixed at 18:25 UTC with 12 of its 16 runs still open: seed 118 (all on this machine) is quoted alone; seed 119 as measured and
 with its controls shortened by 0.25 doublings x 2.2 % = 0.55 % (about 1.1 instructions). The conclusion must hold in every form, otherwise seed 119 is repeated here.
 
+**Result with single-chain controls (`grow/both.py`; 32 controls = 14.2 core h, half of them on the machine of beautiful-tesla; all programs replayed here): growth passes the mark of 3 in every form fixed before.** Shortest final sets, 16 pairs:
+| growth minus | as measured | seed 118 alone | seed 119, controls corrected | both, corrected | 18 digits | 15 digits |
+|---|---|---|---|---|---|---|
+| P1, one cooling of 1600 s | -4.50 (se 1.57), 12 of 16 shorter | -4.75 (2.90) | -3.15 (1.42) | -3.95 (1.57) | -5.88 (2.09) | -3.12 (2.38) |
+| P2, better of two of 800 s | -5.75 (1.42), 13 of 16 | -5.50 (1.66) | -4.89 (2.39) | -5.19 (1.41) | -5.12 (2.22) | -6.38 (1.89) |
+
+Above the bank, growth / P1 / P2: 18 digits 13.5 / 16.5 / 16.1 %, 15 digits 5.1 / 6.9 / 8.9 %. Programs within 48 registers of 16: 16 / 9 / 12. Adds on the second machine 0.92 of this one over all 32 runs (0.84 in the first four).
+Against the shorter of P1 and P2 per puzzle and seed, i.e. against twice the computing time: -1.75 (1.15). Single chain or eight copies: no clear difference.
+**Warning for the use:** growth scatters far less between seeds (2.3 instructions against 5.6 for P1 and 4.9 for P2). Where only the best of many runs counts, scatter helps: with normal scatter the best of 4 runs would lead by about 1, not 4.5. That was
+not tested. No new best; on 18 digits even growth stays 13.5 % above the bank. Which part helps (small to large, choice among tries, restarts at s = 5) is open.
+
 ## R4: may the value 1 leave during the cooling? (seed 226, plan written 26 Dec before the runs)
 
 Asked for by the coordination session; second, independent sample to `gifted-mayer`'s M25 (seed 140). The engine never removes the value 1 while cooling although it costs an instruction; `fr1=1` allows it. Runner `relay/fr1.py`, engine `bin/gcrban` = `gcban` plus output of all
