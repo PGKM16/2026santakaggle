@@ -78,4 +78,4 @@ def main():
             f.writerow([a.name, i, r["tag"], r["secs"], r["seed"], n0, n, min(e) if e else -1, " ".join(map(str, e))]); print(i, r["tag"], r["secs"], "bank", n0, "program", n, "sets", e, "wall", r["wall"])
             if 0 < n < n0: B[i] = h; print("** NEW BEST", i, n0, "->", n)
         print("bank", write_submission("data/best.csv", P, B))
-main()
+if __name__ == "__main__": main()
