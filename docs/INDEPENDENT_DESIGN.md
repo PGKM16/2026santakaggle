@@ -9,6 +9,7 @@ profile of the engine. **[M]** measured, **[E]** estimate, **[G]** guess. Bank 1
   the last one tonight (`shi=2.5` for 6000 s: 0 of 8). The present engine is closed for this family.
 * **One untested combination is worth one test:** growing the target set *with selection at every size* (part 3, A). Honest expectation: 0 to 2
   instructions per puzzle better than a plain run of the same length, which would not reach the bank on most puzzles. Chance of passing its mark: about 1 in 6 [G].
+* **Update 01:50 UTC: the decision test (B) was run. The engine gets trapped even with 10 targets (4 of 4 puzzles), so a fast test bench for new moves exists; a method to use it does not. A is not worth running as designed (end of part 3).**
 * **More useful is a decision test (part 3, B):** is there room at all? On 10 of the 30 targets the engine needs a few minutes, so many seeds are cheap.
   If 16 more seeds do not get clearly shorter than the first 10 did, the "room" of the independent puzzles is mostly an error of the yardstick, and the family should be left.
 * Both together: 6.5 core hours.
@@ -109,13 +110,26 @@ For comparison, only about 0.15 of a better *full* start survives a hot run (`do
   * **Decision: 3 or 4 puzzles room-like = the engine gets trapped even at a third of the size,** and new moves can be tested here in minutes (mark for a move: more seeds at the best in the same time). **3 or 4 floor-like = no sign of missing room, the family rests, A is not run.** Otherwise undecided.
   * Also noted for each run: when its best was reached (steps of about 6 s).
   * What "room-like" does *not* show: that much room is left in the full puzzles. 150 s is short, so it can also mean that single runs are too short.
+* **RESULT (26 Dec, 01:47 UTC, 64 runs, 2.7 core h, `data/roomtest_adoring.jsonl` with programs): 4 of 4 room-like. The engine gets trapped even with 10 targets.**
+
+  | puzzle, 10 targets | best before | 16 new seeds, 150 s: shortest / mean / longest | seeds at the best known | expected optimum (fit) |
+  |---|---:|---|---:|---:|
+  | 0281 | 67 | **65** / 68.2 / 71 | 1 | 63.5 |
+  | 0318 | 64 | 66 / 68.3 / 70 | 0 | 63.5 |
+  | 0481 | 68 | **67** / 68.9 / 72 | 2 | 64.1 |
+  | 0765 | 70 | 70 / 72.9 / 76 | 1 | 66.6 |
+
+  A single run ends 1.9 to 4.3 above the best known length (3 to 7 %), the seeds spread with sd 1.2-1.9. The best appears at about two thirds of the cooling (median step 16-17 of 24, `s` about 0.5), after that nothing improves.
+  * *What it shows:* the final length is decided by which basin the hot phase falls into, at a third of the size already. New moves can be judged here in minutes per run.
+  * *What it does not show:* that the full puzzles have this much room (150 s is short, the bank there is the best of very many runs), or how to use it.
 * Limit: agreement between seeds of *one* engine does not prove an optimum.
 
 **Ready test bed for any new move:** the 12 oracle puzzles have an old and a shorter known program plus the list of changed helpers (`oracle/puzzles.json` on `claude/independent-puzzles`). Mark to beat: 3 of 12 in 2000 s.
 
 **Limit of all of this:** mostly one seed per puzzle and one instruction of known room, so nothing here proves that a floor is reached.
 
-**Order:** B first. A only if B is room-like.
+**After B: A meets its condition but I advise against running it as designed.** With the spread measured in B, the best of 12 small runs is about 2-3 shorter than an average one; with the carry-over factors above (about 1, then 0.24-0.45) roughly **1 instruction** reaches the full puzzle.
+The plain runs it is compared with end 4.3 above the bank, so it would not produce wins, and with six puzzles (standard error about 1.6) the test could not see an effect of 1 anyway. Better use of the result: B as the test bench for a new move.
 
 ### Considered and left out
 
