@@ -400,3 +400,23 @@ above the bank: q8 at shi=5, 2,000 s, seed 233. The bank enters neither phase, o
 **Phase 1 (21:06 UTC): one growth run already lands below the bank: 0843 130, bank 132, from nothing, 4 % of its helpers shared.** Checked with a second, independent checker. All ends, program length minus bank:
 0843 -2, 0194 +1, 0587 +1, 0140 +2, 0407 +2, 0530 +3, 0038 +3, 0158 +5, 0353 +5, 0861 +5, 0860 +6, 0415 +7 (mean +3.2); shared helpers 0-7 %. Eleven go into phase 2, 0415 (+7) does not.
 The 130 came from the last growth stage (45 s runs: 130 132 132 132), not from the final 1,600 s-scheme cooling (140 there).
+
+**Phase 2 (22:46 UTC): 0843 130 -> 129, 0194 141 -> 139 (bank 140). Mark met (2+).** Counted against the bank after the phase 1 win was merged, phase 2 gives 1 + 1 = 2; against the bank at the start (132, 140) the
+two puzzles together give 4. Without 0843, whose start was already below the bank, phase 2 gives 1 instruction in 10 puzzles: the mark is met only just. Programs in `fresh/grow_ends.csv`.
+
+| Puzzle | bank at start | growth end | after q8 | shared helpers |
+|---|---|---|---|---|
+| 0843 | 132 | 130 (-2) | **129 (-3)** | 3 % |
+| 0194 | 140 | 141 (+1) | **139 (-1)** | 2 % |
+| 0587 | 133 | 134 (+1) | 133 (0) | 4 % |
+| 0140 | 146 | 148 (+2) | 151 (no gain, 148 stays) | 1 % |
+| 0407 | 143 | 145 (+2) | 143 (0) | 0 % |
+| 0530 | 142 | 145 (+3) | 143 (+1) | 4 % |
+| 0038 | 131 | 134 (+3) | 137 (no gain, 134 stays) | 0 % |
+| 0158 | 136 | 141 (+5) | 136 (0) | 0 % |
+| 0353 | 133 | 138 (+5) | 135 (+2) | 1 % |
+| 0861 | 141 | 146 (+5) | 144 (+3) | 5 % |
+| 0860 | 127 | 133 (+6) | 131 (+4) | 7 % |
+
+Mean of the shortest program so far, minus bank: +2.8 before, +1.0 after q8 on these 11; 3 programs equal to the bank share 0-4 % of its helpers (0587 0407 0158), so they are new different starts. The distance
+of the start says little: 0158 came from +5 to the bank. Cost 5.3 + 6.1 = 11.4 core hours for 4 instructions.
