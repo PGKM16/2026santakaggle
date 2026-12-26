@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **26 Dec 2026, about 08:16 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **26 Dec 2026, about 08:23 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -12,7 +12,7 @@ What the user asks a session to do comes before anything in this file.
 ## Best bank
 
 **123,470**, `data/best.csv` on `claude/nifty-feynman-8p5dgv`, merged over all branches, all programs replayed, 26 Dec 07:57 UTC. **Submissions: only the user, by hand; no session submits.**
-Leaderboard on 26 Dec, about 08:00 UTC (read by the user): **#1 Cong Lu 118,211, #2 Isaiah @ Tufa Labs 118,212** (23-25 Dec: #1 Isaiah @ Tufa Labs 118,811, #2 119,117). Isaiah improved by 599 in one jump, so holding back was likely. We are 5,259 behind #1.
+Leaderboard on 26 Dec, about 08:00 UTC (read by the user): **#1 Cong Lu 118,211, #2 Isaiah @ Tufa Labs 118,212** (23-25 Dec: #1 Isaiah @ Tufa Labs 118,811, #2 119,117). Isaiah improved by 599 in one jump, so holding back was likely. We are 5,259 behind #1. Best score over time (public README, `adoring-maxwell`): 119,800 (16 Dec), 119,490 (18), 119,366 (20), 119,119 (22), 118,811 (24), so 60-310 per two days, then 600 to the 26th. Web search: nothing public near 118k; best public merge 123,804. Kaggle list refused with 429 on 26 Dec 08:19, next refresh 27 Dec; not checked: datasets of rosswade (`...-proved`), asteriospanoras (`...-programs-and-experiments`), and work by Dennis6886, Ishan, Alex Chilton, Leo, Akib.
 Merge per puzzle with `python -m tools.frontier merge` (it replays every program).
 
 ## Who does what
