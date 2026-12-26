@@ -1,13 +1,13 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **26 Dec 2026, about 09:52 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **26 Dec 2026, about 09:55 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
 What the user asks a session to do comes before anything in this file.
 
 
-**Engine: the value 1 is never removed during the cooling** (`engine.h` setRemM `s != one`; found by `gifted-mayer`, 26 Dec). Real, but **so far without effect on lengths:** with the fix (`fr1=1`, `tools/build_ban.py` on `claude/gifted-mayer-d34bvk`; resumable: `tools/build_long.py` on `claude/adoring-maxwell-q6u3r8`) structured puzzles from scratch +0.06 (se 0.12, 32 pairs, 0 of 32 at the bank), on 8 further ones (`dreamy-heisenberg`) +0.08 (se 0.22, 24 pairs), independent cuts +0.09 (se 0.27, 64 pairs). Open: 12 full mixed puzzles, `gifted-mayer` seed 140 (about 10:00 UTC) and `relay-runs` seed 226 with own control (11:20). **The hold on batches is lifted:** new ones may carry `fr1=1` (no harm seen), seeds 221-225 stay on the old engine.
+**Engine: the value 1 is never removed during the cooling** (`engine.h` setRemM `s != one`; found by `gifted-mayer`, 26 Dec). Real, but **without effect on lengths:** with the fix (`fr1=1`, `tools/build_ban.py` on `claude/gifted-mayer-d34bvk`; resumable: `tools/build_long.py` on `claude/adoring-maxwell-q6u3r8`) structured puzzles from scratch +0.06 (se 0.12, 32 pairs, 0 of 32 at the bank), on 8 further ones (`dreamy-heisenberg`) +0.08 (se 0.22, 24 pairs), independent cuts +0.09 (se 0.27, 64 pairs). Full mixed puzzles: sets +0.08 (se 0.36), programs +0.50 (se 0.63), 12 pairs, 0 wins (`gifted-mayer`, seed 140). **Closed: no gain in any family.** **The hold on batches is lifted:** new ones may carry `fr1=1` (no harm seen), seeds 221-225 stay on the old engine.
 
 **Second gap, found by `new-methods`, 26 Dec 09:09 UTC: a helper used only as `w*w` or `w+w` is practically never proposed** (one pair relation; the add step needs two, the rebuild step never tries it). Our builds have it too; 145 bank programs hold such a helper anyway (132 doublings, 32 squares). Fix: `tools/build_sp.py` on `claude/new-methods`, also works on the `gcpop` source, cfg `sp=1`. 14 s runs on 0732 0144 0801: -0.86 (se 0.45), unproven. **12-digit cuts: no gain, +0.17 (se 0.29, 64 pairs);** final programs hold such a helper 9 times in 64 runs with the fix, 6 times in 96 without: found more often, but too rare to matter there. Still under test: 12 full mixed puzzles (`gifted-mayer`, seed 140, from about 10:00, before the block test), 0732 0767 for 300 s (`new-methods`). No other session needs to test it.
 
