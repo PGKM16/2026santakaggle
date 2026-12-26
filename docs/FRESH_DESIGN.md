@@ -250,3 +250,11 @@ per puzzle is all.
 
 **Result (6.7 core hours): 1 instruction, 1 win in 4 runs:** 0531 165 -> 164. The others end at set +1 (0054), +1 (0090), +3 (0504). By the rule: no second
 long runs. Bank with seed 217 merged: 123,476, replayed with the second checker.
+
+### Long, very cool runs on four shorter puzzles (26 Dec): 1 instruction
+
+Seed 219, shi 5, slo 0.08, 6000 s, one run each on 0291 0140 0673 0900, bank 123,476. No rule was fixed beforehand; recorded only. A first launch at 04:27 UTC
+was lost to a container restart around 05:10 (at most 2.9 core hours, no results); the numbers are from the full rerun with the same seed and starts.
+
+**Result (6.7 core hours): 1 instruction, 1 win in 4 runs:** 0673 146 -> 145. Sets of the others: 0291 +0, 0900 +0, 0140 +1; their shortest programs that fit in
+48 registers are +3, +3 and +2. Bank 123,475, replayed with the second checker.
