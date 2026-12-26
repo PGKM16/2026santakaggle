@@ -61,7 +61,7 @@ def make(shape, seed):
         if not 2**lo <= t < 2**hi or len({*h, t}) < len(h) + 1 or used & {*h, t}: continue
         H.append(h); T.append(t); used |= {*h, t}
         if len(T) == M: break
-    else: raise SystemExit(f'no plant {shape} {seed}')
+    else: raise Bad(f'no plant {shape} {seed}')
     return starts, B[4:], H, T
 def chain(starts, targets):   # neutral start as in experiments/bench_cuts.py
     s = len(starts); one = 47; o = [['/', 0, 0, one]]; reg = {1: one}; free = list(range(s, 47)) + list(range(s)); c = free.pop(0)
@@ -85,7 +85,7 @@ def one(job):
     if not F: raise SystemExit(q.stdout[-500:] + q.stderr[-500:])
     miss = [l.split('miss')[1].split()[0] for l in q.stdout.split('\n') if ' miss ' in l]; V = set(min(F, key=len)); plan = NB + sum(len(h) + 1 for h in H)
     assert set(tg) <= V | set(starts), 'targets missing'
-    d = dict(shape=shape, seed=seed, secs=secs, name=name, cfg=cfg, planted=plan, set=len(V - set(starts)), found=sum(set(h) <= V for h in H), of=M, miss=miss, start=len(g))
+    d = dict(shape=shape, seed=seed, secs=secs, name=name, cfg=cfg, planted=plan, set=len(V - set(starts)), found=sum(set(h) <= V for h in H), of=M, miss=miss, start=len(g), rb=next((l.strip() for l in q.stdout.split('\n') if l.startswith('  RB')), None))
     with open(LOG, 'a') as f: f.write(json.dumps(d) + '\n')
     for e in ('.csv', '.best', '.cfg', '.jobs'): t.with_suffix(e).unlink()
     return d
@@ -93,8 +93,11 @@ def run(names, seeds, secs, exe='bin/gcrban', name='plain', *cfg):
     W.mkdir(parents=True, exist_ok=True); lo, hi = map(int, seeds.split('-')); allS = list(shapes(None, random)); S = allS if names == 'all' else names.split(',')
     D = {(d['shape'], d['seed'], d['secs'], d['name']) for d in map(json.loads, open(LOG))} if LOG.exists() else set()
     J = [(s, z, float(secs), str(R / exe), name, ' '.join(cfg)) for z in range(lo, hi + 1) for s in S if (s, z, float(secs), name) not in D]
+    def safe(j):
+        try: return one(j)
+        except Bad as x: print(x, flush=True)
     with ThreadPoolExecutor(4) as e:
-        for d in e.map(one, J): print(d['shape'], d['seed'], d['name'], 'found', d['found'], 'excess', d['set'] - d['planted'], 'miss', d['miss'], flush=True)
+        for d in filter(None, e.map(safe, J)): print(d['shape'], d['seed'], d['name'], 'found', d['found'], 'excess', d['set'] - d['planted'], 'miss', d['miss'], flush=True)
 def report():
     G = collections.defaultdict(list)
     for d in map(json.loads, open(LOG)): G[d['name'], d['secs'], d['shape']].append(d)
