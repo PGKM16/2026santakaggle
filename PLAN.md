@@ -90,6 +90,8 @@ All 16 programs fit 48 registers (controls 10 of 16). No new best. Not yet a pro
 **Second control (written 26 Dec 16:55 UTC, before its runs; asked for by the coordination session after 8 finished growth runs):** the stored controls cool eight copies side by side (about 200 s each), growth cools single chains. So the lead may be
 "single chain against population at this length". Seed 118, eight puzzles, same `grow/ref_gcg.py`, engine and repair rule, shi=20: **P1** = one cooling of 1600 s, **P2** = the better of two coolings of 800 s. Start: the compact start of "Slope" (base 32 would pass 512 values).
 **Marks:** growth against the better of P1 and P2 on average: 3 or more shorter = real; 1-3 = second seed; under 1 = the gain is the single chain (then no eight copies in scratch runs of up to about half an hour).
+Seed 119 of P1 and P2 runs on the machine of `beautiful-tesla`, which is slower (adds per second 0.84 of this one, 4 runs). Fixed at 18:25 UTC with 12 of its 16 runs still open: seed 118 (all on this machine) is quoted alone; seed 119 as measured and
+with its controls shortened by 0.25 doublings x 2.2 % = 0.55 % (about 1.1 instructions). The conclusion must hold in every form, otherwise seed 119 is repeated here.
 
 ## R4: may the value 1 leave during the cooling? (seed 226, plan written 26 Dec before the runs)
 
