@@ -61,8 +61,8 @@ def show(filt=None):
         print(f'{k[0]:14s} {k[2]:5.0f}s {k[1]:30s}', '  '.join(f'{p}: ' + (f'{st.mean([x for x in o if x is not None]):+.1f} [{" ".join("-" if x is None else f"{x:+d}" for x in o)}]' if any(x is not None for x in o) else 'none') for p, o in v.items()))
 if __name__ == '__main__':
     q = argparse.ArgumentParser(); q.add_argument('cmd', choices=['run', 'show']); q.add_argument('name', nargs='?'); q.add_argument('--src'); q.add_argument('--idea', default=''); q.add_argument('--parent', default=''); q.add_argument('--opt', default='')
-    q.add_argument('--puzzles', default='0732,0767'); q.add_argument('--seeds', default='1-2'); q.add_argument('--secs', type=float, default=60); q.add_argument('--jobs', type=int, default=4); q.add_argument('--tail', type=int, default=1); a = q.parse_args()
+    q.add_argument('--puzzles', default='0732,0767'); q.add_argument('--seeds', default='1-2'); q.add_argument('--secs', type=float, default=60); q.add_argument('--jobs', type=int, default=4); q.add_argument('--tail', type=int, default=1); q.add_argument('--quiet', action='store_true'); a = q.parse_args()
     if a.cmd == 'show': show(a.name); sys.exit()
     cmd = build(a.src)
     with ThreadPoolExecutor(min(4, a.jobs)) as ex: list(ex.map(lambda j: job(cmd, a, *j), [(k, s) for s in span(a.seeds) for k in a.puzzles.split(',')]))
-    show(a.name)
+    if not a.quiet: show(a.name)
