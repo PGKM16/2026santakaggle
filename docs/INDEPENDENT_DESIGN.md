@@ -1,0 +1,113 @@
+# Long independent puzzles: what is left to try?
+
+26 Dec 2026, session `adoring-maxwell`, asked for by the coordination session. No search runs were made for this note, only a two-minute
+profile of the engine. **[M]** measured, **[E]** estimate, **[G]** guess. Bank 123,492. Numbers: `python3 experiments/indep_anatomy.py DIR`.
+
+## Short answer
+
+* **No method survives that I would expect to save several instructions on many puzzles.** Every obvious family is closed by at least one test.
+* **One untested combination is worth one test:** growing the target set *with selection at every size* (part 3, A). Honest expectation: 0 to 2
+  instructions per puzzle better than a plain run of the same length, which would not reach the bank on most puzzles. Chance of passing its mark: about 1 in 6 [G].
+* **More useful is a decision test (part 3, B):** is there room at all? On 10 of the 30 targets the engine needs a few minutes, so many seeds are cheap.
+  If 16 more seeds do not get clearly shorter than the first 10 did, the "room" of the independent puzzles is mostly an error of the yardstick, and the family should be left.
+* Both together: 6.5 core hours.
+
+## 1. What was tried on independent puzzles
+
+| idea | result | why it failed, as far as known | where |
+|---|---|---|---|
+| Hot runs from the bank, `shi=20`, 2000-3300 s | about 1 instruction in 24 core h | run ends 1-13 above the bank; spread too small to bridge that | G19, `k1-ind`, exp 43 |
+| 6000 s | 1 of 8 reached a known shorter length (0411); 0 of 4 at 190-210 | seeds differ by up to 5; ends 0-14 above | G25, seed 55 |
+| `shi=10` / `shi=4`, 2000 s, from old programs with known room | 0 of 12 / 1 of 12 | the less is melted, the closer to the start, never past it | seed 124 |
+| `shi=5` from the bank, first runs | 0 of 12, sets 2.9 above | same | M15, seed 161 |
+| **`shi=2.5`, 6000 s, from the bank** | running, due about 01:10 UTC on 26 Dec | | G36, seeds 210 and 129 |
+| Leash (price for lost helpers) | 0 of 12, +1.1 | holds 76 % of the program, comes back to the start | `meta-analysis` |
+| One region melted, rest frozen | 0 of 48 (24 puzzles, 12 of them independent) | returns to the start length | T4b |
+| Oracle: the region of the known better program is given | 3 of 12; 9 miss a length that was in reach | so choosing a region better does not help either | `independent-puzzles`, seed 125 |
+| Far starts (unrelated programs 1-3 longer) | 1 of 16, **0 of 8 at 130+** | long ones end 0-7 above, mostly longer than their own start | exp 57, 58; making such starts: 1 of 10 usable, seed 128 |
+| Equal-length drift | 0 net in 848 runs of 120 s | variants of the same solution | B4 |
+| Rebuilding one or two target cones (`rb`, `conefast`, pools, joint rebuilds) | 1 hit in 2,300 cones | known wins are chains of several equal-length swaps | E22-E31 |
+| Growing the target set 10 -> 20 -> 30 | -1.9 (se 0.95) at 600 s, **tie at 2300 s** (-0.7, 3 better, 3 worse) | saves the hot phase only | exp 43 |
+| Dropping targets and adding them again | 0 in 192 cycles | the further away, the longer it comes back | exp 43 |
+| Targets left open for a price | collapse without a cap, no gain with one | all targets leave at once | G18, exp 44 |
+| Crossover, pooling, exact choice over all public values | 0; union proven optimal on 34 of 40 | programs share 1-11 % of their values and do not mix | exp 15, 28, G1-G8 |
+| Tempering, halving, population copies, bent schedule, 15 settings | ties; nothing above 0.7 points | | B1, B2, T1, T2, O9 |
+| Three other engines (`triad`, target ruin-and-recreate, instruction list) and a dictionary search | 2 to 9 points worse than `gcg` | | `docs/FRESH_DESIGN.md`, Q29, Q30 |
+| Hidden structure in the targets | none: uniform in one decade, no relations | | exp 8, 18, `docs/BOUNDS.md` |
+| 64 registers instead of 48 | no difference | 30 s runs only | exp 26 of `pensive-bohr` |
+
+## 2. What the numbers say
+
+`thr` = `random_thr`, a yardstick and not a proven bound. "Shared" helper = needed by 2 or more targets, "private" = by one.
+
+| [M] | puzzles | bank | bank / thr (spread) | above thr | helpers per target | shared | private | targets one step from shared values | registers at 47-48 |
+|---|---:|---:|---|---:|---:|---:|---:|---:|---:|
+| independent 60-129 | 14 | 74 | 1.126 (0.028) | 8 | 4.3 | 3.3 | 1.0 | 48 % | |
+| independent 130-179 | 81 | 159 | 1.164 (0.014) | 22 | 4.3 | 3.5 | 0.8 | 52 % | 57 % |
+| independent 180-260 | 134 | 221 | **1.195 (0.011)** | 36 | 6.4 | 4.4 | **2.0** | 29 % | 86 % (to 219), 100 % (220+) |
+| mixed 130-179 | 133 | 152 | 1.087 (0.032) | 12 | 4.1 | 3.0 | 1.1 | 47 % | |
+| mixed 180-260 | 57 | 192 | 1.065 (0.027) | 12 | 5.3 | 3.6 | 1.7 | 38 % | 79 % |
+
+* **The excess is even** (spread 0.011): there are no neglected puzzles, whatever holds us back holds everywhere. It grows with length.
+* Mixed and independent ratios are not comparable: the yardstick treats structured targets as random.
+* **Bank against run ends** (28 pairs, 14 puzzles of 130+, ends 2 or more above): 178.6 against 184.0 instructions. Shared helpers per target 3.63 / 3.60, private 1.28 / 1.50,
+  targets one step from shared values 37 / 27 %. So a worse program does not have a larger shared pool; its pool *fits fewer targets*. This is a description, not a cause:
+  extra instructions have to show up somewhere. It agrees with exp 22 (the early values are tuned to the targets).
+* **The bank is not an equilibrium state** (0902, 199 instructions, 10 s per copy at fixed `s`): held at `s = 3` the engine drifts to 212, at 1 to 204, at 0.3 to 201. Short runs, one puzzle.
+* **No cheap speed-up.** Profile of `gcpop` on 0902: rebuild moves 30 %, additions 24 % (most of it bookkeeping of pairs), the rest spread over ten parts; about 75,000 additions per second.
+  Even twice the speed is one doubling, about 0.75 % or 1.5 instructions.
+
+**The trap is there with 10 targets already [M, exp 43 data read again].** Four independent puzzles cut down to 10 / 15 / 20 / 30 targets, 4 to 10 runs each:
+
+| targets | shortest set / thr | median run above the shortest |
+|---:|---|---:|
+| 10 | 1.20 1.15 1.20 1.19 | 4.1 % |
+| 15 | 1.17 1.14 1.19 1.22 | 1.5 % (4 runs only) |
+| 20 | 1.18 1.18 1.22 1.20 | 3.5 % |
+| 30 | 1.22 1.20 1.20 1.21 | 2.0 % |
+
+The runs mix lengths of 60 to 600 s, so the last column is not a pure seed effect. With 10 targets, four times the time (150 to 600 s) moved the average by about 1 %; two seeds differ by up to 4 of 68 at 150 s and by up to 2 at 600 s.
+No run is reliably at a floor, even at a third of the size.
+(The yardstick here is the closed formula, about 1 % off `random_thr`; 10 cut-down 12-digit targets are not the same as the real small puzzles at 1.126.)
+
+**A better small stage carries over, at least one step [M, 24 growing runs, differences inside a puzzle].**
+
+| from -> to | instructions at the end per instruction at the start | same, also inside one reheat level |
+|---|---|---|
+| 10 -> 20 targets | 1.04 (95 % 0.63 to 1.40) | 0.83 (0.60 to 1.19) |
+| 20 -> 30 targets | 0.45 (0.20 to 0.76) | 0.24 (0.03 to 0.41) |
+
+For comparison, only about 0.15 of a better *full* start survives a hot run (`docs/META_ANALYSIS.md`). But exp 43 always grew from a **single** 10-target run, never from the best of many.
+
+## 3. Two proposals
+
+### A. Growing with selection at every size
+
+* **Mechanism.** 12 seeds on 10 targets (60 s each), keep the best 4; add 5 targets to each (4 x 60 s), keep 2; 20 targets (2 x 180 s), 25 (2 x 180 s), then all from the better one (620 s): 2300 s together. Each stage only starts from the best programs of the stage before.
+  Selection works where runs are cheap and spread widely (sd 1.2-2.1 per stage), and the gain carries over to the next size.
+* **Not ruled out because** exp 43 grew without selection, population copying selects only copies of one run at full size, and halving (B1) also only selects at full size.
+* **Expected [E].** Best of 12 at 10 targets about 2-2.5 instructions (sd 1.2-1.6), with the later selections about 3-4 at 20 targets, of which 0.24-0.45 arrives at 30: **1 to 2 instructions** against growing without selection, which ties with a plain run.
+  Smaller steps (5 targets instead of 10) could raise the last factor; that is the only way this becomes "several".
+* **Against it.** The carry-over falls with size, just where the money is; plain runs also profit from the same time. Growing fails on mixed puzzles (exp 43, step 5: +8.3).
+  **It cannot run on the long ones yet:** the neutral chains for new targets need more than the 512 values of the engine when targets have 15 or 18 digits, and that is all 134 puzzles of 180+. A pass here would first need another way to add targets.
+* **Test, 3.8 core h.** The six puzzles of exp 43, step 3 (0417 0724 0483 0322 0010 0700), 2300 s each, new seed, against the stored plain runs of the same length (162 154 160 170 171 162).
+  **Mark:** 3.0 or more shorter on average = pass, then 134 puzzles of 180+ are the goal; 1.0 to 3.0 = a second seed; less = dropped. Shorter than the bank anywhere is a bonus, not the mark.
+  Weak point: one stored seed per puzzle as control, standard error about 1.6.
+
+### B. Decision test: is there room?
+
+* **Question.** The bank is 22-36 above the yardstick. Is that the engine or the yardstick? With 30 targets we cannot tell, because no run is ever near its limit. With 10 targets we can.
+* **Test, 2.7 core h.** The four cut-down puzzles of exp 43 with 10 targets, 16 new seeds of 150 s each (`experiments/bridge_size.py` with K = 10). Best so far 67 64 68 70.
+* **Reading, average of the best length / yardstick (now 1.185):**
+  * **1.13 or less** (3-4 instructions shorter): the engine misses a lot even here. Then any new move can be tried on these small puzzles in minutes instead of hours, which none of our failed engine tests could do, and work on a method is worth it.
+  * **1.17 or more:** 16 more seeds agree with the first 10; what looks like room is mostly the yardstick. Then the independent puzzles rest for good, and `docs/BOUNDS.md` is too optimistic for them.
+  * between: undecided.
+* Limit: agreement between seeds of *one* engine does not prove an optimum.
+
+**Order:** B first. If B ends at 1.17 or more, A is not run.
+
+### Considered and left out
+
+* *Reward for shared helpers in the annealing weight.* Never tested as such, but choosing candidates by their number of recipes (`wsel`, T1) gave no gain, and end programs show no link between recipes per value and length (correlation -0.03).
+* *Tuning on cut-down puzzles.* T1 says less than 0.7 points per setting. Comes back into play only if B passes.
+* *More compute.* About 280 core hours per puzzle for 5 instructions (`docs/META_ANALYSIS.md`).
