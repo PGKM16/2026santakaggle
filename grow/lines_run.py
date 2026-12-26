@@ -1,4 +1,4 @@
-"""Paired test of growth with one line (stock) and two lines.   python3 grow/lines_run.py speed | run [SEED=235] [SECS=1605] [ids] | report [SEED]"""
+"""Paired test of growth with one line (stock) and two lines.   python3 grow/lines_run.py speed | run [SEED=235] [SECS=1605] [ids] [arms=12] | report [SEED]"""
 import json, os, re, statistics as st, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -15,15 +15,15 @@ def one(P, k, z, secs, lines):
     G = [cfg(l) for l in open(g)]; F = [x for x in G if x['targets'] == len(p.targets)]; assert F and B, q.stderr[-500:]; b = min(B, key=len)
     return dict(k=k, seed=z, lines=lines, secs=secs, set=min([x['set'] for x in F] + [len(b)]), proglen=len(b), prog=b, before=len(B[0]), wall=round(time.time() - t), stages=[json.loads(l[6:]) for l in q.stderr.split('\n') if l.startswith('STAGE ')], steps=G)
 def done(): return {(x['k'], x['seed'], x['lines'], x['secs']): x for x in map(json.loads, open(LOG))} if LOG.exists() else {}
-def run(z='235', secs='1605', ids=''):
+def run(z='235', secs='1605', ids='', arms='12'):
     P = load_puzzles(R / 'data/puzzles.csv'); z, secs = int(z), int(secs); D = done()
     def f(j):
         try:
             x = one(P, j[0], z, secs, j[1]); open(LOG, 'a').write(json.dumps(x) + '\n'); print(j, 'set', x['set'], 'program', x['proglen'], 'wall', x['wall'], flush=True)
-            B = read_submission(R / 'data/best.csv')
-            if x['proglen'] < len(B['scored_' + j[0]]): print('NEW BEST', j[0], len(B['scored_' + j[0]]), '->', x['proglen'], flush=True); B['scored_' + j[0]] = x['prog']; write_submission(R / 'data/best.csv', P, B)
+            B = read_submission(R / 'data/best.csv'); n = min(len(B['scored_' + j[0]]), len(read_submission(os.environ['BANK'])['scored_' + j[0]]) if 'BANK' in os.environ else 999)
+            if x['proglen'] < n: print('NEW BEST', j[0], n, '->', x['proglen'], flush=True); B['scored_' + j[0]] = x['prog']; write_submission(R / 'data/best.csv', P, B)
         except Exception as e: print('FAILED', j, repr(e)[-600:], flush=True)
-    with ThreadPoolExecutor(4) as e: list(e.map(f, [(k, l) for i, k in enumerate(ids.split() or IDS) for l in ((1, 2) if i % 4 < 2 else (2, 1)) if (k, z, l, secs) not in D]))
+    with ThreadPoolExecutor(4) as e: list(e.map(f, [(k, l) for i, k in enumerate(ids.split() or IDS) for l in ((1, 2) if i % 4 < 2 else (2, 1)) if str(l) in arms and (k, z, l, secs) not in D]))
 def report(z='235', secs='1605'):
     D = done(); z, secs = int(z), int(secs); B = read_submission(R / 'data/best.csv'); d = []; pd = []
     for k in IDS:

@@ -102,6 +102,16 @@ Asked for by the coordination session, 19:48 UTC. **Known:** growth (`grow` of `
 * The last cooling (35 % of the time) shortened the program by 2.4 (stock) and 2.3 (two lines) on average, and by nothing in 3 and 4 of 8 puzzles.
 * **What this does not say:** with an error of 1.1 a true gain of 1.5 is unlikely but not excluded (about 2 errors away), and the one group per stage is mixed in. Stock with one group was only to be run for a result between the marks, so it is not run.
 
+## Second seed of growth on 12-digit mixed puzzles (seed 243, plan written 26 Dec before the runs)
+
+Asked for by the coordination session, 21:54 UTC. **Known:** `dreamy-heisenberg` ran stock growth once (seed 233, 1600 s) on 12 mixed puzzles with 12-digit targets and got a new best from nothing, 0843 132 -> 130; the others ended 1 to 7 above the bank. **Question:** how much do further seeds bring, and should they go to the puzzles that ended close or to all?
+**Runs:** the same 12, seed 243, stock (`grow/lines.py lines=1`, same method as `grow/grow.py`), `bin/gcstep`, 1600 s, one core each, 5.3 core h: `BANK=<bank of nifty-feynman> python3 grow/lines_run.py run 243 1605 "<ids>" 1`, evaluation `python3 grow/seeds.py`.
+**Result per puzzle:** shortest valid 48-register program on all targets, the four tries of the last growth stage included. New bests go to `data/best.csv`, counted against today's bank (0843 130).
+**Measure:** sd between the two seeds within a puzzle against sd between puzzles (program minus the bank before seed 233), and the mean of the new seed on the six puzzles that ended closest against the other six.
+**Reading, before the runs:** if the six closest end at least 2 closer again, further seeds go to the close ones; if the difference is under 1, to all alike; between = undecided with 12 puzzles.
+**Cautions known now:** two machines, which may differ in speed (that shifts all puzzles alike, not the scatter); the six closest were chosen by their luck too, so some falling back is certain; only 11 degrees of freedom.
+**Expectation of this session:** mean about 3 above the bank, seed sd about 2-2.5, puzzle sd about 1.5; 0 or 1 new best.
+
 ## One cooling of 12 hours per puzzle: long mixed puzzles, high value limit (seed 225)
 
 Asked for by the coordination session, 26 Dec 07:24 UTC. Settings and small moves are closed; what is left is time.
