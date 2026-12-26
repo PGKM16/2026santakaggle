@@ -8,7 +8,7 @@ if HI: os.environ['HINTS'] = ' '.join(map(str, HI))
 B = 32 if L > 32 * max(t) / 32 else 16; pre = json.load(open(O.pop('start'))) if 'start' in O else []; one = 47; o = pre + [['/', 0, 0, one]]; reg = {1: one}; free = list(range(len(s), 47)) + list(range(len(s))); c = free.pop(0)
 for d in range(2, B + 1): reg[d] = free.pop(0); o.append(['+', reg[d - 1], one, reg[d]])
 if pre:     # values the start program already makes need no chain
-    q = s + [0] * (R - len(s)); have = set()
+    q = s + [0] * (600 - len(s)); have = set()
     for op, i, j, d in pre: a, b = q[i], q[j]; q[d] = a + b if op == '+' else a - b if op == '-' else a * b if op == '*' else a // b; have.add(q[d])
     t = [x for x in t if x not in have]
 for x in t:

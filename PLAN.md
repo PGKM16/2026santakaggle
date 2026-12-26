@@ -109,6 +109,8 @@ Growth at 1600 s, the same eight puzzles, one change per arm, controls = the sto
 * **B, no long final:** fin=0.05. Stages get 75 instead of 45 s per try, the last run about 80 s less repair time.
 * **A, choice off:** nr=1 and n0=1: every stage, the first one too, is one run with the time of its four tries (180 s, first 320 s).
 * **C, hotter restarts:** sg=10 instead of 5 in the stages, the last run still from s = 5.
+* **Fault found at 21:40 UTC:** on 18 digits it happens that no run of a stage finds a 48-register program; grow.py then stopped, without its last run (about 560 s lost): A 0899, A 0254, C 0899 (B 0899 too, but only its last seconds). It never happened in
+the 16 stock runs, so the statement above on arm D was too general. Now the shortest SET goes on in that case only (`bin/gcstepr`: same search, start programs with up to 600 registers). Runs that stopped early are marked `stopped_early_` in the log and repeated.
 **Marks per arm, 8 pairs, against stock growth:** 2 or more shorter = new standard, then a second seed; 2 or more longer = that part is what works; between = does not matter. No tuning on these eight beyond this; a winner is confirmed on fresh puzzles.
 Later, asked for at 20:04 UTC while the first runs were going: **arm D**, the current grow.py of new-methods, which hands on the shortest value set without the register limit and repairs only at the end. DROPPED before any run: in all 80 stages of the 16 stock runs
 the program handed on was at most as long as the best final set (0 to 4 shorter), so the register limit costs nothing at 45 s per try.

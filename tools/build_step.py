@@ -10,4 +10,11 @@ for a, b in (('if (g + 1 == ppSeg) { endCycle(); c[i] = ends.back();', 'if (g + 
              ('        vector<u64> keepS = curSetOrdered(); vector<int> o(n);', '        printf("  LAST placing %.1f s\\n", stepT); vector<u64> keepS = curSetOrdered(); vector<int> o(n);')):
     assert s.count(a) == 1, (a, s.count(a)); s = s.replace(a, b)
 f.write_text(s)
-subprocess.run(['g++', '-O3', '-march=x86-64-v4', '-std=c++20', '-pthread', '-w', str(D / 'gcg.cpp'), '-o', 'bin/gcstep'], check=True); print('built gcstep')
+subprocess.run(['g++', '-O3', '-march=x86-64-v4', '-std=c++20', '-pthread', '-w', str(D / 'gcg.cpp'), '-o', 'bin/gcstep.new'], check=True); Path('bin/gcstep.new').replace('bin/gcstep'); print('built gcstep')
+# bin/gcstepr: the same search; a start program may use up to 600 registers, and the smallest set that found no 48-register program is written to the file RAWOUT (idea and lines: tools/build_sp.py of new-methods)
+f = D / 'gcg.cpp'; s = f.read_text()
+for a, b in (('vector<u64> R(48, 0), S;', 'vector<u64> R(600, 0), S;'),
+             ('w->finish(repS);', 'if (const char* rf = getenv("RAWOUT")) { if (!w->raw.empty() && !w->raw.begin()->second.empty()) { FILE* f = fopen(rf, "w"); for (u64 v : w->raw.begin()->second[0]) fprintf(f, "%llu ", v); fclose(f); } } w->finish(repS);')):
+    assert s.count(a) == 1, (a, s.count(a)); s = s.replace(a, b)
+f.write_text(s)
+subprocess.run(['g++', '-O3', '-march=x86-64-v4', '-std=c++20', '-pthread', '-w', str(f), '-o', 'bin/gcstepr'], check=True); print('built gcstepr')
