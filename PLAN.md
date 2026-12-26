@@ -64,6 +64,23 @@ Known against W: a bent schedule brought nothing on full puzzles (O9) and 15 set
 * It costs time: with the same wall time and the same number of additions a run makes a third fewer rebuild calls (1.65 against 2.49 million). In the range where it is active the runs fall behind W (at step 10 74.7 against 72.3) and catch up only partly. Whether the lost single rebuilds or the joint ones themselves do the harm was not separated; one setting (`jp=0.3`) was tried.
 * **Step 2 closed:** no move goes on to full puzzles. Total 10.3 core h (diagnosis 2.3, three sets of 64 runs 8.0). `bin/gcmoves` keeps both options, off by default.
 
+## One cooling of 12 hours per puzzle: long mixed puzzles, high value limit (seed 225)
+
+Asked for by the coordination session, 26 Dec 07:24 UTC. Settings and small moves are closed; what is left is time.
+**Runs:** 0788 0944 0403 0208, `shi=5`, 43,200 s each, one core per puzzle, 48 core h, start from `data/best.csv` on `claude/nifty-feynman-8p5dgv` (123,475); the start programs are stored in `data/long225_jobs.json`. Tools from `beautiful-tesla` (`tools/build_long.py`, `experiments/long_run.py`), own `tools/save_long.sh`; states in `data/long/`, pushed about every 50 minutes; pieces of under 2 h.
+**Baseline, seed 164, same setting, 6000 s:**
+
+| puzzle | bank = start | set length at 6000 s |
+|---|---|---|
+| 0788 | 200 | 200 |
+| 0944 | 189 | 191 |
+| 0403 | 202 | 202 |
+| 0208 | 201 | 202 |
+
+**Reading, before the runs, together with seed 224 of `adoring-maxwell` (0037 0345 0692 0917), instructions won over the bank for the eight:** 7 or more = all free machines and Kaggle slots; 4-6 = by price, under 10 core h per instruction; 0-3 = closed.
+**Expectation:** 0.75 % per doubling and 2.85 doublings give about 4 shorter than the baseline, mean about 194.5 against a bank mean of 198, so 3 or more per puzzle if the slope holds. It was measured on shorter runs and has flattened before; I expect 1-2 per puzzle.
+**Check of the tool here:** four 90 s runs, stopped at 50 s and continued, went on from the saved step and finished; the test files are removed.
+
 ## More of the deep near-miss search? (cuts, seeds 100-115), written 26 Dec 04:45 UTC before both arms
 
 **Question** (coordination session): with the deep search off above `s` = 1 the runs of `adoring-maxwell` got 3.83 worse (se 0.28, 64 pairs). Does more of it help? Two arms on the bench above, engine `bin/gcrelay`, same seeds as the control, 150 s, 2.7 core h each: **M=600** (candidates kept, now 200) and **t3 on** (kind 6). Running elsewhere: `rb=0.7`, `dmin=2`.
