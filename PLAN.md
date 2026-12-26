@@ -35,6 +35,7 @@ Known against W: a bent schedule brought nothing on full puzzles (O9) and 15 set
 
 **Control, done 26 Dec 03:18 UTC (64 runs, 2.7 core h):** shortest / mean 0281 64 / 67.94, 0318 63 / 68.19, 0481 67 / 68.69, 0765 69 / 71.69, all together 69.13 (stored baseline of the other machine 69.6). All programs replayed. Three are shorter than the best known so far (65 64 67 70): 0281 64, 0318 63, 0765 69 (twice).
 **Fixed before W runs:** "at the best known length" stays 65 / 64 / 67 / 70 or shorter, the lengths the mark was set with. The control has 10 of 64, so the second mark is 20 or more. First mark: mean of the 64 pairs -0.8 or lower.
+**Order after W, set by the coordination session at 03:30 UTC (20 of 64 W runs done, none evaluated):** if W passes, W at 20 targets (same puzzles, 300 s, 8 seeds, with control) before M1; else M1 directly.
 **Check of `bin/gcmoves`** (30 s each, one cut): time shares per step as planned, joint rebuilds complete and are accepted (5,626 of 30,341 freed groups), incremental structures compared with their definition 3,451 times, 0 differences.
 
 ## Cooler and longer on independent puzzles (seed 129), written 25 Dec before any run
