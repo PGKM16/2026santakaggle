@@ -17,3 +17,4 @@ __pycache__/
 !/data/room20r_*.jsonl
 !/data/roomfull_*.jsonl
 !/data/small_to_large.jsonl
+!/data/plant_digits.jsonl
