@@ -54,3 +54,11 @@
 {"id": "tp_0108_0", "arm": "plant", "src": "scored_0108", "fam": "independent", "dig": 12, "known": 171, "secs": 1200, "opt": "", "seed": 128, "set": 174, "len": 173, "adds": 94354898}
 {"id": "tp_0342_0", "arm": "plant", "src": "scored_0342", "fam": "mixed", "dig": 18, "known": 190, "secs": 1200, "opt": "", "seed": 128, "set": 220, "len": null, "adds": 56300745}
 {"id": "tp_0031_2", "arm": "plant", "src": "scored_0031", "fam": "independent", "dig": 18, "known": 232, "secs": 1200, "opt": "", "seed": 128, "set": 278, "len": null, "adds": 36388425}
+{"id": "tp_0411_0", "arm": "plant", "src": "scored_0411", "fam": "independent", "dig": 12, "known": 160, "secs": 1200, "opt": "", "seed": 128, "set": 177, "len": 176, "adds": 71673403}
+{"id": "tp_0415_0", "arm": "plant", "src": "scored_0415", "fam": "mixed", "dig": 12, "known": 138, "secs": 1200, "opt": "", "seed": 128, "set": 140, "len": 140, "adds": 85386232}
+{"id": "tp_0820_0", "arm": "plant", "src": "scored_0820", "fam": "mixed", "dig": 18, "known": 192, "secs": 1200, "opt": "", "seed": 128, "set": 230, "len": 230, "adds": 36057620}
+{"id": "tp_0682_0", "arm": "plant", "src": "scored_0682", "fam": "independent", "dig": 18, "known": 245, "secs": 1200, "opt": "", "seed": 128, "set": 279, "len": null, "adds": 35393877}
+{"id": "tp_0588_0", "arm": "plant", "src": "scored_0588", "fam": "mixed", "dig": 12, "known": 122, "secs": 1200, "opt": "", "seed": 128, "set": 120, "len": 119, "adds": 82741460}
+{"id": "tp_0576_0", "arm": "plant", "src": "scored_0576", "fam": "independent", "dig": 12, "known": 150, "secs": 1200, "opt": "", "seed": 128, "set": 157, "len": 157, "adds": 79227643}
+{"id": "tp_0369_0", "arm": "plant", "src": "scored_0369", "fam": "mixed", "dig": 18, "known": 196, "secs": 1200, "opt": "", "seed": 128, "set": 250, "len": null, "adds": 38591800}
+{"id": "tp_0051_0", "arm": "plant", "src": "scored_0051", "fam": "independent", "dig": 18, "known": 259, "secs": 1200, "opt": "", "seed": 128, "set": 307, "len": null, "adds": 29252499}
