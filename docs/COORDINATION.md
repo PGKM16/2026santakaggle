@@ -1,13 +1,13 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **26 Dec 2026, about 07:58 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **26 Dec 2026, about 08:16 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
 What the user asks a session to do comes before anything in this file.
 
 
-**ENGINE FLAW, 26 Dec 07:32 UTC (found by `gifted-mayer`, confirmed in the source): `gcg`/`gcpop`/`gclong` never remove the value 1 during the cooling** (`engine.h` setRemM `s != one`, `gcg.cpp` two places), although it costs an instruction. No 1 in 403 of 473 structured, 208 of 264 mixed, 115 of 247 independent bank programs. Fix: option `fr1=1` in `tools/build_ban.py` on `claude/gifted-mayer-d34bvk` (`bin/gcban`; off = same as `gcpop`). **Whether it shortens programs is being tested:** `gifted-mayer` structured 0801 0732 0767 0144 (about 08:15 UTC), then 12 mixed puzzles (about 10:30); `dreamy-heisenberg` structured 0220 0942 0127 0435 0193 0803 0737 0761 (08:50); coordinator independent cuts (08:20; seed 222 paused meanwhile, state saved). **No new batches with the old engine until then**; running ones go on. `tools/build_long.py fr1` on `claude/beautiful-tesla-g27rjs` builds the resumable engine with the fix (`bin/gclong1`, job field `"fr1":1`). If the fix pays, all "closed" results on structured and mixed puzzles have to be read as measured with the flaw.
+**Engine: the value 1 is never removed during the cooling** (`engine.h` setRemM `s != one`; found by `gifted-mayer`, 26 Dec). Real, but **so far without effect on lengths:** with the fix (`fr1=1`, `tools/build_ban.py` on `claude/gifted-mayer-d34bvk`; resumable: `tools/build_long.py` on `claude/adoring-maxwell-q6u3r8`) structured puzzles from scratch +0.06 (se 0.12, 32 pairs, 0 of 32 at the bank), independent cuts +0.12 (se 0.28, 60 pairs). Open: 12 full mixed puzzles, `gifted-mayer` seed 140 (about 10:00 UTC) and `relay-runs` seed 226 with own control (11:20). **The hold on batches is lifted:** new ones may carry `fr1=1` (no harm seen), seeds 221-225 stay on the old engine.
 
 ## Best bank
 
@@ -71,7 +71,7 @@ of fleongg's `starts.csv` from rough programs. Take the fixed version from `ador
 From the bank (seed 70, `elegant-euler`), 12 of these puzzles: 2 wins, 2 instructions in 6.7 core h (0335 -> 169, 0965 -> 174), both of 170 or more; the ten of 127-144 gave nothing in 5.6 core h, so the rest of the short ones is not run.
 
 **Seeds in use:** 28, 29 long mixed (2000 s); 31, 33, 37, 44, 45 Kaggle `k9`-`k13`; 53 Kaggle `k14-long` (0932 0334 0939 0263, 36,500 s each, running);
-32, 34-36, 38-43, 46-52, 54-61, 63-66, 68-90, 92-94 local; 67 Kaggle `k15`, 91 unused. 100-119 `relay-runs`. 95, 120, 121, 136-141, 143-148, 161-174, 176-181, 183-202, 204, 205, 207-226 local; 122, 123, 142, 175, 182, 203, 206, 215 (also local) Kaggle; 124-135 `independent-puzzles`; 149-160 `meta-analysis`. **Next free seeds: 62, 96-99, then from 227.**
+32, 34-36, 38-43, 46-52, 54-61, 63-66, 68-90, 92-94 local; 67 Kaggle `k15`, 91 unused. 100-119 `relay-runs`. 95, 120, 121, 136-141, 143-148, 161-174, 176-181, 183-202, 204, 205, 207-226 local; 122, 123, 142, 175, 182, 203, 206, 215 (also local), 227 Kaggle; 124-135 `independent-puzzles`; 149-160 `meta-analysis`. **Next free seeds: 62, 96-99, then from 228.**
 
 **Which mixed puzzles pay: look at `value_limit` first** (coordination, 25 Dec 16:00 UTC, `data/hot_runs_valid.csv` of `elegant-euler`, valid runs of 1500 s or more). Limit near 10^18 (8e17 or more), 180-219 instructions: 5 wins, 11 instructions in 123 runs.
 Limit below that: 15 wins, 35 instructions in 32 runs. At the same ratio (1.12 or more): 0 wins in 13 runs against 13 in 25. All eight puzzles won at `shi=5` have a low limit, none of the ten with a high one won. Caution: found after the fact, and few puzzles (6 low ones at 180-219).
@@ -91,7 +91,7 @@ mixed 180-219: 24, about 400; everything else together about 120. First-pass cos
 structured 90-139 3.9, mixed 160-179 15, independent 140-179 36. The 160-179 figure
 comes from half-length runs: a Kaggle core does only 0.22-0.32 of the work of a local one, so 2400 s there are about 650 s here.
 
-**Kaggle:** one account for all sessions, 5 CPU notebooks at once. **`k20-ties` (seed 182; file brought by the user, `logs/coordination/k20_results.jsonl`): 5 wins, 5 instructions in 20 runs** from a different start (0045 143, 0105 133, 0692 177, 0739 131, 0782 135; shared 5 18 8 35 8 %): 3 wins in the 10 starts under 10 % shared, 2 in the other 10. Mark of 5 met: a different start is the standard second run on every mixed puzzle that has one, those under 10 % first (seed 220 had 0 wins in 8 above 9 %). Next batch waits for the `fr1` result. One slot is free since then. `adoring-maxwell`'s queue is finished; free slots are planned by the coordination session.
+**Kaggle:** one account for all sessions, 5 CPU notebooks at once. **`k20-ties` (seed 182; file brought by the user, `logs/coordination/k20_results.jsonl`): 5 wins, 5 instructions in 20 runs** from a different start (0045 143, 0105 133, 0692 177, 0739 131, 0782 135; shared 5 18 8 35 8 %): 3 wins in the 10 starts under 10 % shared, 2 in the other 10. Mark of 5 met: a different start is the standard second run on every mixed puzzle that has one, those under 10 % first (seed 220 had 0 wins in 8 above 9 %). Next: `k24` (seed 227, `fr1=1`, 20 more mixed puzzles sharing 1-31 %): 5+ = the last 13 follow, 0-1 = used up. `adoring-maxwell`'s queue is finished; free slots are planned by the coordination session.
 On 24 Dec the user allowed the
 coordination session to start new private notebooks on its own: send it proposals (puzzles, seed, expected yield) instead of starting your own.
 Submissions to the competition still need the user's explicit OK. The API is rate-limited: few calls.
