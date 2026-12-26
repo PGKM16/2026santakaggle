@@ -9,7 +9,7 @@ def vals(prog):
     q = s + [0] * (600 - len(s)); o = []
     for op, i, j, d in prog: a, b = q[i], q[j]; q[d] = a + b if op == '+' else a - b if op == '-' else a * b if op == '*' else a // b; o.append(q[d])
     return o
-nraw = [0]; VALID = []
+LONG = max(t) >> 45; nraw = [0]; VALID = []
 def order(S):     # value set -> instructions with one register per value (more than 48 allowed; only as start of the next stage)
     import numpy as np
     reg = {}; o = []
@@ -23,13 +23,14 @@ def order(S):     # value set -> instructions with one register per value (more 
         for v, (op, x, y) in new.items(): o.append([op, reg[x], reg[y], n]); reg[v] = n; n += 1; want.discard(v)
     return None if want else o
 def run(j):
-    T2, sd, T, shi, start, hold = j
+    T2, sd, T, shi, start, hold = j; REP = [] if not LONG else ['rep=0'] if len(T2) < len(t) else ['rep=%.1f' % (T * g('rf', 0.25))]     # long numbers: register repair only for complete sets
+    if LONG and len(T2) == len(t): T *= 1 - g('rf', 0.25)
     with tempfile.TemporaryDirectory() as d:
         X = []; open(d + '/p', 'w').write(f'{L} {R}\n{len(s)} {" ".join(map(str, s))}\n{len(T2)} {" ".join(map(str, T2))}\n')
         if start: json.dump(start, open(d + '/start.json', 'w')); X = ['start=' + d + '/start.json']
         if start and hold:
             H = sorted(set(vals(start)) - set(t) - set(s) - {0, 1}); X += ['hints=' + ','.join(map(str, H)), 'hrel=' + str(hold)]
-        x = subprocess.run([sys.executable, ROOT + '/methods/ref_gcg.py', d + '/p', str(sd), str(T), 'rest=0', 'min=0.3', 'fb=1', 'exe=sp', 'shi=' + str(shi), *X], cwd=d, capture_output=True, text=True); o = x.stdout.split('\n')
+        x = subprocess.run([sys.executable, ROOT + '/methods/ref_gcg.py', d + '/p', str(sd), str(T), 'rest=0', 'min=0.3', 'fb=1', *REP, 'exe=sp', 'shi=' + str(shi), *X], cwd=d, capture_output=True, text=True); o = x.stdout.split('\n')
     if not o[0].startswith('P'): print(x.stderr[-200:], file=sys.stderr); return None
     P = [[x.split()[0], *map(int, x.split()[1:])] for x in o[1:1 + int(o[0].split()[1])]]
     if len(T2) == len(t) and all(max(x[1:]) < R for x in P): VALID.append((len(P), P))     # complete and with 48 registers

@@ -34,12 +34,12 @@ for x in t:
         if d: o.append(['+', c, reg[d], c])
 open('p.csv', 'w').write('id,starting_values,targets,value_limit,registers\nX,"%s","%s",%d,%d\n' % (json.dumps(s), json.dumps(tt), L, R)); open('best.csv', 'w').write('id,program\n')
 exe = {'sp': 'bin/gcsp', 'fl': 'bin/gcfl'}.get(O.pop('exe', ''), 'bin/gcg'); S = max(float(O.pop('min', 5)), secs - float(O.pop('rest', 5))); open('jobs', 'w').write(f'J X {S} {seed} {len(o)}\n' + ''.join('%s %d %d %d\n' % tuple(x) for x in o))
-shi = O.pop('shi', '20'); open('cfg', 'w').write(f'q deep=1 h=1 M=200 shi={shi} slo=0.08 shr=0.03 ' + ' '.join(f'{k}={v}' for k, v in O.items()) + '\n')
+RP = float(O.pop('rep', max(3, S / 20))); shi = O.pop('shi', '20'); open('cfg', 'w').write(f'q deep=1 h=1 M=200 shi={shi} slo=0.08 shr=0.03 ' + ' '.join(f'{k}={v}' for k, v in O.items()) + '\n')
 import os
 os.environ['RAWOUT'] = 'raw'
 class Z: stdout = stderr = ''
 r = Z
-try: r = subprocess.run([os.environ.get('GCG', '/home/user/2026santakaggle/' + exe), '--puzzles', 'p.csv', '--best', 'best.csv', '--jobs', 'jobs', '--threads', '1', '--secs', str(S), '--cyc', str(S), '--rb', '0.5', '--repair', str(max(3, S / 20)), '--cfg', 'cfg', '--out', 'out'], timeout=S + max(3, S / 20) + 20, capture_output=True, text=True)
+try: r = subprocess.run([os.environ.get('GCG', '/home/user/2026santakaggle/' + exe), '--puzzles', 'p.csv', '--best', 'best.csv', '--jobs', 'jobs', '--threads', '1', '--secs', str(S), '--cyc', str(S), '--rb', '0.5', '--repair', str(RP), '--cfg', 'cfg', '--out', 'out'], timeout=S + RP + 20, capture_output=True, text=True)
 except subprocess.TimeoutExpired: print('engine stopped by the time limit', file=sys.stderr)
 try:
     l = open('out').read().split('\n'); i = [k for k, x in enumerate(l) if x.startswith('R ')][-1]; n = int(l[i].split()[3]); print('P', n); print('\n'.join(l[i + 1:i + 1 + n])); print('E')
