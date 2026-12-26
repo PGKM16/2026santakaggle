@@ -84,6 +84,24 @@ Asked for by the coordination session, 19:48 UTC. **Known:** growth (`grow` of `
 **Checks before the start:** rows by md5; speed of this machine 44,700 50,000 50,700 39,800 additions per second (0849, 60 s, four at once); two 125 s trials per arm on 0849 (not a test puzzle) ran through with 21 runs each.
 **Log:** started 19:54 UTC; container restart at about 20:32 UTC, four runs were finished (0482, 0173), four unfinished ones (0518, 0386) lost after 11 minutes and started again from the beginning at 20:33 with the same seed.
 
+**Result (26 Dec 21:53 UTC, 16 of 16 runs, 7.1 core h plus 0.7 lost in the restart, all programs replayed): closed.** Two lines minus stock **+0.75** (se 1.10, 8 pairs), 3 shorter, 1 equal, 4 longer; sets and programs give the same numbers, every run found a 48-register program.
+
+| puzzle | bank | stock | two lines | difference |
+|---|---|---|---|---|
+| 0482 | 167 | 175 | 176 | +1 |
+| 0173 | 163 | 171 | 171 | 0 |
+| 0518 | 170 | 181 | 180 | -1 |
+| 0386 | 169 | 176 | 177 | +1 |
+| 0172 | 145 | 153 | 149 | -4 |
+| 0998 | 174 | 180 | 179 | -1 |
+| 0375 | 179 | 189 | 193 | +4 |
+| 0915 | 162 | 163 | 169 | +6 |
+
+* Above the bank: stock 4.4 %, two lines 4.8 %. No new best.
+* **The variant did what it should, it just did not help.** The second line survived the last stage on its own in 6 of 8 puzzles (in 4 it was never replaced), and the lines shared 17 % of the helpers there (median) against 42 % for stock's best and second-best try. So more variety between the lines, at the price of half the tries per line, gave no shorter programs.
+* The last cooling (35 % of the time) shortened the program by 2.4 (stock) and 2.3 (two lines) on average, and by nothing in 3 and 4 of 8 puzzles.
+* **What this does not say:** with an error of 1.1 a true gain of 1.5 is unlikely but not excluded (about 2 errors away), and the one group per stage is mixed in. Stock with one group was only to be run for a result between the marks, so it is not run.
+
 ## One cooling of 12 hours per puzzle: long mixed puzzles, high value limit (seed 225)
 
 Asked for by the coordination session, 26 Dec 07:24 UTC. Settings and small moves are closed; what is left is time.
