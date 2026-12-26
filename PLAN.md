@@ -51,6 +51,19 @@ Known against W: a bent schedule brought nothing on full puzzles (O9) and 15 set
 * W has the lower mean, so M1 runs with it. **Fixed before M1 runs:** M1 = `jp=0.3 wa=0.10 wb=0.75`, same seeds. The mark counts against the control, as set. Whether the joint rebuild itself does anything is read only from M1 minus W, since a pass against the control could come from W.
 * `adoring-maxwell` repeats W with its 64 stored baseline runs (coordination session, 03:58 UTC): 128 pairs then. Nothing more on W here.
 
+**Result M1 on top of W (26 Dec 04:37 UTC, 64 runs, 2.7 core h, all programs replayed): dropped.** Mean 69.22; minus control +0.09 (se 0.29); minus W, the effect of the move itself, **+0.64 (se 0.28), i.e. worse**. 6 of 64 at the best known length (control 10, W 16, mark 20).
+
+| cut | M1 mean / shortest | minus W (se) | minus control (se) |
+|---|---|---|---|
+| 0281 | 68.00 / 65 | +1.00 (0.44) | +0.06 (0.51) |
+| 0318 | 67.31 / 65 | -0.44 (0.52) | -0.88 (0.62) |
+| 0481 | 68.81 / 66 | +0.12 (0.55) | +0.12 (0.55) |
+| 0765 | 72.75 / 69 | +1.88 (0.62) | +1.06 (0.57) |
+
+* The move works as built: per run about 173,000 freed groups, 48,000 made again completely, 32,000 accepted. It just does not lead lower.
+* It costs time: with the same wall time and the same number of additions a run makes a third fewer rebuild calls (1.65 against 2.49 million). In the range where it is active the runs fall behind W (at step 10 74.7 against 72.3) and catch up only partly. Whether the lost single rebuilds or the joint ones themselves do the harm was not separated; one setting (`jp=0.3`) was tried.
+* **Step 2 closed:** no move goes on to full puzzles. Total 10.3 core h (diagnosis 2.3, three sets of 64 runs 8.0). `bin/gcmoves` keeps both options, off by default.
+
 ## Cooler and longer on independent puzzles (seed 129), written 25 Dec before any run
 
 **Question** (coordination session): `shi=5`, 2000 s ended 2.9 above the start on average on 12 independent puzzles (seed 161, `gifted-mayer`; +1 +5 +6 +3 on these four). Does `shi=2.5` with 6000 s reach or beat the start?
