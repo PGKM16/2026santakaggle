@@ -3,6 +3,7 @@ draw N SEED : fixed random draw of mixed puzzles (families.csv), bank 140-175, n
 import random
 from vote_lib import uses
 from mv import *
+from chain2 import plan
 B = read_submission(os.environ.get('BANK', 'data/best.csv'))
 def top(k, n=30): u = uses(P[k], B[k]); return sorted(u, key=lambda v: (-u[v], v))[:n]
 def fits(p, F):
@@ -17,7 +18,7 @@ elif c == 'run':
         for m in map(int, a[3].split(',')):
             for x in a[4:]:
                 k = 'scored_' + x; h = sorted(top(k, 999)); F = random.Random(1000 * m + z).sample(h, m); J.append(dict(k=k, tag=a[0], short=1, seed=100 * m + z, secs=int(a[1]), freeze=F, src=dict(m=m, left=[v for v in h if v not in F], bank=len(B[k]))))
-    go(J); c, a = 'show', a[:1]
+    [plan(t, P[j['k']].limit) for j in J for t in sorted({*P[j['k']].targets, *j['freeze']})]; print('planned', flush=True); go(J); c, a = 'show', a[:1]
 if c == 'show':
     import statistics as st; D = collections.defaultdict(list)
     for r in map(json.loads, LOG.open()):

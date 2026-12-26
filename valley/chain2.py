@@ -17,7 +17,8 @@ def table(L, n=40):   # value -> (a, b, sign, d): a*b, a*b + d, a*b - d, cheapes
                 if m + d <= L: T.setdefault(m + d, (a, b, 1, d))
                 if m > d and m <= L: T.setdefault(m - d, (a, b, -1, d))
     return T
-def plan(t, L, W=300):
+@functools.lru_cache(None)
+def plan(t, L, W=100):
     C, _ = consts(L); T = table(L); S = set(C); F = [(t, ())]
     for depth in range(30):
         h = [(x, q) for x, q in F if x in S or x in T]
