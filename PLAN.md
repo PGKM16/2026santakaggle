@@ -112,6 +112,11 @@ Asked for by the coordination session, 21:54 UTC. **Known:** `dreamy-heisenberg`
 **Cautions known now:** two machines, which may differ in speed (that shifts all puzzles alike, not the scatter); the six closest were chosen by their luck too, so some falling back is certain; only 11 degrees of freedom.
 **Expectation of this session:** mean about 3 above the bank, seed sd about 2-2.5, puzzle sd about 1.5; 0 or 1 new best.
 
+**Polishing the ends (seed 250, asked for by the coordination session at 22:47 UTC, plan written before these runs):** `dreamy-heisenberg` polished its ends of seed 233 and got 0843 129 and 0194 139 (bank now 123,452). Same here: q8, `shi=5`, 2000 s, from the best program of each seed-243 run at most 6 above the bank, nearest first (`grow/polish.py`; engine `bin/gcstep` with an empty bank file; up to 6.7 core h).
+**Question:** is a second growth seed worth as much as a new puzzle? Two numbers: (1) instructions below the bank *before* seed 233, where seed 233 made 4 on these twelve: tells whether the seeds are alike; (2) instructions below *today's* bank: what the second seed really adds.
+**Reading, before the runs:** a new puzzle gave 4 / 12 = 0.33 instructions each. Second number 3 or more = a second seed is worth as much; 0 or 1 = new puzzles first; 2 = undecided. These are small counts: 4 against 1 can still be chance.
+**Expectation:** first number 2-4, second 0-2. (Known when this was written: growth ends of 0843 130, 0140 146, 0158 142, 0415 144.)
+
 ## One cooling of 12 hours per puzzle: long mixed puzzles, high value limit (seed 225)
 
 Asked for by the coordination session, 26 Dec 07:24 UTC. Settings and small moves are closed; what is left is time.
