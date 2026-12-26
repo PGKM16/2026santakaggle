@@ -80,7 +80,7 @@ Asked for by the coordination session, 26 Dec 07:24 UTC. Settings and small move
 **Reading, before the runs, together with seed 224 of `adoring-maxwell` (0037 0345 0692 0917), instructions won over the bank for the eight:** 7 or more = all free machines and Kaggle slots; 4-6 = by price, under 10 core h per instruction; 0-3 = closed.
 **Expectation:** 0.75 % per doubling and 2.85 doublings give about 4 shorter than the baseline, mean about 194.5 against a bank mean of 198, so 3 or more per puzzle if the slope holds. It was measured on shorter runs and has flattened before; I expect 1-2 per puzzle.
 **Check of the tool here:** four 90 s runs, stopped at 50 s and continued, went on from the saved step and finished; the test files are removed.
-**Log:** started 07:28 UTC; container restart at about 09:43 UTC, continued at 09:44 from the states of 09:41 (7,875 s), a few minutes lost.
+**Log:** started 07:28 UTC; container restart at about 09:43 UTC, continued at 09:44 from the states of 09:41 (7,875 s), a few minutes lost. Second restart about 10:26 UTC, continued at 10:27 from the states of 10:25 (10,350 s).
 
 ## More of the deep near-miss search? (cuts, seeds 100-115), written 26 Dec 04:45 UTC before both arms
 
