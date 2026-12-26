@@ -96,6 +96,7 @@ Asked for by the coordination session, 26 Dec 07:24 UTC. Settings and small move
 * 0788 and 0403 stayed in the neighbourhood of the start: `shi=5` does not leave a 200-instruction bank program there. 0944 and 0208 left it and ended 2-3 above. So more time at this setting is spent in one area; a hotter start or a different start is a separate question that these runs do not answer.
 * Caution: one run per puzzle, a different seed and possibly a different machine speed from seed 164.
 * Replayed programs: 0944 192, 0208 204 (its 203 set has no 48-register program); 0788 and 0403 returned nothing shorter than the start. `data/best.csv` unchanged.
+* **Together with seed 224 (0345 176 -> 175, exp 67 of `adoring-maxwell`): 1 instruction in eight runs, 96 core h. The reading 0-3 = closed applies.**
 
 ## More of the deep near-miss search? (cuts, seeds 100-115), written 26 Dec 04:45 UTC before both arms
 
