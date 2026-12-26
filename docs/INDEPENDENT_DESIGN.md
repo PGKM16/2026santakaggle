@@ -59,6 +59,7 @@ profile of the engine. **[M]** measured, **[E]** estimate, **[G]** guess. Bank 1
 * **A better known program differs in many scattered places** (`independent-puzzles`, seed 125, 12 puzzles): 29-55 helpers in 7-20 pieces for a gain of 1-2 instructions. A move that rebuilds one connected piece does not cover that.
 * **No cheap speed-up.** Profile of `gcpop` on 0902: rebuild moves 30 %, additions 24 % (most of it bookkeeping of pairs), the rest spread over ten parts; about 75,000 additions per second.
   Even twice the speed is one doubling, about 0.75 % or 1.5 instructions.
+  *Tried on 26 Dec (exp 63 in `PLAN.md`):* rejections do not exist (no addition refused, every removal valid), memory-leaner tables, other compilers and large pages give 1.08x together. Closed.
 
 **The trap is there with 10 targets already [M, exp 43 data read again].** Four independent puzzles cut down to 10 / 15 / 20 / 30 targets, 4 to 10 runs each:
 
