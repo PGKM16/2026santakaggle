@@ -64,6 +64,18 @@ only called shown if the difference of the slopes is at least 2 errors. Also: wh
 run under about 520 s (last step = 1/24 of it) gets a negative time and never ends: seen at 24, 60 and 400 s on 18 digits. Longer runs do not hang, but their last copies cool the coldest step for less time (2000 s: about 7.7 instead of 10.4 s for the 8th).
 Corrected in `tools/build_step.py` -> `bin/gcstep`, used for all 32 runs. The first two runs (400 s, seed 118: 0849 181, 0508 202, old build) were dropped and are repeated.
 
+**Result (32 of 32 runs, 8.9 core h of cooling, about 0.7 more dropped after the engine fault): equal slopes, nothing special.**
+| class | per doubling | instructions per doubling | above the bank after 1600 s | valid programs at 1600 s | adds per s | accepted rebuilds per s |
+|---|---|---|---|---|---|---|
+| 18 digits | 2.21 % (se 0.43) | 5.3 | 18.3 % (se 1.1) | 2 of 8 | 32,000 | 1,900 |
+| 15 digits | 2.16 % (se 0.40) | 4.1 | 8.3 % (se 1.0) | 8 of 8 | 53,000 | 4,600 |
+
+Ratio 1.02 (mark 1.3), difference +0.05 (se 0.59): this excludes a much larger slope only roughly. In instructions the ratio is 1.29, but the difference 1.2 (se about 1.3) is not shown either.
+Not "stuck" by the rule (the slope is not smaller), but the long ones end 10 points further from the bank, with 0.6 of the adds and 0.4 of the rebuilds per second. Rough estimate afterwards: matching the number of rebuilds (1600 s long = about 640 s middle)
+explains some 3-4 of the 10 points; the rest is open. Both slopes are far above the known 0.75 % because these are short runs from a poor start; they will fall with time, so they must not be carried over to 12 h.
+Even at a constant 2.2 % per doubling a long puzzle would need about 8 doublings (some 110 h) from this start to reach the bank: a neutral start is no way to new bests on 18 digits.
+**Bank programs of the long four** (`slope/anatomy.py`): shared helpers 54 %, block of 17-18 digits 33 % (3.4-4.1 each), the 15-16 smaller targets 13 %. Middle four: 55 / 33 (14-16 digits, 2.9-3.4 each) / 13 %. No special expensive group.
+
 ## R4: may the value 1 leave during the cooling? (seed 226, plan written 26 Dec before the runs)
 
 Asked for by the coordination session; second, independent sample to `gifted-mayer`'s M25 (seed 140). The engine never removes the value 1 while cooling although it costs an instruction; `fr1=1` allows it. Runner `relay/fr1.py`, engine `bin/gcrban` = `gcban` plus output of all
