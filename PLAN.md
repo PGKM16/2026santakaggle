@@ -112,6 +112,27 @@ Asked for by the coordination session, 21:54 UTC. **Known:** `dreamy-heisenberg`
 **Cautions known now:** two machines, which may differ in speed (that shifts all puzzles alike, not the scatter); the six closest were chosen by their luck too, so some falling back is certain; only 11 degrees of freedom.
 **Expectation of this session:** mean about 3 above the bank, seed sd about 2-2.5, puzzle sd about 1.5; 0 or 1 new best.
 
+**Result of the growth runs (26 Dec 23:15 UTC, 12 of 12, 5.3 core h, all programs replayed):**
+
+| puzzle | bank before | seed 233 | seed 243 |
+|---|---|---|---|
+| 0843 | 132 | -2 | -2 |
+| 0194 | 140 | +1 | **-1** |
+| 0587 | 133 | +1 | +5 |
+| 0140 | 146 | +2 | 0 |
+| 0407 | 143 | +2 | +6 |
+| 0530 | 142 | +3 | +2 |
+| 0038 | 131 | +3 | +5 |
+| 0158 | 136 | +5 | +6 |
+| 0353 | 133 | +5 | +4 |
+| 0861 | 141 | +5 | +1 |
+| 0860 | 127 | +6 | +6 |
+| 0415 | 138 | +7 | +6 |
+
+* Both seeds average +3.17. **Sd between seeds within a puzzle 1.7, between puzzles 2.2**, correlation +0.63; about 63 % of the scatter belongs to the puzzle (90 % range 12-87 %, so loosely known).
+* The six that ended closest with seed 233 end +1.67 with seed 243, the other six +4.67: **3.0 closer, over the mark of 2, so further seeds go to the close ones.**
+* New against the bank before both seeds: 0843 130 (as seed 233) and 0194 139, which equals today's bank (reached at `dreamy-heisenberg` by polishing). Nothing below today's bank from growth alone.
+
 **Polishing the ends (seed 250, asked for by the coordination session at 22:47 UTC, plan written before these runs):** `dreamy-heisenberg` polished its ends of seed 233 and got 0843 129 and 0194 139 (bank now 123,452). Same here: q8, `shi=5`, 2000 s, from the best program of each seed-243 run at most 6 above the bank, nearest first (`grow/polish.py`; engine `bin/gcstep` with an empty bank file; up to 6.7 core h).
 **Question:** is a second growth seed worth as much as a new puzzle? Two numbers: (1) instructions below the bank *before* seed 233, where seed 233 made 4 on these twelve: tells whether the seeds are alike; (2) instructions below *today's* bank: what the second seed really adds.
 **Reading, before the runs:** a new puzzle gave 4 / 12 = 0.33 instructions each. Second number 3 or more = a second seed is worth as much; 0 or 1 = new puzzles first; 2 = undecided. These are small counts: 4 against 1 can still be chance.
