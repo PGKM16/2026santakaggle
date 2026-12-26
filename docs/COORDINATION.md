@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **26 Dec 2026, about 20:52 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **26 Dec 2026, about 21:01 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -99,7 +99,7 @@ of fleongg's `starts.csv` from rough programs. Take the fixed version from `ador
 From the bank (seed 70, `elegant-euler`), 12 of these puzzles: 2 wins, 2 instructions in 6.7 core h (0335 -> 169, 0965 -> 174), both of 170 or more; the ten of 127-144 gave nothing in 5.6 core h, so the rest of the short ones is not run.
 
 **Seeds in use:** 28, 29 long mixed (2000 s); 31, 33, 37, 44, 45 Kaggle `k9`-`k13`; 53 Kaggle `k14-long` (0932 0334 0939 0263, 36,500 s each, running);
-32, 34-36, 38-43, 46-52, 54-61, 63-66, 68-90, 92-94 local; 67 Kaggle `k15`, 91 unused. 100-119 `relay-runs`. 95, 120, 121, 136-141, 143-148, 161-174, 176-181, 183-202, 204, 205, 207-226 local; 122, 123, 142, 175, 182, 203, 206, 215 (also local), 227 Kaggle; 124-135 `independent-puzzles`; 149-160 `meta-analysis`. **Next free seeds: 62, 96-99, then from 239** (232: `gifted-mayer`, `shi=5` 1,200 s on 24 independent puzzles of 17-18 digits, from about 18:35 UTC; 3+ instructions = the rest of about 60 follows, 0 = closed) (228 kept for `beautiful-tesla`, 229 = `k25-long`).
+32, 34-36, 38-43, 46-52, 54-61, 63-66, 68-90, 92-94 local; 67 Kaggle `k15`, 91 unused. 100-119 `relay-runs`. 95, 120, 121, 136-141, 143-148, 161-174, 176-181, 183-202, 204, 205, 207-226 local; 122, 123, 142, 175, 182, 203, 206, 215 (also local), 227 Kaggle; 124-135 `independent-puzzles`; 149-160 `meta-analysis`. **Next free seeds: 62, 96-99, then from 240** (237: this session, `grow` for the score, groups of 4, 1,600 s, on 0689 0585 0703 0685 0417 0239 0579 0389 0847 0520 0010 0836 0850 0678 0313 0150, from about 21:05 UTC; 239: `gifted-mayer` M31, the same with groups of 2 on 0346 0261 0234 0483 0544 0096 0412 0338 0013 0921 0853 0660 0231 0114 0765 0507, from about 21:20 UTC; **both together: 2+ new bests = the rest of the 113 independent 12-digit puzzles follows, 1 = undecided, 0 = closed at this run length**; 238: `adoring-maxwell`, late stages; 232: `gifted-mayer` M30, **done, 0 of 24, 23 end exactly at the bank length, closed**: `shi=5` 1,200 s on 24 independent puzzles of 17-18 digits, from about 18:35 UTC; 3+ instructions = the rest of about 60 follows, 0 = closed) (228 kept for `beautiful-tesla`, 229 = `k25-long`).
 
 **Which mixed puzzles pay: look at `value_limit` first** (coordination, 25 Dec 16:00 UTC, `data/hot_runs_valid.csv` of `elegant-euler`, valid runs of 1500 s or more). Limit near 10^18 (8e17 or more), 180-219 instructions: 5 wins, 11 instructions in 123 runs.
 Limit below that: 15 wins, 35 instructions in 32 runs. At the same ratio (1.12 or more): 0 wins in 13 runs against 13 in 25. All eight puzzles won at `shi=5` have a low limit, none of the ten with a high one won. Caution: found after the fact, and few puzzles (6 low ones at 180-219).
