@@ -40,7 +40,7 @@ def chain(p):   # neutral start: base-32 digits of every target
     return o
 def run(j):
     p = P[j['k']]; F = [v for v in j.get('freeze', []) if v not in p.targets and v not in p.starts]; q = replace(p, id=p.id + '_mv', targets=tuple(sorted(set(p.targets) | set(F))))
-    t = W / f"{p.id}_{j['tag']}_{j['seed']}"; g = j.get('prog') or (chain2(q) if j.get('short') else chain(q)); assert is_valid(q, g), t
+    t = W / f"{p.id}_{j['tag']}_{j['seed']}"; g = j.get('prog') or (chain2(q) if j.get('short') or j.get('auto') and len(values(q, chain(q))) > 480 else chain(q)); assert is_valid(q, g), t
     import csv
     with open(f'{t}.csv', 'w', newline='') as h: w = csv.writer(h); w.writerow(['id', 'starting_values', 'targets', 'value_limit', 'registers']); w.writerow([q.id, json.dumps(list(q.starts)), json.dumps(list(q.targets)), q.limit, 48])
     Path(f'{t}.ban').write_text(' '.join(map(str, [q.id, *j.get('ban', [])])) + '\n'); Path(f'{t}.best').write_text('id,program\n'); Path(f'{t}.out').unlink(missing_ok=True)

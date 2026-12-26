@@ -357,3 +357,10 @@ bank 123,465. Marks fixed beforehand (coordination session): 3+ instructions bel
 
 All 25 runs at the bank length got back 80-90 % of the helpers that were not held: they return to the same solution, equally short different ones did not appear. Otherwise the runs end far
 above the bank, worst on 0438 0712 0571 0979, where even 30 held helpers do not suffice in 250 s. So the bank programs are stable, and holding a part of them leads back or nowhere.
+
+### Backbone plus random hints on 16 structured puzzles never tuned on (seed 231, 26 Dec, plan written before the first run)
+
+`valley/final231.py`: 45 core minutes per puzzle, one core, one recipe. Phase 1: 20 plain runs of 40 s; backbone = helpers in 18+ of 20. Phase 2 until 2,700 s: backbone + 10 random values
+(3+ triads with starts, targets and helpers in 5+ of 20) held for 16 s, then 6 s at shi 4 with nothing held; no result feeds back. No bank value enters; the bank is read at the end only.
+Puzzles: 0193 0803 0761 0041 0077 0171 (bank programs unopened) and the ten with the highest ratio, 0138 0752 0652 0879 0188 0723 0543 0236 0039 0199. Marks (coordination session),
+instructions below the bank over all 16: 3+ = next 40 structured puzzles; 1-2 = undecided; 0 = the line is closed. Also recorded: puzzles at the bank length, hits per core hour in phase 2 against phase 1.
