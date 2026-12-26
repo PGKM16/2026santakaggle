@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **26 Dec 2026, about 09:55 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **26 Dec 2026, about 10:38 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -18,7 +18,7 @@ Machines move from further annealing runs to developing new methods, one by one 
 | 08:32 | `new-methods` | methods that build a program from nothing (0732 0767) |
 | about 08:50 | `dreamy-heisenberg` | methods that work on several existing scratch solutions to change valley: block transplants, large rebuilds, pooled recipes (0732 0767, never the bank as input). First sign: freezing helpers found in 18+ of 20 scratch solutions 108.7 against 115.4 in 20 s runs on 0732, pool time not counted, bank not reached. Final check on 0193 0803 0761 0041 0077 0171, bank programs unopened |
 | about 10:00 | `gifted-mayer` | forbidding the helpers of the usual valley (0732 0767) |
-| 09:36 | `relay-runs` | census of what the engine cannot find: every kind of step by reading and by planting, for mixed and 12-digit puzzles; a patch per real gap |
+| 09:36 | `relay-runs` | census of what the engine cannot find: every kind of step by reading and by planting, for mixed and 12-digit puzzles; a patch per real gap. **So far:** all forms with two new helpers are found. Large remainders (`S1*S1 +- S1`, `w*k +- S1`) are missed on plants (+2.5 per target at 10 s), but on 8 real puzzles a far lookup yields 1/13 to 1/270 of the plans of the weakest present kind: closed, not worth the time. Now: `(S1*S1 +- small)` then `* k` or `/ k` |
 | evening | seeds 221-225 end | the 12 h results decide: long runs pay = some machines stay on them, else they follow |
 
 **Known so far:** (1) from scratch in 300 s the engine reaches the bank on 5 of 8 further structured puzzles, so 0732 and 0767 are harder than the typical one, and most of the gap to the leader is probably in the mixed and 12-digit puzzles: a method that passes on 0732/0767 must next be tried there. (2) For 0767 the shortest program inside the pool of all 20 scratch solutions (244 values, all recipes) is proven to be 100 against the bank's 99: recombining alone cannot do it, new values are needed (`dreamy-heisenberg`).
