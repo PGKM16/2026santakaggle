@@ -420,3 +420,8 @@ two puzzles together give 4. Without 0843, whose start was already below the ban
 
 Mean of the shortest program so far, minus bank: +2.8 before, +1.0 after q8 on these 11; 3 programs equal to the bank share 0-4 % of its helpers (0587 0407 0158), so they are new different starts. The distance
 of the start says little: 0158 came from +5 to the bank. Cost 5.3 + 6.1 = 11.4 core hours for 4 instructions.
+
+### Polishing grown ends on independent 12-digit puzzles (seed 248, plan written before the first run)
+
+Does it carry over from the mixed puzzles? `fresh/polish.py`: q8, shi=5, 2,000 s, seed 248, from the coordination session's 16 growth ends (seed 237, `data/grow_ends_237.csv` on its branch), every end at most 6 above
+the bank, nearest first. Marks, instructions below the bank: 2+ = all 113 such puzzles get growth and polishing; 1 = undecided; 0 = growth stays a method for mixed puzzles.
