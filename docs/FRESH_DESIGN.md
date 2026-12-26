@@ -341,8 +341,19 @@ Three 60 s runs on 0671 hung for an hour (end-step bug of plan=7, fix from relay
 for its hubs", is **wrong**: random helpers fix the solution better than the most used ones. Likely reason, not tested: the most used are small general numbers, the others are special to
 their targets. The two arms share the same kind of start, U30 had another one. None of the runs was below the bank.
 
-### Rebuilding the bank from a random part of its helpers (26 Dec, running)
+### Rebuilding the bank from a random part of its helpers (26 Dec): 0 wins, closed
 
 `valley/hubs.py`, works on the bank for the score. Hold 10, 20 or 30 random helpers of the bank program, forget the rest, neutral start (`valley/chain2.py`, shorter, stays under 512 values),
 250 s, 2 seeds, on 12 mixed puzzles by random draw (bank 140-175, 38 candidates without those used elsewhere): 0154 0194 0244 0257 0349 0438 0475 0571 0673 0712 0861 0979; 72 runs, 5 core hours,
 bank 123,465. Marks fixed beforehand (coordination session): 3+ instructions below the bank = go on at the best size and compare with shi=5 at equal time; 1-2 = 72 more at the best size; 0 = closed.
+
+**Result: 0 instructions, 0 wins in 72 runs (5.0 core hours): closed by the mark.** Program minus bank (3 runs without a 48-register program, sets 45 to 65 above the bank):
+
+| Held | runs with program | at the bank length | below | mean | helpers not held that came back |
+|---|---|---|---|---|---|
+| 10 | 22 | 1 | 0 | +17.3 | 27 % |
+| 20 | 23 | 10 | 0 | +10.0 | 66 % |
+| 30 | 24 | 14 | 0 | +4.0 | 78 % |
+
+All 25 runs at the bank length got back 80-90 % of the helpers that were not held: they return to the same solution, equally short different ones did not appear. Otherwise the runs end far
+above the bank, worst on 0438 0712 0571 0979, where even 30 held helpers do not suffice in 250 s. So the bank programs are stable, and holding a part of them leads back or nowhere.
