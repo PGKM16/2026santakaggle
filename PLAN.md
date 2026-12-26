@@ -8,7 +8,26 @@ Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No 
 **Runs.** 0004 0952 0585 0042, start = bank of `851c4ee` (123,496): 199 200 166 154. `shi=2.5` -> 0.08, n=8 k=2 seg=24 shr=0.03, 6000 s, seed 129, `bin/gcrelay`, one run each, 6.7 core h. `elegant-euler` runs 0902 0906 0664 0398 the same way.
 **Reading, fixed by the coordination session, over all eight:** 3+ instructions = a notebook with 20 independent puzzles; 1-2 = undecided; 0 with final sets less than 1.0 above the start on average = one test with 20,000 s; 0 with more = independent puzzles rest for this engine for good.
 Reported apart: best set, best program within 48 registers, share of the start's helpers kept. Temperature and time change together, so a difference to seed 161 cannot be put down to one of them.
-Run it: `python3 cool25/cool25.py check`, `run`, `report`. Status: **running since 25 Dec 23:24 UTC, about 1 h 45 min.**
+Run it: `python3 cool25/cool25.py check`, `run`, `report`. Status: **finished 26 Dec: 0 wins in all eight, final sets 2.6 above the start = independent puzzles rest for this engine for good.**
+
+**Result (4 of 4 runs valid, end programs replayed, 6.7 core h; 0 wins, `data/best.csv` unchanged).** The last four rows are seed 210 (`elegant-euler`, its commit `e9f9394`, 6.7 core h).
+
+| puzzle | start | shortest set | shortest program in 48 registers | start's helpers kept | seed 161 (`shi=5`, 2000 s) |
+|---|---|---|---|---|---|
+| 0004 | 199 | 203 (+4) | 203 | .48 | +1 |
+| 0952 | 200 | 203 (+3) | 203 | .79 | +5 |
+| 0585 | 166 | 170 (+4) | 170 | .27 | +6 |
+| 0042 | 154 | 154 (0) | 154 | .35 | +3 |
+| 0902 | 199 | 203 (+4) | 203 | .58 | +2 |
+| 0906 | 193 | 196 (+3) | 196 | .62-.66 | +4 |
+| 0664 | 197 | 198 (+1) | 198 | .67 | +2 |
+| 0398 | 194 | 196 (+2) | 196 | .60 | +3 |
+
+* Shortest set minus start: these four +2.75 (standard error 0.95), all eight +2.6 (0.5); the limit for a longer test was under 1.0.
+* Against seed 161 on the same eight: 0.6 lower (paired standard error 0.9), so no measurable gain from half the temperature and three times the time together.
+* Registers are not the obstacle: the shortest set fits 48 registers in all eight.
+* 0042 ended at the start's length with a different program (35 % of helpers shared, 3 of 9 copies at 154). Kept in `cool25/results.jsonl`.
+* Limits: one seed per puzzle; 0 wins in 8 still allows a win rate of up to about 31 % (one-sided 95 %). The 20,000 s test was not run, as the rule says.
 
 ## Far starts for independent puzzles: can they be made? (seed 128, step A), written 25 Dec before any run
 
