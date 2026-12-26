@@ -35,10 +35,10 @@ def run(P, j, end):
     sf = Path(f'{t}.start')   # the start program stays the same over all pieces
     if not sf.exists(): sf.write_text(json.dumps(j.get('prog') or read_submission('data/best.csv')[k]))
     g = json.loads(sf.read_text()); a = Path(f'{t}.n'); n = int(a.read_text()) if a.exists() else 0; a.write_text(str(n + 1)); S = j['local']
-    Path(f'{t}.cfg').write_text(f"a deep=1 h=1 M=200 shr=0.03 shi={j.get('shi', 5)} slo=0.08 plan=7 seg=24 n=8 k=2\n"); Path(f'{t}.out').unlink(missing_ok=True)
+    Path(f'{t}.cfg').write_text(f"a deep=1 h=1 M=200 shr=0.03 shi={j.get('shi', 5)} slo=0.08 plan=7 seg=24 n=8 k=2{' fr1=1' if j.get('fr1') else ''}\n"); Path(f'{t}.out').unlink(missing_ok=True)
     Path(f'{t}.jobs').write_text(f"J {k} {S} {j['seed'] + 1000 * n} {len(g)}\n" + ''.join('%s %d %d %d\n' % tuple(x) for x in g))
     with open(f'{t}.log', 'a') as L:
-        q = subprocess.Popen(['bin/gclong', '--puzzles', 'data/puzzles.csv', '--best', 'data/best.csv', '--ref', '1000', '--jobs', f'{t}.jobs', '--threads', '1', '--secs', str(S), '--cyc', str(S), '--repair', str(min(600, max(3, S // 20))),
+        q = subprocess.Popen([os.environ.get('GCL_EXE', 'bin/gclong'), '--puzzles', 'data/puzzles.csv', '--best', 'data/best.csv', '--ref', '1000', '--jobs', f'{t}.jobs', '--threads', '1', '--secs', str(S), '--cyc', str(S), '--repair', str(min(600, max(3, S // 20))),
             '--cpu', '1', '--rb', '0.5', '--cfg', f'{t}.cfg', '--out', f'{t}.out'], stdout=L, stderr=L, env=dict(os.environ, GCL_CK=str(D), GCL_TAG=str(j['seed'])))
         try: q.wait(max(1, end - time.time()))
         except subprocess.TimeoutExpired: q.kill(); q.wait()
