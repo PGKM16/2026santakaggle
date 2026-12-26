@@ -46,9 +46,12 @@ def shapes(k, r):
     def g4two(): a, b = S(), S(); p, q = ck(a * k()), ck(b * k()); big(p, q); return [a, b, p, q], pm(p, q)
     def g4quot(): a, b = S(), S(); p = ck(a * b); q = pm(p, k()); return [a, b, p, q], div(q, k())
     def g4prodr(): a, b = S(), S(); c = pm(a, k()); d = ck(c * b); return [a, b, c, d], pm(d, k())
+    def c5near(): a, b, c = S(), S(), S(); p = ck(a * b); d = ck(c * k()); small(p, d); return [a, b, p, c, d], pm(p, d)
+    def g5mulr(): a, b, c = S(), S(), S(); p = ck(a * b); small(p, c); y = pm(p, c); return [a, b, p, c, y], ck(y * k())
+    def g4mul(): a, b = S(), S(); p = ck(a * b); y = pm(p, k()); return [a, b, p, y], ck(y * k())
     def g6two(): a, b, c, d = S(), S(), S(), S(); p, q = ck(a * b), ck(c * d); big(p, q); return [a, b, c, d, p, q], pm(p, q)
-    return {f.__name__: f for f in locals().values() if callable(f) and f.__name__[:2] in ('c2', 'r2', 'c3', 'r3', 'g3', 'c4', 'g4', 'g6')}
-BITS = {'2': (34, 44), '3': (44, 53), '4': (50, 58), '6': (52, 59)}
+    return {f.__name__: f for f in locals().values() if callable(f) and f.__name__[:2] in ('c2', 'r2', 'c3', 'r3', 'g3', 'c4', 'g4', 'g6', 'c5', 'g5')}
+BITS = {'2': (34, 44), '3': (44, 53), '4': (50, 58), '5': (50, 58), '6': (52, 59)}
 def make(shape, seed):
     r = random.Random(f'{shape} {seed}'); starts = r.sample(range(3, 40), 4); B = list(starts)
     while len(B) < 4 + NB:      # base: log-uniform sizes up to 2^27, every value one step from two earlier ones

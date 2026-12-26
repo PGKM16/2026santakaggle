@@ -23,6 +23,14 @@ Controls: structures of the same n that the reading calls covered. Counted: plan
 24 plants (96 targets) per structure, 10 s each. **Gap = found less than half as often as the mean of the controls of the same n, and more excess.** The target sizes are the same within an n (34-44, 44-53, 50-58, 52-59 bits).
 **Step 3** for each gap: use in the bank, smallest patch, self-check (`GC_CHECK=1`), plants, then real puzzles with new seeds against sp=0 fr1=0. Pass mark (set by the coordination session): 0.8 shorter over 64 pairs on the 10-target cuts, or 1.0 over 12 full mixed puzzles; then a repeat by another session.
 
+**Result of step 2, gap A "large remainder" (26 Dec, 2.6 core h): real on plants, useless on real puzzles, CLOSED.** Excess per hard target at 10 s / 40 s: S1*S1 +- large S1 +2.51 (se 0.33) / +1.69 (0.28);
+w1*k + w2*k' +2.07 (0.33) / +1.27 (0.29); x*y+z*w all new +1.64 (0.27) / +0.58 (0.38); w*k +- large S1 +0.64 (0.22) / +0.42 (0.27). Controls of the same size -0.46 to -0.02.
+All structures with 2 helpers, w*(w+k), w*w+-k, (w*k+-k)*k, S1*S1*k and S1*S1/k are no gaps (excess at most +0.12).
+Patch `tools/build_far.py` cfg `far=4` (self-check miss 0) helps on plants (+2.51 -> +1.56 (0.34), +0.64 -> +0.05 (0.10); the other two unchanged). Meter on 8 real puzzles (`census/meter.py`, valid plans per
+Gcycle, far / weakest present kind S1*S1): cuts 47/1752, 100/1580, 52/1338, 16/1301; mixed 0849 1.3/190, 0573 33/1092, 0397 0.6/167, 0915 8/330. That is 1/13 to 1/270, below the agreed tenth everywhere: no long test.
+**Gap B, S1*S1 +- small, then * k or / k (g4quot +0.76 (0.27) / +0.58 (0.29), found 9 % against 22 % in the control).** Patch: same file, cfg `hy=<n>`: the nearest-product sweep around y = X/k, (X+-k')/k, X*k. Fixed before
+the meter: closed if valid plans per Gcycle are under a tenth of the S1*S1 kind; otherwise 64 pairs on the cuts at equal time (loss of speed included), mark 0.8 shorter. (S1*S1 +- k +- k: +0.98 / +0.25, not a gap by the rule, closes with time.)
+
 ## R4: may the value 1 leave during the cooling? (seed 226, plan written 26 Dec before the runs)
 
 Asked for by the coordination session; second, independent sample to `gifted-mayer`'s M25 (seed 140). The engine never removes the value 1 while cooling although it costs an instruction; `fr1=1` allows it. Runner `relay/fr1.py`, engine `bin/gcrban` = `gcban` plus output of all
