@@ -268,3 +268,27 @@ coordination session), so the test was stopped after 2 of 4 turns: 64 runs, seed
 **Result so far (32 pairs):** rb 0.85 is 0.78 shorter (se 0.32): 0201 -1.00, 0861 -0.88, 0782 -1.63, 0934 +0.38. The first half of the rule is met at this
 point, the second is not, so by the rule it is closed. The mixed half is unfinished, and other arms have been off by 0.5 with 64 pairs.
 All runs: `fresh/bench/rb_mixed_cuts.jsonl`.
+
+### Value 1 removable (fr1) from a neutral start on eight structured puzzles (26 Dec): no use
+
+`bin/gcban` of gifted-mayer, 0220 0942 0127 0435 0193 0803 0737 0761 at full size, 300 s, seeds 1-3, fr1=1 against fr1=0, 48 runs, 4.0 core hours, all valid.
+Rule fixed beforehand: bank reached on 3+ more puzzles or 0.7 shorter = it pays; 0.2 or less = no; between = pooled with gifted-mayer's four.
+**Result:** mean length +0.08 (se 0.22, 24 pairs); bank reached on 4 of 8 with it, 5 of 8 without. No program below the bank. All runs: `fresh/bench/fr1_structured.jsonl`.
+
+## Changing valley with several solutions (from 26 Dec, `valley/`)
+
+Task: reach the bank length (0732 106, 0767 99) on structured puzzles from the engine's own scratch solutions only (107 and 100); the bank program is never an
+input. Marks fixed beforehand by the coordination session: the bank reached on 3+ of 6 puzzles = real; nothing after about 15 attempts or 12 hours = close.
+Difference from `union_milp`, `pool_milp` and `crossover`: those selected or cooled what a few programs held. Here many scratch solutions tell which helpers to
+freeze and which to forbid, and the engine must supply new helpers.
+
+Facts first (20 scratch solutions of gifted-mayer per puzzle):
+* **0767: the smallest derivable subset of all 20 together is proven to be 100** (244 values, 1,638 recipes, CP-SAT, 12 s). Selection alone cannot reach 99.
+  0732 0801 0144: no better subset found in 120 s, not proven.
+* Diagnosis with the bank (not an input): helpers present in 16+ of 20 solutions are nearly all in the bank (0767 33 of 35, 0732 13 of 16), those present in
+  11-15 often not on 0767 (7 of 29). 16 (0767) and 21 (0732) of the bank's helpers occur in no scratch solution.
+* The engine reaches 100 on 0767 in 10 s, so short runs are enough there.
+
+| Attempt | What | Result |
+|---|---|---|
+| 1 | 20 s from a neutral start, 13 seeds: plain / backbone (helpers in 18+ of 20) frozen / also half of the middle ones forbidden / only forbidden | 0732 mean 115.4 / **108.7** / 113.3 / 118.2; 0767 100.5 / 100.1 / 102.2 / 102.8. Freezing makes the run much faster, but nothing reaches the bank |
