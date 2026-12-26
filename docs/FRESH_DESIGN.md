@@ -305,3 +305,18 @@ Facts first (20 scratch solutions of gifted-mayer per puzzle):
 first minute and is not used. These four puzzles are no longer blind; a success needs confirmation on puzzles whose bank programs I have not opened.
 Settled the same morning: diagnosis against these four bank programs is allowed, their values never enter a search or a pool. Final check on 0193 0803 0761 0041 0077 0171,
 bank programs unopened: bank reached on 2+ of 6 where the old engine with the same total time (making the pool included) reaches none = real.
+
+### Do short runs vote for the right helpers on full mixed puzzles? (26 Dec): hardly
+
+`valley/vote.py`, 0605 0291 0671 0621 (development, bank only for measuring), 8 runs from a neutral start of 60 s and 250 s each (0671: one 60 s run without a program).
+Held = helpers in at least that many of the 8 runs, right = also in the bank program (111-133 helpers):
+
+| | 60 s: 3+ votes | 60 s: 4+ votes | 250 s: 3+ votes | 250 s: 4+ votes | mean length 60 s / 250 s, bank |
+|---|---|---|---|---|---|
+| 0291 | 7 of 14 | 5 of 7 | 5 of 14 | 5 of 6 | 166.4 / 157.1, 145 |
+| 0605 | 8 of 19 | 5 of 9 | 9 of 14 | 6 of 7 | 165.1 / 154.8, 142 |
+| 0621 | 0 of 6 | 0 of 5 | 0 of 6 | 0 of 4 | 174.5 / 167.0, 151 |
+| 0671 | 5 of 16 | 4 of 12 | 7 of 18 | 4 of 12 | 202.0 / 188.6, 162 |
+
+Structured puzzles for comparison: 33 of 35 right on 0767 with 16+ of 20. On mixed puzzles the runs agree on 4-12 helpers of more than 110, and only about half of those are right.
+Three 60 s runs on 0671 hung for an hour (end-step bug of plan=7, fix from relay-runs, `bin/gcstep`, used from here on).
