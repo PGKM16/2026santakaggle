@@ -53,6 +53,15 @@ Half = value set for 5 of the 10 targets of a cut (first five of the shuffle), c
 Read afterwards, not planned: taking the shortest of 12 halves and finishing it (280 s) gives 70.7 on average, a normal 150 s run 69.2. Fixing half of the program costs more than the selection wins back.
 Limits: only a cut in the middle with 5 + 5 targets, halves of 20 s, engine completions instead of exact ones; a beam with thousands of halves or small steps of one target was not tested.
 
+## Slope: does computing time pay more on long numbers? (seeds 118, 119, plan written 26 Dec before the runs)
+149 mixed and independent puzzles with 17-18 digit targets hold an estimated 2,560 of the 5,577 instructions still possible; most tests used 12-15 digits. Long (18 digits): 0494 0899 0476 0254 (bank 195 193 187 194). Middle (15 digits):
+0849 0508 0397 0012 (bank 169 171 167 159). `slope/slope.py`, engine gcrban with fr1=0, q8, shi=20, 400 s and 1600 s, 2 seeds, 32 runs, 8.9 core h.
+**Start** (same kind in both classes, nothing from a known program): 43 shared small values, every target taken apart backwards as t = q*m +- r. Starts 367 373 368 377 (long) and 309 317 304 291 (middle); base 32 would need over 512 values.
+**Measure:** shortest final set. Slope = (L400 - L1600) / 2 / L400 per doubling, mean of 2 seeds per puzzle, error over the 4 puzzles of a class. Distance to the bank at 1600 s. Adds and rebuilds that succeed per second.
+**Reading, fixed before:** slope of the long class at least 1.3 times the middle one = computing time goes there first; about equal = nothing special; smaller and a larger distance = stuck, a case for a new move. With 4 puzzles per class the error is large: a ratio is
+only called shown if the difference of the slopes is at least 2 errors. Also: which targets cost most in the bank programs of the long four.
+(Trap found on the way: runs of 24-60 s hang on these sets, the last cooling step gets no time left. Not seen at 2000 s; checked in the first 400 s round.)
+
 ## R4: may the value 1 leave during the cooling? (seed 226, plan written 26 Dec before the runs)
 
 Asked for by the coordination session; second, independent sample to `gifted-mayer`'s M25 (seed 140). The engine never removes the value 1 while cooling although it costs an instruction; `fr1=1` allows it. Runner `relay/fr1.py`, engine `bin/gcrban` = `gcban` plus output of all
