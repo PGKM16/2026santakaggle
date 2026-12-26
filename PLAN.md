@@ -23,10 +23,13 @@ Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No 
 What the barrier is: a better program needs 14 or more helpers changed together, the shared ones settle early, and the engine's rebuild frees only what a **single** value needs. Values serving 2-4 targets (13-19 per program) can only change through spare values, each of which costs a factor `s`.
 
 * **M1, joint rebuild.** Free two or three values together with everything only they need, and make them again one after the other, the later ones from the new values too. Why it should cross: helpers shared by those values are freed at no intermediate cost, which no single rebuild can do. Difference to E22-E31: inside the hot phase, not from finished programs.
-* **M2, shared value exchange.** Replace a shared value `u` by a `u'` and re-solve all its direct users at once (each user gets another partner, at most one new value each). Why it should cross: today `u'` enters only if it already has two recipes, so `u'` plus re-routed users needs several spares at the same time. Not tried so far.
-* No third move for now. Kick and repair (ban a shared value, relax, accept if shorter) is dropped on the 364 trials above, without a full arm.
+* M2 (replace a shared value and re-solve all its direct users at once) and kick and repair (364 trials above): dropped, not run.
 
-**Expectation of this session:** below the mark for both (M1 about 1 in 6, M2 about 1 in 10): no small set of helpers separates a typical end from the best.
+**Changed by the coordination session at 02:36 UTC, before any arm ran:** instead of M1 and M2 two other arms, in this order, marks unchanged:
+* **W, warped time.** Same engine and wall time; 10 % of the time from `s` = 20 to 5, 75 % from 5 to 1, 15 % below 1 (now 25 / 29 / 46 %). Done as the same 24 temperature steps with other times per step, so the number of selections at each temperature stays the same. `bin/gcmoves`, `wa=0.10 wb=0.75`.
+* **M1, joint rebuild**, only while 1 <= `s` <= 5, with the better schedule of W against geometric. `jp=0.3`.
+Known against W: a bent schedule brought nothing on full puzzles (O9) and 15 settings were ties (T1); neither put this much time into this range on the cuts.
+**Expectation of this session:** below the mark for both (W about 1 in 5, M1 about 1 in 6).
 **Control:** this machine (2.1 GHz) differs from the one of the stored baseline (2.6 GHz), so the control is run here with the same seeds 100-115.
 
 ## Cooler and longer on independent puzzles (seed 129), written 25 Dec before any run

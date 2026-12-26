@@ -41,8 +41,8 @@ def load(): return [json.loads(l) for l in open(LOG)] if LOG.exists() else []
 if __name__ == '__main__':
     if sys.argv[1] == 'run':
         q = argparse.ArgumentParser(); q.add_argument('cmd'); q.add_argument('--ids'); q.add_argument('--seeds'); q.add_argument('--secs', type=int, default=150); q.add_argument('--exe', default='bin/gcrelay'); q.add_argument('--cfg', default=''); q.add_argument('--arm'); q.add_argument('--K', type=int, default=10); q.add_argument('--jobs', type=int, default=4); a = q.parse_args()
-        P = load_puzzles(R / 'data/puzzles.csv'); D = {(r['arm'], r['k'], r['seed'], r['secs']) for r in load()}
-        J = [(cut(P['scored_' + i], a.K), s) for s in seeds(a.seeds) for i in a.ids.split(',')]; J = [(p, s) for p, s in J if (a.arm, p.id, s, a.secs) not in D]
+        CF = R / 'runs/moves/cuts.csv'; P = {**load_puzzles(R / 'data/puzzles.csv'), **(load_puzzles(CF) if CF.exists() else {})}; D = {(r['arm'], r['k'], r['seed'], r['secs']) for r in load()}
+        J = [(P.get(f'scored_{i}_{a.K}') or cut(P['scored_' + i], a.K), s) for s in seeds(a.seeds) for i in a.ids.split(',')]; J = [(p, s) for p, s in J if (a.arm, p.id, s, a.secs) not in D]
         def f(x):
             r = one(x[0], x[1], a.secs, a.exe, a.cfg, a.arm)
             S = r.pop('sets')
