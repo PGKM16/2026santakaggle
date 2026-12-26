@@ -132,6 +132,9 @@ It excludes none of the arms being 2 longer or, for B and C, 2 shorter. What it 
 Stock growth with the fallback for stages without a program, 1600 s, one core each, 25 mixed puzzles with 12-digit targets (`grow/score.py`; 40 more run elsewhere). Bank: nifty-feynman of 26 Dec 21:45 UTC (123,454). All tries of the stage with all targets and the
 final cooling count, only valid 48-register programs. 11.1 core h. **Reading over all 65 puzzles (coordination session):** at most 3 core h per instruction saved = more seeds; 3-6 = idle cores only; more = closed.
 
+**Then polishing (asked for by the coordination session 26 Dec 22:47 UTC, plan written before the first growth run of seed 242 ended):** `grow/polish.py`, q8, shi=5, 2,000 s, repair 100 s, seed 251, one core each, start = the grown program of the same puzzle, for every grown end at most 6 above the bank, nearest first.
+At most 25 runs, 14 core h. Reason: `dreamy-heisenberg` (seed 233) got 4 instructions on 12 puzzles in 11.4 core h with this pair. Reading: growth and polishing together against the marks above. All ends go into `grow/ends_242_251.csv`.
+
 ## R4: may the value 1 leave during the cooling? (seed 226, plan written 26 Dec before the runs)
 
 Asked for by the coordination session; second, independent sample to `gifted-mayer`'s M25 (seed 140). The engine never removes the value 1 while cooling although it costs an instruction; `fr1=1` allows it. Runner `relay/fr1.py`, engine `bin/gcrban` = `gcban` plus output of all
