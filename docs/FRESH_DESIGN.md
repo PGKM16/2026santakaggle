@@ -321,7 +321,7 @@ Held = helpers in at least that many of the 8 runs, right = also in the bank pro
 Structured puzzles for comparison: 33 of 35 right on 0767 with 16+ of 20. On mixed puzzles the runs agree on 4-12 helpers of more than 110, and only about half of those are right.
 Three 60 s runs on 0671 hung for an hour (end-step bug of plan=7, fix from relay-runs, `bin/gcstep`, used from here on).
 
-### Ceiling test: what would correct held helpers be worth on mixed puzzles? (26 Dec): the 30 most used are almost everything
+### Ceiling test: what would correct held helpers be worth on mixed puzzles? (26 Dec): 20 random correct ones are almost everything
 
 `valley/oracle_mixed.py`, diagnosis with the bank on 0605 0291 0671 0621, neutral start, 250 s, seeds 1-3, against the plain 250 s runs of the same seeds. 60 runs planned,
 45 ran: **all 12 runs with 30 random bank helpers and the 3 runs of U30 on 0671 did not start** (the neutral start exceeds the engine's 512 values). Distance to the bank, plain -> arm:
@@ -334,4 +334,15 @@ Three 60 s runs on 0671 hung for an hour (end-step bug of plan=7, fix from relay
 | U30: 30 most used bank helpers | 12.3 -> 0.7 | 10.7 -> 0.0 | did not start | 17.0 -> 0.0 | **98 %** (3 puzzles) |
 
 **Voted backbone on mixed puzzles: closed** (6 %, even without its wrong helpers only 12 %). The 30 most used of 111-119 helpers fix almost the whole solution: the engine finds the other
-80-90 in 250 s. So the hard part of a mixed puzzle is its set of hubs. Whether use matters or only the number of correct helpers: second part, 20 most used against 20 random (running).
+80-90 in 250 s.
+
+**Second part (24 runs, all started; start = the plain program of the seed plus chains for the held helpers): not the hubs.** Share of the gap closed, 0605 0291 0671 0621:
+20 most used 59 -3 68 76 %, mean **50 %**; 20 RANDOM bank helpers 97 100 78 96 %, mean **93 %** (0.3, 0.0, 6.3 and 0.7 above the bank). So my first reading, "a mixed puzzle is a search
+for its hubs", is **wrong**: random helpers fix the solution better than the most used ones. Likely reason, not tested: the most used are small general numbers, the others are special to
+their targets. The two arms share the same kind of start, U30 had another one. None of the runs was below the bank.
+
+### Rebuilding the bank from a random part of its helpers (26 Dec, running)
+
+`valley/hubs.py`, works on the bank for the score. Hold 10, 20 or 30 random helpers of the bank program, forget the rest, neutral start (`valley/chain2.py`, shorter, stays under 512 values),
+250 s, 2 seeds, on 12 mixed puzzles by random draw (bank 140-175, 38 candidates without those used elsewhere): 0154 0194 0244 0257 0349 0438 0475 0571 0673 0712 0861 0979; 72 runs, 5 core hours,
+bank 123,465. Marks fixed beforehand (coordination session): 3+ instructions below the bank = go on at the best size and compare with shi=5 at equal time; 1-2 = 72 more at the best size; 0 = closed.
