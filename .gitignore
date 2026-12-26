@@ -11,3 +11,4 @@ __pycache__/
 !/data/hot_ends_adoring.jsonl
 !/data/next_win_pred.csv
 !/data/far*_jobs.json
+!/data/roomtest_adoring.jsonl
