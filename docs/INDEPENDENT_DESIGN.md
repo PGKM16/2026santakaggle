@@ -24,7 +24,7 @@ profile of the engine. **[M]** measured, **[E]** estimate, **[G]** guess. Bank 1
 | **`shi=2.5`, 6000 s, from the bank** | **0 of 8**, sets 2.6 above the start (se 0.5); four of them kept 58-67 % of the bank's helpers | three times the time at half the temperature gives no gain over `shi=5`, 2000 s; the best set fits 48 registers in all eight, so placement is not the obstacle | G36, seeds 210 and 129 |
 | Leash (price for lost helpers) | 0 of 12, +1.1 | holds 76 % of the program, comes back to the start | `meta-analysis` |
 | One region melted, rest frozen | 0 of 48 (24 puzzles, 12 of them independent) | returns to the start length | T4b |
-| Oracle: the region of the known better program is given | 3 of 12; 9 miss a length that was in reach | so choosing a region better does not help either | `independent-puzzles`, seed 125 |
+| Oracle: the region of the known better program is given | 3 of 12; 9 miss a length that was in reach | a correct region alone is not enough in 2000 s. No more than that: one seed, no matched run without the region, 95 % interval 5-57 %; 7 of the 9 misses were frozen in the last quarter | `independent-puzzles`, seed 125 |
 | Far starts (unrelated programs 1-3 longer) | 1 of 16, **0 of 8 at 130+** | long ones end 0-7 above, mostly longer than their own start | exp 57, 58; making such starts: 1 of 10 usable, seed 128 |
 | Equal-length drift | 0 net in 848 runs of 120 s | variants of the same solution | B4 |
 | Rebuilding one or two target cones (`rb`, `conefast`, pools, joint rebuilds) | 1 hit in 2,300 cones | known wins are chains of several equal-length swaps | E22-E31 |
@@ -55,6 +55,7 @@ profile of the engine. **[M]** measured, **[E]** estimate, **[G]** guess. Bank 1
   targets one step from shared values 37 / 27 %. So a worse program does not have a larger shared pool; its pool *fits fewer targets*. This is a description, not a cause:
   extra instructions have to show up somewhere. It agrees with exp 22 (the early values are tuned to the targets).
 * **The bank is not an equilibrium state** (0902, 199 instructions, 10 s per copy at fixed `s`): held at `s = 3` the engine drifts to 212, at 1 to 204, at 0.3 to 201. Short runs, one puzzle.
+* **A better known program differs in many scattered places** (`independent-puzzles`, seed 125, 12 puzzles): 29-55 helpers in 7-20 pieces for a gain of 1-2 instructions. A move that rebuilds one connected piece does not cover that.
 * **No cheap speed-up.** Profile of `gcpop` on 0902: rebuild moves 30 %, additions 24 % (most of it bookkeeping of pairs), the rest spread over ten parts; about 75,000 additions per second.
   Even twice the speed is one doubling, about 0.75 % or 1.5 instructions.
 
@@ -104,6 +105,10 @@ For comparison, only about 0.15 of a better *full* start survives a hot run (`do
   * **1.17 or more:** 16 more seeds agree with the first 10; what looks like room is mostly the yardstick. Then the independent puzzles rest for good, and `docs/BOUNDS.md` is too optimistic for them.
   * between: undecided.
 * Limit: agreement between seeds of *one* engine does not prove an optimum.
+
+**Ready test bed for any new move:** the 12 oracle puzzles have an old and a shorter known program plus the list of changed helpers (`oracle/puzzles.json` on `claude/independent-puzzles`). Mark to beat: 3 of 12 in 2000 s.
+
+**Limit of all of this:** mostly one seed per puzzle and one instruction of known room, so nothing here proves that a floor is reached.
 
 **Order:** B first. If B ends at 1.17 or more, A is not run.
 
