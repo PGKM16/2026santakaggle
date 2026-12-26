@@ -1,5 +1,5 @@
 """Growth instead of cooling: the structured targets are solved alone (n0 runs), then the random targets (most common number of digits) join in groups of q; at every stage nr runs from the best program,
-each with its own random group, start temperature sg; the shortest one goes on (same=1: one group for all runs of a stage, so that luck of the draw is not selected). Last stage: all targets, several runs. beam=2: two clearly different programs per stage. argv = file, seed, seconds, k=v; dev=1: 4 parallel."""
+each with its own random group, start temperature sg; the shortest one goes on (same=1: one group for all runs of a stage, so that luck of the draw is not selected). lines=8: tournament of independent lines over the first random targets. Last stage: all targets, several runs. beam=2: two clearly different programs per stage. argv = file, seed, seconds, k=v; dev=1: 4 parallel."""
 import json, os, random, subprocess, sys, time, tempfile
 from concurrent.futures import ThreadPoolExecutor
 f, seed, secs = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]); O = dict(x.split('=') for x in sys.argv[4:]); g = lambda k, d: float(O.get(k, d))
@@ -50,7 +50,16 @@ D = int(O.get('digits', Counter(len(str(x)) for x in t).most_common(1)[0][0]))  
 rand = [x for x in t if len(str(x)) == D]; cur = [x for x in t if len(str(x)) != D]
 if not cur or not rand: r.shuffle(t); cur, rand = t[:len(t) // 4], t[len(t) // 4:]
 q = int(g('q', 4)); nr = int(g('nr', 4)); n0 = int(g('n0', 4)); fin = g('fin', 0.35) * budget; st = -(-len(rand) // q); a0 = g('a0', 0.2) * budget; per = (budget - fin - a0) / st / nr * par
-p, _, l = stage([cur] * n0, a0 / n0 * par, 20, None); log = [f'{len(cur)}:{l}']
+M = int(g('lines', 1)); log = []
+if M > 1:     # tournament: M independent lines through the first up random targets (one common order), share fl of the time; the shortest line goes on
+    order_ = r.sample(rand, min(int(g('up', 6)), len(rand))); ql = int(g('ql', 2)); steps = [cur] + [cur + order_[:i + ql] for i in range(0, len(order_), ql)]; Tl = g('fl', 0.35) * budget / M / (len(steps) + 1) * par
+    def line(i):
+        x = None; h = []
+        for j, G in enumerate(steps):
+            y = run((G, seed * 1000 + 100 * i + j + 500, Tl * (2 if j == 0 else 1), 20 if x is None else g('sg', 5), x, None)); x = y or x; h.append(len(x) if x else None)
+        return h, x
+    Z = [z for z in ex.map(line, range(M)) if z[1]]; Z.sort(key=lambda z: z[0][-1]); p = Z[0][1]; cur = steps[-1]; rand = [x for x in rand if x not in cur]; log = [f'lines {[z[0] for z in Z]}']; a0 = 0; print('%.0fs' % (time.time() - t0), log[0], 'per run %.1f' % Tl, file=sys.stderr, flush=True)
+else: p, _, l = stage([cur] * n0, a0 / n0 * par, 20, None); log = [f'{len(cur)}:{l}']
 W = int(g('beam', 1)); old = s; HS = lambda p: set(vals(p)) - set(t) - set(old) - {0, 1}
 if W > 1:     # beam=W: W programs with few common helpers (at most the share sh of the smaller set) go through every stage, each with its own group
     B = [(p, cur, rand)]; allr = list(rand)
