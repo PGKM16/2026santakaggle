@@ -1,5 +1,5 @@
 """Growth instead of cooling: the structured targets are solved alone (n0 runs), then the 12-digit targets join in groups of q; at every stage nr runs from the best program,
-each with its own random group, start temperature sg; the shortest one goes on. Last stage: all targets, several runs. argv = file, seed, seconds, k=v; dev=1: 4 parallel."""
+each with its own random group, start temperature sg; the shortest one goes on (same=1: one group for all runs of a stage, so that luck of the draw is not selected). Last stage: all targets, several runs. argv = file, seed, seconds, k=v; dev=1: 4 parallel."""
 import json, os, random, subprocess, sys, time, tempfile
 from concurrent.futures import ThreadPoolExecutor
 f, seed, secs = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]); O = dict(x.split('=') for x in sys.argv[4:]); g = lambda k, d: float(O.get(k, d))
@@ -29,7 +29,7 @@ if not cur or not rand: r.shuffle(t); cur, rand = t[:len(t) // 4], t[len(t) // 4
 q = int(g('q', 4)); nr = int(g('nr', 4)); n0 = int(g('n0', 4)); fin = g('fin', 0.35) * budget; st = -(-len(rand) // q); a0 = g('a0', 0.2) * budget; per = (budget - fin - a0) / st / nr * par
 p, _, l = stage([cur] * n0, a0 / n0 * par, 20, None); log = [f'{len(cur)}:{l}']
 while rand:
-    G = [cur + r.sample(rand, min(q, len(rand))) for _ in range(nr)]; p, cur, l = stage(G, per, g('sg', 5), p, g('hold', 0)); rand = [x for x in rand if x not in cur]; log.append(f'{len(cur)}:{l}')
+    G = [cur + r.sample(rand, min(q, len(rand))) for _ in range(nr)]; G = [G[0]] * nr if g('same', 0) else G; p, cur, l = stage(G, per, g('sg', 5), p, g('hold', 0)); rand = [x for x in rand if x not in cur]; log.append(f'{len(cur)}:{l}')
 print('P', len(p)); print('\n'.join('%s %d %d %d' % tuple(x) for x in p)); print('E', flush=True)
 nf = int(g('nf', 1)) * (par if par > 1 else 1); left = (budget - (time.time() - t0)) / nf * par
 b = len(p); p2, _, l = stage([t] * nf, left, g('sf', 5), p, 0)
