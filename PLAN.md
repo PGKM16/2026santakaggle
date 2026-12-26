@@ -64,6 +64,25 @@ Known against W: a bent schedule brought nothing on full puzzles (O9) and 15 set
 * It costs time: with the same wall time and the same number of additions a run makes a third fewer rebuild calls (1.65 against 2.49 million). In the range where it is active the runs fall behind W (at step 10 74.7 against 72.3) and catch up only partly. Whether the lost single rebuilds or the joint ones themselves do the harm was not separated; one setting (`jp=0.3`) was tried.
 * **Step 2 closed:** no move goes on to full puzzles. Total 10.3 core h (diagnosis 2.3, three sets of 64 runs 8.0). `bin/gcmoves` keeps both options, off by default.
 
+## Growth with two lines (seed 235, plan written 26 Dec before the runs)
+
+Asked for by the coordination session, 19:48 UTC. **Known:** growth (`grow` of `new-methods`; structured targets first, then groups of 4 random targets, four short runs at s = 5 per stage, the shortest goes on) is 4.50 shorter (se 1.57, 16 pairs, `relay-runs`) than one cooling at 1600 s on big mixed puzzles, but 5-13 % above the bank and with little scatter: all tries of a stage come from one program. **Question:** does keeping a second line alive help?
+
+**Rule of the variant** (`grow/lines.py lines=2`):
+1. First stage as in stock: four runs from scratch on the structured targets. The two shortest start the two lines.
+2. Each stage: one random group of 4 targets joins, the same for all; two tries from each line, s = 5.
+3. The line with the shorter best try leads (tie: the former leader). The other line survives with its own best try if that is at most 3 longer; otherwise the leader's second try takes its place.
+4. The last cooling, all targets, s = 5, starts from the leader.
+
+**Stock** (`lines=1`): the method of `relay-runs` (`grow/grow.py` of its branch), same draws and seeds; the first four runs have the same seeds in both arms. **Same in both:** 21 or so runs, time split 20 % first stage / 45 % stages / 35 % last cooling, engine `bin/gcstep`, 1600 s, one thread.
+**Two changes, not one:** besides the two lines, all tries of a stage share one group; stock draws a group per try and so also selects lucky groups. Needed so that both lines have the same targets. If the result falls between the marks, stock with one group is the control that separates them.
+
+**Runs:** seed 235, 0482 0173 0518 0386 0172 0998 0375 0915 (bank 167 163 170 169 145 174 179 162), both arms of a puzzle at the same time, 16 runs, 7.1 core h (`python3 grow/lines_run.py run`, `report`; log `grow/lines_log.jsonl`).
+**Measure:** shortest final set, paired; programs separately. **Marks (coordination session):** 1.5 or more shorter = second seed; under 0.5 shorter = closed; between = second seed only if the ends are clearly more varied. "Clearly more varied" is fixed here as both of: the second line still alive after the last stage on its own in at least 4 of 8 puzzles, and the median share of helpers common to the two lines there at least 20 points below that of stock's best and second-best try.
+**Power:** scatter 2.3 between seeds gives an error of about 1.1 for 8 pairs, so a true gain of 1.5 can be missed or faked.
+**Expectation of this session:** between -1 and +1: each line gets only half of the tries, and the last cooling at s = 5 starts from one program either way.
+**Checks before the start:** rows by md5; speed of this machine 44,700 50,000 50,700 39,800 additions per second (0849, 60 s, four at once); two 125 s trials per arm on 0849 (not a test puzzle) ran through with 21 runs each.
+
 ## One cooling of 12 hours per puzzle: long mixed puzzles, high value limit (seed 225)
 
 Asked for by the coordination session, 26 Dec 07:24 UTC. Settings and small moves are closed; what is left is time.
