@@ -232,3 +232,12 @@ Seed 211, shi 5, 2000 s, slo 0.2 and slo 0.08 side by side from the same start a
 Means +2.33 / +2.50, paired difference -0.17 (se 0.79); shortest fitting programs +3.67 / +3.50. 0.2 won 2 instructions (0291 147 -> 145), 0.08 none, but the
 required 0.5 is missed, so slo stays at 0.08 and the question is closed. With the 12 pairs of seeds 202/140 the mean difference over 18 pairs is +0.11.
 Bank 123,493, replayed with the second checker.
+
+### First long, very cool runs on four more puzzles (26 Dec): 6 instructions
+
+Seed 216, shi 5, slo 0.08, 6000 s, one run each on 0671 0047 0621 0662, bank 123,489. No stored log on any branch shows an earlier local 6000 s run at shi 5
+or below on these. Rule fixed beforehand, pooled with seeds 214 (beautiful-tesla) and 215 (elegant-euler), 12 runs: 6 or more instructions = the remaining
+puzzles follow at once; 3-5 = only those of 160 and above; 0-2 = first long runs are used up.
+
+**Result (6.7 core hours): 6 instructions, 3 wins in 4 runs:** 0671 164 -> 162, 0621 153 -> 151, 0047 154 -> 152; 0662 set +1 (shortest fitting program 154,
+bank 151). This batch alone reaches the mark of 6, whatever the other two give. Bank 123,483, replayed with the second checker.
