@@ -241,3 +241,12 @@ puzzles follow at once; 3-5 = only those of 160 and above; 0-2 = first long runs
 
 **Result (6.7 core hours): 6 instructions, 3 wins in 4 runs:** 0671 164 -> 162, 0621 153 -> 151, 0047 154 -> 152; 0662 set +1 (shortest fitting program 154,
 bank 151). This batch alone reaches the mark of 6, whatever the other two give. Bank 123,483, replayed with the second checker.
+
+### Long, very cool runs on four puzzles of 160 and above (26 Dec): 1 instruction
+
+Seed 218, shi 5, slo 0.08, 6000 s, one run each on 0054 0531 0504 0090, bank 123,478. Follow-up of seeds 214-216 (together 7 instructions in 12 runs, mark of 6
+met). Rule fixed beforehand: 2 or more instructions = puzzles of 160 and above that changed since their last long run get a second one; 0-1 = one long run
+per puzzle is all.
+
+**Result (6.7 core hours): 1 instruction, 1 win in 4 runs:** 0531 165 -> 164. The others end at set +1 (0054), +1 (0090), +3 (0504). By the rule: no second
+long runs. Bank with seed 217 merged: 123,476, replayed with the second checker.
