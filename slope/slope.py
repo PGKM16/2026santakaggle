@@ -62,4 +62,14 @@ def run():
         d.update(low=[min(int(y.split('/')[0]) for y in l.split('len')[1].split()) for l in o.split('\n') if 'POP s' in l], stat=[l for l in o.split('\n') if l.startswith('  RB') or ' adds ' in l][:4]); d.pop('startprog'); r.save(P, d, LOG)
     J = [(s, z, k) for z in SEEDS for s in SECS for q in zip(LONG, MID) for k in q]
     with ThreadPoolExecutor(4) as e: list(e.map(f, J))
+def report():
+    D = done(); B = read_submission(r.R / 'data/best.csv'); m = st.mean; M = {}
+    for name, ks in (('long', LONG), ('middle', MID)):
+        L, G, W = [], [], []
+        for k in ks:
+            q = {s: [D[t]['set'] for z in SEEDS if (t := f'sl{s}_{z}_{k}') in D] for s in SECS}; pl = {s: [D[t]['proglen'] for z in SEEDS if (t := f'sl{s}_{z}_{k}') in D] for s in SECS}
+            print(name, k[-4:], 'bank', len(B[k]), *(f'| {s} s sets {q[s]} programs {pl[s]}' for s in SECS))
+            if all(q.values()): L.append(100 * (m(q[400]) - m(q[1600])) / 2 / m(q[400])); G.append(100 * (m(q[1600]) / len(B[k]) - 1)); W.append(m(q[400]) - m(q[1600]))
+        if len(L) > 1: M[name] = m(L), st.stdev(L) / len(L)**.5; print(f'{name}: per doubling {M[name][0]:.2f} % (se {M[name][1]:.2f}) = {m(W) / 2:.1f} instructions, above the bank at 1600 s {m(G):.1f} % (se {st.stdev(G) / len(G)**.5:.1f})')
+    if len(M) == 2: (a, x), (b, y) = M['long'], M['middle']; print(f'ratio {a / b:.2f}, difference {a - b:+.2f} (se {(x * x + y * y)**.5:.2f})')
 if __name__ == '__main__': globals()[sys.argv[1]]()
