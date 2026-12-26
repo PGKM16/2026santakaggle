@@ -92,6 +92,20 @@ Correction to "all else" above: with rb=0.5 half of the time goes to rebuild cal
 **Result M=600 (26 Dec 05:22 UTC, 64 runs, 2.7 core h, all programs replayed): closed.** Mean 69.11 against 69.13, paired -0.02 (se 0.32); 10 of 64 at the best known length, as the control. Per cut, minus control (se): 0281 +0.38 (0.44), 0318 +0.06 (0.92), 0481 -0.12 (0.51), 0765 -0.38 (0.60). Shortest 65 63 65 68.
 Per run 395,000 searched and 229,000 accepted rebuilds against 455,000 and 266,000: the longer lists cost 13-14 % of the rebuilds and give nothing measurable for it. Fits the reading above. The interval, -0.7 to +0.6, still holds a gain in the 0.4-0.8 band. Summary script: `moves/arms.py`.
 
+**Result rb=0.85 (26 Dec 06:02 UTC, 64 runs, 2.7 core h, all programs replayed): 0.4-0.8 band, to be repeated on another machine.** Mean 68.34 against 69.13, paired **-0.78** (se 0.30), just short of the 0.8 for 20 targets; 15 of 64 at the best known length against 10.
+
+| cut | mean / shortest | minus control (se) |
+|---|---|---|
+| 0281 | 67.06 / 65 | -0.88 (0.44) |
+| 0318 | 67.25 / 62 | -0.94 (0.81) |
+| 0481 | 67.81 / 65 | -0.88 (0.52) |
+| 0765 | 71.25 / 67 | -0.44 (0.63) |
+
+* Per run 805,000 searched and 448,000 accepted rebuilds (control 455,000 and 266,000), 6.2 million additions against 23.0 million.
+* **Read it with care.** `adoring-maxwell` got **+0.50** (se 0.29) for rb=0.7, the milder step in the same direction (its exp 66). Its repeat of W turned the -0.55 from here into +0.39 (pooled -0.08, se about 0.21): a result of this size from this bench has already failed once. This is also the best of four arms read against the same 64 control runs. A dose curve 0.5 / 0.7 / 0.85 of 0 / +0.5 / -0.8 would be odd.
+* 0318 at 62 is a new shortest program for this cut (63 before), in `moves/runs.jsonl`.
+* The expectation written before the run (worse or no difference) was not met here. Not repeated on this machine; the next step is the coordination session's.
+
 ## Cooler and longer on independent puzzles (seed 129), written 25 Dec before any run
 
 **Question** (coordination session): `shi=5`, 2000 s ended 2.9 above the start on average on 12 independent puzzles (seed 161, `gifted-mayer`; +1 +5 +6 +3 on these four). Does `shi=2.5` with 6000 s reach or beat the start?
