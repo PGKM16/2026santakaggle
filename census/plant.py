@@ -2,11 +2,11 @@
 A plant = 44 base values that are all targets themselves (each one step from earlier ones, so they are always present) + M hard targets, each built from base values by one given
 structure with n private helpers. The start is the neutral base-32 chain. A hard target counts as FOUND if all its planted helpers are in the shortest final set; the excess of the set over the
 planted length is reported too, so an equally short other way is visible. Every structure is compared with the controls of the same n.
-  python3 census/plant.py run SHAPES SEEDS SECS [EXE] [NAME] [CFG...]      python3 census/plant.py report"""
+  python3 census/plant.py run SHAPES SEEDS SECS [EXE] [NAME] [CFG...]      python3 census/plant.py report | save"""
 import collections, json, math, random, statistics as st, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-R = Path(__file__).resolve().parents[1]; W = R / 'runs/census'; LOG = R / 'census/log.jsonl'; M = 4; NB = 44; L = 10**18
+R = Path(__file__).resolve().parents[1]; W = R / 'runs/census'; OLD = R / 'census/log.jsonl'; LOG = R / 'runs/census/log.jsonl'; M = 4; NB = 44; L = 10**18
 class Bad(Exception): pass
 def ck(v):
     if v < 2 or v > L: raise Bad
@@ -89,9 +89,12 @@ def one(job):
     with open(LOG, 'a') as f: f.write(json.dumps(d) + '\n')
     for e in ('.csv', '.best', '.cfg', '.jobs'): t.with_suffix(e).unlink()
     return d
+def rows(): return [json.loads(l) for f in (OLD, LOG) if f.exists() for l in open(f)]
+def save():     # move finished runs from the local running log to the committed one (only when no queue is running)
+    t = LOG.read_text(); OLD.open('a').write(t); LOG.write_text(''); print(t.count('\n'), 'runs saved')
 def run(names, seeds, secs, exe='bin/gcrban', name='plain', *cfg):
     W.mkdir(parents=True, exist_ok=True); lo, hi = map(int, seeds.split('-')); allS = list(shapes(None, random)); S = allS if names == 'all' else names.split(',')
-    D = {(d['shape'], d['seed'], d['secs'], d['name']) for d in map(json.loads, open(LOG))} if LOG.exists() else set()
+    D = {(d['shape'], d['seed'], d['secs'], d['name']) for d in rows()}
     J = [(s, z, float(secs), str(R / exe), name, ' '.join(cfg)) for z in range(lo, hi + 1) for s in S if (s, z, float(secs), name) not in D]
     def safe(j):
         try: return one(j)
@@ -100,8 +103,8 @@ def run(names, seeds, secs, exe='bin/gcrban', name='plain', *cfg):
         for d in filter(None, e.map(safe, J)): print(d['shape'], d['seed'], d['name'], 'found', d['found'], 'excess', d['set'] - d['planted'], 'miss', d['miss'], flush=True)
 def report():
     G = collections.defaultdict(list)
-    for d in map(json.loads, open(LOG)): G[d['name'], d['secs'], d['shape']].append(d)
+    for d in rows(): G[d['name'], d['secs'], d['shape']].append(d)
     for (n, s, k), v in sorted(G.items(), key=lambda x: (x[0][0], x[0][1], x[0][2][1], x[0][2])):
         f = [d['found'] / d['of'] for d in v]; e = [(d['set'] - d['planted']) / d['of'] for d in v]; se = lambda x: st.stdev(x) / len(x)**.5 if len(x) > 1 else 0
         print(f'{n:8} {s:4.0f}s {k:10} plants {len(v) * M:3} found {100 * st.mean(f):4.0f} % (se {100 * se(f):2.0f})  excess per target {st.mean(e):+.2f} (se {se(e):.2f})')
-if __name__ == '__main__': dict(run=run, report=report)[sys.argv[1]](*sys.argv[2:])
+if __name__ == '__main__': dict(run=run, report=report, save=save)[sys.argv[1]](*sys.argv[2:])
