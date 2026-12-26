@@ -32,6 +32,10 @@ Known against W: a bent schedule brought nothing on full puzzles (O9) and 15 set
 **Expectation of this session:** below the mark for both (W about 1 in 5, M1 about 1 in 6).
 **Control:** this machine (2.1 GHz) differs from the one of the stored baseline (2.6 GHz), so the control is run here with the same seeds 100-115.
 
+**Control, done 26 Dec 03:18 UTC (64 runs, 2.7 core h):** shortest / mean 0281 64 / 67.94, 0318 63 / 68.19, 0481 67 / 68.69, 0765 69 / 71.69, all together 69.13 (stored baseline of the other machine 69.6). All programs replayed. Three are shorter than the best known so far (65 64 67 70): 0281 64, 0318 63, 0765 69 (twice).
+**Fixed before W runs:** "at the best known length" stays 65 / 64 / 67 / 70 or shorter, the lengths the mark was set with. The control has 10 of 64, so the second mark is 20 or more. First mark: mean of the 64 pairs -0.8 or lower.
+**Check of `bin/gcmoves`** (30 s each, one cut): time shares per step as planned, joint rebuilds complete and are accepted (5,626 of 30,341 freed groups), incremental structures compared with their definition 3,451 times, 0 differences.
+
 ## Cooler and longer on independent puzzles (seed 129), written 25 Dec before any run
 
 **Question** (coordination session): `shi=5`, 2000 s ended 2.9 above the start on average on 12 independent puzzles (seed 161, `gifted-mayer`; +1 +5 +6 +3 on these four). Does `shi=2.5` with 6000 s reach or beat the start?
