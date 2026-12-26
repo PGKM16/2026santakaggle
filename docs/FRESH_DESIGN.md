@@ -258,3 +258,13 @@ was lost to a container restart around 05:10 (at most 2.9 core hours, no results
 
 **Result (6.7 core hours): 1 instruction, 1 win in 4 runs:** 0673 146 -> 145. Sets of the others: 0291 +0, 0900 +0, 0140 +1; their shortest programs that fit in
 48 registers are +3, +3 and +2. Bank 123,475, replayed with the second checker.
+
+### More rebuild time (rb 0.85 against 0.5) on mixed cuts (26 Dec): stopped half way, closed
+
+Four mixed puzzles cut to 10 targets (0861 0934 0782 0201, `experiments/bench_room.py` of gifted-mayer), 150 s, `bin/gcpop`, both arms fresh. Rule fixed
+beforehand: 0.4 or more shorter AND confirmed by the repeat on independent cuts, otherwise closed. The repeat on independent cuts failed (reported by the
+coordination session), so the test was stopped after 2 of 4 turns: 64 runs, seeds 300-307, 2.7 core hours.
+
+**Result so far (32 pairs):** rb 0.85 is 0.78 shorter (se 0.32): 0201 -1.00, 0861 -0.88, 0782 -1.63, 0934 +0.38. The first half of the rule is met at this
+point, the second is not, so by the rule it is closed. The mixed half is unfinished, and other arms have been off by 0.5 with 64 pairs.
+All runs: `fresh/bench/rb_mixed_cuts.jsonl`.
