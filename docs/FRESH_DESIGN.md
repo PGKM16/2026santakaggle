@@ -299,3 +299,5 @@ Facts first (20 scratch solutions of gifted-mayer per puzzle):
 **Correction of the rule (26 Dec, 09:26 UTC):** the coordination session does not want the bank programs looked at, not even for diagnosis. I had already done that for
 0732 0767 0801 0144 (facts above, and the lists of missing helpers). No bank value entered a run or a pool, except in a diagnosis run (`oracle.py`) that was stopped in its
 first minute and is not used. These four puzzles are no longer blind; a success needs confirmation on puzzles whose bank programs I have not opened.
+Settled the same morning: diagnosis against these four bank programs is allowed, their values never enter a search or a pool. Final check on 0193 0803 0761 0041 0077 0171,
+bank programs unopened: bank reached on 2+ of 6 where the old engine with the same total time (making the pool included) reaches none = real.
