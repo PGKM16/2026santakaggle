@@ -6,7 +6,8 @@ Which targets (IDX = positions in the sorted target list; no puzzle data in this
 data/room_bank_cuts.jsonl: the bank program of 26 Dec cut down to the same 10 targets (dead code removed) = a known length, not an optimum.
 files: write cuts and starts to runs/room/ and check md5.   run: PYTHONPATH=. python3 experiments/bench_room.py run --exe bin/gcpop --name plain [--opt "g=0.3"] [--seeds 1-16] [--secs 150] [--jobs 4]
 show: every arm of runs/room/log.jsonl by puzzle and against data/room_baseline.jsonl (150 s, seeds 1-16).
---size 20 (exp M22): the four structured puzzles cut to 20 targets (data/room20_cuts.jsonl, made by experiments/room20_make.py), log runs/room20/log.jsonl, baseline data/room20_baseline.jsonl."""
+--size 20 (exp M22): the four structured puzzles cut to 20 targets (data/room20_cuts.jsonl, made by experiments/room20_make.py), log runs/room20/log.jsonl, baseline data/room20_baseline.jsonl.
+--size 20r / full (exp M23): the same four with 20 targets by random draw / all targets (made by experiments/room_full_make.py), logs runs/room20r, runs/roomfull."""
 import argparse, collections, csv, hashlib, json, statistics as st, subprocess, sys, threading
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
@@ -15,12 +16,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from santa.core import load_puzzles, is_valid
 IDX = {'scored_0801': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], 'scored_0732': [2, 3, 4, 5, 7, 12, 13, 14, 16, 20], 'scored_0767': [1, 7, 8, 10, 11, 12, 14, 15, 16, 24], 'scored_0144': [0, 1, 2, 3, 4, 6, 8, 10, 21, 30], 'scored_0861': [4, 6, 7, 9, 15, 17, 18, 22, 23, 27], 'scored_0934': [1, 2, 3, 8, 11, 16, 17, 22, 23, 24], 'scored_0782': [4, 7, 10, 12, 14, 17, 18, 22, 24, 28], 'scored_0201': [5, 6, 7, 8, 12, 14, 16, 19, 24, 27]}   # IDX
 MD5 = {'scored_0801': ['7001be7787ea', 'ef435dc92965'], 'scored_0732': ['778725628dde', 'ef9fbfbe0c01'], 'scored_0767': ['649e5bbf8142', '083437d4fd09'], 'scored_0144': ['f0a5c1742518', '3ccf99388cd2'], 'scored_0861': ['1f9000d0651b', '6d21658095bb'], 'scored_0934': ['abe46b395b4e', '9e1a332c5d1f'], 'scored_0782': ['f0616cfaa648', 'a5285d4dd0d0'], 'scored_0201': ['694466862f19', '8c781383d60a']}   # MD5: first 12 digits of puzzle file, start program
-MD5_20 = {'scored_0801': ['7ca1af8e88c1', '528081a2212d'], 'scored_0732': ['df89dd601e7c', '4f6e525474e2'], 'scored_0767': ['3f8bcd22fee4', '0d6b37ef8f39'], 'scored_0144': ['0ba5ca1ff4b8', 'fc316502ced9']}   # MD5_20
+MD5_X = {'20': {'scored_0801': ['7ca1af8e88c1', '528081a2212d'], 'scored_0732': ['df89dd601e7c', '4f6e525474e2'], 'scored_0767': ['3f8bcd22fee4', '0d6b37ef8f39'], 'scored_0144': ['0ba5ca1ff4b8', 'fc316502ced9']}, '20r': {'scored_0801': ['7ee7177c71df', 'c9e0b1abc34a'], 'scored_0732': ['e888565df1b6', '626425cadadd'], 'scored_0767': ['e750e5a739fb', '3bd5747e7067'], 'scored_0144': ['5fa6a12c2f84', '30b04e8a7822']}, 'full': {'scored_0801': ['cfb5acb80cef', '67c28bd08e64'], 'scored_0732': ['066d66a1390a', '1cfe7829bd23'], 'scored_0767': ['299cab801e2a', 'fc284abc0404'], 'scored_0144': ['5cf5f0a842ec', '0d47129b74cd']}}   # MD5_X
 FAM = {k: 'structured' if i < 4 else 'mixed' for i, k in enumerate(IDX)}
-q = argparse.ArgumentParser(); q.add_argument('cmd', choices=['files', 'run', 'show']); q.add_argument('--exe', default='bin/gcpop'); q.add_argument('--name', default='plain'); q.add_argument('--opt', default=''); q.add_argument('--seeds', default='1-16'); q.add_argument('--secs', type=int, default=150); q.add_argument('--jobs', type=int, default=4); q.add_argument('--size', type=int, choices=[10, 20], default=10); a = q.parse_args()
-CUTS = Path('data/room_bank_cuts.jsonl' if a.size == 10 else 'data/room20_cuts.jsonl')
-if a.size == 20: IDX = {r['k']: r['idx'] for r in map(json.loads, CUTS.open())}; MD5 = MD5_20
-P = load_puzzles('data/puzzles.csv'); W = Path('runs/room' if a.size == 10 else 'runs/room20'); W.mkdir(parents=True, exist_ok=True); LOG = W / 'log.jsonl'; BASE = Path('data/room_baseline.jsonl' if a.size == 10 else 'data/room20_baseline.jsonl'); lock = threading.Lock()
+q = argparse.ArgumentParser(); q.add_argument('cmd', choices=['files', 'run', 'show']); q.add_argument('--exe', default='bin/gcpop'); q.add_argument('--name', default='plain'); q.add_argument('--opt', default=''); q.add_argument('--seeds', default='1-16'); q.add_argument('--secs', type=int, default=150); q.add_argument('--jobs', type=int, default=4); q.add_argument('--size', choices=['10', '20', '20r', 'full'], default='10'); a = q.parse_args()
+CUTS = Path('data/room_bank_cuts.jsonl' if a.size == '10' else f'data/room{a.size}_cuts.jsonl')
+if a.size != '10': IDX = {r['k']: r['idx'] for r in map(json.loads, CUTS.open())}; MD5 = MD5_X.get(a.size)
+P = load_puzzles('data/puzzles.csv'); W = Path('runs/room' if a.size == '10' else f'runs/room{a.size}'); W.mkdir(parents=True, exist_ok=True); LOG = W / 'log.jsonl'; BASE = Path('data/room_baseline.jsonl' if a.size == '10' else f'data/room{a.size}_baseline.jsonl'); lock = threading.Lock()
 def cut(k): s = sorted(P[k].targets); return replace(P[k], id=f'{k}_{a.size}', targets=tuple(s[i] for i in IDX[k]))
 def chain(p):   # neutral start: base-32 digits of every target, nothing from a known solution
     s = len(p.starts); one = 47; o = [['/', 0, 0, one]]; reg = {1: one}; free = list(range(s, 47)) + list(range(s)); c = free.pop(0)
@@ -35,7 +36,7 @@ def chain(p):   # neutral start: base-32 digits of every target, nothing from a 
     return o
 KN = {r['k']: r['p'] for r in map(json.loads, CUTS.open())}; C = {}
 for k in IDX:
-    p = cut(k); g = chain(p); assert len(p.targets) == a.size and is_valid(p, g) and is_valid(p, KN[k]), k; f = W / f'{p.id}.csv'
+    p = cut(k); g = chain(p); assert len(p.targets) == len(IDX[k]) and is_valid(p, g) and is_valid(p, KN[k]), k; f = W / f'{p.id}.csv'
     with f.open('w', newline='') as h: w = csv.writer(h); w.writerow(['id', 'starting_values', 'targets', 'value_limit', 'registers']); w.writerow([p.id, json.dumps(list(p.starts)), json.dumps(list(p.targets)), p.limit, 48])
     (W / f'{p.id}.start').write_text(''.join('%s %d %d %d\n' % tuple(x) for x in g)); C[k] = p, g
     m = [hashlib.md5((W / f'{p.id}{e}').read_bytes()).hexdigest()[:12] for e in ('.csv', '.start')]

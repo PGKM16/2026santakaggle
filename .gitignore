@@ -14,3 +14,5 @@ __pycache__/
 !/data/room_baseline.jsonl
 !/data/room20_cuts.jsonl
 !/data/room20_baseline.jsonl
+!/data/room20r_*.jsonl
+!/data/roomfull_*.jsonl
