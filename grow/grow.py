@@ -27,9 +27,10 @@ def stage(groups, T, shi, start, hold=0):
 D = collections.Counter(len(str(x)) for x in t).most_common(1)[0][0]; rand = [x for x in t if len(str(x)) == D]; cur = [x for x in t if len(str(x)) != D]   # 12 digits in the original; here 18 or 15
 if not cur or not rand: r.shuffle(t); cur, rand = t[:len(t) // 4], t[len(t) // 4:]
 q = int(g('q', 4)); nr = int(g('nr', 4)); n0 = int(g('n0', 4)); fin = g('fin', 0.35) * budget; st = -(-len(rand) // q); a0 = g('a0', 0.2) * budget; per = (budget - fin - a0) / st / nr * par
+pw = g('pw', 0); N = [min(len(cur) + q * (j + 1), len(t)) ** pw for j in range(st)]; W = [n * st / sum(N) for n in N]   # pw > 0 (exp 69): time of a stage grows with (number of targets)^pw, same sum
 p, _, l = stage([cur] * n0, a0 / n0 * par, 20, None); log = [f'{len(cur)}:{l}']
 while rand:
-    G = [cur + r.sample(rand, min(q, len(rand))) for _ in range(nr)]; G = [G[0]] * nr if g('same', 0) else G; p, cur, l = stage(G, per, g('sg', 5), p, g('hold', 0)); rand = [x for x in rand if x not in cur]; log.append(f'{len(cur)}:{l}')
+    G = [cur + r.sample(rand, min(q, len(rand))) for _ in range(nr)]; G = [G[0]] * nr if g('same', 0) else G; p, cur, l = stage(G, per * W.pop(0), g('sg', 5), p, g('hold', 0)); rand = [x for x in rand if x not in cur]; log.append(f'{len(cur)}:{l}')
 print('P', len(p)); print('\n'.join('%s %d %d %d' % tuple(x) for x in p)); print('E', flush=True)
 nf = int(g('nf', 1)) * (par if par > 1 else 1); left = (budget - (time.time() - t0)) / nf * par
 b = len(p); p2, _, l = stage([t] * nf, left, g('sf', 5), p, 0)

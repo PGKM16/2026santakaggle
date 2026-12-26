@@ -7,10 +7,10 @@ import relay as r
 from slope import LONG, MID, SEEDS
 from santa.core import load_puzzles, read_submission, replay
 LOG = R / 'grow/log.jsonl'; W = R / 'runs/grow'; W.mkdir(parents=True, exist_ok=True); SECS = 1605   # grow.py keeps 5 s back
-def one(P, k, z, secs=SECS):
-    p = P[k]; f = W / f'{k}_{z}_{secs}'; g = Path(f'{f}.glog'); g.unlink(missing_ok=True); t = time.time()
+def one(P, k, z, secs=SECS, extra=(), name=''):
+    p = P[k]; f = W / f'{k}_{z}_{secs}{name}'; g = Path(f'{f}.glog'); g.unlink(missing_ok=True); t = time.time()
     Path(f'{f}.txt').write_text(f'{p.limit} {p.registers}\n{len(p.starts)} {" ".join(map(str, p.starts))}\n{len(p.targets)} {" ".join(map(str, p.targets))}\n')
-    q = subprocess.run([sys.executable, str(R / 'grow/grow.py'), f'{f}.txt', str(z), str(secs)], capture_output=True, text=True, env={**os.environ, 'GLOG': str(g)})
+    q = subprocess.run([sys.executable, str(R / 'grow/grow.py'), f'{f}.txt', str(z), str(secs), *extra], capture_output=True, text=True, env={**os.environ, 'GLOG': str(g)})
     L = q.stdout.split('\n'); B = []
     for i, l in enumerate(L):
         if l.startswith('P '): x = [[a.split()[0], *map(int, a.split()[1:])] for a in L[i + 1:i + 1 + int(l.split()[1])]]; replay(p, x); B.append(x)
