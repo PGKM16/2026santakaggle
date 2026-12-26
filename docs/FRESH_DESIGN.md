@@ -390,3 +390,9 @@ Bank length reached on 4 puzzles by the plain runs, on 4 by the hint runs, on 6 
 without it 0.8 against 1.5. The hint runs were better than the plain runs only on 0077 and 0171, worse on 10. Hint runs are 22 s against 40 s, so part of the loss on the others is the shorter
 run. Most of the puzzles have next to no backbone (0 on nine of 16): the 20 short solutions share little, and the few candidates are noise. The method was built on 0767 and 0732, whose backbone is
 large; that does not carry over. Ten of the 16 puzzles stay above the bank with either arm.
+
+### Growth as a source of different starts (seed 233, 26 Dec, plan written before the first run)
+
+Question from the coordination session: good different starts have run out (k24-far: 3 instructions in 20); can the growth method (`grow/` of `claude/relay-runs`) make them? `fresh/grow_far.py`.
+Phase 1: growth, 1,600 s, one thread, seed 233, stock settings, on 12 mixed 12-digit puzzles: 0843 0158 0140 0415 0860 0194 0530 0407 0353 0861 0038 0587. Phase 2: from each end with a program at most 6
+above the bank: q8 at shi=5, 2,000 s, seed 233. The bank enters neither phase, only that choice and the report. Marks, instructions below the bank: 2+ = many puzzles on Kaggle; 1 = undecided; 0 = closed as a source.
