@@ -1,6 +1,6 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **26 Dec 2026, about 10:54 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **26 Dec 2026, about 11:10 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
@@ -16,12 +16,14 @@ Machines move from further annealing runs to developing new methods, one by one 
 | from | session | direction |
 |---|---|---|
 | 08:32 | `new-methods` | methods of its own, 11 attempts by 10:50 (`docs/NEW_METHODS.md`), none reaches the bank on 0732/0767. From now on full mixed and 12-digit puzzles are its bench. Best lead: **which helpers are right can be learned from other puzzles** (AUC 0.71 structured, 0.83 mixed), used as a weight for adds |
-| 08:50 | `dreamy-heisenberg` | helpers that most scratch solutions share, held from the start: 0732 108.7 against 115.4 in 20 s, but never below bank+1. Now on full mixed puzzles at equal total time (2,000 s) |
+| 08:50 | `dreamy-heisenberg` | helpers that most scratch solutions share, held from the start: 0732 108.7 against 115.4 in 20 s, alone never below bank+1; with random hints the bank on 0767, see below. Ablation, frozen check on 6 puzzles, then full mixed puzzles |
 | 09:36 | `relay-runs` | census of what the engine cannot find: every kind of step by reading and by planting, for mixed and 12-digit puzzles; a patch per real gap. **So far:** all forms with two new helpers are found. Large remainders (`S1*S1 +- S1`, `w*k +- S1`) are missed on plants (+2.5 per target at 10 s), but on 8 real puzzles a far lookup yields 1/13 to 1/270 of the plans of the weakest present kind: closed, not worth the time. Second gap, `(S1*S1 +- small)` then `* k` or `/ k` (`hy=2`): 0.3-2.7 times the plans of the present kind on 8 real puzzles, so 64 pairs on the cuts run, seeds 100-115, about 12:30 UTC |
 | 11:35 | `gifted-mayer` | first `sp=1` on 12 full mixed puzzles, then helpers from solutions of target subsets for full 12-digit puzzles, equal total time. The block test is dropped |
 | evening | seeds 221-225 end | the 12 h results decide: long runs pay = some machines stay on them, else they follow |
 
-**Closed: 0732 and 0767 as the main bench.** Freezing the shared helpers, forbidding 1-10 of them, merging or recombining scratch solutions, forced new values: many hundred runs by two sessions, all at bank+1 or worse. For 0767 the shortest program inside the pool of 20 scratch solutions is proven to be 100 (bank 99). From scratch in 300 s the engine reaches the bank on 5 of 8 other structured puzzles, so the gap to the leader is probably in the big mixed and 12-digit puzzles.
+**First signal, 26 Dec 11:06 UTC (`dreamy-heisenberg`, `valley/a5.py`): 0767 reached 99, the bank length, in 2 of 178 short runs**, inputs only 20 scratch solutions (checked by the coordination: no bank value enters). Method: hold the helpers of 18+ of 20 scratch solutions plus 10 random values that no scratch solution uses but that lie in 3+ triads with starts, targets and frequent helpers; 12 s from a neutral start; then 5 s with nothing held. The result shares 65-66 of 71 helpers with the bank, at most 45 with any scratch solution. **Not shown yet:** that the hints are the reason (ablation until about 11:55), equal total time, other puzzles (0732: 0 of 92). Then a frozen check on 0193 0803 0761 0041 0077 0171, 3,600 core seconds per puzzle and arm.
+
+Without hints nothing helped on 0732 and 0767: holding the shared helpers, forbidding 1-10, merging or recombining (the pool of 20 scratch solutions of 0767 holds nothing shorter than 100, proven). From scratch in 300 s the engine reaches the bank on 5 of 8 other structured puzzles, so the gap to the leader is probably in the big mixed and 12-digit puzzles.
 
 Kaggle notebooks go on with the annealer: they cost no local machine.
 
