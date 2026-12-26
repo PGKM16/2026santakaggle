@@ -89,6 +89,9 @@ Of the plans that became the best of their call, the share by position in the ke
 Correction to "all else" above: with rb=0.5 half of the time goes to rebuild calls by design, so "all else" is about 50 % additions and removals and the rest, 11-22 %, the preparation of rebuilds (choice of the value, what it frees, the values left).
 **Expectation for rb=0.85, before the run:** worse or no difference; T1 found nothing for rb 0.7 against 0.5 (-0.17 points, se 0.32-0.42), and with few additions the live set is renewed more slowly.
 
+**Result M=600 (26 Dec 05:22 UTC, 64 runs, 2.7 core h, all programs replayed): closed.** Mean 69.11 against 69.13, paired -0.02 (se 0.32); 10 of 64 at the best known length, as the control. Per cut, minus control (se): 0281 +0.38 (0.44), 0318 +0.06 (0.92), 0481 -0.12 (0.51), 0765 -0.38 (0.60). Shortest 65 63 65 68.
+Per run 395,000 searched and 229,000 accepted rebuilds against 455,000 and 266,000: the longer lists cost 13-14 % of the rebuilds and give nothing measurable for it. Fits the reading above. The interval, -0.7 to +0.6, still holds a gain in the 0.4-0.8 band. Summary script: `moves/arms.py`.
+
 ## Cooler and longer on independent puzzles (seed 129), written 25 Dec before any run
 
 **Question** (coordination session): `shi=5`, 2000 s ended 2.9 above the start on average on 12 independent puzzles (seed 161, `gifted-mayer`; +1 +5 +6 +3 on these four). Does `shi=2.5` with 6000 s reach or beat the start?
