@@ -64,6 +64,28 @@ Known against W: a bent schedule brought nothing on full puzzles (O9) and 15 set
 * It costs time: with the same wall time and the same number of additions a run makes a third fewer rebuild calls (1.65 against 2.49 million). In the range where it is active the runs fall behind W (at step 10 74.7 against 72.3) and catch up only partly. Whether the lost single rebuilds or the joint ones themselves do the harm was not separated; one setting (`jp=0.3`) was tried.
 * **Step 2 closed:** no move goes on to full puzzles. Total 10.3 core h (diagnosis 2.3, three sets of 64 runs 8.0). `bin/gcmoves` keeps both options, off by default.
 
+## More of the deep near-miss search? (cuts, seeds 100-115), written 26 Dec 04:45 UTC before both arms
+
+**Question** (coordination session): with the deep search off above `s` = 1 the runs of `adoring-maxwell` got 3.83 worse (se 0.28, 64 pairs). Does more of it help? Two arms on the bench above, engine `bin/gcrelay`, same seeds as the control, 150 s, 2.7 core h each: **M=600** (candidates kept, now 200) and **t3 on** (kind 6). Running elsewhere: `rb=0.7`, `dmin=2`.
+**Marks, fixed by the coordination session, each arm:** 0.8 shorter than the control = 20 targets; 0.4-0.8 = repeated on another machine; less = closed.
+
+**Log per kind** (`tools/build_stat.py`, `moves/diagnosis/kinds.py`, 3 control runs of 150 s: 0281 0318 0765, seed 100). Kind 1 = up to 2 new values, 3 / 4 / 5 = near X with 1 / 2 / 3 values, 7 = y*d +- k and y/d. Per run, thousands; time in % of the band:
+
+| `s` | | kind 1 | 3 | 4 | 5 | 7 | all else |
+|---|---|---|---|---|---|---|---|
+| 20-5 | calls / accepted | 67 / 35.9 | 26 / 1.9 | 26 / 6.0 | 20 / 2.8 | 26 / 5.3 | |
+| | time % | 8.1 | 0.8 | 10.1 | 5.7 | 2.9 | 72.3 |
+| 5-1 | calls / accepted | 137 / 53.2 | 66 / 5.8 | 66 / 14.0 | 51 / 4.2 | 66 / 5.9 | |
+| | time % | 9.2 | 1.5 | 14.3 | 9.3 | 3.1 | 62.6 |
+| 1-0.08 | calls / accepted | 231 / 58.7 | 133 / 12.1 | 133 / 24.4 | 104 / 3.3 | 133 / 8.8 | |
+| | time % | 8.5 | 1.8 | 15.3 | 11.0 | 2.6 | 60.8 |
+
+Of the plans that became the best of their call, the share by position in the kept list (nearest to X first): kind 4 90 % in the first tenth, 98 % in the first two; kind 5 73 %, 83 %, and about 1 % in each of the last four tenths. Lists are cut at the limit in 13 % (kind 4) and 67 % (kind 5) of the calls.
+
+**Reading:** time, not the candidates kept. The far end of the list yields almost nothing, so M=600 mostly buys candidates that are rarely used. Kinds 4 and 5 take 16-26 % of the time and give 17-28 % of the accepted rebuilds; kind 7 gives the most per time among 4, 5 and 7 (about 2,000 accepted per 10^9 cycles against 750-1,100 and 200-600). If anything is built, a cheaper kind 4 and 5 is the candidate. The clock reads and the sorting of the lists cost these runs a little time.
+**Strength of t3:** the source has no default other than off; the only value ever used is 2 (T1, a tie). At 2 it takes 0.3-0.4 % of the time and gives 80 accepted rebuilds per run (one run), too few to show in 64 pairs. Set to **t3=32**, about 5 % of the time. Its yield, 50-110 accepted per 10^9 cycles, is the lowest of all kinds.
+**Expectation of this session:** both arms closed (less than 0.4 shorter), t3 rather slightly worse.
+
 ## Cooler and longer on independent puzzles (seed 129), written 25 Dec before any run
 
 **Question** (coordination session): `shi=5`, 2000 s ended 2.9 above the start on average on 12 independent puzzles (seed 161, `gifted-mayer`; +1 +5 +6 +3 on these four). Does `shi=2.5` with 6000 s reach or beat the start?
