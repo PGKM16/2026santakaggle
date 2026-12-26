@@ -1,10 +1,12 @@
-"""Side-by-side test: fair.py OUT SECONDS "seeds" "puzzles" name:script:opt,opt ... ; PAR (4) runs at a time, %k in an option = puzzle, one thread each, every program replayed by the referee and kept in runs/progs/."""
+"""Side-by-side test: fair.py OUT SECONDS "seeds" "puzzles" name:script:opt,opt ... ; PAR (4) runs at a time, %k in an option = puzzle; the same call again goes on after a restart, one thread each, every program replayed by the referee and kept in runs/progs/."""
 import os, subprocess, sys, tempfile, time; sys.path[:0] = ['.', 'experiments']
 from concurrent.futures import ThreadPoolExecutor
 from exam import puzzle, parse; from santa.core import replay
 ROOT = os.getcwd(); out, secs, seeds, ks, *ms = sys.argv[1:]; os.makedirs('runs/progs', exist_ok=True); os.makedirs('runs/work', exist_ok=True)
 def go(j):
-    s, k, m = j; n, f, *o = m.split(':'); o = o[0].replace('%k', k).split(',') if o and o[0] else []; d = tempfile.mkdtemp(dir=ROOT + '/runs/work'); t0 = time.time(); err = open(d + '/err', 'w'); of = open(d + '/o', 'w')
+    s, k, m = j; n, f, *o = m.split(':')
+    if os.path.exists(out) and any(l.split()[:3] == [n, k, s] for l in open(out)): return     # done before a restart
+    o = o[0].replace('%k', k).split(',') if o and o[0] else []; d = tempfile.mkdtemp(dir=ROOT + '/runs/work'); t0 = time.time(); err = open(d + '/err', 'w'); of = open(d + '/o', 'w')
     try: subprocess.run([sys.executable, f'{ROOT}/methods/{f}.py', f'{ROOT}/runs/tmp/{k}.txt', s, secs, *o], cwd=d, stdout=of, stderr=err, timeout=float(secs) * 1.2, env={**os.environ, 'GCG': os.environ.get('GCG', ROOT + '/bin/gcraw')})
     except subprocess.TimeoutExpired: pass
     best = None
