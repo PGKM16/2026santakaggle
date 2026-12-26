@@ -84,6 +84,10 @@ instead of gcsp: gcsp was 14 % slower in adds per second (0849, one 80 s pair) a
 start temperature 5; the rest, about 560 s less the repair time used, for the last run on all targets from s = 5. No tuning afterwards.
 **Measure:** shortest final set, paired by puzzle and seed; programs separately. **Marks (coordination session), 16 pairs:** 3 or more shorter = holds and grows; 1-3 = second dozen; under 1 = no use at real length. By class.
 
+**Second control (written 26 Dec 16:55 UTC, before its runs; asked for by the coordination session after 8 finished growth runs):** the stored controls cool eight copies side by side (about 200 s each), growth cools single chains. So the lead may be
+"single chain against population at this length". Seed 118, eight puzzles, same `grow/ref_gcg.py`, engine and repair rule, shi=20: **P1** = one cooling of 1600 s, **P2** = the better of two coolings of 800 s. Start: the compact start of "Slope" (base 32 would pass 512 values).
+**Marks:** growth against the better of P1 and P2 on average: 3 or more shorter = real; 1-3 = second seed; under 1 = the gain is the single chain (then no eight copies in scratch runs of up to about half an hour).
+
 ## R4: may the value 1 leave during the cooling? (seed 226, plan written 26 Dec before the runs)
 
 Asked for by the coordination session; second, independent sample to `gifted-mayer`'s M25 (seed 140). The engine never removes the value 1 while cooling although it costs an instruction; `fr1=1` allows it. Runner `relay/fr1.py`, engine `bin/gcrban` = `gcban` plus output of all
