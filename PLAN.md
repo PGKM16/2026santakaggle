@@ -104,6 +104,14 @@ Against the shorter of P1 and P2 per puzzle and seed, i.e. against twice the com
 **Warning for the use:** growth scatters far less between seeds (2.3 instructions against 5.6 for P1 and 4.9 for P2). Where only the best of many runs counts, scatter helps: with normal scatter the best of 4 runs would lead by about 1, not 4.5. That was
 not tested. No new best; on 18 digits even growth stays 13.5 % above the bank. Which part helps (small to large, choice among tries, restarts at s = 5) is open.
 
+## Which part of growth does it? (seed 118, plan written 26 Dec before the runs)
+Growth at 1600 s, the same eight puzzles, one change per arm, controls = the stored growth runs of seed 118 (same machine, engine, seeds). `python3 grow/run.py arms`, `parts`. 24 runs, 10.7 core h, in turns over the arms.
+* **B, no long final:** fin=0.05. Stages get 75 instead of 45 s per try, the last run about 80 s less repair time.
+* **A, choice off:** nr=1 and n0=1: every stage, the first one too, is one run with the time of its four tries (180 s, first 320 s).
+* **C, hotter restarts:** sg=10 instead of 5 in the stages, the last run still from s = 5.
+**Marks per arm, 8 pairs, against stock growth:** 2 or more shorter = new standard, then a second seed; 2 or more longer = that part is what works; between = does not matter. No tuning on these eight beyond this; a winner is confirmed on fresh puzzles.
+With growth's scatter of 2.3 between seeds the error of 8 pairs is about 1.1, so a difference of 2 is just under 2 errors.
+
 ## R4: may the value 1 leave during the cooling? (seed 226, plan written 26 Dec before the runs)
 
 Asked for by the coordination session; second, independent sample to `gifted-mayer`'s M25 (seed 140). The engine never removes the value 1 while cooling although it costs an instruction; `fr1=1` allows it. Runner `relay/fr1.py`, engine `bin/gcrban` = `gcban` plus output of all
