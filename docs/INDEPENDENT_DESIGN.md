@@ -128,6 +128,14 @@ For comparison, only about 0.15 of a better *full* start survives a hot run (`do
 
 **Limit of all of this:** mostly one seed per puzzle and one instruction of known room, so nothing here proves that a floor is reached.
 
+### C. Time or trap? (asked for by the coordination session, reading written before the runs, 26 Dec 01:52 UTC)
+
+Same four cuts and settings as B, 1500 s instead of 150 s, seeds 19-22, 16 runs, 6.7 core h.
+
+* **Time:** mean end at least 2.0 shorter than the 150 s means (68.2 68.3 68.9 72.9, average 69.6) *and* a new shortest length (below 65 64 67 70) on 2 or more puzzles. Then the cooling is just too fast.
+* **Trap:** mean less than 1.0 shorter. Then only new moves help. Between: undecided.
+* For a fair comparison also reported: best of ten 150 s runs, which cost the same time as one 1500 s run.
+
 **After B: A meets its condition but I advise against running it as designed.** With the spread measured in B, the best of 12 small runs is about 2-3 shorter than an average one; with the carry-over factors above (about 1, then 0.24-0.45) roughly **1 instruction** reaches the full puzzle.
 The plain runs it is compared with end 4.3 above the bank, so it would not produce wins, and with six puzzles (standard error about 1.6) the test could not see an effect of 1 anyway. Better use of the result: B as the test bench for a new move.
 
