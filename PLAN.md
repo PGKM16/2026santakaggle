@@ -2,6 +2,33 @@
 
 Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No fixed milestones: build, measure, keep what wins. Before building something new, check `docs/ideas_280/README.md` (280 ideas another competitor tested, compared with ours).
 
+## New moves for the engine (seeds 130-135, cuts from 100 up), started 26 Dec
+
+**Question** (coordination session): the engine gets trapped even on independent puzzles cut to 10 targets (0281 0318 0481 0765, bench of `adoring-maxwell`). What is the barrier, and is there a move that crosses it?
+**Mark for a move, fixed by the coordination session:** four cuts, 16 seeds, 150 s, same seeds and wall time as the control: mean end 0.8 shorter over the 64 pairs, or twice as many seeds at the best known length (65 64 67 70) = goes on to full puzzles; less = dropped. At most three moves. No temperatures or population sizes here (coordination session sweeps those).
+
+### Step 1, diagnosis (2.3 core h, 0281 and 0318, some on all four; `moves/diag.cpp`, `moves/diagnosis/`)
+
+* **Good and typical programs are unrelated.** Of 54-60 helpers the other ends share 0-6 with the best. The cheapest insertion order found from one to the other passes 21-32 instructions above the start (400 random orders per pair, an upper bound). So there is no chain of small steps from a typical end to the known best.
+* **No slack.** About as many relations as values (64-72): nearly every value has exactly one recipe. 12-27 helpers serve one target, 8-25 serve nine or ten.
+* **Caged, not frozen; the shared part more so.** Held at `s` = 0.15 for 10 s (4 ends) the pruned set keeps changing and visits the start's length again and again, but it circles around the start: 38 of 69 one-target values are still there, 74 of 92 of those serving 5+ targets, and most of the loss happens in the first 0.2-0.6 s. Of the 92 are left: at `s` = 1.2 after 2.5 s 62, at 2.5 after 10 s 25, at 5 after 10 s 12. So the shared part is settled roughly between `s` = 5 and 1. (Part of the fast change is only the random choice among equal recipes when pruning.)
+* **Nearest improvements.** 240 short coolings (4 s, from `s` = 0.3-3) of ten ends: 8 of 192 from typical ends were 1 shorter, 0 of 48 from the two best. All 8 come from 3 ends of 0281, none from 0318. 18-29 values were new; the fewest found that still give the gain inside the union of both sets: 14-28. In the three traced runs that got shorter within the first 2 s the live set peaked 3-6 above the start. Values serving 5-8 targets were replaced least in two of the three ends (0-2 of 8-10), most in the third (7 of 10).
+* **The shared part alone does not decide the length, and an early part of it says little.** Values serving 9+ targets frozen, everything else from neutral chains, 24 s, 2 seeds: cores of the best programs end at 68.5 65 68.5 74.5 on average, without a core 72.5 72 71.8 75.3 (0281 0318 0481 0765). Cores of 24 other programs: on average no better than none, also those 1-2 above the best. The first 9 values of the best core: 0.9 better on average, all of it on 0281. So choosing cores early has little to select on (agrees with Q29).
+  An earlier version of this test started from the program itself and returned to its length nearly always; that was memory of the start, not evidence, and is not used.
+* **Forcing out one shared value does not help.** 364 trials: ban one value serving 3+ targets, bridge the loss with neutral chains, 2 s from `s` = 0.5 or 2: 1 shorter, about 6 % back at the start's length, the median about 4 longer. That is worse per second than the plain short coolings.
+* Limits: two cuts for most of it, few seeds, upper bounds for the peaks.
+
+### Step 2, the moves (written before any run of them)
+
+What the barrier is: a better program needs 14 or more helpers changed together, the shared ones settle early, and the engine's rebuild frees only what a **single** value needs. Values serving 2-4 targets (13-19 per program) can only change through spare values, each of which costs a factor `s`.
+
+* **M1, joint rebuild.** Free two or three values together with everything only they need, and make them again one after the other, the later ones from the new values too. Why it should cross: helpers shared by those values are freed at no intermediate cost, which no single rebuild can do. Difference to E22-E31: inside the hot phase, not from finished programs.
+* **M2, shared value exchange.** Replace a shared value `u` by a `u'` and re-solve all its direct users at once (each user gets another partner, at most one new value each). Why it should cross: today `u'` enters only if it already has two recipes, so `u'` plus re-routed users needs several spares at the same time. Not tried so far.
+* No third move for now. Kick and repair (ban a shared value, relax, accept if shorter) is dropped on the 364 trials above, without a full arm.
+
+**Expectation of this session:** below the mark for both (M1 about 1 in 6, M2 about 1 in 10): no small set of helpers separates a typical end from the best.
+**Control:** this machine (2.1 GHz) differs from the one of the stored baseline (2.6 GHz), so the control is run here with the same seeds 100-115.
+
 ## Cooler and longer on independent puzzles (seed 129), written 25 Dec before any run
 
 **Question** (coordination session): `shi=5`, 2000 s ended 2.9 above the start on average on 12 independent puzzles (seed 161, `gifted-mayer`; +1 +5 +6 +3 on these four). Does `shi=2.5` with 6000 s reach or beat the start?
