@@ -364,3 +364,29 @@ above the bank, worst on 0438 0712 0571 0979, where even 30 held helpers do not 
 (3+ triads with starts, targets and helpers in 5+ of 20) held for 16 s, then 6 s at shi 4 with nothing held; no result feeds back. No bank value enters; the bank is read at the end only.
 Puzzles: 0193 0803 0761 0041 0077 0171 (bank programs unopened) and the ten with the highest ratio, 0138 0752 0652 0879 0188 0723 0543 0236 0039 0199. Marks (coordination session),
 instructions below the bank over all 16: 3+ = next 40 structured puzzles; 1-2 = undecided; 0 = the line is closed. Also recorded: puzzles at the bank length, hits per core hour in phase 2 against phase 1.
+
+**Result: 0 instructions below the bank in 16 puzzles (12 core hours): the line is closed by the mark.**
+
+| Puzzle | bank | plain best (20) | hints best (86) | backbone | candidates |
+|---|---|---|---|---|---|
+| 0193 | 110 | 116 | 118 | 0 | 6 |
+| 0803 | 111 | 113 | 113 | 4 | 10+ (log line garbled) |
+| 0761 | 87 | 87 (2x) | 87 (3x) | 4 | 12 |
+| 0041 | 113 | 114 | 114 | 5 | 148 |
+| 0077 | 95 | 96 | 95 (1x) | 3 | 45 |
+| 0171 | 107 | 108 | 107 (2x) | 12 | 163 |
+| 0138 | 86 | 87 | 88 | 0 | 9 |
+| 0752 | 87 | 87 (2x) | 88 | 0 | 2 |
+| 0652 | 87 | 87 (1x) | 88 | 2 | 17 |
+| 0879 | 94 | 96 | 97 | 0 | 14 |
+| 0188 | 87 | 89 | 90 | 0 | 15 |
+| 0723 | 86 | 86 (5x) | 86 (21x) | 1 | 107 |
+| 0543 | 88 | 89 | 90 | 0 | 9 |
+| 0236 | 97 | 101 | 104 | 0 | 19 |
+| 0039 | 101 | 104 | 106 | 0 | 21 |
+| 0199 | 88 | 89 | 90 | 0 | 11 |
+
+Bank length reached on 4 puzzles by the plain runs, on 4 by the hint runs, on 6 by either. Hits per core hour: phase 2 27 in 8.4 h = 3.2, phase 1 10 in 3.6 h = 2.8, but 21 of the 27 are 0723;
+without it 0.8 against 1.5. The hint runs were better than the plain runs only on 0077 and 0171, worse on 10. Hint runs are 22 s against 40 s, so part of the loss on the others is the shorter
+run. Most of the puzzles have next to no backbone (0 on nine of 16): the 20 short solutions share little, and the few candidates are noise. The method was built on 0767 and 0732, whose backbone is
+large; that does not carry over. Ten of the 16 puzzles stay above the bank with either arm.
