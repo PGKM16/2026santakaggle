@@ -17,6 +17,7 @@ Task, rules, formats and dates: `docs/COMPETITION.md`. Deadline 28 Jan 2027. No 
   An earlier version of this test started from the program itself and returned to its length nearly always; that was memory of the start, not evidence, and is not used.
 * **Forcing out one shared value does not help.** 364 trials: ban one value serving 3+ targets, bridge the loss with neutral chains, 2 s from `s` = 0.5 or 2: 1 shorter, about 6 % back at the start's length, the median about 4 longer. That is worse per second than the plain short coolings.
 * Limits: two cuts for most of it, few seeds, upper bounds for the peaks.
+* **Added 03:30 UTC, after `adoring-maxwell`'s 1500 s runs on the same cuts:** ten times the time gives 3.2 shorter programs on average (se 0.4) and new shortest ones 63 63 64 67. So the typical ends are a matter of time, not of a trap that cannot be left, and the "best" programs used in this diagnosis were 1-3 above the new ones. What stands: how far ends are apart, that the shared part settles early, and the failed kicks. About 1 instruction per doubling of time is the price any new move has to beat. The marks stay on 65 64 67 70.
 
 ### Step 2, the moves (written before any run of them)
 
