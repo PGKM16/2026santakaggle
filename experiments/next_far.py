@@ -6,7 +6,7 @@ from pathlib import Path
 sys.path[:0] = ['.', 'experiments']
 from tie_starts import helpers
 from santa.core import load_puzzles, read_submission, replay
-DONE = {'0573': 'seed 190', '0726': 'seed 190', '0516': 'seed 190', '0609': 'seed 209', '0588': 'seed 209', '0353': 'seed 209'}
+DONE = {'0573': 'seed 190', '0726': 'seed 190', '0516': 'seed 190', '0609': 'seed 209', '0588': 'seed 209', '0353': 'seed 209', **{x: 'dreamy-heisenberg, growth pilot' for x in '0843 0158 0140 0415 0860 0194 0530 0407 0861 0038 0587 0257'.split()}}
 P = load_puzzles('data/puzzles.csv'); U = collections.defaultdict(list); sh = lambda *a: subprocess.run(a, capture_output=True, text=True).stdout
 def take(t):
     try: J = json.loads(t)
@@ -16,7 +16,8 @@ def take(t):
         if isinstance(q, list) and j.get('id') in P:
             try: replay(P[j['id']], q); U[j['id']].append(helpers(P[j['id']], q))
             except (ValueError, TypeError, IndexError): pass
-for f in glob.glob('data/*jobs*.json') + glob.glob('kaggle_runs/*/jobs.json'): take(open(f).read())
+for f in glob.glob('data/*jobs*.json') + glob.glob('kaggle_runs/*/jobs.json'):
+    if Path(f).resolve() != Path(sys.argv[3]).resolve(): take(open(f).read())   # the list being rewritten does not count as used
 for b in sh('git', 'branch', '-r').split():
     if 'claude/' in b:
         for f in sh('git', 'ls-tree', '-r', '--name-only', b).split('\n'):
