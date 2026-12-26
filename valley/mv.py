@@ -6,7 +6,7 @@ from dataclasses import replace
 from pathlib import Path
 sys.path.insert(0, '.')
 from santa.core import *
-P = load_puzzles('data/puzzles.csv'); W = Path('runs/mv'); W.mkdir(parents=True, exist_ok=True); LOG = W / 'log.jsonl'; lock = threading.Lock()
+P = load_puzzles('data/puzzles.csv'); W = Path('runs/mv'); W.mkdir(parents=True, exist_ok=True); LOG = W / 'log.jsonl'; ENG = os.environ.get('ENG', './bin/gcstep'); lock = threading.Lock()
 def values(p, g):
     reg = dict(enumerate(p.starts)); s = []; q = set(p.starts)
     for o, a, b, d in g:
@@ -45,7 +45,8 @@ def run(j):
     Path(f'{t}.ban').write_text(' '.join(map(str, [q.id, *j.get('ban', [])])) + '\n'); Path(f'{t}.best').write_text('id,program\n'); Path(f'{t}.out').unlink(missing_ok=True)
     Path(f'{t}.cfg').write_text(f"q8 deep=1 h=1 M=200 shi={j.get('shi', 20)} slo=0.08 shr=0.03 plan=7 n=8 seg=24 k=2 fr1=1 {j.get('opt', '')}\n")
     Path(f'{t}.jobs').write_text(f"J {q.id} {j['secs']} {j['seed']} {len(g)}\n" + ''.join('%s %d %d %d\n' % tuple(x) for x in g)); s = str(j['secs'])
-    r = subprocess.run(['./bin/gcban', '--puzzles', f'{t}.csv', '--best', f'{t}.best', '--jobs', f'{t}.jobs', '--threads', '1', '--secs', s, '--cyc', s, '--repair', str(max(3, j['secs'] // 20)), '--rb', '0.5', '--cfg', f'{t}.cfg', '--out', f'{t}.out'], capture_output=True, text=True, env={**os.environ, 'GCR_BAN': f'{t}.ban'})
+    try: r = subprocess.run([ENG, '--puzzles', f'{t}.csv', '--best', f'{t}.best', '--jobs', f'{t}.jobs', '--threads', '1', '--secs', s, '--cyc', s, '--repair', str(max(3, j['secs'] // 20)), '--rb', '0.5', '--cfg', f'{t}.cfg', '--out', f'{t}.out'], capture_output=True, text=True, env={**os.environ, 'GCR_BAN': f'{t}.ban'}, timeout=j['secs'] * 2 + 120)
+    except subprocess.TimeoutExpired: r = subprocess.CompletedProcess([], 1, '', 'TIMEOUT')
     L = Path(f'{t}.out').read_text().split('\n') if Path(f'{t}.out').exists() else []; h = None
     if L and L[0].startswith('R '): h = [[x[0], *map(int, x[1:])] for x in map(str.split, L[1:1 + int(L[0].split()[3])])]
     e = [[int(x.split('/')[0]) for x in l.split('len')[1].split()] for l in r.stdout.split('\n') if 'POP s' in l]; ok = bool(h) and is_valid(q, h)

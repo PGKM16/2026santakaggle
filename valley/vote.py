@@ -6,7 +6,8 @@ def uses(p, g):   # helper -> number of instructions that read it
     for o, a, b, d in g:
         x, y = reg[a], reg[b]; u[x] += 1; u[y] += x != y; reg[d] = x + y if o == '+' else x - y if o == '-' else x * y if o == '*' else x // y
     return {v: n for v, n in u.items() if v not in p.starts and v not in p.targets}
-if sys.argv[1] == 'run': go([dict(k='scored_' + x, tag='vote_' + sys.argv[2], seed=z, secs=int(sys.argv[2])) for z in range(1, int(sys.argv[3]) + 1) for x in sys.argv[4:]])
+if sys.argv[1] == 'run':
+    done = {(r['k'], r['tag'], r['seed']) for r in map(json.loads, LOG.open()) if r['prog']}; go([j for j in [dict(k='scored_' + x, tag='vote_' + sys.argv[2], seed=z, secs=int(sys.argv[2])) for z in range(1, int(sys.argv[3]) + 1) for x in sys.argv[4:]] if (j['k'], j['tag'], j['seed']) not in done])
 else:
     B = read_submission('data/best.csv'); G = collections.defaultdict(list)
     for r in map(json.loads, LOG.open()):
