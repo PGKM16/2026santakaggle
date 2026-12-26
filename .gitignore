@@ -15,6 +15,7 @@ __pycache__/
 !/data/grow_split_adoring.jsonl
 !/data/grow_long_adoring.jsonl
 !/data/long224_jobs.json
+!/data/ties_0531_adoring.jsonl
 !/data/long244_jobs.json
 !/data/long/
 !/data/bench_*_adoring.jsonl
