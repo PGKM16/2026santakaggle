@@ -1,10 +1,13 @@
 # Coordination: who does what, what is already answered
 
-Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **26 Dec 2026, about 07:33 UTC**; for anything newer,
+Kept by the coordination session on `claude/nifty-feynman-8p5dgv`. Snapshot of **26 Dec 2026, about 07:42 UTC**; for anything newer,
 the `PLAN.md` of the branch named is right. Read the latest version without switching branches:
 `git fetch origin claude/nifty-feynman-8p5dgv && git show FETCH_HEAD:docs/COORDINATION.md`
 
 What the user asks a session to do comes before anything in this file.
+
+
+**ENGINE FLAW, 26 Dec 07:32 UTC (found by `gifted-mayer`, confirmed in the source): `gcg`/`gcpop`/`gclong` never remove the value 1 during the cooling** (`engine.h` setRemM `s != one`, `gcg.cpp` two places), although it costs an instruction. No 1 in 403 of 473 structured, 208 of 264 mixed, 115 of 247 independent bank programs. Fix: option `fr1=1` in `tools/build_ban.py` on `claude/gifted-mayer-d34bvk` (`bin/gcban`; off = same as `gcpop`). **Whether it shortens programs is being tested:** `gifted-mayer` structured 0801 0732 0767 0144 (about 08:15 UTC), then 12 mixed puzzles (about 10:30); `dreamy-heisenberg` structured 0220 0942 0127 0435 0193 0803 0737 0761 (08:50); coordinator independent cuts (08:20; seed 222 paused meanwhile, state saved). **No new batches with the old engine until then**; running ones go on.
 
 ## Best bank
 
