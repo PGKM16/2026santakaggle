@@ -152,6 +152,9 @@ All targets have 12 digits, so growth starts from a random quarter of them (four
 **Changed 27 Dec 02:40 UTC (3 of 12 known: 0410 +5, 0986 +4, 0232 +4) at the coordination session's request:** growth ends near 1.20 x random_thr (sd 0.02, corrected figure), so puzzles with a high bank / random_thr come first; the ratio is an order, not a cut. 0634 (1.150), 0990 (1.144) and 0139 (1.135, my decision by the same rule) are left out before their start.
 Then a second growth seed 1269, polishing 1270, on 0977 0724 0520 0850 0585 (bank 152 151 160 163 166) with `grow/indep2.py`, on free cores, no growth start after 03:50 UTC. Polishing of mixed 0489 (seed 251): 130 from 130, no gain.
 
+**Container restart 27 Dec 02:46 UTC:** the growth runs of 0839 0318 0977 (23 min in) and 0540 (15 min in) were lost, about 1.4 core h; nothing of them is counted. One queue since then (`grow/indep2.py`), highest bank / random_thr first (growth seed): 0585 0520 0850 (1269), 0977 0724 0700 (266), 0977 0724 (1269), 0318 0839 (266).
+0540 (1.141) is not repeated. No growth start after 03:50 UTC, polishing first.
+
 ## R4: may the value 1 leave during the cooling? (seed 226, plan written 26 Dec before the runs)
 
 Asked for by the coordination session; second, independent sample to `gifted-mayer`'s M25 (seed 140). The engine never removes the value 1 while cooling although it costs an instruction; `fr1=1` allows it. Runner `relay/fr1.py`, engine `bin/gcrban` = `gcban` plus output of all
