@@ -2,6 +2,7 @@
   python3 tools/kaggle_grow.py push NAME JOBS.json [--hours 11.5] [--dry]    JOBS: [{"id","secs","seed"}, ...] in order of priority; needs runs/gcstep_src (tools/build_relay.py ENGINE_DIR ban, tools/build_step.py)
   python3 tools/kaggle_grow.py fetch NAME                                    referee check of every stored program, merge into data/best.csv
 Job field "polish": seconds of q8 cooling at shi=5 (engine gclong, state and best program saved on the way) from the best program of all stages and tries, if that is at most "maxover" (8) above the bank; otherwise a second growth of that length with seed + 1000.
+Job field "prog" (with "polish", "secs": 0): only the cooling, from this program.
 Every program that makes all targets is kept, from every try of the last growth stage and from the final cooling; one line per finished puzzle in results.jsonl, and progress of running ones in keep_*.jsonl."""
 import argparse, base64, io, json, lzma, sys, tarfile, urllib.request
 from pathlib import Path
@@ -47,6 +48,7 @@ def work():
             left = D["hours"] * 3600 - (time.time() - T0); j = next((q for q in Q if (q["secs"] + q.get("polish", 0)) * 1.03 + 60 < left), None)
             if j is None: return
             Q.remove(j)
+        if j.get("prog"): polish(j, j["prog"]); continue
         K = grow(j)
         if j.get("polish"): polish(j, min(K, key=len)) if K and min(map(len, K)) <= j["bank"] + j.get("maxover", 8) else grow(dict(j, seed=j["seed"] + 1000, secs=j["polish"]))
 W = [threading.Thread(target=work) for _ in range(n)]; [w.start() for w in W]; [w.join() for w in W]; print("done, not started:", len(Q))
@@ -60,6 +62,8 @@ def main():
     if a.cmd == "push":
         B0 = read_submission("data/best.csv"); J = json.load(open(a.jobs)); assert len({(j["id"], j["seed"]) for j in J}) == len(J)
         for j in J: p = P[j["id"]]; j.update(bank=len(B0[j["id"]]), nt=len(p.targets), text=f'{p.limit} {p.registers}\n{len(p.starts)} {" ".join(map(str, p.starts))}\n{len(p.targets)} {" ".join(map(str, p.targets))}\n')
+        for j in J:
+            if j.get("prog"): print(j["id"], "start", replay(P[j["id"]], j["prog"]), "bank", j["bank"]); assert j.get("polish") and not j["secs"]
         b = io.BytesIO()
         with tarfile.open(fileobj=b, mode="w") as t:
             for f in sorted(Path("runs/gcstep_src").iterdir()):
@@ -73,7 +77,7 @@ def main():
         k.mkdir(parents=True, exist_ok=True); code = "PAYLOAD = '" + base64.b64encode(lzma.compress(json.dumps(D).encode())).decode() + "'\n" + RUN; (k / "run.py").write_text(code)
         print(a.name, len(J), "jobs,", len(code) // 1024, "KB,", sum(j["secs"] + j.get("polish", 0) for j in J) / 4 / 3600, "h on 4 cores without overhead")
         if a.dry: return
-        d = Path("kaggle_runs") / a.name; d.mkdir(parents=True, exist_ok=True); json.dump([{x: v for x, v in j.items() if x != "text"} for j in J], open(d / "jobs.json", "w"))
+        d = Path("kaggle_runs") / a.name; d.mkdir(parents=True, exist_ok=True); json.dump([{x: v for x, v in j.items() if x not in ("text", "prog")} for j in J], open(d / "jobs.json", "w"))
         print(api("kernels/push", dict(slug=ref, newTitle=f"santa26-{a.name}", text=code, language="python", kernelType="script", isPrivate=True, enableGpu=False, enableTpu=False, enableInternet=False, datasetDataSources=[], competitionDataSources=[], kernelDataSources=[], modelDataSources=[], categoryIds=[])))
         return
     o = k / "out"; o.mkdir(parents=True, exist_ok=True)
