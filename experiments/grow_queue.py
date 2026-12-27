@@ -9,13 +9,14 @@ D, seed, limit, ids = Path(sys.argv[1]), sys.argv[2], float(sys.argv[3]), sys.ar
 B = {k: len(v) for k, v in read_submission('data/best.csv').items()}; LOG = Path('data/polish_grown.jsonl')
 end = lambda x: next((int(f.name.split('_')[1]) for f in Path('runs/grown').glob(f'{x}_*_{seed}_{G}.txt')), None)
 done = {(r['k'][-4:], r['seed']) for r in map(json.loads, LOG.open())}; near = lambda x: end(x) - B['scored_' + x] <= NEAR
-pol = [x for x in ids if end(x) and near(x) and (x, 1000 + int(seed)) not in done]; gro = [x for x in ids if not end(x)]; left = []
+pol = [x for x in ids if end(x) and near(x) and (x, 1000 + int(seed)) not in done]; gro = [x for x in ids if not end(x)]; far = set()
 def work():
     while True:
         with lock:
             t = limit - (time.time() - t0)
             if pol and t > P2 + 60: j = 'p', pol.pop(0)
             elif gro and t > G + 60: j = 'g', gro.pop(0)
+            elif t > P2 + 60 and (F := sorted((end(y) - B['scored_' + y], y) for y in ids if end(y) and not near(y) and y not in far and (y, 1000 + int(seed)) not in done)): j = 'p', F[0][1]; far.add(F[0][1])     # idle core: nearest of the farther ends
             else: return
         x = j[1]
         if j[0] == 'g':
