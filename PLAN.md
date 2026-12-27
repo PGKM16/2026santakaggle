@@ -138,6 +138,8 @@ At most 25 runs, 14 core h. Reason: `dreamy-heisenberg` (seed 233) got 4 instruc
 **Changed 27 Dec 00:35 UTC, before any polishing run, at the coordination session's request (12 of the 25 growth results were known):** polishing (seed 251) only for ends within +1 of the bank, because starts at -2 to +1 won 4 of 5 elsewhere and starts at +2 or more 0 of 18. Then growth with seed 1242 on the puzzles that ended within +4,
 and polishing (seed 1251) of its ends within +1. Bank lengths as before (none of the 25 changed up to bank 123,445). Reading unchanged; the second seed runs on selected puzzles, so its yield is not that of a random puzzle.
 
+**00:35 UTC, second change, still before any polishing run:** seed 1242 only on puzzles within +3; if fewer than 8 qualify, filled up to 8 with those at +4 in the order of the list.
+
 ## R4: may the value 1 leave during the cooling? (seed 226, plan written 26 Dec before the runs)
 
 Asked for by the coordination session; second, independent sample to `gifted-mayer`'s M25 (seed 140). The engine never removes the value 1 while cooling although it costs an instruction; `fr1=1` allows it. Runner `relay/fr1.py`, engine `bin/gcrban` = `gcban` plus output of all

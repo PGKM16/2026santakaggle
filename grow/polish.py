@@ -1,10 +1,10 @@
-"""Polishing the grown ends of grow/score.py (plan in PLAN.md, "Growth for the score"): q8 from the grown program, shi=5, 2,000 s, seed 251, ends within 1 of the bank; then growth with seed 1242 on the puzzles within 4, and polishing (seed 1251) again.
+"""Polishing the grown ends of grow/score.py (plan in PLAN.md, "Growth for the score"): q8 from the grown program, shi=5, 2,000 s, seed 251, ends within 1 of the bank; then growth with seed 1242 on the puzzles within 3 (at least 8 with those at +4), and polishing (seed 1251) again.
   python3 grow/polish.py run | report | ends      ends = all grown and polished programs to grow/ends_242_251.csv"""
 import csv, json, sys
 from concurrent.futures import ThreadPoolExecutor
 import run as g, score as s
 PAIR = {242: 251, 1242: 1251}   # growth seed: polishing seed
-LOG = g.R / 'grow/polish.jsonl'; EXE = g.R / 'bin/gcstep'; ENDS = g.R / 'grow/ends_242_251.csv'; NEAR, AGAIN = 1, 4   # polish ends within NEAR of the bank, second growth seed for puzzles within AGAIN
+LOG = g.R / 'grow/polish.jsonl'; EXE = g.R / 'bin/gcstep'; ENDS = g.R / 'grow/ends_242_251.csv'; NEAR, AGAIN, FILL = 1, 3, 8   # polish ends within NEAR of the bank, second growth seed for puzzles within AGAIN, filled up to FILL puzzles with those at +4 (order of s.IDS)
 B = json.loads(s.BANK.read_text())
 def done(): return {x['tag']: x for x in map(json.loads, open(LOG))} if LOG.exists() else {}
 def leg(P, k, prog, z, cool=2000, rep=100, tag=None):
@@ -19,7 +19,7 @@ def polish(P, zg):
 def run():
     P = g.load_puzzles(g.r.PUZ); D = s.done(); assert all(f'score_242_{k}' in D for k in s.IDS), 'growth not complete'
     polish(P, 242); D, E = s.done(), done()
-    q = sorted((min(off(D[f'score_242_{k}'], k), off(E.get(f'polish_251_{k}'), k)), k) for k in s.IDS); q = [k for d, k in q if d <= AGAIN]; print('second growth seed', q, flush=True)
+    q = sorted((min(off(D[f'score_242_{k}'], k), off(E.get(f'polish_251_{k}'), k)), i, k) for i, k in enumerate(s.IDS)); q = [k for n, (d, i, k) in enumerate(q) if d <= AGAIN or d == 4 and n < FILL]; print('second growth seed', q, flush=True)
     s.run(1242, q); polish(P, 1242)
 def report():
     D, E = s.done(), done(); w = h = 0
