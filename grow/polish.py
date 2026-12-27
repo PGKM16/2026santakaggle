@@ -24,9 +24,9 @@ def progs(out):
         else:
             if cur: yield cur
             cur = [] if x and x[0] == 'R' else None
-def one(k):
+def one(k, s=None, Z=Z, LOG=LOG):
     try:
-        s = S[k]['prog']; assert replay(P['scored_' + k], s) == len(s); t = T / k; Path(f'{t}.best').write_text('id,program\n'); Path(f'{t}.out').unlink(missing_ok=True); t0 = time.time()
+        s = s or S[k]['prog']; assert replay(P['scored_' + k], s) == len(s); t = T / f'{k}_{Z}'; Path(f'{t}.best').write_text('id,program\n'); Path(f'{t}.out').unlink(missing_ok=True); t0 = time.time()
         Path(f'{t}.cfg').write_text('a deep=1 h=1 M=200 shr=0.03 shi=5 slo=0.08 plan=7 seg=24 n=8 k=2\n'); Path(f'{t}.jobs').write_text(f'J scored_{k} {SECS} {Z} {len(s)}\n' + ''.join('%s %d %d %d\n' % tuple(x) for x in s))
         o = subprocess.run([str(R / 'bin/gcstep'), '--puzzles', str(R / 'data/puzzles.csv'), '--best', f'{t}.best', '--ref', '1000', '--jobs', f'{t}.jobs', '--threads', '1', '--secs', str(SECS), '--cyc', str(SECS), '--repair', '100', '--cpu', '1', '--rb', '0.5', '--cfg', f'{t}.cfg', '--out', f'{t}.out'], capture_output=True, text=True).stdout
         assert re.search(rf'start {len(s)} ', o), 'engine started from another length'; Path(f'{t}.log').write_text(o); v = [int(x) for p in (r'ends (\d+)', r'shrink (\d+)', r'REP unfit [1-9]\d* min (\d+)') for x in re.findall(p, o)]; V = [s]

@@ -162,6 +162,14 @@ Asked for by the coordination session, 21:54 UTC. **Known:** `dreamy-heisenberg`
 * Growth ends stayed ordered: the six closest of seed 233 end closest here as well (above). Both findings together: if a second seed at all, then on close puzzles, but a new puzzle comes before it.
 * Limits: 12 puzzles, and 0 against 4 is a small count.
 
+## Does repeated reheating go on? (seeds 262 and 1262, plan written 27 Dec before the runs)
+
+Asked for by the coordination session, 00:56 UTC. **Known:** all wins from growth came from one polishing of a fresh grown end. **Question:** does a second polishing of the polished end bring more?
+**Runs:** the polished ends above that are within +1 of the bank: 0140 146, 0194 139, 0843 129, 0861 142, 0530 143, 0353 134, 0158 137. q8, `shi=5`, 2000 s, `bin/gcstep`, empty bank file, start = our own polished program (not the bank's); seed 262 on all seven, then seed 1262 on the first five from the same starts. 12 runs, 6.7 core h, `grow/repolish.py`. `dreamy-heisenberg` does the same with nine other ends (seed 257).
+**Marks (coordination session), instructions below the bank of 123,441 over the 12 runs:** 2 or more = every polished end within +1 gets a second round everywhere; 1 = undecided; 0 = one polishing per end is enough. Counted per puzzle, best of its runs, so that the same win in both seeds counts once.
+**Known weakness:** 0194, 0140 and 0861 did not move in the first polishing, so for them this is the same kind of run with another seed, not a further step.
+**Expectation:** 0 or 1.
+
 ## One cooling of 12 hours per puzzle: long mixed puzzles, high value limit (seed 225)
 
 Asked for by the coordination session, 26 Dec 07:24 UTC. Settings and small moves are closed; what is left is time.
