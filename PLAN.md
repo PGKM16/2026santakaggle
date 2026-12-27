@@ -187,6 +187,24 @@ Asked for by the coordination session, 00:56 UTC. **Known:** all wins from growt
 * **What the winning run did:** it kept 8 % of its start, so it is close to a new solution rather than a further step from the old one; the two others that got shorter kept 45-47 %, the runs that return their start have nothing shorter. So the gain seems to come from another draw at s = 5, not from reheating "going on". Then other seeds from the first grown end might do as well; that is not tested.
 * **Correction:** above, equal ends by unrelated programs were called a hint that little is left on 0140, 0194 and 0843. For 0140 that was wrong by at least 4, and the bank has 0194 at 138 meanwhile. Equal lengths from different programs are no sign of a floor.
 
+## Repeated draws at s = 5 (seeds 271, 1271, 2271, plan written 27 Dec before the runs)
+
+Asked for by the coordination session, 02:38 UTC, after 19 second polishings (12 here, 7 by `dreamy-heisenberg`) gave 5 instructions in 10.6 core h, from two runs. **Question:** do several seeds from the same good program near the bank bring more, and do the wins come from runs that leave their start?
+**Runs:** 0140 (142), 0843 (129), 0861 (141), 0530 (142), 0353 (134), 0158 (137) from our own shortest programs, 0194 from the 138 of the bank (a polished grown program of `dreamy-heisenberg`). q8, `shi=5`, 2000 s, `bin/gcstep`, empty bank file; one seed over all seven, then the next; 21 runs, 11.7 core h, about 3 h 20 min in two pieces (`grow/draws.py`).
+**Rule for the start:** each run starts from the shortest program of its puzzle so far, so any run that ends shorter than its start replaces it for the later seeds.
+**Marks (coordination session), instructions below the bank of 123,384:** 4 or more from at least 2 different puzzles = repeated draws become standard for all grown ends near the bank; 1-3, or one puzzle only = for idle cores; 0 = closed.
+**Share kept of the start** = helpers of the start still in the engine's own best final set, so it is known for runs without a shorter program too. (The "100 %" in the tables above only meant that the start itself was returned.)
+**The 24 runs done so far here, read this way (afterwards, so only a hint):**
+
+| kept | runs | shorter than the start | instructions | mean set minus start |
+|---|---|---|---|---|
+| under 25 % | 6 | 3 | 11 | -1.67 |
+| 25-60 % | 15 | 7 | 11 | -0.53 |
+| 60 % and more | 3 | 0 | 0 | +0.67 |
+
+It points the way expected, but half of these runs began 4-6 above the bank, where getting shorter is easier.
+**Expectation:** 1-3 instructions.
+
 ## One cooling of 12 hours per puzzle: long mixed puzzles, high value limit (seed 225)
 
 Asked for by the coordination session, 26 Dec 07:24 UTC. Settings and small moves are closed; what is left is time.
