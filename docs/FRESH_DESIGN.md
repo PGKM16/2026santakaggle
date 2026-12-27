@@ -449,3 +449,8 @@ little, new growth ends give more. 12 of the 23 growth puzzles (0410 to 0990) we
 Cause of the bad ends of seed 258 (found by the coordination session): growth ends at a fixed level, about 1.21 random_thr, so only weak bank programs lose to it. Its 16 puzzles had bank / random_thr 1.165-1.187,
 these 1.115-1.163. New rule there: growth on independent puzzles only from 1.165 upwards. Question now: 0239 0678 0847 0010, each one growth of 6,400 s (seed 267) against the best of four of 1,600 s. Ends at most 1 above the
 bank are polished (seed 268). Marks, long minus best of four, mean over the 4 puzzles: -1.5 or better = long growth; +1.5 or worse = short seeds; between = short seeds stay. 14 core hours.
+
+**Seeds 258/1258 finished: 0422 154 -> 150, 4 instructions.** Growth end 154 (level with the bank), polished to **150**. The other ten ends were too far: 0968 +3, 0832 0754 +4, 0745 0317 +7, 0551 +8, 0026 +9, 0242 +11,
+0688 +12, 0411 +15. About 5.4 core hours for 4 instructions. Starts at most +1, first polishing: now 5 wins in 6.
+The container was restarted some time after 03:33 UTC and stood still until 08:22 UTC 27 Dec; the three long runs of seed 267 were lost and start again from the beginning (no short run had started, so both
+arms run on the same machine).
