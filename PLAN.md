@@ -149,6 +149,9 @@ All 25 ended with a valid 48-register program. Polished (251): only 0489. Second
 Stock growth, 1600 s, then q8 polishing (shi=5, 2,000 s, seed 1266) of every end within +1 of the bank; one queue on 4 cores, polishing first (`grow/indep.py`). Puzzles in this order, chosen by the coordination session: 0410 0986 0232 0839 0318 0977 0540 0139 0634 0724 0700 0990. Bank 123,392, merged first.
 All targets have 12 digits, so growth starts from a random quarter of them (four tries with the same quarter), as in new-methods' grow.py at 1b123a1. At most 9 core h if few ends are polished, 12 if all are. All ends go into `grow/ends.csv`.
 
+**Changed 27 Dec 02:40 UTC (3 of 12 known: 0410 +5, 0986 +4, 0232 +4) at the coordination session's request:** growth ends near 1.21 x random_thr, so only puzzles with a high bank / random_thr can win. 0634 (1.150), 0990 (1.144) and 0139 (1.135, my decision by the same rule) are left out before their start.
+Then a second growth seed 1269, polishing 1270, on 0977 0724 0520 0850 0585 (bank 152 151 160 163 166) with `grow/indep2.py`, on free cores, no growth start after 03:50 UTC. Polishing of mixed 0489 (seed 251): 130 from 130, no gain.
+
 ## R4: may the value 1 leave during the cooling? (seed 226, plan written 26 Dec before the runs)
 
 Asked for by the coordination session; second, independent sample to `gifted-mayer`'s M25 (seed 140). The engine never removes the value 1 while cooling although it costs an instruction; `fr1=1` allows it. Runner `relay/fr1.py`, engine `bin/gcrban` = `gcban` plus output of all

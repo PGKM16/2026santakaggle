@@ -2,6 +2,7 @@
 each with its own random group, start temperature sg; the shortest one goes on (same=1: one group for all runs of a stage, so that luck of the draw is not selected). Last stage: all targets, several runs. argv = file, seed, seconds, k=v; dev=1: 4 parallel."""
 import collections, json, os, random, subprocess, sys, time, tempfile
 from concurrent.futures import ThreadPoolExecutor
+if os.path.exists(sys.argv[1] + '.skip'): sys.exit('skipped')     # taken out of a running queue
 f, seed, secs = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]); O = dict(x.split('=') for x in sys.argv[4:]); g = lambda k, d: float(O.get(k, d))
 ROOT = '/home/user/2026santakaggle'; t0 = time.time(); r = random.Random(seed); par = 4 if g('dev', 0) else 1; budget = secs - 5
 L, s, t = [list(map(int, l.split())) for l in open(f).read().strip().split('\n')]; R = L[1]; L = L[0]; s = s[1:]; t = t[1:]
