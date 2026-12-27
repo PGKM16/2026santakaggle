@@ -31,6 +31,7 @@ def q8(k, s, seed):
         except (ValueError, TypeError): pass
     b = min(V, key=len, default=None); return dict(start=len(s), set=min([x for x in v if x > 0], default=0), prog=b, log=o[-3000:])
 def jobs():
+    B.update(read_submission(os.environ['BANK']))   # the bank moves during the queue
     for r in rd('runs/q_start.jsonl'): yield 'polish2', r['k'], Z2, r['prog']
     for r in rd(LOG):
         if r['kind'] == 'grow' and r['prog'] and len(r['prog']) <= len(B[r['k']]) + 1: yield 'polish', r['k'], ZP, r['prog']

@@ -436,3 +436,5 @@ program, which is its own start). Polishing cost 6.7 core hours.
 `fresh/growq.py`, one queue, order set by the coordination session. (1) q8, shi=5, 2,000 s, seed 257, again from the polished ends at or below the bank: 0689 0313 0843 0194 0579 0389 0587 0158 0407.
 (2) Growth, 1,600 s, stock, seed 258, on 0745 0832 0026 0411 0242 0754 0688 0968 0551 0317 0422 0410 0986 0232 0839 0318 0977 0540 0139 0634 0724 0700 0990; every end at most 1 above the bank (123,445) is
 polished with seed 1258. No mark: production runs; the table of starts (distance -> win) grows with them.
+
+00:58 UTC 27 Dec: 0579 and 0389 dropped from round two before they started (bank now 154 and 160 from unrelated public programs, total 123,398); the queue rereads the bank before it judges "at most 1 above".
