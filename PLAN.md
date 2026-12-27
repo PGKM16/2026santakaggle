@@ -170,6 +170,23 @@ Asked for by the coordination session, 00:56 UTC. **Known:** all wins from growt
 **Known weakness:** 0194, 0140 and 0861 did not move in the first polishing, so for them this is the same kind of run with another seed, not a further step.
 **Expectation:** 0 or 1.
 
+**Result (27 Dec 02:37 UTC, 12 of 12, 6.7 core h, all programs replayed): 0140 146 -> 142, a new best by 4; the mark of 2 is met, by one run.**
+
+| puzzle | bank at the start | start | seed 262 | seed 1262 |
+|---|---|---|---|---|
+| 0140 | 146 | 146 | **142** | 146 (set 147) |
+| 0194 | 139 | 139 | 139 | 139 (set 140) |
+| 0843 | 129 | 129 | 129 | 129 (set 130) |
+| 0861 | 141 | 142 | 142 (set 143) | 141 |
+| 0530 | 142 | 143 | 142 | 143 |
+| 0353 | 133 | 134 | 134 | - |
+| 0158 | 136 | 137 | 137 (set 138) | - |
+
+* 3 of 12 runs ended shorter than their start (0140 -4, 0861 -1, 0530 -1); the other two reach the bank with other programs (1-3 % shared). Mean set minus start -0.08.
+* **The mark is met, but not broadly:** all 4 instructions come from one run; the same puzzle with seed 1262 gave 147. One puzzle of seven.
+* **What the winning run did:** it kept 8 % of its start, so it is close to a new solution rather than a further step from the old one; the two others that got shorter kept 45-47 %, the runs that return their start have nothing shorter. So the gain seems to come from another draw at s = 5, not from reheating "going on". Then other seeds from the first grown end might do as well; that is not tested.
+* **Correction:** above, equal ends by unrelated programs were called a hint that little is left on 0140, 0194 and 0843. For 0140 that was wrong by at least 4, and the bank has 0194 at 138 meanwhile. Equal lengths from different programs are no sign of a floor.
+
 ## One cooling of 12 hours per puzzle: long mixed puzzles, high value limit (seed 225)
 
 Asked for by the coordination session, 26 Dec 07:24 UTC. Settings and small moves are closed; what is left is time.
