@@ -18,6 +18,7 @@ __pycache__/
 !/data/long254a_jobs.json
 !/data/long254b_jobs.json
 !/data/ties_0531_adoring.jsonl
+!/data/ties_exp71_adoring.jsonl
 !/data/long244_jobs.json
 !/data/long/
 !/data/bench_*_adoring.jsonl
