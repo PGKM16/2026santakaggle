@@ -430,3 +430,9 @@ the bank, nearest first. Marks, instructions below the bank: 2+ = all 113 such p
 all valid by two checkers. Programs: `fresh/polish_248.csv`. End minus bank, before -> after: 0313 0 -> -2, 0689 0 -> -4, 0579 +2 -> 0, 0703 +3 -> +1, 0150 +4 -> +2, 0685 +4 -> +1, 0836 +4 -> +3, 0389 +5 -> 0,
 0417 +5 -> +1, 0847 +5 -> +4, 0010 +6 -> +5, 0239 +6 -> +3. Both wins came from the two ends already at the bank; none of the ten from +2 to +6 got below. Shared helpers stay 0-2 % (0313: 52 % with the bank
 program, which is its own start). Polishing cost 6.7 core hours.
+
+### Polishing round two, then growth and polishing on 23 independent puzzles (seeds 257, 258, 1258; plan written before the first run)
+
+`fresh/growq.py`, one queue, order set by the coordination session. (1) q8, shi=5, 2,000 s, seed 257, again from the polished ends at or below the bank: 0689 0313 0843 0194 0579 0389 0587 0158 0407.
+(2) Growth, 1,600 s, stock, seed 258, on 0745 0832 0026 0411 0242 0754 0688 0968 0551 0317 0422 0410 0986 0232 0839 0318 0977 0540 0139 0634 0724 0700 0990; every end at most 1 above the bank (123,445) is
+polished with seed 1258. No mark: production runs; the table of starts (distance -> win) grows with them.
