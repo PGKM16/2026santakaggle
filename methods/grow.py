@@ -22,6 +22,10 @@ def order(S):     # value set -> instructions with one register per value (more 
             for h in np.nonzero(ok & np.isin(z, W))[0]: v = int(z[h]); new.setdefault(v, (op, int(b[h]), int(a[h])))
         for v, (op, x, y) in new.items(): o.append([op, reg[x], reg[y], n]); reg[v] = n; n += 1; want.discard(v)
     return None if want else o
+VOTE = []
+if 'votes' in O:     # votes=files (glob, joined by +): helpers above 1024 that at least two of these own programs share are soft hints in every run (held while s > hrel, wrong ones may go afterwards)
+    import glob; from collections import Counter as C0; c0 = C0(v for a in O['votes'].split('+') for h in sorted(glob.glob(a)) for v in set(vals([[x.split()[0], *map(int, x.split()[1:])] for x in open(h) if x.strip()])))
+    VOTE = sorted(v for v, n in c0.items() if n >= 2 and v > 1024 and v not in t and v not in s); print('hints from votes', len(VOTE), file=sys.stderr, flush=True)
 def run(j):
     T2, sd, T, shi, start, hold = j; REP = [] if not LONG else ['rep=0'] if len(T2) < len(t) else ['rep=%.1f' % (T * g('rf', 0.25))]     # long numbers: register repair only for complete sets
     if LONG and len(T2) == len(t): T *= 1 - g('rf', 0.25)
@@ -30,6 +34,7 @@ def run(j):
         if start: json.dump(start, open(d + '/start.json', 'w')); X = ['start=' + d + '/start.json']
         if start and hold:
             H = sorted(set(vals(start)) - set(t) - set(s) - {0, 1}); X += ['hints=' + ','.join(map(str, H)), 'hrel=' + str(hold)]
+        if VOTE: X += ['hints=' + ','.join(map(str, VOTE)), 'hrel=' + str(g('hrel', 1))]
         x = subprocess.run([sys.executable, ROOT + '/methods/ref_gcg.py', d + '/p', str(sd), str(T), 'rest=0', 'min=0.3', 'fb=1', *REP, 'exe=sp', 'shi=' + str(shi), *X], cwd=d, capture_output=True, text=True); o = x.stdout.split('\n')
     if not o[0].startswith('P'): print(x.stderr[-200:], file=sys.stderr); return None
     P = [[x.split()[0], *map(int, x.split()[1:])] for x in o[1:1 + int(o[0].split()[1])]]
