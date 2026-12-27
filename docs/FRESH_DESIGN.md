@@ -440,3 +440,6 @@ polished with seed 1258. No mark: production runs; the table of starts (distance
 00:58 UTC 27 Dec: 0579 and 0389 dropped from round two before they started (bank now 154 and 160 from unrelated public programs, total 123,398); the queue rereads the bank before it judges "at most 1 above".
 
 The 13th run of seed 248: 0678 +6 -> +2. That test stays at 6 instructions.
+
+**Round two finished (01:50 UTC): 1 instruction in 7 runs.** 0194 139 -> **138**. The other six ended above their start: 0689 +4, 0313 +2, 0843 +3, 0587 +1, 0158 +1, 0407 +2. So polishing the same end a second time gives
+little, new growth ends give more. 12 of the 23 growth puzzles (0410 to 0990) went to relay-runs before any had started; 11 stay here.
