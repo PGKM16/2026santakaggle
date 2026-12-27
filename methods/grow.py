@@ -38,6 +38,7 @@ def run(j):
         for l in o:
             if l.startswith('S '):
                 U = order([int(v) for v in l.split()[1:]]); nraw[0] += 1
+                if U and len(T2) == len(t): json.dump(sorted(int(v) for v in l.split()[1:]), open(f'unfit_{len(U)}.json', 'w'))     # complete set without a 48-register program, for diagnosis
                 if U and len(U) < len(P): return U
     return P
 ex = ThreadPoolExecutor(par); k = [0]
@@ -76,7 +77,7 @@ if W > 1:     # beam=W: W programs with few common helpers (at most the share sh
         B = N; log.append(f'{len(B[0][1])}:{[x[0] for x in X]}w{len(B)}'); print('%.0fs' % (time.time() - t0), log[-1], 'per run %.1f' % per, file=sys.stderr, flush=True)
     p, cur, rand = B[0][:3]
 while rand:
-    G = [cur + r.sample(rand, min(q, len(rand))) for _ in range(nr)]; G = [G[0]] * nr if g('same', 0) else G; per = max(0.3, (budget - fin - (time.time() - t0)) / -(-len(rand) // q) / nr * par); p, cur, l = stage(G, per, g('sg', 5), p, g('hold', 0)); rand = [x for x in rand if x not in cur]; log.append(f'{len(cur)}:{l}'); print('%.0fs' % (time.time() - t0), log[-1], 'per run %.1f' % per, file=sys.stderr, flush=True)
+    G = [cur + r.sample(rand, min(q, len(rand))) for _ in range(nr)]; G = [G[0]] * nr if g('same', 0) else G; per = max(0.3, (budget - fin - (time.time() - t0)) / -(-len(rand) // q) / nr * par); p, cur, l = stage(G, per, g('sg', 5), p, g('hold', 0)); rand = [x for x in rand if x not in cur]; log.append(f'{len(cur)}:{l}'); g('dump', 0) and json.dump(dict(targets=cur, values=sorted(set(vals(p)))), open(f'stage_{len(cur):02d}_{len(p)}.json', 'w')); print('%.0fs' % (time.time() - t0), log[-1], 'per run %.1f' % per, file=sys.stderr, flush=True)
 def show(p): print('P', len(p)); print('\n'.join('%s %d %d %d' % tuple(x) for x in p)); print('E', flush=True)
 if VALID: show(min(VALID)[1])
 def cones(p):     # target -> number of instructions that only this target needs; and the instructions needed for a set of targets

@@ -90,4 +90,7 @@ sub('gcg.cpp', '!w->schedule(endProg, 6, 250000) && !w->schedule(endProg, 30, 10
 # growth: start programs may use up to 600 registers (stages before the last), and the smallest set without a 48-register program is written to the file RAWOUT
 sub('gcg.cpp', 'vector<u64> R(48, 0), S;', 'vector<u64> R(600, 0), S;')
 sub('gcg.cpp', 'w->endBest = w->best; w->finish(repS);', '''w->endBest = w->best; if (const char* rf = getenv("RAWOUT")) { if (!w->raw.empty() && !w->raw.begin()->second.empty()) { FILE* f = fopen(rf, "w"); for (u64 v : w->raw.begin()->second[0]) fprintf(f, "%llu ", v); fclose(f); } } w->finish(repS);''')
+# diagnosis: SCHEDTEST=seconds: how few registers can the schedule of the start set manage; a new record prints time and registers
+sub('gcg.cpp', 'if (!ckd.empty()) w->ckpt', '''if (const char* q = getenv("SCHEDTEST")) { double t0 = clk(), T = atof(q); Sched2 z(*w); z.R = 120; vector<Ins> o; while (clk() - t0 < T) { if (!z.run(o, T - (clk() - t0))) break; int m = 0; for (int i = 0; i < z.n; i++) m = max(m, z.c[i] + 1); printf("SCHED %.1f %d n %d\\n", clk() - t0, m, z.n); fflush(stdout); if (m <= 40) break; z.R = m - 1; } delete w; continue; }
+        if (!ckd.empty()) w->ckpt''')
 subprocess.run(['g++', '-O3', '-march=native', '-std=c++20', '-pthread', '-w', str(dst / 'gcg.cpp'), '-o', sys.argv[2] if len(sys.argv) > 2 else 'bin/gcsp'], check=True); print('built')

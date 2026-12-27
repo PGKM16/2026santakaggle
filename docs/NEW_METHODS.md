@@ -72,4 +72,13 @@ Direct check on finished programs (`experiments/core_count.py`): helpers that se
 
 Finished 12-digit programs use 1.9 to 2.4 private instructions per random target (itself included), never more than 5. So the short endings exist only because the shared helpers were built with the targets in mind; over FIXED values an exact search can gain only on targets with at least 6 (15 digits: 7, 18 digits: 7 to 8) private instructions, or by luck. Counted by the coordination session: about 135 targets with 7 private instructions in the best known 18-digit programs. Correction: the measured rate at 18 digits, k=6 is about 0.05 per target (attempt 20), not 0.9; the formula counts every bracketing of the same sum and spreads values evenly.
 
-**Register limit, open problem.** Independent 18-digit puzzle 0774, 1,600 s, one seed (best known 256): the engine's shortest value sets had 292 values (single cooling) and 300 (growth, groups of 4), but neither run ended with a program for 48 registers. Both used the version that hands on value sets without a register limit between stages (since 19:45 UTC); whether that is the cause is being tested against the version with the limit (`raw=0`).
+**Register limit on independent long puzzles.** 1,600 s, one seed; growth with value sets handed on without a register limit (`raw=1`) / growth with the limit in every stage / single cooling with the limit (best known):
+
+| puzzle | digits | raw=1 | raw=0 | single cooling |
+|---|---|---|---|---|
+| 0902 (199) | 15 | 210 | 206 | 227 |
+| 0912 (196) | 15 | 207 | 208 | 210 |
+| 0774 (256) | 18 | none, value sets of 313 | 530 | 514 |
+| 0129 (252) | 18 | none, value sets of 300 | 592 | 516 |
+
+So at 18 digits no version works on independent puzzles, and the change is not the cause. `experiments/reg_need.py` (the engine's own scheduler with a variable number of registers): the best known value sets of 0774, 0129, 0167 fit 48-49 registers within 1 s; four grown sets of 308-319 values still need 68-75 after 60 s. So the set is the problem, not the schedule. `experiments/use_profile.py`: values with two or more users 107-108 in the best known sets, 131-147 in the grown ones, the same share of about 42-46 %. Whether the need comes from the length alone or from the structure is being measured on the sets of earlier stages.
