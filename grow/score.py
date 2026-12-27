@@ -5,7 +5,7 @@ import run as g
 IDS = ['scored_' + x for x in '0739 0782 0480 0291 0609 0351 0605 0756 0588 0903 0644 0382 0708 0413 0201 0076 0408 0489 0384 0885 0546 0606 0734 0878 0161'.split()]; Z = 242
 LOG = g.R / 'grow/score.jsonl'; BANK = g.R / 'grow/score_bank.json'
 def done(): return {x['tag']: x for x in map(json.loads, open(LOG))} if LOG.exists() else {}
-def run():
+def run(Z=Z, IDS=IDS):
     P = g.load_puzzles(g.r.PUZ); D = done(); miss = [k for k in IDS if k not in P]; assert not miss, miss
     def f(k):
         try: g.r.save(P, g.one(P, k, Z, name='score'), LOG)
