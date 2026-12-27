@@ -16,7 +16,7 @@ def kept(k, log, start):
     F = [[int(v) for v in l.split()[2:]] for l in open(log) if l.startswith('FSET ')]; b = set(min(F, key=len)); h = p.vals(k, start); return len(b & h) / len(h)
 def line(k, z, log, start, n, bank=None): F = sorted(int(l.split()[1]) for l in open(log) if l.startswith('FSET ')); return dict(k=k, seed=z, start=len(start), set=F[0], prog=n, kept=round(kept(k, log, start), 2), bank=bank)
 def run(limit=5000):
-    A = starts(); D = rd(LOG); cur = {k: min([A[k]] + [x['prog'] for x in D if x['k'] == k], key=len) for k in K}; have = {(x['k'], x['seed']) for x in D}; t0 = time.time(); lock = {k: threading.Lock() for k in K}
+    A = starts(); D = rd(LOG); cur = {k: min([A[k]] + [x['prog'] for x in D if x['k'] == k], key=len) for k in K}; p.B.update({'scored_' + k: min(p.B['scored_' + k], len(cur[k])) for k in K}); have = {(x['k'], x['seed']) for x in D}; t0 = time.time(); lock = {k: threading.Lock() for k in K}
     def f(j):
         k, z = j
         with lock[k]:      # a puzzle's seeds one after the other

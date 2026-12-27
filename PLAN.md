@@ -204,6 +204,7 @@ Asked for by the coordination session, 02:38 UTC, after 19 second polishings (12
 
 It points the way expected, but half of these runs began 4-6 above the bank, where getting shorter is easier.
 **Expectation:** 1-3 instructions.
+**Log:** started 02:38 UTC; container restart soon after 03:45 UTC, eight runs were finished (0194 138 -> 137, new best), four just begun were lost. The session came back only at 08:22 UTC; the 13 open runs go on from there with the same seeds.
 
 ## One cooling of 12 hours per puzzle: long mixed puzzles, high value limit (seed 225)
 
