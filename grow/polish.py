@@ -4,7 +4,7 @@ import csv, json, sys
 from concurrent.futures import ThreadPoolExecutor
 import run as g, score as s
 PAIR = {242: 251, 1242: 1251}   # growth seed: polishing seed
-LOG = g.R / 'grow/polish.jsonl'; EXE = g.R / 'bin/gcstep'; ENDS = g.R / 'grow/ends_242_251.csv'; NEAR, AGAIN, FILL = 1, 3, 8   # polish ends within NEAR of the bank, second growth seed for puzzles within AGAIN, filled up to FILL puzzles with those at +4 (order of s.IDS)
+LOG = g.R / 'grow/polish.jsonl'; EXE = g.R / 'bin/gcstep'; ENDS = g.R / 'grow/ends.csv'; NEAR, AGAIN, FILL = 1, 3, 8   # polish ends within NEAR of the bank, second growth seed for puzzles within AGAIN, filled up to FILL puzzles with those at +4 (order of s.IDS)
 B = json.loads(s.BANK.read_text())
 def done(): return {x['tag']: x for x in map(json.loads, open(LOG))} if LOG.exists() else {}
 def leg(P, k, prog, z, cool=2000, rep=100, tag=None):

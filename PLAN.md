@@ -133,7 +133,7 @@ Stock growth with the fallback for stages without a program, 1600 s, one core ea
 final cooling count, only valid 48-register programs. 11.1 core h. **Reading over all 65 puzzles (coordination session):** at most 3 core h per instruction saved = more seeds; 3-6 = idle cores only; more = closed.
 
 **Then polishing (asked for by the coordination session 26 Dec 22:47 UTC, plan written before the first growth run of seed 242 ended):** `grow/polish.py`, q8, shi=5, 2,000 s, repair 100 s, seed 251, one core each, start = the grown program of the same puzzle, for every grown end at most 6 above the bank, nearest first.
-At most 25 runs, 14 core h. Reason: `dreamy-heisenberg` (seed 233) got 4 instructions on 12 puzzles in 11.4 core h with this pair. Reading: growth and polishing together against the marks above. All ends go into `grow/ends_242_251.csv`.
+At most 25 runs, 14 core h. Reason: `dreamy-heisenberg` (seed 233) got 4 instructions on 12 puzzles in 11.4 core h with this pair. Reading: growth and polishing together against the marks above. All ends go into `grow/ends.csv`.
 
 **Changed 27 Dec 00:35 UTC, before any polishing run, at the coordination session's request (12 of the 25 growth results were known):** polishing (seed 251) only for ends within +1 of the bank, because starts at -2 to +1 won 4 of 5 elsewhere and starts at +2 or more 0 of 18. Then growth with seed 1242 on the puzzles that ended within +4,
 and polishing (seed 1251) of its ends within +1. Bank lengths as before (none of the 25 changed up to bank 123,445). Reading unchanged; the second seed runs on selected puzzles, so its yield is not that of a random puzzle.
@@ -142,6 +142,12 @@ and polishing (seed 1251) of its ends within +1. Bank lengths as before (none of
 
 **Result of the growth runs, seed 242 (27 Dec 01:54 UTC, 25 puzzles, 11.1 core h):** no instruction saved. Program minus bank: mean +4.20; 1 equal (0489, 130), none shorter; +2: 0782 0903 0413; +3: 0291 0605 0408 0606; +4: 0739 0480 0351 0588 0382 0708 0546; +5: 0756 0201 0878 0161; +6: 0609 0885 0734; +7: 0644 0076 0384.
 All 25 ended with a valid 48-register program. Polished (251): only 0489. Second seed (1242): the 8 puzzles within +3, no filling up needed.
+
+**Stopped 27 Dec 01:57 UTC at the coordination session's request, before its first run: the second growth seed (1242) on mixed puzzles.** Over all machines 53 mixed puzzles gave 4 instructions in about 48 core h, 32 independent ones 11 in 28. The polishing of 0489 was stopped with the runner after 5 min and starts afresh in the next queue.
+
+## Growth on independent puzzles (seed 266, plan written 27 Dec before the runs)
+Stock growth, 1600 s, then q8 polishing (shi=5, 2,000 s, seed 1266) of every end within +1 of the bank; one queue on 4 cores, polishing first (`grow/indep.py`). Puzzles in this order, chosen by the coordination session: 0410 0986 0232 0839 0318 0977 0540 0139 0634 0724 0700 0990. Bank 123,392, merged first.
+All targets have 12 digits, so growth starts from a random quarter of them (four tries with the same quarter), as in new-methods' grow.py at 1b123a1. At most 9 core h if few ends are polished, 12 if all are. All ends go into `grow/ends.csv`.
 
 ## R4: may the value 1 leave during the cooling? (seed 226, plan written 26 Dec before the runs)
 
