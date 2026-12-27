@@ -443,3 +443,9 @@ The 13th run of seed 248: 0678 +6 -> +2. That test stays at 6 instructions.
 
 **Round two finished (01:50 UTC): 1 instruction in 7 runs.** 0194 139 -> **138**. The other six ended above their start: 0689 +4, 0313 +2, 0843 +3, 0587 +1, 0158 +1, 0407 +2. So polishing the same end a second time gives
 little, new growth ends give more. 12 of the 23 growth puzzles (0410 to 0990) went to relay-runs before any had started; 11 stay here.
+
+### Longer growth or more seeds, at equal time (seeds 267, 1267, 2267, 3267; plan written before the first run)
+
+Cause of the bad ends of seed 258 (found by the coordination session): growth ends at a fixed level, about 1.21 random_thr, so only weak bank programs lose to it. Its 16 puzzles had bank / random_thr 1.165-1.187,
+these 1.115-1.163. New rule there: growth on independent puzzles only from 1.165 upwards. Question now: 0239 0678 0847 0010, each one growth of 6,400 s (seed 267) against the best of four of 1,600 s. Ends at most 1 above the
+bank are polished (seed 268). Marks, long minus best of four, mean over the 4 puzzles: -1.5 or better = long growth; +1.5 or worse = short seeds; between = short seeds stay. 14 core hours.
