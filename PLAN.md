@@ -138,6 +138,30 @@ Asked for by the coordination session, 21:54 UTC. **Known:** `dreamy-heisenberg`
 **Reading, before the runs:** a new puzzle gave 4 / 12 = 0.33 instructions each. Second number 3 or more = a second seed is worth as much; 0 or 1 = new puzzles first; 2 = undecided. These are small counts: 4 against 1 can still be chance.
 **Expectation:** first number 2-4, second 0-2. (Known when this was written: growth ends of 0843 130, 0140 146, 0158 142, 0415 144.)
 
+**Result of the polishing (27 Dec 00:55 UTC, 12 of 12, 6.7 core h, all programs replayed): nothing below today's bank.**
+
+| puzzle | bank before / now | growth 243 | polished | minus bank before: 243 / 233 | shared with the bank program |
+|---|---|---|---|---|---|
+| 0140 | 146 / 146 | 146 | 146 | 0 / +2 | 0 % |
+| 0194 | 140 / 139 | 139 | 139 | -1 / -1 | 3 % |
+| 0843 | 132 / 129 | 130 | 129 | -3 / -3 | 4 % |
+| 0861 | 141 / 141 | 142 | 142 | +1 / +3 | 2 % |
+| 0530 | 142 / 142 | 144 | 143 | +1 / +1 | 0 % |
+| 0353 | 133 / 133 | 137 | 134 | +1 / +2 | 0 % |
+| 0038 | 131 / 131 | 136 | 135 | +4 / +3 | 0 % |
+| 0587 | 133 / 133 | 138 | 138 | +5 / 0 | 0 % |
+| 0158 | 136 / 136 | 142 | 137 | +1 / 0 | 0 % |
+| 0407 | 143 / 143 | 149 | 146 | +3 / 0 | 1 % |
+| 0415 | 138 / 138 | 144 | 144 | +6 / not polished | 0 % |
+| 0860 | 127 / 127 | 133 | 131 | +4 / +4 | 8 % |
+
+* **(1) The seeds are alike:** 4 instructions below the bank before seed 233, exactly as seed 233, on the same two puzzles at the same lengths. Mean of the 11 pairs +1.45 against +1.00.
+* **(2) What the second seed adds: 0 instructions in 12 core h (5.3 growth + 6.7 polishing). By the reading: new puzzles first.** The first pass over a puzzle takes what this method can reach there; the second mostly finds the same length again.
+* Polishing shortened 7 of 12 ends, 1.3 on average; the ends 0140 0194 0861 0587 0415 did not move.
+* **The equal ends are different programs:** 0140, 0194 and 0843 reach the bank length with 0-4 % of its helpers. Two independent routes to the same length are a hint, not a proof, that little is left on these puzzles for this engine.
+* Growth ends stayed ordered: the six closest of seed 233 end closest here as well (above). Both findings together: if a second seed at all, then on close puzzles, but a new puzzle comes before it.
+* Limits: 12 puzzles, and 0 against 4 is a small count.
+
 ## One cooling of 12 hours per puzzle: long mixed puzzles, high value limit (seed 225)
 
 Asked for by the coordination session, 26 Dec 07:24 UTC. Settings and small moves are closed; what is left is time.
