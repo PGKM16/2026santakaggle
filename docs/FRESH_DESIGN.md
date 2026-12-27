@@ -425,3 +425,8 @@ of the start says little: 0158 came from +5 to the bank. Cost 5.3 + 6.1 = 11.4 c
 
 Does it carry over from the mixed puzzles? `fresh/polish.py`: q8, shi=5, 2,000 s, seed 248, from the coordination session's 16 growth ends (seed 237, `data/grow_ends_237.csv` on its branch), every end at most 6 above
 the bank, nearest first. Marks, instructions below the bank: 2+ = all 113 such puzzles get growth and polishing; 1 = undecided; 0 = growth stays a method for mixed puzzles.
+
+**Result (00:30 UTC 27 Dec, 12 of 13 runs, 0678 still running): 6 instructions below the bank, mark met (2+).** 0689 168 -> **164**, 0313 158 -> **156** (the 158 was itself a growth end). Total 123,451 -> 123,445,
+all valid by two checkers. Programs: `fresh/polish_248.csv`. End minus bank, before -> after: 0313 0 -> -2, 0689 0 -> -4, 0579 +2 -> 0, 0703 +3 -> +1, 0150 +4 -> +2, 0685 +4 -> +1, 0836 +4 -> +3, 0389 +5 -> 0,
+0417 +5 -> +1, 0847 +5 -> +4, 0010 +6 -> +5, 0239 +6 -> +3. Both wins came from the two ends already at the bank; none of the ten from +2 to +6 got below. Shared helpers stay 0-2 % (0313: 52 % with the bank
+program, which is its own start). Polishing cost 6.7 core hours.
