@@ -155,6 +155,10 @@ Then a second growth seed 1269, polishing 1270, on 0977 0724 0520 0850 0585 (ban
 **Container restart 27 Dec 02:46 UTC:** the growth runs of 0839 0318 0977 (23 min in) and 0540 (15 min in) were lost, about 1.4 core h; nothing of them is counted. One queue since then (`grow/indep2.py`), highest bank / random_thr first (growth seed): 0585 0520 0850 (1269), 0977 0724 0700 (266), 0977 0724 (1269), 0318 0839 (266).
 0540 (1.141) is not repeated. No growth start after 03:50 UTC, polishing first.
 
+**Result (queue ended about 04:10 UTC, recorded 08:25 UTC after another container restart; nothing lost): no instruction saved.** 13 growth runs on 11 independent puzzles, 5.8 core h, plus about 1.4 lost in the restart of 02:46. Program minus bank, seed 266: 0410 +5, 0986 +4, 0232 +4, 0977 +5, 0724 +6, 0700 +7, 0318 +9, 0839 +6; seed 1269: 0585 +6, 0520 +9, 0850 +3, 0977 +5, 0724 +7.
+Mean +5.8, best +3, so nothing was polished. Length / random_thr: mean 1.210, sd 0.018 (1.180 to 1.246), as predicted elsewhere (1.20, sd 0.02). The second seeds repeated the first (0977 157 and 157, 0724 157 and 158). Choosing by bank / random_thr did not help here: the 5 puzzles with the highest ratio ended at +3 to +9.
+**Growth for the score in total here:** 38 growth runs on 36 puzzles and one polishing run, 17.4 core h without the lost runs, 0 instructions. All 39 ends are in `grow/ends.csv`.
+
 ## R4: may the value 1 leave during the cooling? (seed 226, plan written 26 Dec before the runs)
 
 Asked for by the coordination session; second, independent sample to `gifted-mayer`'s M25 (seed 140). The engine never removes the value 1 while cooling although it costs an instruction; `fr1=1` allows it. Runner `relay/fr1.py`, engine `bin/gcrban` = `gcban` plus output of all
