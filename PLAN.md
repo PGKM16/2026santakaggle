@@ -140,6 +140,9 @@ and polishing (seed 1251) of its ends within +1. Bank lengths as before (none of
 
 **00:35 UTC, second change, still before any polishing run:** seed 1242 only on puzzles within +3; if fewer than 8 qualify, filled up to 8 with those at +4 in the order of the list.
 
+**Result of the growth runs, seed 242 (27 Dec 01:54 UTC, 25 puzzles, 11.1 core h):** no instruction saved. Program minus bank: mean +4.20; 1 equal (0489, 130), none shorter; +2: 0782 0903 0413; +3: 0291 0605 0408 0606; +4: 0739 0480 0351 0588 0382 0708 0546; +5: 0756 0201 0878 0161; +6: 0609 0885 0734; +7: 0644 0076 0384.
+All 25 ended with a valid 48-register program. Polished (251): only 0489. Second seed (1242): the 8 puzzles within +3, no filling up needed.
+
 ## R4: may the value 1 leave during the cooling? (seed 226, plan written 26 Dec before the runs)
 
 Asked for by the coordination session; second, independent sample to `gifted-mayer`'s M25 (seed 140). The engine never removes the value 1 while cooling although it costs an instruction; `fr1=1` allows it. Runner `relay/fr1.py`, engine `bin/gcrban` = `gcban` plus output of all
