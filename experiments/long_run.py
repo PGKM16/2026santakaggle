@@ -55,6 +55,12 @@ def run(P, j, end):
 if __name__ == '__main__':
     J = json.load(open(sys.argv[2])); P = load_puzzles('data/puzzles.csv')
     if sys.argv[1] == 'go':
-        end = time.time() + (float(sys.argv[3]) if len(sys.argv) > 3 else 6900); T = [threading.Thread(target=run, args=(P, j, end)) for j in J]; [x.start() for x in T]; [x.join() for x in T]
+        end = time.time() + (float(sys.argv[3]) if len(sys.argv) > 3 else 6900); Q = list(J)
+        def work():   # GCL_PAR runs at a time (default: all); a run that no longer fits goes on in the next piece
+            while time.time() < end - 30:
+                with lock: j = Q.pop(0) if Q else None
+                if j is None: return
+                run(P, j, end)
+        T = [threading.Thread(target=work) for _ in range(int(os.environ.get('GCL_PAR', len(J))))]; [x.start() for x in T]; [x.join() for x in T]
     B = read_submission('data/best.csv')
     for j in J: print(j['id'], 'bank', len(B[j['id']]), 'done' if (D / f'{name(j)}.done').exists() else '', state(j))
