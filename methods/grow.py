@@ -45,7 +45,15 @@ ex = ThreadPoolExecutor(par); k = [0]
 def stage(groups, T, shi, start, hold=0):
     J = []
     for G in groups: k[0] += 1; J.append((G, seed * 1000 + k[0], T, shi, start, hold))
-    P = list(ex.map(run, J)); X = [(len(p), i) for i, p in enumerate(P) if p]; m = min(X); return P[m[1]], groups[m[1]], sorted(x[0] for x in X)
+    P = list(ex.map(run, J)); X = [(len(p), i) for i, p in enumerate(P) if p]
+    if g('reg', 0) and len(X) > 1:     # the register need counts in the choice: length + reg * (registers above what the best known programs need at this number of targets, 40 at half of the targets to 47 at all)
+        N = list(ex.map(lambda x: regs(P[x[1]], groups[x[1]]), X)); lim = lambda G: 40 + 7 * max(0, 2 * len(G) / len(t) - 1); m = min((a + g('reg', 0) * max(0, n - lim(groups[i])), a, i) for (a, i), n in zip(X, N)); print('length/registers', sorted((a, n) for (a, _), n in zip(X, N)), 'taken', m[1], file=sys.stderr, flush=True); return P[m[2]], groups[m[2]], sorted(x[0] for x in X)
+    m = min(X); return P[m[1]], groups[m[1]], sorted(x[0] for x in X)
+def regs(p, G):     # fewest registers the engine's scheduler finds for the values of p in 1.5 s (bin/gcst, tools/build_sp.py)
+    with tempfile.TemporaryDirectory() as d:
+        open(d + '/p.csv', 'w').write('id,starting_values,targets,value_limit,registers\nX,"%s","%s",%d,%d\n' % (json.dumps(s), json.dumps(G), L, R)); open(d + '/b.csv', 'w').write('id,program\n'); open(d + '/j', 'w').write(f'J X 1 {seed} {len(p)}\n' + ''.join('%s %d %d %d\n' % tuple(q) for q in p))
+        x = subprocess.run([ROOT + '/bin/gcst', '--puzzles', 'p.csv', '--best', 'b.csv', '--jobs', 'j', '--threads', '1'], cwd=d, env={**os.environ, 'SCHEDTEST': '1.5'}, capture_output=True, text=True).stdout
+    return min([int(l.split()[2]) for l in x.split('\n') if l.startswith('SCHED')], default=120)
 from collections import Counter
 D = int(O.get('digits', Counter(len(str(x)) for x in t).most_common(1)[0][0]))     # random targets = the most common length (12 on the puzzles of the 20 pairs)
 rand = [x for x in t if len(str(x)) == D]; cur = [x for x in t if len(str(x)) != D]
