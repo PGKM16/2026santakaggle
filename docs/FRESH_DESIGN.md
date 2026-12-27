@@ -438,3 +438,5 @@ program, which is its own start). Polishing cost 6.7 core hours.
 polished with seed 1258. No mark: production runs; the table of starts (distance -> win) grows with them.
 
 00:58 UTC 27 Dec: 0579 and 0389 dropped from round two before they started (bank now 154 and 160 from unrelated public programs, total 123,398); the queue rereads the bank before it judges "at most 1 above".
+
+The 13th run of seed 248: 0678 +6 -> +2. That test stays at 6 instructions.
