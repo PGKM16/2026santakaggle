@@ -1,11 +1,11 @@
 """Growth from nothing (grow/ of claude/relay-runs) and polishing (q8 through experiments/chain_runs.py) in one queue; polishing goes first. Goes on after a stop: finished puzzles are skipped.
-  python3 experiments/grow_queue.py CHECKOUT NAME SEED IDS [NEAR=1] [IDS4=] [WAIT_PID]
+  python3 experiments/grow_queue.py CHECKOUT NAME SEED IDS [NEAR=1] [IDS4=] [WAIT_PIDS]
 Growth: 1605 s, seed SEED -> data/grow/grow_NAME.jsonl. Polish: shi=5, 2000 s, seed SEED + 1000, from every grown program at most NEAR above the bank of that moment (4 for IDS4) -> data/grow/polish_NAME.jsonl.
-Shorter valid programs go to data/best.csv and are pushed at once. WAIT_PID: the fourth worker starts when this process has ended."""
+Shorter valid programs go to data/best.csv and are pushed at once. WAIT_PIDS a,b: the fourth worker starts when process a has ended, the third when b has. GROW_ORDER=size: see tools/patch_grow_size.py."""
 import json, os, subprocess, sys, threading, time
 from pathlib import Path
 R = Path(__file__).resolve().parents[1]; os.chdir(R); C = Path(sys.argv[1]).resolve(); NAME, Z, K = sys.argv[2], int(sys.argv[3]), sys.argv[4].split(',')
-NEAR = int(sys.argv[5]) if len(sys.argv) > 5 else 1; FAR = sys.argv[6].split(',') if len(sys.argv) > 6 else []; PID = int(sys.argv[7]) if len(sys.argv) > 7 else 0
+NEAR = int(sys.argv[5]) if len(sys.argv) > 5 else 1; FAR = sys.argv[6].split(',') if len(sys.argv) > 6 else []; PID = [int(x) for x in sys.argv[7].split(',')] if len(sys.argv) > 7 else []
 sys.path.insert(0, str(R / 'experiments')); import chain_runs as c
 sys.path.insert(0, str(C / 'grow')); import run as g
 P = c.P; G, F = R / f'data/grow/grow_{NAME}.jsonl', R / f'data/grow/polish_{NAME}.jsonl'; mu = threading.Condition(); busy = [0]
@@ -34,7 +34,7 @@ def dopol(k, p):
     b = blen(k); print(time.strftime('%H:%M'), 'polish', k, len(p), 'bank', b, flush=True); c.run((k, dict(id=k, seed=Z + 1000, secs=2000, shi=5, prog=p), str(F)))
     if blen(k) < b: push()
 def worker(i):
-    while i == 3 and PID and Path(f'/proc/{PID}').exists(): time.sleep(5)
+    while 3 - i < len(PID) and Path(f'/proc/{PID[3 - i]}').exists(): time.sleep(5)
     while True:
         with mu:
             while not pol and not grow and busy[0]: mu.wait()
