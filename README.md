@@ -23,11 +23,10 @@ competition and for any other purpose.
 
 **The one condition:** if you use any of my methods, code, results, or findings
 in a Kaggle notebook, write-up, paper, blog post, presentation, or other public
-release, you must reference this repository and identify the method(s) you used.
+release, I would greatly appreciate if you would reference this repository and identify the method(s) you used.
 This applies whether you copy the code directly, adapt it, or reimplement the
 idea from the description.
-
-At minimum, include:
+This could include:
 
 1. the repository URL: <https://github.com/PGKM16/2026santakaggle>;
 2. the commit or snapshot you used; and
