@@ -1,7 +1,7 @@
 {
- "id": "moritzpaal/santa-2026-population-cooling",
- "title": "Santa 2026 | Population Cooling",
- "code_file": "santa-2026-population-cooling.ipynb",
+ "id": "moritzpaal/santa-2026-slow-cooling-what-worked",
+ "title": "Santa 2026 | Slow Cooling: What Worked",
+ "code_file": "santa-2026-slow-cooling-what-worked.ipynb",
  "language": "python",
  "kernel_type": "notebook",
  "is_private": true,
